@@ -50,8 +50,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8dbe8f71f5f5ad1d27b57fc2c4031034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-69a39647a2c5319745d529948828d440.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -80,6 +80,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <script>
   (function () {
     const saved = localStorage.getItem('quarto-color-scheme');
@@ -90,7 +93,12 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
 
-<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="PyPro: Challenge 1 – PyPro-SCiDaS">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="PyPro-SCiDaS">
+<meta name="twitter:title" content="PyPro: Challenge 1 – PyPro-SCiDaS">
+<meta name="twitter:description" content="">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -559,7 +567,148 @@ ul.task-list li input[type="checkbox"] {
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a class="skip-link" href="#quarto-content">Skip to content</a>
+<script>
+// site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
+// Degrades gracefully if JS is disabled.
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Compress navbar on scroll
+  const nav = document.querySelector('.navbar');
+  if (nav) {
+    let compressed = false;
+    const onScroll = () => {
+      const now = window.scrollY > 32;
+      if (now !== compressed) {
+        nav.classList.toggle('nav-compressed', now);
+        compressed = now;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Breadcrumb injection on lecture pages
+  function injectBreadcrumb() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const h1 = main.querySelector('h1');
+    if (!h1) return;
+    // skip if the page is the index (no sidebar context)
+    if (document.body.classList.contains('quarto-home')) return;
+
+    const activeLink =
+      document.querySelector('.sidebar .sidebar-link.active') ||
+      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
+    if (!activeLink) return;
+
+    const partContainer = activeLink.closest('.sidebar-item-section') ||
+                          activeLink.closest('li.sidebar-item-section');
+    let partLabel = null;
+    if (partContainer) {
+      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
+      if (t) partLabel = t.textContent.trim();
+    }
+
+    const trail = document.createElement('nav');
+    trail.className = 'breadcrumb-trail';
+    trail.setAttribute('aria-label', 'Breadcrumb');
+
+    const home = document.createElement('a');
+    home.href = new URL('../', window.location.href).href;
+    home.textContent = 'PyPro-SCiDaS';
+    trail.appendChild(home);
+
+    if (partLabel) {
+      const sep1 = document.createElement('span');
+      sep1.className = 'sep';
+      sep1.textContent = '/';
+      trail.appendChild(sep1);
+      const part = document.createElement('span');
+      part.textContent = partLabel;
+      trail.appendChild(part);
+    }
+
+    const sep2 = document.createElement('span');
+    sep2.className = 'sep';
+    sep2.textContent = '/';
+    trail.appendChild(sep2);
+    const current = document.createElement('span');
+    current.className = 'current';
+    current.textContent = h1.textContent.trim();
+    trail.appendChild(current);
+
+    h1.parentNode.insertBefore(trail, h1);
+  }
+
+  // 3. Reading progress bar
+  function initProgress() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('div');
+    fill.className = 'reading-progress-fill';
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+    const update = () => {
+      const rect = main.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) { fill.style.width = '100%'; return; }
+      const scrolled = Math.max(0, Math.min(total, -rect.top));
+      fill.style.width = ((scrolled / total) * 100).toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // 4. Right-rail TOC active highlighting
+  function initTocHighlight() {
+    const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
+    if (!toc) return;
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    if (links.length === 0) return;
+    const linkById = new Map();
+    const headings = [];
+    for (const a of links) {
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const h = document.getElementById(id);
+      if (h) { headings.push(h); linkById.set(id, a); }
+    }
+    if (headings.length === 0) return;
+    let active = null;
+    const setActive = (id) => {
+      if (id === active) return;
+      links.forEach(a => a.classList.remove('toc-active'));
+      const l = linkById.get(id);
+      if (l) l.classList.add('toc-active');
+      active = id;
+    };
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+    headings.forEach(h => io.observe(h));
+  }
+
+  function init() {
+    try { injectBreadcrumb(); } catch (e) {}
+    try { initProgress(); }    catch (e) {}
+    try { initTocHighlight(); }catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1128,7 +1277,7 @@ ul.task-list li input[type="checkbox"] {
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-1.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-1.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-1.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8dbe8f71f5f5ad1d27b57fc2c4031034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-69a39647a2c5319745d529948828d440.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,6 +115,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <script>
   (function () {
     const saved = localStorage.getItem('quarto-color-scheme');
@@ -125,7 +128,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 
 
-<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Lecture 15 — Pandas for Data Analysis – PyPro-SCiDaS">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="PyPro-SCiDaS">
+<meta name="twitter:title" content="Lecture 15 — Pandas for Data Analysis – PyPro-SCiDaS">
+<meta name="twitter:description" content="">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -610,7 +618,7 @@ By the end of this lecture, you will be able to:
 </p>
 </div>
 <p>Pandas is used by data scientists, researchers, financial analysts, and anyone who works with structured data. In this lecture, we’ll work through a practical workflow: loading data, exploring it, cleaning it, transforming it, and answering questions with it.</p>
-<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:22.808636Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:22.807947Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.605901Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.602692Z&quot;}}" data-execution_count="1">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:24.980005Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:24.979138Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:34.950144Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:34.948621Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -637,7 +645,7 @@ NumPy version: 2.5.5</code></pre>
 A <code>Series</code> is like a NumPy array with an <b>index</b> — each value has a label. You can think of it as a single column of a spreadsheet.
 </p>
 </div>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.613115Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.612263Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.654654Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.652891Z&quot;}}" data-execution_count="2">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:34.963028Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:34.961786Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.063285Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.061720Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a Series from a list with custom index</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>temperatures <span class="op">=</span> pd.Series(</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">22.5</span>, <span class="fl">25.1</span>, <span class="fl">19.8</span>, <span class="fl">23.4</span>, <span class="fl">27.0</span>],</span>
@@ -661,7 +669,7 @@ Mean temperature: 23.6°C
 Hottest day: Fri (27.0°C)</code></pre>
 </div>
 </div>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.661555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.660766Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.690034Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.687971Z&quot;}}" data-execution_count="3">
+<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.071575Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.070814Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.115444Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.112075Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating from a dictionary — keys become the index</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>populations <span class="op">=</span> pd.Series({</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Dakar"</span>: <span class="dv">1_146_000</span>,</span>
@@ -703,7 +711,7 @@ A <code>DataFrame</code> is a 2D table with labeled rows and columns. It is the 
 </p>
 </div>
 <p>Let’s create a DataFrame from scratch and explore it. We’ll use this dataset throughout the lecture:</p>
-<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.697023Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.696129Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.718457Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.717037Z&quot;}}" data-execution_count="4">
+<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.128202Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.125591Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.221556Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.220070Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a DataFrame from a dictionary of lists</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Name"</span>: [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>, <span class="st">"Diana"</span>, <span class="st">"Eve"</span>, <span class="st">"Frank"</span>],</span>
@@ -724,7 +732,7 @@ A <code>DataFrame</code> is a 2D table with labeled rows and columns. It is the 
 5    Frank   31    Lagos       Math   71.2</code></pre>
 </div>
 </div>
-<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.725767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.725015Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.757197Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.755423Z&quot;}}" data-execution_count="5">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.232909Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.232037Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.329914Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.328162Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic inspection — always start here with a new dataset</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Shape: </span><span class="sc">{</span>df<span class="sc">.</span>shape<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>df<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> rows, </span><span class="sc">{</span>df<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> columns)"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Columns: </span><span class="sc">{</span>df<span class="sc">.</span>columns<span class="sc">.</span>tolist()<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -756,7 +764,7 @@ min    22.000000  71.200000
 max    35.000000  95.100000</code></pre>
 </div>
 </div>
-<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.763660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.762840Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.790046Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.788140Z&quot;}}" data-execution_count="6">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.348929Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.344384Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.421517Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.419794Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick look at the data</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"First 3 rows:"</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head(<span class="dv">3</span>))</span>
@@ -779,7 +787,7 @@ Last 2 rows:
 Random sample of 2 rows:
     Name  Age   City Department  Score
 5  Frank   31  Lagos       Math   71.2
-4    Eve   22  Dakar         CS   84.7</code></pre>
+0  Alice   25  Dakar    Physics   88.5</code></pre>
 </div>
 </div>
 <p><a id="4-reading-writing-data"></a></p>
@@ -801,7 +809,7 @@ In practice, you rarely create DataFrames by hand. Pandas can read from <b>CSV</
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Writing data</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">"output.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>df.to_excel(<span class="st">"output.xlsx"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.797173Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.796460Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.838450Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.837100Z&quot;}}" data-execution_count="7">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.441675Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.440904Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.545141Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.543495Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's create a CSV file and read it back</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>csv_content <span class="op">=</span> <span class="st">"""Name,Age,City,Department,Score</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">Alice,25,Dakar,Physics,88.5</span></span>
@@ -840,7 +848,7 @@ Loaded 6 rows from students.csv</code></pre>
 Selecting subsets of data is the most common Pandas operation. Pandas provides multiple ways to do this, similar to how NumPy uses indexing and slicing (<a href="10-numpy-1.html"></a><a href="01-intro-python.html">Lecture 1</a>0).
 </p>
 </div>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.845148Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.844418Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.862030Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.860495Z&quot;}}" data-execution_count="8">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.558011Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.557185Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.605481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.604113Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecting columns</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Single column (returns Series) ---"</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"Name"</span>])</span>
@@ -868,7 +876,7 @@ Name: Name, dtype: str
 5    Frank   71.2</code></pre>
 </div>
 </div>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.868201Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.867491Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.893826Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.892544Z&quot;}}" data-execution_count="9">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.617688Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.616904Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.673547Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.669204Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecting rows with .loc (label-based) and .iloc (position-based)</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Row by label (index 0) ---"</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.loc[<span class="dv">0</span>])</span>
@@ -901,7 +909,7 @@ Name: 0, dtype: object
 1    Bob   30  Paris         CS   92.0</code></pre>
 </div>
 </div>
-<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.899633Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.898978Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.924899Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.922626Z&quot;}}" data-execution_count="10">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.691050Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.689396Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.802800Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.796570Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boolean filtering — the most powerful selection method</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># This works exactly like NumPy boolean masking!</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Students who scored above 85 ---"</span>)</span>
@@ -935,7 +943,7 @@ Name: 0, dtype: object
 Once you’ve selected your data, you often need to transform it: add computed columns, sort, rename, or apply functions. This is where <a href="14-comprehensions.html">comprehensions</a> and <a href="08-recursion-lambda.html">lambda functions</a> become very handy.
 </p>
 </div>
-<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.931965Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.931277Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.948372Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.947017Z&quot;}}" data-execution_count="11">
+<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.815695Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.814680Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.881463Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.875915Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding new columns</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Grade"</span>] <span class="op">=</span> df[<span class="st">"Score"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> x: <span class="st">"A"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">90</span> <span class="cf">else</span> <span class="st">"B"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">80</span> <span class="cf">else</span> <span class="st">"C"</span>)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Passed"</span>] <span class="op">=</span> df[<span class="st">"Score"</span>] <span class="op">&gt;=</span> <span class="dv">70</span></span>
@@ -950,7 +958,7 @@ Once you’ve selected your data, you often need to transform it: add computed c
 5    Frank   31    Lagos       Math   71.2     C    True</code></pre>
 </div>
 </div>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.956785Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.956087Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.974144Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.972670Z&quot;}}" data-execution_count="12">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.893614Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.892471Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:35.966829Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:35.965527Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sorting</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Sorted by Score (best first) ---"</span>)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.sort_values(<span class="st">"Score"</span>, ascending<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -965,7 +973,7 @@ Once you’ve selected your data, you often need to transform it: add computed c
 5    Frank   31    Lagos       Math   71.2     C    True</code></pre>
 </div>
 </div>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.979764Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.979078Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:25.990666Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:25.988707Z&quot;}}" data-execution_count="13">
+<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:35.979120Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:35.978153Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.012985Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.011585Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renaming columns</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>df_renamed <span class="op">=</span> df.rename(columns<span class="op">=</span>{<span class="st">"Name"</span>: <span class="st">"Student"</span>, <span class="st">"Score"</span>: <span class="st">"Exam_Score"</span>})</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"New columns: </span><span class="sc">{</span>df_renamed<span class="sc">.</span>columns<span class="sc">.</span>tolist()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -983,7 +991,7 @@ Once you’ve selected your data, you often need to transform it: add computed c
 The <code>groupby</code> operation is one of Pandas’ most powerful features. It splits data into groups, applies a function to each group, and combines the results. This is the “split-apply-combine” paradigm.
 </p>
 </div>
-<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:25.998539Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:25.997844Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.028451Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.027220Z&quot;}}" data-execution_count="14">
+<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.022323Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.021553Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.115519Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.106482Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group by city and compute statistics</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Average score by city ---"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>city_scores <span class="op">=</span> df.groupby(<span class="st">"City"</span>)[<span class="st">"Score"</span>].mean()</span>
@@ -1011,7 +1019,7 @@ Nairobi      1  95.10  95.1  95.1
 Paris        1  92.00  92.0  92.0</code></pre>
 </div>
 </div>
-<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.034695Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.034002Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.061669Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.060370Z&quot;}}" data-execution_count="15">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.132197Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.131343Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.273779Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.272263Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group by department</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Students per department ---"</span>)</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>dept_summary <span class="op">=</span> df.groupby(<span class="st">"Department"</span>).agg({</span>
@@ -1040,7 +1048,7 @@ Physics        2  91.80  4.666905  26.5</code></pre>
 Real-world data is messy. Sensors fail, surveys go incomplete, records get corrupted. Pandas represents missing values as <code>NaN</code> (Not a Number) and provides tools to detect, remove, or fill them.
 </p>
 </div>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.069284Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.068562Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.089711Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.088424Z&quot;}}" data-execution_count="16">
+<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.286886Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.285966Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.371839Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.370400Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a DataFrame with missing values</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>df_messy <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Sensor_A"</span>: [<span class="fl">22.1</span>, <span class="fl">23.5</span>, np.nan, <span class="fl">24.0</span>, <span class="fl">22.8</span>],</span>
@@ -1069,7 +1077,7 @@ dtype: int64
 Total missing: 5</code></pre>
 </div>
 </div>
-<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.095970Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.095217Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.128572Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.127166Z&quot;}}" data-execution_count="17">
+<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.382088Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.381212Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.539849Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.528701Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Strategy 1: Drop rows with any missing values</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Drop rows with NaN ---"</span>)</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_messy.dropna())</span>
@@ -1128,7 +1136,7 @@ Total missing: 5</code></pre>
 In real projects, data is often split across multiple tables or files. <code>pd.merge()</code> lets you combine them based on common columns, similar to SQL JOINs.
 </p>
 </div>
-<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.135887Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.135156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.156316Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.155023Z&quot;}}" data-execution_count="18">
+<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.580752Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.579836Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.699337Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.697303Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two separate tables that share a key column</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"student_id"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>],</span>
@@ -1162,7 +1170,7 @@ Grades:
 3           5  Midterm     95</code></pre>
 </div>
 </div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.163376Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.162557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.213453Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.211989Z&quot;}}" data-execution_count="19">
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.719001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.718237Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:36.888690Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:36.884052Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inner merge: only rows with matching keys in BOTH tables</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"--- Inner merge (intersection) ---"</span>)</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.merge(students, grades, on<span class="op">=</span><span class="st">"student_id"</span>, how<span class="op">=</span><span class="st">"inner"</span>))</span>
@@ -1209,7 +1217,7 @@ Grades:
 Let’s combine everything you’ve learned into a mini data analysis project. This is the typical workflow a data scientist follows every day.
 </p>
 </div>
-<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.220340Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.219610Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.266423Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.264853Z&quot;}}" data-execution_count="20">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:36.908316Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:36.905865Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:37.068355Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:37.062301Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete mini-analysis: Student performance report</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"students.csv"</span>)</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1284,7 +1292,7 @@ Name: count, dtype: int64
 <p><strong>Exercise 2:</strong> Load <code>students.csv</code>, add a <code>Pass/Fail</code> column (pass if Score &gt;= 75), group by City, and compute the pass rate for each city. Save the result to <code>city_report.csv</code>.</p>
 <p><strong>Exercise 3:</strong> Create two DataFrames — <code>orders</code> (with columns: <code>order_id</code>, <code>customer_id</code>, <code>amount</code>) and <code>customers</code> (with columns: <code>customer_id</code>, <code>name</code>, <code>city</code>). Merge them to create a report showing each customer’s total spending.</p>
 <p><strong>Exercise 4:</strong> Create a DataFrame with some <code>NaN</code> values representing missing sensor readings over a week. Practice <code>dropna()</code>, <code>fillna()</code>, <code>ffill()</code>, and <code>interpolate()</code>. Which strategy makes the most sense for time-series sensor data?</p>
-<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.275845Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.273960Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.282181Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.280564Z&quot;}}" data-execution_count="21">
+<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:37.084313Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:37.083037Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:37.095660Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:37.094277Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1306,7 +1314,7 @@ Click to show solution
 <span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total revenue:  $</span><span class="sc">{</span>products[<span class="st">'Total'</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.288488Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.287738Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.294682Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.293472Z&quot;}}" data-execution_count="22">
+<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:37.103144Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:37.102235Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:37.125258Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:37.121164Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1336,7 +1344,7 @@ Click to show solution
 <span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>city_report.to_csv(<span class="st">"city_report.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-43" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.300799Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.300066Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.307652Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.305093Z&quot;}}" data-execution_count="23">
+<div id="cell-43" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:37.134970Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:37.134129Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:37.148312Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:37.146786Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1364,7 +1372,7 @@ Click to show solution
 <span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(spending)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:50:26.315061Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:50:26.314365Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:50:26.321616Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:50:26.319808Z&quot;}}" data-execution_count="24">
+<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:16:37.186481Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:16:37.185537Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:16:37.205895Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:16:37.199281Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1443,7 +1451,148 @@ Course progress: 89% complete (16 of 18 lectures)
 
 
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a class="skip-link" href="#quarto-content">Skip to content</a>
+<script>
+// site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
+// Degrades gracefully if JS is disabled.
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Compress navbar on scroll
+  const nav = document.querySelector('.navbar');
+  if (nav) {
+    let compressed = false;
+    const onScroll = () => {
+      const now = window.scrollY > 32;
+      if (now !== compressed) {
+        nav.classList.toggle('nav-compressed', now);
+        compressed = now;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Breadcrumb injection on lecture pages
+  function injectBreadcrumb() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const h1 = main.querySelector('h1');
+    if (!h1) return;
+    // skip if the page is the index (no sidebar context)
+    if (document.body.classList.contains('quarto-home')) return;
+
+    const activeLink =
+      document.querySelector('.sidebar .sidebar-link.active') ||
+      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
+    if (!activeLink) return;
+
+    const partContainer = activeLink.closest('.sidebar-item-section') ||
+                          activeLink.closest('li.sidebar-item-section');
+    let partLabel = null;
+    if (partContainer) {
+      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
+      if (t) partLabel = t.textContent.trim();
+    }
+
+    const trail = document.createElement('nav');
+    trail.className = 'breadcrumb-trail';
+    trail.setAttribute('aria-label', 'Breadcrumb');
+
+    const home = document.createElement('a');
+    home.href = new URL('../', window.location.href).href;
+    home.textContent = 'PyPro-SCiDaS';
+    trail.appendChild(home);
+
+    if (partLabel) {
+      const sep1 = document.createElement('span');
+      sep1.className = 'sep';
+      sep1.textContent = '/';
+      trail.appendChild(sep1);
+      const part = document.createElement('span');
+      part.textContent = partLabel;
+      trail.appendChild(part);
+    }
+
+    const sep2 = document.createElement('span');
+    sep2.className = 'sep';
+    sep2.textContent = '/';
+    trail.appendChild(sep2);
+    const current = document.createElement('span');
+    current.className = 'current';
+    current.textContent = h1.textContent.trim();
+    trail.appendChild(current);
+
+    h1.parentNode.insertBefore(trail, h1);
+  }
+
+  // 3. Reading progress bar
+  function initProgress() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('div');
+    fill.className = 'reading-progress-fill';
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+    const update = () => {
+      const rect = main.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) { fill.style.width = '100%'; return; }
+      const scrolled = Math.max(0, Math.min(total, -rect.top));
+      fill.style.width = ((scrolled / total) * 100).toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // 4. Right-rail TOC active highlighting
+  function initTocHighlight() {
+    const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
+    if (!toc) return;
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    if (links.length === 0) return;
+    const linkById = new Map();
+    const headings = [];
+    for (const a of links) {
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const h = document.getElementById(id);
+      if (h) { headings.push(h); linkById.set(id, a); }
+    }
+    if (headings.length === 0) return;
+    let active = null;
+    const setActive = (id) => {
+      if (id === active) return;
+      links.forEach(a => a.classList.remove('toc-active'));
+      const l = linkById.get(id);
+      if (l) l.classList.add('toc-active');
+      active = id;
+    };
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+    headings.forEach(h => io.observe(h));
+  }
+
+  function init() {
+    try { injectBreadcrumb(); } catch (e) {}
+    try { initProgress(); }    catch (e) {}
+    try { initTocHighlight(); }catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -2012,7 +2161,7 @@ Course progress: 89% complete (16 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/15-pandas.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/15-pandas.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/15-pandas.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8dbe8f71f5f5ad1d27b57fc2c4031034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-69a39647a2c5319745d529948828d440.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,6 +115,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <script>
   (function () {
     const saved = localStorage.getItem('quarto-color-scheme');
@@ -154,7 +157,14 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Lab 0 — Taking Control of a Jupyter Notebook – PyPro-SCiDaS">
+<meta property="og:description" content="">
+<meta property="og:image" content="lab-0_files/figure-html/cell-12-output-1.png">
+<meta property="og:site_name" content="PyPro-SCiDaS">
+<meta name="twitter:title" content="Lab 0 — Taking Control of a Jupyter Notebook – PyPro-SCiDaS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="lab-0_files/figure-html/cell-12-output-1.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -558,7 +568,18 @@ window.Quarto = {
   </ul></li>
   <li><a href="#alt-h1" id="toc-alt-h1" class="nav-link" data-scroll-target="#alt-h1">Alt-H1</a>
   <ul class="collapse">
-  <li><a href="#alt-h2" id="toc-alt-h2" class="nav-link" data-scroll-target="#alt-h2">Alt-H2</a>
+  <li><a href="#alt-h2" id="toc-alt-h2" class="nav-link" data-scroll-target="#alt-h2">Alt-H2</a></li>
+  </ul></li>
+  <li><a href="#heading-1-1" id="toc-heading-1-1" class="nav-link" data-scroll-target="#heading-1-1">Heading 1</a>
+  <ul class="collapse">
+  <li><a href="#heading-2-1" id="toc-heading-2-1" class="nav-link" data-scroll-target="#heading-2-1">Heading 2</a>
+  <ul class="collapse">
+  <li><a href="#heading-3-1" id="toc-heading-3-1" class="nav-link" data-scroll-target="#heading-3-1">Heading 3</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#alt-h1-1" id="toc-alt-h1-1" class="nav-link" data-scroll-target="#alt-h1-1">Alt-H1</a>
+  <ul class="collapse">
+  <li><a href="#alt-h2-1" id="toc-alt-h2-1" class="nav-link" data-scroll-target="#alt-h2-1">Alt-H2</a>
   <ul class="collapse">
   <li><a href="#emphasis" id="toc-emphasis" class="nav-link" data-scroll-target="#emphasis">Emphasis</a></li>
   <li><a href="#colors" id="toc-colors" class="nav-link" data-scroll-target="#colors">Colors</a></li>
@@ -593,7 +614,7 @@ window.Quarto = {
   </ul></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -675,21 +696,21 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="command-mode">Command Mode</h3>
 <p>Let’s practice the command mode first.</p>
 <p>To start, select the next cell and press <span class="label label-default">Shift</span> + <span class="label label-default">Enter</span> to run that cell and select the next cell</p>
-<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-22T07:02:49.349781Z&quot;,&quot;start_time&quot;:&quot;2021-06-22T07:02:49.332207Z&quot;}}" data-execution_count="1">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.653998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.652771Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.687515Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.679720Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and selected the next cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and selected the next cell</code></pre>
 </div>
 </div>
 <p>With the next cell selected, press <span class="label label-default">Ctrl</span> + <span class="label label-default">Enter</span> to run the cell and keep the same cell selected</p>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-22T07:02:52.588086Z&quot;,&quot;start_time&quot;:&quot;2021-06-22T07:02:52.581250Z&quot;}}" data-execution_count="2">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.922552Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.921472Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.930438Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.929106Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and the focus stayed in that cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and the focus stayed in that cell</code></pre>
 </div>
 </div>
 <p>With the next cell selected, press <span class="label label-default">Alt</span> + <span class="label label-default">Enter</span> to run the cell and insert a new cell below</p>
-<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-22T07:03:06.788366Z&quot;,&quot;start_time&quot;:&quot;2021-06-22T07:03:06.772743Z&quot;}}" data-execution_count="3">
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.938734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.937855Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.965408Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.961930Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and inserted a new cell below it"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and inserted a new cell below it</code></pre>
@@ -702,14 +723,14 @@ window.Quarto = {
 <p>Then, press <span class="label label-default">B</span> to insert a new cell below.</p>
 <hr>
 <p>Copy the next cell with <span class="label label-default">C</span> and then paste it with <span class="label label-default">V</span></p>
-<div id="cell-18" class="cell" data-execution_count="4">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.985062Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.984119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.014766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.007526Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"copy me"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>copy me</code></pre>
 </div>
 </div>
 <p>Delete the cell below by selecting it and press <span class="label label-default">D</span> <span class="label label-default">D</span> (i.e., hit the <span class="label label-default">D</span> button twice)</p>
-<div id="cell-20" class="cell" data-execution_count="5">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.027719Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.026790Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.051311Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.046633Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"delete me"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>delete me</code></pre>
@@ -718,13 +739,13 @@ window.Quarto = {
 <hr>
 <p>Merge the following two cells by selecting the first one and then press <span class="label label-default">Shift</span> + <span class="label label-default">M</span></p>
 <p>First select the cells to merge by pressing <span class="label label-default">Shift</span> + <span class="label label-default">⬆</span> or <span class="label label-default">⬇</span></p>
-<div id="cell-23" class="cell" data-execution_count="6">
+<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.082897Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.081599Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.205594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.188605Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"click me and then merge me with the next cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>click me and then merge me with the next cell</code></pre>
 </div>
 </div>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-09-10T12:33:13.348589Z&quot;,&quot;start_time&quot;:&quot;2021-09-10T12:33:13.338826Z&quot;}}" data-execution_count="7">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.260049Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.247362Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.321829Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.320235Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"merge me with the cell above"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>merge me with the cell above</code></pre>
@@ -739,23 +760,28 @@ window.Quarto = {
 <p>print(“I should be code. Select me and then type <strong><kbd><code>Y</code></kbd></strong> to change me to <strong><code>code</code></strong> mode”)</p>
 <hr>
 <p>Select the entire text in the next cell and press <span class="label label-default">Ctrl</span> + <span class="label label-default">/</span> to toggle comment lines</p>
-<div id="cell-31" class="cell">
+<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.359310Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.358441Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.388632Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.386668Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"this"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"is"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a big"</span>)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"block of"</span>)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"text to comment"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>this
+is
+a big
+block of
+text to comment</code></pre>
+</div>
 </div>
 <hr>
 <p>Run the next cell to import numpy and then put your cursor next to the <strong><code>np.</code></strong> in the following cell. Then, press <span class="label label-default">Tab</span> to see what code completions are available</p>
-<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-22T07:16:25.503428Z&quot;,&quot;start_time&quot;:&quot;2021-06-22T07:16:25.488785Z&quot;}}">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.419033Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.416982Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.981637Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.980076Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-22T07:16:27.219251Z&quot;,&quot;start_time&quot;:&quot;2021-06-22T07:16:27.212416Z&quot;}}">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>np.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>To get tab-completion in Jupyter / IPython, type <code>np.</code> then press <strong>Tab</strong>. A list of available attributes (functions, submodules) appears.</p>
 <p>Use <span class="label label-default">Ctrl</span> + <span class="label label-default">Shift</span> + <span class="label label-default">-</span> split the following cell between the two functions</p>
-<div id="cell-36" class="cell">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:11.990001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:11.988983Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.999010Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.997488Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func1():</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"I'm func1. Separate me from func2"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func2():</span>
@@ -763,9 +789,16 @@ window.Quarto = {
 </div>
 <section id="insert-image" class="level4">
 <h4 class="anchored" data-anchor-id="insert-image">Insert Image</h4>
-<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-09-10T12:46:00.638175Z&quot;,&quot;start_time&quot;:&quot;2021-09-10T12:46:00.493648Z&quot;}}">
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:12.006382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:12.005491Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:12.026260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:12.024417Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Image(<span class="st">"images</span><span class="er">\</span><span class="st">logo-python.png"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+<figure class="figure">
+<p><img src="lab-0_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 </section>
@@ -775,22 +808,6 @@ window.Quarto = {
 <p>For each sub-section: The first cell is code representation and next cell is the output representation in <strong><code>Markdown</code></strong>.</p>
 <section id="headers" class="level3">
 <h3 class="anchored" data-anchor-id="headers">Headers</h3>
-<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-06-23T17:40:38.007135Z&quot;,&quot;start_time&quot;:&quot;2021-06-23T17:40:37.994443Z&quot;}}">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Heading 1    </span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">## Heading 2    </span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">### Heading 3</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### Heading 4</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">##### Heading 5</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">###### Heading 6</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>Alternatively, <span class="cf">for</span> H1 <span class="kw">and</span> H2, an underline<span class="op">-</span>ish style:</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>Alt<span class="op">-</span>H1</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="op">======</span></span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>Alt<span class="op">-</span>H2</span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="op">------</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 </section>
 </section>
@@ -817,17 +834,37 @@ window.Quarto = {
 <h1>Alt-H1</h1>
 <section id="alt-h2" class="level2">
 <h2 class="anchored" data-anchor-id="alt-h2">Alt-H2</h2>
+</section>
+</section>
+<section id="heading-1-1" class="level1">
+<h1>Heading 1</h1>
+<section id="heading-2-1" class="level2">
+<h2 class="anchored" data-anchor-id="heading-2-1">Heading 2</h2>
+<section id="heading-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="heading-3-1">Heading 3</h3>
+<section id="heading-4-1" class="level4">
+<h4 class="anchored" data-anchor-id="heading-4-1">Heading 4</h4>
+<section id="heading-5-1" class="level5">
+<h5 class="anchored" data-anchor-id="heading-5-1">Heading 5</h5>
+<section id="heading-6-1" class="level6">
+<h6 class="anchored" data-anchor-id="heading-6-1">Heading 6</h6>
+<p>Alternatively, for H1 and H2, an underline-ish style:</p>
+</section>
+</section>
+</section>
+</section>
+</section>
+</section>
+<section id="alt-h1-1" class="level1">
+<h1>Alt-H1</h1>
+<section id="alt-h2-1" class="level2">
+<h2 class="anchored" data-anchor-id="alt-h2-1">Alt-H2</h2>
 <section id="emphasis" class="level3">
 <h3 class="anchored" data-anchor-id="emphasis">Emphasis</h3>
-<div id="cell-44" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Emphasis, aka italics, <span class="cf">with</span> <span class="op">*</span>asterisks<span class="op">*</span> <span class="kw">or</span> _underscores_.</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>Strong emphasis, aka bold, <span class="cf">with</span> <span class="op">**</span>asterisks<span class="op">**</span> <span class="kw">or</span> __underscores__.</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>Combined emphasis <span class="cf">with</span> <span class="op">**</span>asterisks <span class="kw">and</span> _underscores_<span class="op">**</span>.</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>Strikethrough uses two tildes. <span class="op">~~</span>Scratch this.<span class="op">~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>Emphasis, aka italics, with <em>asterisks</em> or <em>underscores</em>.</p>
+<p>Strong emphasis, aka bold, with <strong>asterisks</strong> or <strong>underscores</strong>.</p>
+<p>Combined emphasis with <strong>asterisks and <em>underscores</em></strong>.</p>
+<p>Strikethrough uses two tildes. <del>Scratch this.</del></p>
 <p>Emphasis, aka italics, with <em>asterisks</em> or <em>underscores</em>.</p>
 <p>Strong emphasis, aka bold, with <strong>asterisks</strong> or <strong>underscores</strong>.</p>
 <p>Combined emphasis with <strong>asterisks and <em>underscores</em></strong>.</p>
@@ -1045,16 +1082,16 @@ Does <em>not</em> work <strong>very</strong> well. Use HTML <em>tags</em>.
 <p>Inline <code>code</code> has <code>back-ticks around</code> it.</p>
 <p>Inline <code>code</code> has <code>back-ticks around</code> it.</p>
 <p>Blocks of code are either fenced by lines with three back-ticks ```, or are indented with four spaces. I recommend only using the fenced code blocks – they’re easier and only they support syntax highlighting.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s <span class="op">=</span> <span class="st">"JavaScript syntax highlighting"</span><span class="op">;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">alert</span>(s)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"Python syntax highlighting"</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s <span class="op">=</span> <span class="st">"JavaScript syntax highlighting"</span><span class="op">;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">alert</span>(s)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"Python syntax highlighting"</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>No language indicated, so no syntax highlighting. 
 But let's throw in a &lt;b&gt;tag&lt;/b&gt;.</code></pre>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s <span class="op">=</span> <span class="st">"JavaScript syntax highlighting"</span><span class="op">;</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">alert</span>(s)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"Python syntax highlighting"</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s <span class="op">=</span> <span class="st">"JavaScript syntax highlighting"</span><span class="op">;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">alert</span>(s)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"Python syntax highlighting"</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>No language indicated, so no syntax highlighting. 
 But let's throw in a &lt;b&gt;tag&lt;/b&gt;.</code></pre>
 </section>
@@ -1469,25 +1506,13 @@ c &amp; d
 <section id="limits" class="level3">
 <h3 class="anchored" data-anchor-id="limits">8. Limits</h3>
 <p>The limit of <span class="math inline">\(f(x)\)</span> as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(a\)</span> is: <span class="math display">\[ \lim_{x \to a} f(x) \]</span></p>
-<div id="cell-112" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>img src<span class="op">=</span><span class="st">"https://latex.codecogs.com/svg.latex?</span><span class="er">\</span><span class="st">Large&amp;space;x=</span><span class="ch">\f</span><span class="st">rac{-b</span><span class="er">\</span><span class="st">pm</span><span class="er">\</span><span class="st">sqrt{b^2-4ac</span><span class="sc">}}{2a}</span><span class="st">"</span> title<span class="op">=</span><span class="st">"</span><span class="er">\</span><span class="st">Large x=</span><span class="ch">\f</span><span class="st">rac{-b</span><span class="er">\</span><span class="st">pm</span><span class="er">\</span><span class="st">sqrt{b^2-4ac</span><span class="sc">}}{2a}</span><span class="st">"</span> <span class="op">/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-cyan-fg">  Cell </span><span class="ansi-green-fg">In [4], line 1</span>
-<span class="ansi-red-fg">    &lt;img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" /&gt;</span>
-    ^
-<span class="ansi-red-fg">SyntaxError</span><span class="ansi-red-fg">:</span> invalid syntax
-</pre>
-</div>
-</div>
-</div>
 <p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}"></p>
-<div id="cell-114" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>[\Large x<span class="op">=</span>\frac{<span class="op">-</span>b\pm\sqrt{b<span class="op">^</span><span class="dv">2</span><span class="op">-</span><span class="dv">4</span><span class="er">ac</span>}}{<span class="dv">2</span><span class="er">a</span>}](https:<span class="op">//</span>latex.codecogs.com<span class="op">/</span>svg.latex?\Large<span class="op">&amp;</span>space<span class="op">;</span>x<span class="op">=</span>\frac{<span class="op">-</span>b\pm\sqrt{b<span class="op">^</span><span class="dv">2</span><span class="op">-</span><span class="dv">4</span><span class="er">ac</span>}}{<span class="dv">2</span><span class="er">a</span>}) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>/bin/bash: -c: line 1: syntax error near unexpected token `('
-/bin/bash: -c: line 1: `[\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}](https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a})'</code></pre>
-</div>
+<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac%7B-b\pm\sqrt%7Bb%5E2-4ac%7D%7D%7B2a%7D" class="img-fluid figure-img"></p>
+<figcaption>x=</figcaption>
+</figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1495,12 +1520,11 @@ c &amp; d
 <figcaption>x=</figcaption>
 </figure>
 </div>
-<div id="cell-116" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>[\Large x<span class="op">=</span>a_0<span class="op">+</span>\frac{<span class="dv">1</span>}{a_1<span class="op">+</span>\frac{<span class="dv">1</span>}{a_2<span class="op">+</span>\frac{<span class="dv">1</span>}{a_3<span class="op">+</span>a_4}}}](https:<span class="op">//</span>latex.codecogs.com<span class="op">/</span>svg.latex?\Large<span class="op">&amp;</span>space<span class="op">;</span>x<span class="op">=</span>a_0<span class="op">+</span>\frac{<span class="dv">1</span>}{a_1<span class="op">+</span>\frac{<span class="dv">1</span>}{a_2<span class="op">+</span>\frac{<span class="dv">1</span>}{a_3<span class="op">+</span>a_4}}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>/bin/bash: -c: line 1: syntax error near unexpected token `('
-/bin/bash: -c: line 1: `[\Large x=a_0+\frac{1}{a_1+\frac{1}{a_2+\frac{1}{a_3+a_4}}}](https://latex.codecogs.com/svg.latex?\Large&amp;space;x=a_0+\frac{1}{a_1+\frac{1}{a_2+\frac{1}{a_3+a_4}}})'</code></pre>
-</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=a_0+\frac%7B1%7D%7Ba_1+\frac%7B1%7D%7Ba_2+\frac%7B1%7D%7Ba_3+a_4%7D%7D%7D" class="img-fluid figure-img"></p>
+<figcaption>x=a_0+</figcaption>
+</figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1508,12 +1532,11 @@ c &amp; d
 <figcaption>x=a_0+</figcaption>
 </figure>
 </div>
-<div id="cell-118" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>[\Large \forall x \<span class="kw">in</span> X, \quad \exists y \leq \epsilon](https:<span class="op">//</span>latex.codecogs.com<span class="op">/</span>svg.latex?\Large<span class="op">&amp;</span>space<span class="op">;</span>\forall{x}\<span class="kw">in</span>{X},\quad\exists{y}\leq\epsilon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>/bin/bash: -c: line 1: syntax error near unexpected token `('
-/bin/bash: -c: line 1: `[\Large \forall x \in X, \quad \exists y \leq \epsilon](https://latex.codecogs.com/svg.latex?\Large&amp;space;\forall{x}\in{X},\quad\exists{y}\leq\epsilon)'</code></pre>
-</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;\forall%7Bx%7D\in%7BX%7D,\quad\exists%7By%7D\leq\epsilon" class="img-fluid figure-img"></p>
+<figcaption>x X, y </figcaption>
+</figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1528,7 +1551,148 @@ c &amp; d
 </section>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a class="skip-link" href="#quarto-content">Skip to content</a>
+<script>
+// site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
+// Degrades gracefully if JS is disabled.
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Compress navbar on scroll
+  const nav = document.querySelector('.navbar');
+  if (nav) {
+    let compressed = false;
+    const onScroll = () => {
+      const now = window.scrollY > 32;
+      if (now !== compressed) {
+        nav.classList.toggle('nav-compressed', now);
+        compressed = now;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Breadcrumb injection on lecture pages
+  function injectBreadcrumb() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const h1 = main.querySelector('h1');
+    if (!h1) return;
+    // skip if the page is the index (no sidebar context)
+    if (document.body.classList.contains('quarto-home')) return;
+
+    const activeLink =
+      document.querySelector('.sidebar .sidebar-link.active') ||
+      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
+    if (!activeLink) return;
+
+    const partContainer = activeLink.closest('.sidebar-item-section') ||
+                          activeLink.closest('li.sidebar-item-section');
+    let partLabel = null;
+    if (partContainer) {
+      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
+      if (t) partLabel = t.textContent.trim();
+    }
+
+    const trail = document.createElement('nav');
+    trail.className = 'breadcrumb-trail';
+    trail.setAttribute('aria-label', 'Breadcrumb');
+
+    const home = document.createElement('a');
+    home.href = new URL('../', window.location.href).href;
+    home.textContent = 'PyPro-SCiDaS';
+    trail.appendChild(home);
+
+    if (partLabel) {
+      const sep1 = document.createElement('span');
+      sep1.className = 'sep';
+      sep1.textContent = '/';
+      trail.appendChild(sep1);
+      const part = document.createElement('span');
+      part.textContent = partLabel;
+      trail.appendChild(part);
+    }
+
+    const sep2 = document.createElement('span');
+    sep2.className = 'sep';
+    sep2.textContent = '/';
+    trail.appendChild(sep2);
+    const current = document.createElement('span');
+    current.className = 'current';
+    current.textContent = h1.textContent.trim();
+    trail.appendChild(current);
+
+    h1.parentNode.insertBefore(trail, h1);
+  }
+
+  // 3. Reading progress bar
+  function initProgress() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('div');
+    fill.className = 'reading-progress-fill';
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+    const update = () => {
+      const rect = main.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) { fill.style.width = '100%'; return; }
+      const scrolled = Math.max(0, Math.min(total, -rect.top));
+      fill.style.width = ((scrolled / total) * 100).toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // 4. Right-rail TOC active highlighting
+  function initTocHighlight() {
+    const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
+    if (!toc) return;
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    if (links.length === 0) return;
+    const linkById = new Map();
+    const headings = [];
+    for (const a of links) {
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const h = document.getElementById(id);
+      if (h) { headings.push(h); linkById.set(id, a); }
+    }
+    if (headings.length === 0) return;
+    let active = null;
+    const setActive = (id) => {
+      if (id === active) return;
+      links.forEach(a => a.classList.remove('toc-active'));
+      const l = linkById.get(id);
+      if (l) l.classList.add('toc-active');
+      active = id;
+    };
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+    headings.forEach(h => io.observe(h));
+  }
+
+  function init() {
+    try { injectBreadcrumb(); } catch (e) {}
+    try { initProgress(); }    catch (e) {}
+    try { initTocHighlight(); }catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -2097,7 +2261,7 @@ c &amp; d
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/lab-0.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

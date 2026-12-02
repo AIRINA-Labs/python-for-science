@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8dbe8f71f5f5ad1d27b57fc2c4031034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-69a39647a2c5319745d529948828d440.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -115,6 +115,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
 <script>
   (function () {
     const saved = localStorage.getItem('quarto-color-scheme');
@@ -154,7 +157,12 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Lecture 8 — Recursion and Lambda – PyPro-SCiDaS">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="PyPro-SCiDaS">
+<meta name="twitter:title" content="Lecture 8 — Recursion and Lambda – PyPro-SCiDaS">
+<meta name="twitter:description" content="">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -544,7 +552,7 @@ window.Quarto = {
   <li><a href="#lambda-functions-why-they-matter" id="toc-lambda-functions-why-they-matter" class="nav-link" data-scroll-target="#lambda-functions-why-they-matter"><code>lambda</code> functions (why they matter)</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -619,7 +627,7 @@ By the end of this lecture, you will be able to:
 </li>
 </ol>
 </div>
-<div id="e7fc2786" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.578371Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.577651Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.603760Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.602006Z&quot;}}" data-execution_count="1">
+<div id="e7fc2786" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.694901Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.693766Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.708730Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.707235Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: Factorial</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> factorial(n):</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span>  <span class="co"># Your code here</span></span>
@@ -762,25 +770,25 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span>:           <span class="co"># base case</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> fact(n<span class="op">-</span><span class="dv">1</span>) <span class="co"># recursive step</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="e669e6bf-4754-413e-b99a-a7492be43295" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.621954Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.621139Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.639674Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.638183Z&quot;}}" data-execution_count="2">
+<div id="e669e6bf-4754-413e-b99a-a7492be43295" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.723043Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.722171Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.731763Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.730094Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fact(n):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span>:           <span class="co"># base case</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> fact(n<span class="op">-</span><span class="dv">1</span>) <span class="co"># recursive step</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="afc8bb37-3430-4160-9c6c-9c18ddeeb49c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.648974Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.648265Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.670425Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.669205Z&quot;}}" data-execution_count="3">
+<div id="afc8bb37-3430-4160-9c6c-9c18ddeeb49c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.740222Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.739071Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.765023Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.762674Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fact(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>6</code></pre>
 </div>
 </div>
-<div id="14bf8a74-7e65-4cf6-bc2e-7d94a73add25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.678714Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.677938Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.689637Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.688320Z&quot;}}" data-execution_count="4">
+<div id="14bf8a74-7e65-4cf6-bc2e-7d94a73add25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.773048Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.771802Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.780213Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.778825Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fibo(n):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span>:</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> n</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fibo(n<span class="op">-</span><span class="dv">1</span>)<span class="op">+</span>fibo(n<span class="op">-</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="48ea1e1d-cb6b-4d8d-8964-e347b4663ecd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.700895Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.700103Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.715313Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.711842Z&quot;}}" data-execution_count="5">
+<div id="48ea1e1d-cb6b-4d8d-8964-e347b4663ecd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.788561Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.787169Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.799086Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.796563Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fibo(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>55</code></pre>
@@ -825,7 +833,7 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 <h2 class="anchored" data-anchor-id="lambda-function"><code>lambda</code> function</h2>
 <p>A small, <strong>anonymous, single-expression</strong> function—handy when you need a quick function inline.</p>
 <p>Notes: <code>lambda</code> can’t contain statements (only an expression). Great for short “throwaway” functions (e.g., sort keys, <code>map</code>, <code>filter</code>); for anything nontrivial, prefer <code>def</code> for clarity.</p>
-<div id="31887853-ebd9-4431-bd44-1b657eebe0f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.724929Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.724191Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.747671Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.746185Z&quot;}}" data-execution_count="6">
+<div id="31887853-ebd9-4431-bd44-1b657eebe0f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.808526Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.807538Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.819421Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.817935Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>double <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="op">*</span> <span class="dv">2</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(double(<span class="dv">4</span>))  <span class="co"># 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -833,20 +841,20 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 </div>
 </div>
 <p>That <code>lambda x: x * 2</code> is just a tiny anonymous function that doubles its input.</p>
-<div id="0c5730e0-1413-4656-8b24-603aa83ea8eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.760278Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.759386Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.785061Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.776684Z&quot;}}" data-execution_count="7">
+<div id="0c5730e0-1413-4656-8b24-603aa83ea8eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.827391Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.826465Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.836445Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.834564Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>square <span class="op">=</span> <span class="kw">lambda</span> x: x<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>square(<span class="dv">5</span>)  <span class="co"># 25</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">"Ada"</span>, <span class="st">"grace"</span>, <span class="st">"turing"</span>]</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>sorted_names <span class="op">=</span> <span class="bu">sorted</span>(names, key<span class="op">=</span><span class="kw">lambda</span> s: s.lower())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="08270458-629a-4f62-8b58-c3c2ae309cd7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.802609Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.801802Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.832015Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.825696Z&quot;}}" data-execution_count="8">
+<div id="08270458-629a-4f62-8b58-c3c2ae309cd7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.843787Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.842883Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.853987Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.852170Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sorted_names</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>['Ada', 'grace', 'turing']</code></pre>
 </div>
 </div>
-<div id="90d7a295-4745-4f38-8362-be0dc5b4be8e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.843825Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.842942Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.872347Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.865618Z&quot;}}" data-execution_count="9">
+<div id="90d7a295-4745-4f38-8362-be0dc5b4be8e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.862244Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.860938Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.870981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.869540Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>double <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="op">*</span> <span class="dv">2</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>val <span class="op">=</span> double(<span class="dv">5</span>)          <span class="co"># 10  ← this is the lambda’s return value</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(val)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -854,7 +862,7 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 <pre><code>10</code></pre>
 </div>
 </div>
-<div id="eeacffe3-4e46-4a6c-8d50-cd9ee9d29197" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.879177Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.878271Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.904247Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.899521Z&quot;}}" data-execution_count="10">
+<div id="eeacffe3-4e46-4a6c-8d50-cd9ee9d29197" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.878511Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.877586Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.888150Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.886694Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> power(n):</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">lambda</span> x: x <span class="op">**</span> n   <span class="co"># returns a function</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -868,7 +876,7 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 8</code></pre>
 </div>
 </div>
-<div id="27d36e3c-d225-420f-bdf8-e597fb0354bf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:44:36.915101Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:44:36.913393Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:44:36.928379Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:44:36.927153Z&quot;}}" data-execution_count="11">
+<div id="27d36e3c-d225-420f-bdf8-e597fb0354bf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:02:33.897063Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:02:33.896193Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:02:33.908037Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:02:33.906562Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pick the student with the highest average quiz score</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"quiz"</span>: [<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">9</span>]},</span>
@@ -973,7 +981,148 @@ Course progress: 50% complete (9 of 18 lectures)
 </section>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a class="skip-link" href="#quarto-content">Skip to content</a>
+<script>
+// site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
+// Degrades gracefully if JS is disabled.
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Compress navbar on scroll
+  const nav = document.querySelector('.navbar');
+  if (nav) {
+    let compressed = false;
+    const onScroll = () => {
+      const now = window.scrollY > 32;
+      if (now !== compressed) {
+        nav.classList.toggle('nav-compressed', now);
+        compressed = now;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Breadcrumb injection on lecture pages
+  function injectBreadcrumb() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const h1 = main.querySelector('h1');
+    if (!h1) return;
+    // skip if the page is the index (no sidebar context)
+    if (document.body.classList.contains('quarto-home')) return;
+
+    const activeLink =
+      document.querySelector('.sidebar .sidebar-link.active') ||
+      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
+    if (!activeLink) return;
+
+    const partContainer = activeLink.closest('.sidebar-item-section') ||
+                          activeLink.closest('li.sidebar-item-section');
+    let partLabel = null;
+    if (partContainer) {
+      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
+      if (t) partLabel = t.textContent.trim();
+    }
+
+    const trail = document.createElement('nav');
+    trail.className = 'breadcrumb-trail';
+    trail.setAttribute('aria-label', 'Breadcrumb');
+
+    const home = document.createElement('a');
+    home.href = new URL('../', window.location.href).href;
+    home.textContent = 'PyPro-SCiDaS';
+    trail.appendChild(home);
+
+    if (partLabel) {
+      const sep1 = document.createElement('span');
+      sep1.className = 'sep';
+      sep1.textContent = '/';
+      trail.appendChild(sep1);
+      const part = document.createElement('span');
+      part.textContent = partLabel;
+      trail.appendChild(part);
+    }
+
+    const sep2 = document.createElement('span');
+    sep2.className = 'sep';
+    sep2.textContent = '/';
+    trail.appendChild(sep2);
+    const current = document.createElement('span');
+    current.className = 'current';
+    current.textContent = h1.textContent.trim();
+    trail.appendChild(current);
+
+    h1.parentNode.insertBefore(trail, h1);
+  }
+
+  // 3. Reading progress bar
+  function initProgress() {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('div');
+    fill.className = 'reading-progress-fill';
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+    const update = () => {
+      const rect = main.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) { fill.style.width = '100%'; return; }
+      const scrolled = Math.max(0, Math.min(total, -rect.top));
+      fill.style.width = ((scrolled / total) * 100).toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // 4. Right-rail TOC active highlighting
+  function initTocHighlight() {
+    const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
+    if (!toc) return;
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    if (links.length === 0) return;
+    const linkById = new Map();
+    const headings = [];
+    for (const a of links) {
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const h = document.getElementById(id);
+      if (h) { headings.push(h); linkById.set(id, a); }
+    }
+    if (headings.length === 0) return;
+    let active = null;
+    const setActive = (id) => {
+      if (id === active) return;
+      links.forEach(a => a.classList.remove('toc-active'));
+      const l = linkById.get(id);
+      if (l) l.classList.add('toc-active');
+      active = id;
+    };
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+    headings.forEach(h => io.observe(h));
+  }
+
+  function init() {
+    try { injectBreadcrumb(); } catch (e) {}
+    try { initProgress(); }    catch (e) {}
+    try { initTocHighlight(); }catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1542,7 +1691,7 @@ Course progress: 50% complete (9 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
