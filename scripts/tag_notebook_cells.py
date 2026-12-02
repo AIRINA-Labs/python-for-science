@@ -24,8 +24,9 @@ INTENTIONAL_RAISES = [
     ("lectures/09-errors-debugging.ipynb", "2/0"),
     ("lectures/09-errors-debugging.ipynb", "2 / 0"),
     # 11-numpy-2: Heaviside scalar function on an array raises intentionally
-    # as part of the pedagogy on vectorization
-    ("lectures/11-numpy-2.ipynb", "truth value of an array"),
+    # as part of the pedagogy on vectorization. The cell that raises is just
+    # `Theta(v1)` where v1 is a numpy array — detect by `Theta(v1)`.
+    ("lectures/11-numpy-2.ipynb", "Theta(v1)"),
 ]
 
 INPUT_RE = re.compile(r"(?<!def\s)(?<!\.)\binput\s*\(")
