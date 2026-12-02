@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eb11feba81a5d6737308ed70841d29e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6512de0dfcb72ee6eeb3b46d8955c6b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -609,7 +609,7 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 </p>
 </div>
 
-<div id="508d41b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.296556Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.295504Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:31.339393Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:31.327025Z&quot;}}" data-execution_count="1">
+<div id="508d41b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.561968Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.561675Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.572022Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.570836Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can be assigned to variables</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(name):</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"Hello, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">!"</span></span>
@@ -623,7 +623,7 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 </div>
 </div>
 <p>Notice that we didn’t call <code>greet()</code> — we assigned the function <em>itself</em> (without parentheses) to a new variable. Both <code>greet</code> and <code>say_hello</code> now point to the same function object in memory. This is what “first-class” means: functions are values, just like numbers or strings.Now, if functions are values, we should be able to pass them as arguments to other functions:</p>
-<div id="43f48e20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.349819Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.348722Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:31.366159Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:31.363644Z&quot;}}" data-execution_count="2">
+<div id="43f48e20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.575916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.575604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.581908Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.581186Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can be passed as arguments</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_twice(func, value):</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Apply a function twice to a value."""</span></span>
@@ -638,7 +638,7 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 </div>
 </div>
 <p>This ability to pass functions around is powerful — it’s the foundation of Python’s <code>map()</code>, <code>filter()</code>, and <code>sorted(key=...)</code> that you’ve seen in earlier lectures. But what if we want to <em>create</em> new functions on the fly? That’s where <strong>closures</strong> come in:</p>
-<div id="f9c72cc2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.376583Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.375485Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:31.409373Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:31.401248Z&quot;}}" data-execution_count="3">
+<div id="f9c72cc2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.584843Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.584612Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.591915Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.591187Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can return other functions (closures)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_multiplier(n):</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return a function that multiplies by n."""</span></span>
@@ -674,7 +674,7 @@ A decorator is a function that takes another function, extends or modifies its b
 </p>
 </div>
 
-<div id="61173177" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.436544Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.435498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:31.738416Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:31.731600Z&quot;}}" data-execution_count="4">
+<div id="61173177" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.595182Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.594879Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.631004Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.630325Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A decorator that measures execution time</span></span>
@@ -695,14 +695,14 @@ A decorator is a function that takes another function, extends or modifies its b
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>slow_sum <span class="op">=</span> timer(slow_sum)  <span class="co"># Wrap the function</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>slow_sum(<span class="dv">1_000_000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>slow_sum took 0.2079 seconds</code></pre>
+<pre><code>slow_sum took 0.0232 seconds</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>499999500000</code></pre>
 </div>
 </div>
 <p>Let’s unpack what just happened step by step:1. We defined <code>timer(func)</code> — a function that accepts a function and returns a <em>new</em> function (<code>wrapper</code>)2. <code>wrapper</code> adds timing logic <em>around</em> the original function call3. We replaced <code>slow_sum</code> with the wrapped version: <code>slow_sum = timer(slow_sum)</code>Now every call to <code>slow_sum()</code> automatically gets timed, and we never touched the original function’s code. This pattern — <code>func = decorator(func)</code> — is so common that Python provides the <code>@</code> syntax as shorthand:</p>
-<div id="4129ae21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.758065Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.757238Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:31.984163Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:31.982498Z&quot;}}" data-execution_count="5">
+<div id="4129ae21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.634529Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.634203Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.662150Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.661474Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> timer(func):</span>
@@ -723,7 +723,7 @@ A decorator is a function that takes another function, extends or modifies its b
 <span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> slow_sum(<span class="dv">1_000_000</span>)</span>
 <span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result: </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>slow_sum took 0.1997s
+<pre><code>slow_sum took 0.0222s
 Result: 499999500000</code></pre>
 </div>
 </div>
@@ -739,7 +739,7 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 </p>
 </div>
 
-<div id="a9418b75" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:31.993242Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:31.991963Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.015678Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.010927Z&quot;}}" data-execution_count="6">
+<div id="a9418b75" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.666191Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.665665Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.673907Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.672872Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -780,7 +780,7 @@ Decorators are used everywhere in Python — from web frameworks (Flask’s <cod
 </p>
 </div>
 
-<div id="a762a3e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.034370Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.030754Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.082627Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.067583Z&quot;}}" data-execution_count="7">
+<div id="a762a3e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.677708Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.677446Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.685477Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.684819Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. A logging decorator</span></span>
@@ -810,7 +810,7 @@ Calling add((10,), {'b': 20})
 </div>
 </div>
 <p>The <code>@log_calls</code> decorator is invaluable during debugging — you can temporarily add it to any function to see exactly what’s being called with what arguments, without modifying the function’s code.Next, let’s tackle a more advanced pattern: <strong>decorator factories</strong>. What if your decorator needs to accept its own parameters (like “retry up to 3 times”)?</p>
-<div id="57f368f7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.095451Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.094482Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.129233Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.122779Z&quot;}}" data-execution_count="8">
+<div id="57f368f7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.688767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.688322Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.695230Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.694543Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. A retry decorator (useful for network calls)</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -842,11 +842,12 @@ Calling add((10,), {'b': 20})
 <span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ConnectionError</span>:</span>
 <span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"All attempts failed."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Success: {'status': 'ok'}</code></pre>
+<pre><code>  Attempt 1 failed: Server unreachable
+Success: {'status': 'ok'}</code></pre>
 </div>
 </div>
 <p>Notice the three nested layers here: <code>retry(max_attempts=3)</code> returns <code>decorator</code>, which wraps <code>func</code> into <code>wrapper</code>. The call <code>@retry(max_attempts=3)</code> first evaluates <code>retry(max_attempts=3)</code> to get the actual decorator, then applies it to the function. This “decorator factory” pattern is how <code>@lru_cache(maxsize=128)</code> and <code>@pytest.mark.parametrize(...)</code> work under the hood.</p>
-<div id="df48e1f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.141896Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.141077Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.166511Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.161593Z&quot;}}" data-execution_count="9">
+<div id="df48e1f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.698831Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.698569Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.703492Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.702813Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Built-in: functools.lru_cache for memoization</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> lru_cache</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -879,7 +880,7 @@ In <a href="13-oop.html">Lecture 13</a> we used getter methods like <code>get_ba
 </p>
 </div>
 
-<div id="70b5d4de" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.195396Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.191611Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.241276Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.239648Z&quot;}}" data-execution_count="10">
+<div id="70b5d4de" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.706711Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.706453Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.712529Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.711815Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Temperature:</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Temperature with automatic Celsius &lt;-&gt; Fahrenheit conversion."""</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -933,7 +934,7 @@ You’ve been using context managers since <a href="03-strings-files.html">Lectu
 </p>
 </div>
 
-<div id="e3b42dbf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.259864Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.258675Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.321995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.303508Z&quot;}}" data-execution_count="11">
+<div id="e3b42dbf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.716147Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.715710Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.721634Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.720751Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You already know this pattern:</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># with open("data.txt", "w") as f:</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     f.write("hello")</span></span>
@@ -956,7 +957,7 @@ File closed? True</code></pre>
 </div>
 </div>
 <p>The problem with manual <code>open()</code>/<code>close()</code> is obvious: if an error occurs between <code>open()</code> and <code>close()</code>, the file stays open — leaking resources. You could wrap it in <code>try</code>/<code>finally</code>, but that’s verbose. Context managers solve this elegantly: the <code>__exit__</code> method is <em>guaranteed</em> to run, whether the block succeeds, raises an exception, or even uses <code>return</code> or <code>break</code>.Let’s build our own context manager to see the protocol in action:</p>
-<div id="ad36edf7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.342004Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.340982Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.670368Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.654349Z&quot;}}" data-execution_count="12">
+<div id="ad36edf7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.724564Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.724295Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.754616Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.753787Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Building a context manager as a class</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Timer:</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Context manager that measures execution time of a block."""</span></span>
@@ -980,41 +981,42 @@ File closed? True</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>Timer started...
 Sum: 499999500000
-Elapsed: 0.2775 seconds
-Stored elapsed time: 0.2775s</code></pre>
+Elapsed: 0.0238 seconds
+Stored elapsed time: 0.0238s</code></pre>
 </div>
 </div>
 <p>Key points about the context manager protocol:- <code>__enter__</code> runs when entering the <code>with</code> block. Its return value is bound to the <code>as</code> variable.- <code>__exit__</code> runs when leaving the <code>with</code> block — <em>always</em>, even if an exception occurred.- <code>__exit__</code> receives exception info (<code>exc_type</code>, <code>exc_val</code>, <code>exc_tb</code>). Return <code>True</code> to suppress the exception, <code>False</code> to propagate it.Context managers aren’t just for files — any resource that needs setup and cleanup is a candidate:</p>
-<div id="26e5941d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.685444Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.684620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:32.745543Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:32.739747Z&quot;}}" data-execution_count="13">
+<div id="26e5941d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.757651Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.757381Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.767018Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.766225Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Another example: managing a temporary directory</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile, os</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TempDirectory:</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Context manager that creates and cleans up a temp directory."""</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__enter__</span>(<span class="va">self</span>):</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.path <span class="op">=</span> tempfile.mkdtemp()</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Created temp dir: </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.path</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__exit__</span>(<span class="va">self</span>, exc_type, exc_val, exc_tb):</span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>        <span class="im">import</span> shutil</span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>        shutil.rmtree(<span class="va">self</span>.path)</span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Cleaned up temp dir: </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TempDirectory() <span class="im">as</span> tmp:</span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>    filepath <span class="op">=</span> os.path.join(tmp, <span class="st">"test.txt"</span>)</span>
-<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(filepath, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
-<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>        f.write(<span class="st">"temporary data"</span>)</span>
-<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"File exists: </span><span class="sc">{</span>os<span class="sc">.</span>path<span class="sc">.</span>exists(filepath)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="co"># After the with block, the directory is gone</span></span>
-<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"Dir exists: {os.path.exists(tmp)}")  # Would be False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TempDirectory:</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Context manager that creates and cleans up a temp directory."""</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__enter__</span>(<span class="va">self</span>):</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.path <span class="op">=</span> tempfile.mkdtemp()</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Created temp dir: </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.path</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__exit__</span>(<span class="va">self</span>, exc_type, exc_val, exc_tb):</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>        <span class="im">import</span> shutil</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>        shutil.rmtree(<span class="va">self</span>.path)</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Cleaned up temp dir: </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TempDirectory() <span class="im">as</span> tmp:</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>    filepath <span class="op">=</span> Path(tmp) <span class="op">/</span> <span class="st">"test.txt"</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> filepath.<span class="bu">open</span>(<span class="st">"w"</span>) <span class="im">as</span> f:</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>        f.write(<span class="st">"temporary data"</span>)</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"File exists: </span><span class="sc">{</span>filepath<span class="sc">.</span>exists()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="co"># After the with block, the directory is gone</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"Dir exists: {Path(tmp).exists()}")  # Would be False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Created temp dir: C:\Users\User\AppData\Local\Temp\tmpi7zus4ga
+<pre><code>Created temp dir: C:\Users\User\AppData\Local\Temp\tmpflb2akp4
 File exists: True
-Cleaned up temp dir: C:\Users\User\AppData\Local\Temp\tmpi7zus4ga</code></pre>
+Cleaned up temp dir: C:\Users\User\AppData\Local\Temp\tmpflb2akp4</code></pre>
 </div>
 </div>
 <div>
@@ -1031,7 +1033,7 @@ Writing a whole class with <code><strong>enter</strong></code> and <code><strong
 </p>
 </div>
 
-<div id="2aaf3f9e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:32.760668Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:32.759735Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.252374Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.250972Z&quot;}}" data-execution_count="14">
+<div id="2aaf3f9e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.769982Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.769710Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.821129Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.820349Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> contextmanager</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="at">@contextmanager</span></span>
@@ -1049,11 +1051,11 @@ Writing a whole class with <code><strong>enter</strong></code> and <code><strong
 <div class="cell-output cell-output-stdout">
 <pre><code>Timer started...
 Sum: 1999999000000
-Elapsed: 0.4606 seconds</code></pre>
+Elapsed: 0.0464 seconds</code></pre>
 </div>
 </div>
 <p>Notice the structure: everything <em>before</em> <code>yield</code> is the setup (<code>__enter__</code>), and everything <em>after</em> <code>yield</code> is the teardown (<code>__exit__</code>). The <code>yield</code> statement is where your <code>with</code> block’s code runs. If you need to pass a value to the <code>as</code> variable, use <code>yield value</code>.Here’s another practical example — a context manager that suppresses specific exceptions:</p>
-<div id="471ae366" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.268440Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.267520Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.335129Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.333094Z&quot;}}" data-execution_count="15">
+<div id="471ae366" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.824281Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.824019Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.533149Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.532396Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="at">@contextmanager</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> suppress_errors(<span class="op">*</span>exception_types):</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Silently ignore specified exceptions."""</span></span>
@@ -1075,8 +1077,20 @@ Elapsed: 0.4606 seconds</code></pre>
 <span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"No crash!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Suppressed: ZeroDivisionError: division by zero)
-But execution continues here!
-No crash!</code></pre>
+But execution continues here!</code></pre>
+</div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg ansi-bold">NameError</span>                                 Traceback (most recent call last)
+Cell <span class="ansi-green-fg ansi-bold">In[15], line 18</span>
+<span class="ansi-green-fg">     16</span> <span style="font-weight:bold;color:rgb(0,135,0)">from</span><span style="color:rgb(188,188,188)"> </span><span style="font-weight:bold;color:rgb(0,0,255)">contextlib</span><span style="color:rgb(188,188,188)"> </span><span style="font-weight:bold;color:rgb(0,135,0)">import</span> suppress
+<span class="ansi-green-fg">     17</span> <span style="font-weight:bold;color:rgb(0,135,0)">with</span> suppress(<span style="font-weight:bold;color:rgb(215,95,95)">FileNotFoundError</span>):
+<span class="ansi-green-fg ansi-bold">---&gt; 18</span>     os<span style="color:rgb(98,98,98)">.</span>remove(<span style="color:rgb(175,0,0)">"</span><span style="color:rgb(175,0,0)">nonexistent_file.txt</span><span style="color:rgb(175,0,0)">"</span>)
+<span class="ansi-green-fg">     19</span> <span style="color:rgb(0,135,0)">print</span>(<span style="color:rgb(175,0,0)">"</span><span style="color:rgb(175,0,0)">No crash!</span><span style="color:rgb(175,0,0)">"</span>)
+
+<span class="ansi-red-fg ansi-bold">NameError</span>: name 'os' is not defined</pre>
+</div>
 </div>
 </div>
 <p><a id="8-stacking-decorators-real-world-patterns"></a></p>
@@ -1090,7 +1104,7 @@ You can apply multiple decorators to a single function. They are applied bottom-
 </p>
 </div>
 
-<div id="6f18ddc0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.347605Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.346778Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.394665Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.392957Z&quot;}}" data-execution_count="16">
+<div id="6f18ddc0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.536475Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.536189Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.541898Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.541163Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bold(func):</span>
@@ -1129,7 +1143,7 @@ You can apply multiple decorators to a single function. They are applied bottom-
 </div>
 
 <p><strong>Exercise 1 (Beginner):</strong> Write a <code>@count_calls</code> decorator that tracks how many times a function has been called. Store the count as an attribute of the wrapper function (<code>wrapper.call_count</code>).<em>Hint:</em> Initialize <code>wrapper.call_count = 0</code> after defining <code>wrapper</code> but before returning it. Increment it inside <code>wrapper</code> on each call.<strong>Exercise 2 (Intermediate):</strong> Write a <code>@validate_positive</code> decorator that raises <code>ValueError</code> if any positional argument is negative. It should work with any function that takes numeric arguments.<em>Hint:</em> Loop through <code>args</code> inside the wrapper and check <code>if arg &lt; 0</code>. Use <code>func.__name__</code> in the error message.<strong>Exercise 3 (Intermediate):</strong> Create a <code>DatabaseConnection</code> context manager class that:- Prints “Connecting to database…” on enter- Prints “Connection closed.” on exit- If an exception occurs, prints “Rolling back transaction…” before closing<em>Hint:</em> Check if <code>exc_type is not None</code> in <code>__exit__</code> to detect exceptions.<strong>Exercise 4 (Advanced):</strong> Rewrite your <code>DatabaseConnection</code> from Exercise 3 using <code>@contextmanager</code>. Use a <code>try</code>/<code>finally</code> block around the <code>yield</code> to ensure cleanup always runs.</p>
-<div id="6688c218" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.407866Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.407032Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.434405Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.431246Z&quot;}}" data-execution_count="17">
+<div id="6688c218" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.545971Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.545385Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.549443Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.548683Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: count_calls decorator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1158,7 +1172,7 @@ Click to show solution
 <span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"greet was called </span><span class="sc">{</span>greet<span class="sc">.</span>call_count<span class="sc">}</span><span class="ss"> times"</span>)  <span class="co"># 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="07263f1a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.450998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.449395Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.476131Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.469185Z&quot;}}" data-execution_count="18">
+<div id="07263f1a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.552531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.552261Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.556579Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.555941Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: validate_positive decorator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1192,7 +1206,7 @@ Click to show solution
 <span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Error: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="81086cbe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.490179Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.482230Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.506260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.502040Z&quot;}}" data-execution_count="19">
+<div id="81086cbe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.559514Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.559257Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.563323Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.562527Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: DatabaseConnection context manager (class)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1227,7 +1241,7 @@ Click to show solution
 <span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Handled the error outside the context manager."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="ee938579" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:19:33.520179Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:19:33.518281Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:19:33.537464Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:19:33.536010Z&quot;}}" data-execution_count="20">
+<div id="ee938579" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.566712Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.566427Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.570873Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.569855Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: DatabaseConnection using @contextmanager</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
