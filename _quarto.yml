@@ -74,6 +74,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_mobile.scss
       light:
         - cosmo
         - _sass/_tokens.scss
@@ -83,6 +84,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_mobile.scss
     css: []
     include-after-body:
       - assets/site-include.html
