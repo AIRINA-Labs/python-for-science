@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eb11feba81a5d6737308ed70841d29e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6512de0dfcb72ee6eeb3b46d8955c6b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -132,9 +132,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Lecture 1 — Introduction to Python – PyPro-SCiDaS">
+<meta property="og:image" content="01-intro-python_files/figure-html/cell-54-output-1.png">
 <meta property="og:site_name" content="PyPro-SCiDaS">
 <meta name="twitter:title" content="Lecture 1 — Introduction to Python – PyPro-SCiDaS">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="01-intro-python_files/figure-html/cell-54-output-1.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -513,20 +515,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#accessing-an-element-from-the-list" id="toc-accessing-an-element-from-the-list" class="nav-link active" data-scroll-target="#accessing-an-element-from-the-list">Accessing an element from the list<br></a></li>
-  <li><a href="#accessing-the-first-element-of-the-last-list-in-list_c" id="toc-accessing-the-first-element-of-the-last-list-in-list_c" class="nav-link" data-scroll-target="#accessing-the-first-element-of-the-last-list-in-list_c">Accessing the first element of the last list in list_C<br></a></li>
-  <li><a href="#given-list_b" id="toc-given-list_b" class="nav-link" data-scroll-target="#given-list_b">Given list_B</a></li>
-  <li><a href="#creating-a-sublist-from-index-0-to-2-not-including-2" id="toc-creating-a-sublist-from-index-0-to-2-not-including-2" class="nav-link" data-scroll-target="#creating-a-sublist-from-index-0-to-2-not-including-2">Creating a sublist from index 0 to 2 (not including 2)</a></li>
-  <li><a href="#given-list_b-1" id="toc-given-list_b-1" class="nav-link" data-scroll-target="#given-list_b-1">Given list_B</a></li>
-  <li><a href="#slicing-with-start0-end5-and-step2" id="toc-slicing-with-start0-end5-and-step2" class="nav-link" data-scroll-target="#slicing-with-start0-end5-and-step2">Slicing with start=0, end=5, and step=2</a></li>
-  <li><a href="#given-list_b-2" id="toc-given-list_b-2" class="nav-link" data-scroll-target="#given-list_b-2">Given list_B<br></a></li>
-  <li><a href="#filtering-rows" id="toc-filtering-rows" class="nav-link" data-scroll-target="#filtering-rows">Filtering rows<br></a></li>
-  <li><a href="#this-is-a-comment" id="toc-this-is-a-comment" class="nav-link" data-scroll-target="#this-is-a-comment">This is a comment<br><br></a></li>
-  <li><a href="#if-then-else" id="toc-if-then-else" class="nav-link" data-scroll-target="#if-then-else"><strong>If-Then-Else</strong><br></a></li>
-  <li><a href="#definition-of-a-function" id="toc-definition-of-a-function" class="nav-link" data-scroll-target="#definition-of-a-function">Definition of a function<br></a>
-  <ul class="collapse">
-  <li><a href="#programming-structures" id="toc-programming-structures" class="nav-link" data-scroll-target="#programming-structures">Programming Structures</a></li>
-  </ul></li>
+  <li><a href="#programming-structures" id="toc-programming-structures" class="nav-link active" data-scroll-target="#programming-structures">Programming Structures</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1464,7 +1453,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[8], line 2</span>
 Variable declaration is implicit in Python (integer, float, boolean, string).
 </p>
 <div>
-a = 4 # is an integer<br> b = 2. # is a float<br><br> # Note:<br> a/2 # the result is 1.5 in Python 3.4<br> # but 1 in 2.7
+a = 4 # is an integer<br> b = 2. # is a float<br><br> <span></span># Note:<br> a/2 # the result is 1.5 in Python 3.4<br> <span></span># but 1 in 2.7
 </div>
 </div>
 <div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.358958Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.357968Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.377567Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.376263Z&quot;}}" data-execution_count="9">
@@ -1573,10 +1562,8 @@ liste_A = [1, 34, 52, ‘Slt’]<br> liste_B = [0, 3, 209, 4025, 554, 6, 1]<br> 
 Access elements in a list using indexing:
 </p>
 <div>
-<section id="accessing-an-element-from-the-list" class="level1">
-<h1>Accessing an element from the list<br></h1>
-liste_A[1]
-</section></div>
+<span></span># Accessing an element from the list<br> liste_A[1]
+</div>
 <p>
 <small>This returns <code>34</code>, as indexing starts from <code>0</code>.</small>
 </p>
@@ -1609,11 +1596,8 @@ liste_A[1]
 To access elements within a nested list, use multiple indices:
 </p>
 <div>
-
-<section id="accessing-the-first-element-of-the-last-list-in-list_c" class="level1">
-<h1>Accessing the first element of the last list in list_C<br></h1>
-liste_C[-1][0]
-</section></div>
+<span></span># Accessing the first element of the last list in list_C<br> liste_C[-1][0]
+</div>
 <p>
 <small>This returns <code>17</code>, as <code>list_C[-1]</code> refers to <code>[17, “l”, 298, 43]</code>.</small>
 </p>
@@ -1633,15 +1617,9 @@ liste_C[-1][0]
 The expression <code>liste_B[0:2]</code> is used to create a sublist from <code>liste_B</code>, including elements from index <code>0</code> up to but not including index <code>2</code>. In Python, slicing is performed using the format <code>list[start:end]</code>, where <code>start</code> is the index to begin the slice (inclusive) and <code>end</code> is the index to end the slice (exclusive).
 </p>
 <div>
-
-<section id="given-list_b" class="level1">
-<h1>Given list_B</h1>
-<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
-</section>
-<section id="creating-a-sublist-from-index-0-to-2-not-including-2" class="level1">
-<h1>Creating a sublist from index 0 to 2 (not including 2)</h1>
-sous_liste = liste_B[0:2] print(sous_liste) # Output: [0, 3]
-</section></div>
+<p><span></span># Given list_B liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
+<span></span># Creating a sublist from index 0 to 2 (not including 2) sous_liste = liste_B[0:2] print(sous_liste) # Output: [0, 3]
+</div>
 <p>
 Here, <code>sous_liste</code> will contain the elements <code>[0, 3]</code>, which are the elements at indices <code>0</code> and <code>1</code> of <code>liste_B</code>.
 </p>
@@ -1674,15 +1652,9 @@ In this case:
 </li>
 </ul>
 <div>
-
-<section id="given-list_b-1" class="level1">
-<h1>Given list_B</h1>
-<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
-</section>
-<section id="slicing-with-start0-end5-and-step2" class="level1">
-<h1>Slicing with start=0, end=5, and step=2</h1>
-sous_liste = liste_B[0:5:2] print(sous_liste) # Output: [0, 209, 554]
-</section></div>
+<p><span></span># Given list_B liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
+<span></span># Slicing with start=0, end=5, and step=2 sous_liste = liste_B[0:5:2] print(sous_liste) # Output: [0, 209, 554]
+</div>
 <p>
 In this example, <code>sous_liste</code> contains <code>[0, 209, 554]</code>, which are the elements at indices <code>0</code>, <code>2</code>, and <code>4</code> of <code>liste_B</code>.
 </p>
@@ -1709,12 +1681,8 @@ In this example, <code>sous_liste</code> contains <code>[0, 209, 554]</code>, wh
 The expression <code>liste_B[::-1]</code> creates a reversed copy of the list.
 </p>
 <div>
-</div></div></section>
-
-<section id="given-list_b-2" class="level1">
-<h1>Given list_B<br></h1>
-liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed_list = liste_B[::-1]<br> print(reversed_list) # Output: [1, 6, 554, 4025, 209, 3, 0]
-</section></div>
+<span></span># Given list_B<br> liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> <span></span># Reversing the list<br> reversed_list = liste_B[::-1]<br> print(reversed_list) # Output: [1, 6, 554, 4025, 209, 3, 0]
+</div>
 <div>
 <p>
 <strong>How it works:</strong>
@@ -1731,7 +1699,7 @@ liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed
 </li>
 </ul>
 </div>
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div>
+</div>
 <div id="cell-42" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.594329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.593380Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.602227Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.600961Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Methods on lists</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>List <span class="op">=</span> [<span class="dv">333</span>,<span class="dv">276</span>,<span class="dv">4827</span>,<span class="dv">187</span>,<span class="dv">984</span>]</span>
@@ -1754,8 +1722,9 @@ liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed
 <pre><code>0</code></pre>
 </div>
 </div>
+</section>
 <section id="observe-the-difference-between-the-two-methods-.append-and-.extend." class="level4">
-<h4 data-anchor-id="observe-the-difference-between-the-two-methods-.append-and-.extend.">Observe the difference between the two methods <code>.append()</code> and <code>.extend()</code>.</h4>
+<h4 class="anchored">Observe the difference between the two methods <code>.append()</code> and <code>.extend()</code>.</h4>
 <div id="cell-46" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.643231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.642239Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.651330Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.649818Z&quot;}}" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>List.extend([<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>])</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1771,7 +1740,7 @@ liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📦 Tuple
 </h4>
 <p>
@@ -1800,7 +1769,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[28], line 1</span>
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📚 Dictionary
 </h4>
 <p>
@@ -1815,7 +1784,7 @@ A dictionary is similar to a list, but each entry is assigned by a key/name and 
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 🔑 Dictionary Methods
 </h4>
 <p>
@@ -1841,7 +1810,7 @@ The methods <code>.values()</code>, <code>.keys()</code>, and <code>.items()</co
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📊 Create a DataFrame with Pandas
 </h4>
 <p>
@@ -1884,16 +1853,12 @@ print(df.head()) # View the first few rows<br> print(df.info()) # Get a summary 
 <strong>4. Manipulate the DataFrame:</strong> Perform operations such as filtering, sorting, and aggregating.
 </p>
 <div>
-</div></div></section>
-
-<section id="filtering-rows" class="level1">
-<h1>Filtering rows<br></h1>
-filtered_df = df[df[‘Column1’] &gt; 1]<br><br> # Sorting by a column<br> sorted_df = df.sort_values(by=‘Column1’)<br><br> # Adding a new column<br> df[‘NewColumn’] = df[‘Column1’] * 10
-
+<span></span># Filtering rows<br> filtered_df = df[df[‘Column1’] &gt; 1]<br><br> <span></span># Sorting by a column<br> sorted_df = df.sort_values(by=‘Column1’)<br><br> <span></span># Adding a new column<br> df[‘NewColumn’] = df[‘Column1’] * 10
+</div>
 <p>
 This basic overview should help you get started with creating and manipulating DataFrames in pandas.
 </p>
-
+</div>
 <div id="cell-58" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.816228Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.815164Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:04.765882Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:04.764371Z&quot;}}" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd  <span class="co"># Importing the pandas library with the alias "pd"</span></span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using lists and dictionaries.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1981,7 +1946,7 @@ C:\Users\User\anaconda3\Lib\site-packages\pandas\core\arrays\masked.py:63: UserW
 </div>
 </div>
 <div>
-<h3 data-anchor-id="filtering-rows">
+<h3 class="anchored" data-anchor-id="observe-the-difference-between-the-two-methods-.append-and-.extend.">
 🐍 3. Python Syntax
 </h3>
 <p>
@@ -1990,7 +1955,7 @@ Here’s an overview of basic Python syntax:
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🔤 3.1 Variables and Data Types
 </h4>
 <ul>
@@ -2004,7 +1969,7 @@ Here’s an overview of basic Python syntax:
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 ⚡ 3.2 Operators
 </h4>
 <ul>
@@ -2021,7 +1986,7 @@ Here’s an overview of basic Python syntax:
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🔄 3.3 Control Flow
 </h4>
 <p>
@@ -2039,7 +2004,7 @@ for item in sequence:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br><br> while con
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 📞 3.4 Functions
 </h4>
 <div>
@@ -2048,7 +2013,7 @@ def function_name(parameters):<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> &nbs
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🗂️ 3.5 Lists and Dictionaries
 </h4>
 <div>
@@ -2057,7 +2022,7 @@ my_list = [1, 2, 3, ‘a’, ‘b’]<br> my_dict = {‘key1’: ‘value1’, �
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🛡️ 3.6 Exception Handling
 </h4>
 <div>
@@ -2066,19 +2031,16 @@ try:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code that might raise an exception<br> except
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 💬 3.7 Comments
 </h4>
 <div>
-</div></div></section>
-<section id="this-is-a-comment" class="level1">
-<h1>This is a comment<br><br></h1>
-’’‘<br> This is a multi-line comment<br>’’’
-
-
+<span></span># This is a comment<br><br> ’’‘<br> This is a multi-line comment<br>’’’
+</div>
+</div>
 <hr>
 <div>
-<h4 data-anchor-id="this-is-a-comment">
+<h4 class="anchored">
 📐 3.8 Indentation
 </h4>
 <p>
@@ -2086,16 +2048,13 @@ Python uses indentation to define code blocks. Consistent indentation is crucial
 </p>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 🔄 Conditional Structure
 </h4>
 <div>
-</div></div></section>
-<section id="if-then-else" class="level1">
-<h1><strong>If-Then-Else</strong><br></h1>
-a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;print(b)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = -1<br> print(b)
-
-
+<span></span># <strong>If-Then-Else</strong><br> a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;print(b)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = -1<br> print(b)
+</div>
+</div>
 <div id="cell-62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:04.871820Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:04.870981Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:04.880424Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:04.878639Z&quot;}}" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># **If-Then-Else**</span></span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="op">-</span><span class="dv">23</span></span>
@@ -2110,7 +2069,7 @@ a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp
 </div>
 </div>
 <div>
-<h4 data-anchor-id="if-then-else">
+<h4 class="anchored">
 🔄 Iterative Structure
 </h4>
 <div>
@@ -2143,16 +2102,13 @@ for i in range(1,8,2):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📞 Functions
 </h4>
 <div>
-</div></div></section>
-<section id="definition-of-a-function" class="level1">
-<h1>Definition of a function<br></h1>
-def pythagorus(x,y):<br> &nbsp;&nbsp;&nbsp;&nbsp;““” “Calculate the hypotenuse of a triangle” “““<br> &nbsp;&nbsp;&nbsp;&nbsp;r = pow(x<strong>2+y</strong>2,0.5)<br> &nbsp;&nbsp;&nbsp;&nbsp;return x,y,r<br> pythagorus(5,6)
-
-
+<span></span># Definition of a function<br> def pythagorus(x,y):<br> &nbsp;&nbsp;&nbsp;&nbsp;““” “Calculate the hypotenuse of a triangle” “““<br> &nbsp;&nbsp;&nbsp;&nbsp;r = pow(x<strong>2+y</strong>2,0.5)<br> &nbsp;&nbsp;&nbsp;&nbsp;return x,y,r<br> pythagorus(5,6)
+</div>
+</div>
 <div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:04.917882Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:04.916967Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:04.929401Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:04.927974Z&quot;}}" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the pythagorus() function</span></span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pythagorus(x,y):</span>
@@ -2189,7 +2145,7 @@ pythagorus(x, y)
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📦 Modules
 </h4>
 <p>
@@ -2357,7 +2313,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[51], line 1</span>
 </div>
 </div>
 <div>
-<h3>
+<h3 class="anchored">
 🔬 4. Scientific Computing
 </h3>
 <p>
@@ -2366,13 +2322,13 @@ Here are three of the main libraries essential for scientific computing. Two oth
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 📦 4.0 Packages
 </h4>
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🔢 NumPy
 </h4>
 <p>
@@ -2381,7 +2337,7 @@ This library defines the <code>array</code> data type and the associated computa
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 ⚗️ SciPy
 </h4>
 <p>
@@ -2390,7 +2346,7 @@ This library is a very comprehensive collection of modules for linear algebra, s
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 📊 Matplotlib
 </h4>
 <p>
@@ -2418,7 +2374,7 @@ This library offers visualization/graph functions with commands similar to those
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 📊 4.1 Array Type
 </h4>
 <p>
@@ -2427,7 +2383,7 @@ This is by far the most commonly used data structure for scientific computing in
 <p>
 Data tables (<i>data frames</i>), which are the basis for statistical analysis and aggregate objects of different types, are described using the <code>pandas</code> library.
 </p>
-<h4>
+<h4 class="anchored">
 Definition of the <code>array</code> Type
 </h4>
 </div>
@@ -2478,8 +2434,9 @@ Definition of the <code>array</code> Type
 <pre><code>numpy.ndarray</code></pre>
 </div>
 </div>
+</section>
 <section id="methods-of-type-array" class="level4">
-<h4 data-anchor-id="methods-of-type-array">Methods of type <code>array</code></h4>
+<h4 class="anchored" data-anchor-id="methods-of-type-array">Methods of type <code>array</code></h4>
 <div id="cell-92" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:12.808245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:12.807454Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:12.819706Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:12.818010Z&quot;}}" data-execution_count="59">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>np.arange(<span class="dv">21</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="59">
@@ -2553,7 +2510,7 @@ Definition of the <code>array</code> Type
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 🎲 Random Matrix Generation
 </h4>
 <p>
@@ -2609,7 +2566,7 @@ The <code>numpy.random</code> module provides a whole range of functions for gen
 </div>
 </section>
 <section id="other-functions" class="level4">
-<h4 data-anchor-id="other-functions">Other functions</h4>
+<h4 class="anchored" data-anchor-id="other-functions">Other functions</h4>
 <div id="cell-105" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:13.561213Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:13.560139Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:13.573380Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:13.571873Z&quot;}}" data-execution_count="70">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([[<span class="dv">0</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">4</span>,<span class="dv">5</span>]])</span>
 <span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>np.ndim(a) <span class="co"># Number of dimensions)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2618,7 +2575,7 @@ The <code>numpy.random</code> module provides a whole range of functions for gen
 </div>
 </div>
 <div>
-<h4>
+<h4 class="anchored">
 🔧 Array Functions
 </h4>
 <p>
@@ -2647,7 +2604,7 @@ and many other functions.
 </div>
 </section>
 <section id="operations-on-arrays" class="level4">
-<h4 data-anchor-id="operations-on-arrays">Operations on <code>arrays</code></h4>
+<h4 class="anchored" data-anchor-id="operations-on-arrays">Operations on <code>arrays</code></h4>
 <div id="cell-108" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:13.581429Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:13.580382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:13.592332Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:13.591083Z&quot;}}" data-execution_count="71">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum</span></span>
 <span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">6</span>).reshape(<span class="dv">3</span>,<span class="dv">2</span>)</span>
@@ -2688,7 +2645,7 @@ and many other functions.
 <p>In other notebooks that are fully developed on this topic, we will discuss the <code>NumPy</code> and <code>SciPy</code> libraries in more detail (should time permit). We conclude this introductory notebook with what we call <strong>programming structures</strong>, which form the backbone of this course.</p>
 </section>
 <section id="programming-structures" class="level2">
-<h2 data-anchor-id="programming-structures">Programming Structures</h2>
+<h2 class="anchored" data-anchor-id="programming-structures">Programming Structures</h2>
 <ul>
 <li>Blocks are defined by <strong>indentation</strong> (usually by 4 spaces);</li>
 <li>One statement per line <em>generally</em> (or statements separated by <code>;</code>);</li>
@@ -2712,7 +2669,7 @@ and many other functions.
 </ul>
 <p>These structures will be discussed in detail in upcoming notebooks.</p>
 <div>
-<h3>
+<h3 class="anchored">
 🏗️ Programming Structures
 </h3>
 <p>
@@ -2721,7 +2678,7 @@ In other notebooks that are fully developed on this topic, we will discuss the <
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 📐 Basic Syntax Rules
 </h4>
 <ul>
@@ -2738,7 +2695,7 @@ One statement per line <i>generally</i> (or statements separated by <code>;</cod
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 ⚡ Boolean Expressions
 </h4>
 <ul>
@@ -2761,7 +2718,7 @@ One statement per line <i>generally</i> (or statements separated by <code>;</cod
 </div>
 <hr>
 <div>
-<h4>
+<h4 class="anchored">
 🔄 Control Structures
 </h4>
 <ul>
@@ -2788,7 +2745,7 @@ These structures will be discussed in detail in upcoming notebooks.
 </p>
 </div>
 <div class="learn-block">
-<h3 class="learn-heading">
+<h3 class="learn-heading anchored">
 Key takeaways
 </h3>
 <ul>
@@ -2817,7 +2774,7 @@ NumPy and Matplotlib are essential libraries for numerical computing and plottin
 <div>
 </div>
 <div>
-<h2>
+<h2 class="anchored">
 🏁 End of Lecture 1 — Introduction to Python
 </h2>
 <p>
@@ -2854,9 +2811,8 @@ Course progress: 11% complete (2 of 18 lectures)
 
 
 </section>
-</section>
 
- <!-- /main -->
+</div><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <a class="skip-link" href="#quarto-content">Skip to content</a>
 <script>
 // site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
@@ -3558,7 +3514,7 @@ Course progress: 11% complete (2 of 18 lectures)
       </a>
   </div>
 </nav>
- <!-- /content -->
+</div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">

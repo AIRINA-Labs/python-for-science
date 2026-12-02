@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eb11feba81a5d6737308ed70841d29e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6512de0dfcb72ee6eeb3b46d8955c6b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1324,7 +1324,7 @@ Click to show solution
 <div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a sample students.csv for demonstration</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>span<span class="op">&gt;&lt;/</span>span<span class="op">&gt;</span><span class="co"># Create a sample students.csv for demonstration</span></span>
 <span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Name"</span>: [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>, <span class="st">"Diana"</span>, <span class="st">"Eve"</span>, <span class="st">"Frank"</span>],</span>
 <span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"City"</span>: [<span class="st">"Paris"</span>, <span class="st">"London"</span>, <span class="st">"Paris"</span>, <span class="st">"London"</span>, <span class="st">"Paris"</span>, <span class="st">"London"</span>],</span>
@@ -1332,7 +1332,7 @@ Click to show solution
 <span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>sample.to_csv(<span class="st">"students.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Load and process</span></span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>span<span class="op">&gt;&lt;/</span>span<span class="op">&gt;</span><span class="co"># Load and process</span></span>
 <span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"students.csv"</span>)</span>
 <span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Pass/Fail"</span>] <span class="op">=</span> df[<span class="st">"Score"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> x: <span class="st">"Pass"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">75</span> <span class="cf">else</span> <span class="st">"Fail"</span>)</span>
 <span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a></span>
@@ -1408,6 +1408,22 @@ Handle missing data with <code>.isna()</code>, <code>.fillna()</code>, and <code
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
+</div>
+<!-- pedagogical-sidebar-v1 -->
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Looking ahead: PyArrow dtype backend
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Since pandas 2.0 you can back DataFrames with <strong>Apache Arrow</strong> instead of NumPy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'file.csv'</span>, dtype_backend<span class="op">=</span><span class="st">'pyarrow'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Arrow brings true nullability (no more <code>NaN</code> promoting ints to floats), faster string columns, and interoperability with the wider Arrow / Parquet / DuckDB ecosystem. The API surface is the same as the NumPy backend; a drop-in experiment is usually a one-line change.</p>
+</div>
 </div>
 —
 <div class="banner banner-end">

@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eb11feba81a5d6737308ed70841d29e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6512de0dfcb72ee6eeb3b46d8955c6b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1baa3c3a9746ff6172f89b6a65115920.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-de8ca9a0339d367dab959d6cc47ade74.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -540,8 +540,19 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-is-linux" id="toc-what-is-linux" class="nav-link active" data-scroll-target="#what-is-linux">What is Linux?</a></li>
+  <li><a href="#basic-shell-commands" id="toc-basic-shell-commands" class="nav-link" data-scroll-target="#basic-shell-commands">Basic shell commands</a></li>
+  <li><a href="#navigating-the-filesystem" id="toc-navigating-the-filesystem" class="nav-link" data-scroll-target="#navigating-the-filesystem">Navigating the filesystem</a></li>
+  <li><a href="#wildcards-and-globbing" id="toc-wildcards-and-globbing" class="nav-link" data-scroll-target="#wildcards-and-globbing">Wildcards and globbing</a></li>
+  <li><a href="#file-operations" id="toc-file-operations" class="nav-link" data-scroll-target="#file-operations">File operations</a></li>
+  <li><a href="#searching-grep-find" id="toc-searching-grep-find" class="nav-link" data-scroll-target="#searching-grep-find">Searching: grep and find</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -650,6 +661,9 @@ skills that form the foundation for efficient workflows in <b>scientific computi
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+<section id="what-is-linux" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-linux">What is Linux?</h2>
 <p><a id="what-is-linux"></a></p>
 <p>
 An <b>Operating System (OS)</b> is the essential software that allows users to run and manage other applications on a computing device.<br>
@@ -697,7 +711,7 @@ This openness has given rise to hundreds of <b>distributions (“distros”)</b>
 <p>
 Each <b>distro</b> uses the Linux kernel but adds its own package manager, desktop environment, and default applications — forming the rich ecosystem that powers servers, supercomputers, and millions of devices worldwide.
 </p>
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div>
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div>
 <hr>
 <div>
 ✨ <i>Linux is everywhere — from servers and smartphones to spacecraft. Let’s dive deeper into its core and learn how to work with its powerful Shell!</i> 🚀
@@ -822,6 +836,10 @@ The <code>echo</code> command is especially handy for:
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+
+<section id="basic-shell-commands" class="level2">
+<h2 data-anchor-id="basic-shell-commands">Basic shell commands</h2>
 <p><a id="moving-around-the-file-system"></a></p>
 <hr>
 <hr>
@@ -1063,6 +1081,10 @@ Next, we’ll explore <b>relative and absolute paths</b> — the two ways Linux 
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+</section>
+<section id="navigating-the-filesystem" class="level2">
+<h2 data-anchor-id="navigating-the-filesystem">Navigating the filesystem</h2>
 <p><a id="full-vs-relative-paths"></a></p>
 <hr>
 <div>
@@ -1423,6 +1445,10 @@ to   { transform:scale(1.15); opacity:1; }
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+</section>
+<section id="wildcards-and-globbing" class="level2">
+<h2 data-anchor-id="wildcards-and-globbing">Wildcards and globbing</h2>
 <p><a id="saving-time-with-wildcards"></a></p>
 <hr>
 <div>
@@ -1671,7 +1697,7 @@ Create a new file named <b><code>username.txt</code></b><br>
 </ol>
 <div>
 $ nano username.txt<br>
-# OR<br>
+<span></span># OR<br>
 $ vi username.txt
 </div>
 <hr>
@@ -2066,6 +2092,10 @@ to count the total number of lines — a quick way to confirm that your file gre
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+</section>
+<section id="file-operations" class="level2">
+<h2 data-anchor-id="file-operations">File operations</h2>
 <p><a id="creating-moving-copying-and-removing-files"></a></p>
 <hr>
 <div>
@@ -2325,7 +2355,7 @@ Check the manual for <code>wc</code> to see all available options:
 </p>
 <div>
 $ man wc<br>
-# or<br>
+<span></span># or<br>
 $ wc –help
 </div>
 <p>
@@ -2743,6 +2773,10 @@ Try using <b><code>sort -k 3 -n -r | head -n 1</code></b> — it’s an alternat
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<!-- h2-section-break-v1 -->
+</section>
+<section id="searching-grep-find" class="level2">
+<h2 data-anchor-id="searching-grep-find">Searching: grep and find</h2>
 <p><a id="searching-files-with-grep"></a></p>
 <hr>
 <hr>
@@ -3040,6 +3074,7 @@ Course progress: 6% complete (1 of 18 lectures)
 <hr>
 
 
+</section>
 
  <!-- /main -->
 <a class="skip-link" href="#quarto-content">Skip to content</a>
@@ -3751,7 +3786,7 @@ Course progress: 6% complete (1 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
