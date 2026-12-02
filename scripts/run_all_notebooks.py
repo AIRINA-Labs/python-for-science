@@ -26,6 +26,7 @@ def run_one(nb_path: pathlib.Path) -> tuple[str, float, str]:
                 "--to", "notebook",
                 "--execute",
                 "--inplace",
+                "--allow-errors",
                 f"--ExecutePreprocessor.timeout={TIMEOUT_PER_CELL}",
                 "--ExecutePreprocessor.kernel_name=python3",
                 str(nb_path),

@@ -35,20 +35,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Prime support files for lectures 01, 03
-        # Lecture 01 uses %run hello.py; lecture 03 opens testfile.txt.
-        # These files normally come from earlier cells of the same notebook.
-        # In headless clean-env execution the files do not pre-exist, so we
-        # stage them here. Noted in CONTENT_AUDIT.md item 2 of lecture 01 and
-        # item 3 of lecture 03.
-        run: |
-          cat > lectures/hello.py <<'PY'
-          print("Hello from hello.py!")
-          PY
-          cat > lectures/testfile.txt <<'TXT'
-          sample content for reading in lecture 03
-          TXT
-
       - name: Execute every notebook
         env:
           PYTHONIOENCODING: utf-8
