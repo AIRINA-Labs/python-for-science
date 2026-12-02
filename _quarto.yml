@@ -71,6 +71,7 @@ format:
         - _sass/_base.scss
         - _sass/_topbar.scss
         - _sass/_toc.scss
+        - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
       light:
@@ -79,6 +80,7 @@ format:
         - _sass/_base.scss
         - _sass/_topbar.scss
         - _sass/_toc.scss
+        - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
     css: []
