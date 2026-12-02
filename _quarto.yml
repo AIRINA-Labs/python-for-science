@@ -59,6 +59,8 @@ book:
 
 bibliography: references.bib
 citeproc: false
+number-sections: false
+number-depth: 0
 
 format:
   html:

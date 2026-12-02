@@ -175,6 +175,6 @@ Ressources particulièrement utiles :
 :::
 ::: {.cred-card}
 <div class="label">Technical support</div>
-Built with help from the team at [ai.technipreneurs](https://www.linkedin.com/in/techni-preneurs-cotonou-5522b5215/): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) · [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
+Built with help from the team at [ai.technipreneurs](https://github.com/ai-technipreneurs/ai-technipreneurs): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) · [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
 :::
 :::

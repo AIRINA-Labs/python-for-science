@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PyPro-SCiDaS">
   <defs>
     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="50%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#db2777"/>
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="60%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#312e81"/>
     </linearGradient>
     <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#g)"/>
   <rect width="64" height="64" rx="16" fill="url(#gloss)"/>
-  <circle cx="48" cy="17" r="3" fill="#fde047" filter="url(#blur)" opacity="0.9"/>
+  <circle cx="48" cy="17" r="3.2" fill="#fde047" filter="url(#blur)" opacity="0.95"/>
   <circle cx="48" cy="17" r="2.2" fill="#fde047"/>
-  <g font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" fill="#ffffff">
+  <g font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" fill="#fde047">
     <text x="32" y="44" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="-1">Py</text>
   </g>
 </svg>
