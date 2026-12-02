@@ -1,0 +1,63 @@
+name: Execute notebooks
+
+# Runs every notebook top-to-bottom on every PR that touches course content or
+# the pinned environment. Fails the PR on unexpected execution error.
+# Cells that intentionally raise must be tagged `raises-exception` in metadata
+# (nbconvert honors the tag — see CONTENT_AUDIT.md for which cells).
+
+on:
+  pull_request:
+    paths:
+      - 'lectures/**'
+      - 'supplements/**'
+      - 'requirements.txt'
+      - 'scripts/run_all_notebooks.py'
+      - '.github/workflows/execute-notebooks.yml'
+  workflow_dispatch:
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Install pinned environment
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Prime support files for lectures 01, 03
+        # Lecture 01 uses %run hello.py; lecture 03 opens testfile.txt.
+        # These files normally come from earlier cells of the same notebook.
+        # In headless clean-env execution the files do not pre-exist, so we
+        # stage them here. Noted in CONTENT_AUDIT.md item 2 of lecture 01 and
+        # item 3 of lecture 03.
+        run: |
+          cat > lectures/hello.py <<'PY'
+          print("Hello from hello.py!")
+          PY
+          cat > lectures/testfile.txt <<'TXT'
+          sample content for reading in lecture 03
+          TXT
+
+      - name: Execute every notebook
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/run_all_notebooks.py
+
+      - name: Publish execution log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run_notebooks_log
+          path: run_notebooks.log
+          if-no-files-found: ignore

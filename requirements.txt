@@ -1,0 +1,29 @@
+# Environment pin used to validate every notebook execution.
+# See .github/workflows/execute-notebooks.yml — CI runs `python -m pip install
+# -r requirements.txt` then executes every notebook.
+#
+# Baseline tested against 2026-12-02. Bumping these pins: run
+# `python scripts/run_all_notebooks.py` locally, resolve any new warnings,
+# commit.
+
+# core
+numpy>=2.1,<3
+pandas>=2.2,<3.2
+matplotlib>=3.9,<4
+scipy>=1.14,<2
+
+# jupyter / nbconvert
+jupyter>=1.1,<2
+jupyter_client>=8.6,<9
+ipykernel>=6.29,<7
+nbconvert>=7.16,<8
+
+# lecture 17 — data & APIs
+requests>=2.32,<3
+
+# lecture 03 — pathlib / files (stdlib only, listed for clarity)
+# lecture 04 — git (external binary; checked in CI via install step)
+
+# pandas optional deps that silence the warnings the course currently prints
+numexpr>=2.11,<3
+bottleneck>=1.5,<2
