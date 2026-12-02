@@ -4,17 +4,7 @@
     "href": "index.html",
     "title": "PyPro-SCiDaS",
     "section": "",
-    "text": "0.1 What this course covers\nAn 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science — from the shell to real data pipelines. All content lives in interactive Jupyter notebooks.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
-    ]
-  },
-  {
-    "objectID": "index.html#what-this-course-covers",
-    "href": "index.html#what-this-course-covers",
-    "title": "PyPro-SCiDaS",
-    "section": "",
-    "text": "Foundations — the shell, Python fundamentals, git, files. Core language — containers, control flow, functions, OOP, generators, decorators. Scientific stack — NumPy, matplotlib, pandas, APIs, data formats.",
+    "text": "1.1 Where to start",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
@@ -23,8 +13,8 @@
     "objectID": "index.html#where-to-start",
     "href": "index.html#where-to-start",
     "title": "PyPro-SCiDaS",
-    "section": "0.2 Where to start",
-    "text": "0.2 Where to start\n\n\n0.2.1 📚 Lectures\nEighteen self-contained lectures with runnable code. Begin at Lecture 0 and build up, or jump to a specific topic from the sidebar.\n\n\n0.2.2 🏆 Challenges\nThree graded programming challenges — beginner, intermediate, advanced — to sharpen problem-solving. Start with Challenge 1.\n\n\n0.2.3 🔧 Prerequisites\nSetting up Python and Jupyter locally? Follow the Prerequisites lab first.",
+    "section": "",
+    "text": "01 · Lectures\n\n\n18 lectures, runnable code\n\n\nSelf-contained chapters from the shell and Python basics through NumPy, matplotlib, pandas, and data APIs.\n\n\n\n\n02 · Challenges\n\n\nThree graded challenges\n\n\nBeginner, intermediate, advanced — short programming puzzles that put the concepts to work.\n\n\n\n\n03 · Setup\n\n\nLocal prerequisites\n\n\nInstall Python, launch Jupyter, clone the repo. Five minutes if everything behaves.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
@@ -33,18 +23,18 @@
     "objectID": "index.html#how-to-use-this-book",
     "href": "index.html#how-to-use-this-book",
     "title": "PyPro-SCiDaS",
-    "section": "0.3 How to use this book",
-    "text": "0.3 How to use this book\nRead online. Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.\nRun on Colab. Click the ⚙️ icon at the top of any lecture to open it in Google Colab. No local Python needed.\nRun locally. Clone the repository, follow the Prerequisites lab, then launch Jupyter or JupyterLab.\nContribute. Spot an issue or want to add something? Open an issue or PR on GitHub — see the “Edit this page” link on each lecture.",
+    "section": "1.2 How to use this book",
+    "text": "1.2 How to use this book\nRead online. Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.\nRun on Colab. Click the ⚙️ icon at the top of any lecture to open it in Google Colab — no local Python needed.\nRun locally. Clone the repository, follow the Prerequisites lab, then launch Jupyter or JupyterLab.\nContribute. Spot an issue or want to add something? Open an issue or PR on GitHub — “Edit this page” is linked on every lecture.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
   },
   {
-    "objectID": "index.html#curriculum-outline",
-    "href": "index.html#curriculum-outline",
+    "objectID": "index.html#curriculum",
+    "href": "index.html#curriculum",
     "title": "PyPro-SCiDaS",
-    "section": "0.4 Curriculum outline",
-    "text": "0.4 Curriculum outline\n\n0.4.1 Part I — Foundations\n\nLecture 0 — The Shell\nLecture 1 — Introduction to Python\nLecture 2 — Variables, Types, and Assignment\nLecture 3 — Strings and Files\nLecture 4 — Version Control with Git\n\n\n\n0.4.2 Part II — Core Language\n\nLecture 5 — Iterable Objects and Containers\nLecture 6 — Flow Control and Loops\nLecture 7 — Functions, Modules, and Packages\nLecture 8 — Recursion and Lambda\nLecture 9 — Errors and Debugging\n\n\n\n0.4.3 Part III — Scientific Stack\n\nLecture 10 — NumPy, Part 1\nLecture 11 — NumPy, Part 2\nLecture 12 — Matplotlib\n\n\n\n0.4.4 Part IV — Advanced Python\n\nLecture 13 — Object-Oriented Programming\nLecture 14 — List Comprehensions and Generators\nLecture 15 — Pandas for Data Analysis\nLecture 16 — Decorators and Context Managers\nLecture 17 — Data Formats and APIs",
+    "section": "1.3 Curriculum outline",
+    "text": "1.3 Curriculum outline\n\n\n1.3.1 Part I — Foundations\n\n\n00The Shell\n\n\n01Introduction to Python\n\n\n02Variables, Types, and Assignment\n\n\n03Strings and Files\n\n\n04Version Control with Git\n\n\n\n\n1.3.2 Part II — Core Language\n\n\n05Iterable Objects and Containers\n\n\n06Flow Control and Loops\n\n\n07Functions, Modules, and Packages\n\n\n08Recursion and Lambda\n\n\n09Errors and Debugging\n\n\n\n\n1.3.3 Part III — Scientific Stack\n\n\n10NumPy, Part 1\n\n\n11NumPy, Part 2\n\n\n12Matplotlib\n\n\n\n\n1.3.4 Part IV — Advanced Python\n\n\n13Object-Oriented Programming\n\n\n14List Comprehensions and Generators\n\n\n15Pandas for Data Analysis\n\n\n16Decorators and Context Managers\n\n\n17Data Formats and APIs",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
@@ -53,8 +43,8 @@
     "objectID": "index.html#note-à-lattention-des-étudiants-francophones",
     "href": "index.html#note-à-lattention-des-étudiants-francophones",
     "title": "PyPro-SCiDaS",
-    "section": "0.5 Note à l’attention des étudiants francophones",
-    "text": "0.5 Note à l’attention des étudiants francophones\nPour les étudiants francophones, les ressources suivantes se révèlent particulièrement utiles :\n\nIn2Py accompagné de ses cahiers virtuels\nAtelier-3P\nLe tutoriel Python officiel\n\nOuvrages de référence :\n\nAu cœur de Python\nProgrammation Python",
+    "section": "1.4 Note à l’attention des étudiants francophones",
+    "text": "1.4 Note à l’attention des étudiants francophones\nPour les étudiants francophones, les ressources suivantes se révèlent particulièrement utiles :\n\nIn2Py accompagné de ses cahiers virtuels\nAtelier-3P\nLe tutoriel Python officiel\n\nOuvrages de référence : Au cœur de Python, Programmation Python.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
@@ -63,8 +53,8 @@
     "objectID": "index.html#useful-resources",
     "href": "index.html#useful-resources",
     "title": "PyPro-SCiDaS",
-    "section": "0.6 Useful resources",
-    "text": "0.6 Useful resources\n\nSoftware Carpentry — Python lessons\nHow to Think Like a Computer Scientist\nThe Python Tutorial (docs.python.org)\nDive Into Python 3",
+    "section": "1.5 Useful resources",
+    "text": "1.5 Useful resources\n\nSoftware Carpentry — Python lessons\nHow to Think Like a Computer Scientist\nThe Python Tutorial (docs.python.org)\nDive Into Python 3",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
@@ -73,8 +63,8 @@
     "objectID": "index.html#credits",
     "href": "index.html#credits",
     "title": "PyPro-SCiDaS",
-    "section": "0.7 Credits",
-    "text": "0.7 Credits\n\n\n\n\n\n\nAuthor. Yaé Ulrich Gaba — LinkedIn · Website\n\n\n\n\n\n\n\n\n\nTechnical support. Built with help from the technical team at ai.technipreneurs: Awadi Katanga and Domini Leko.",
+    "section": "1.6 Credits",
+    "text": "1.6 Credits\n\n\n\n\n\n\nAuthor. Yaé Ulrich Gaba — LinkedIn · Website\n\n\n\n\n\n\n\n\n\nTechnical support. Built with help from the technical team at ai.technipreneurs: Awadi Katanga and Domini Leko.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
