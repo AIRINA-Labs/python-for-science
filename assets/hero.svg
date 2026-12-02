@@ -1,85 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="PyPro-SCiDaS hero" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="PyPro-SCiDaS — abstract scientific computing illustration" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f5f3ff"/>
-      <stop offset="1" stop-color="#eef2ff"/>
-    </linearGradient>
-    <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#5661d9" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#7b4dd8" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7b4dd8" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#7b4dd8" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#7b4dd8" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#7b4dd8" stop-opacity="0"/>
+    <!-- aurora background mesh -->
+    <radialGradient id="aurora-1" cx="20%" cy="25%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#c7cae0" stroke-width="0.5" opacity="0.6"/>
+    <radialGradient id="aurora-2" cx="85%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-3" cx="70%" cy="90%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-4" cx="10%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="area-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- grain texture -->
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- soft glow for scatter -->
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#ffffff" opacity="0.08"/>
     </pattern>
+
+    <clipPath id="card-clip"><rect x="40" y="40" width="300" height="130" rx="14"/></clipPath>
   </defs>
 
-  <!-- backdrop -->
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <!-- ink backdrop -->
+  <rect width="720" height="440" fill="#0b0b14"/>
+  <!-- aurora layers -->
+  <rect width="720" height="440" fill="url(#aurora-1)"/>
+  <rect width="720" height="440" fill="url(#aurora-2)"/>
+  <rect width="720" height="440" fill="url(#aurora-3)"/>
+  <rect width="720" height="440" fill="url(#aurora-4)"/>
+  <!-- dot grid overlay -->
+  <rect width="720" height="440" fill="url(#dot-grid)"/>
+  <!-- grain overlay -->
+  <rect width="720" height="440" filter="url(#grain)" opacity="0.4"/>
 
-  <!-- soft glow behind curve -->
-  <ellipse cx="420" cy="140" rx="260" ry="140" fill="url(#glow)"/>
+  <!-- distribution area + curve centered-right -->
+  <g transform="translate(20, 60)">
+    <path d="M 0 320
+             C 60 300, 110 260, 160 220
+             C 210 180, 240 120, 300 100
+             C 360 80, 420 110, 480 150
+             C 540 190, 600 200, 660 180
+             L 660 320 Z"
+          fill="url(#area-fade)"/>
+    <path d="M 0 320
+             C 60 300, 110 260, 160 220
+             C 210 180, 240 120, 300 100
+             C 360 80, 420 110, 480 150
+             C 540 190, 600 200, 660 180"
+          fill="none" stroke="url(#curve-grad)" stroke-width="3.2" stroke-linecap="round" filter="url(#soft-glow)"/>
 
-  <!-- axes -->
-  <line x1="60" y1="300" x2="600" y2="300" stroke="#8d93b2" stroke-width="1"/>
-  <line x1="60" y1="60" x2="60" y2="300" stroke="#8d93b2" stroke-width="1"/>
-
-  <!-- distribution area under curve -->
-  <path d="M 60 300
-           C 120 290, 160 270, 200 240
-           C 240 210, 260 150, 300 120
-           C 340 90, 380 85, 420 110
-           C 460 135, 500 180, 560 200
-           L 560 300 Z"
-        fill="url(#fade)"/>
-
-  <!-- primary curve -->
-  <path d="M 60 300
-           C 120 290, 160 270, 200 240
-           C 240 210, 260 150, 300 120
-           C 340 90, 380 85, 420 110
-           C 460 135, 500 180, 560 200"
-        fill="none" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round"/>
-
-  <!-- scatter -->
-  <g fill="#5661d9">
-    <circle cx="110" cy="285" r="3.5"/>
-    <circle cx="160" cy="265" r="3.5"/>
-    <circle cx="220" cy="230" r="4"/>
-    <circle cx="275" cy="155" r="4.5"/>
-    <circle cx="320" cy="115" r="4.5"/>
-    <circle cx="380" cy="95" r="4.5"/>
-    <circle cx="440" cy="130" r="4"/>
-    <circle cx="490" cy="170" r="4"/>
-    <circle cx="540" cy="195" r="3.5"/>
+    <!-- scatter cloud -->
+    <g fill="#ffffff" filter="url(#soft-glow)">
+      <circle cx="55" cy="305" r="3"/>
+      <circle cx="110" cy="275" r="3.5"/>
+      <circle cx="160" cy="215" r="4"/>
+      <circle cx="220" cy="155" r="4"/>
+      <circle cx="275" cy="115" r="4.5"/>
+      <circle cx="330" cy="98" r="4"/>
+      <circle cx="400" cy="108" r="4.5"/>
+      <circle cx="460" cy="135" r="4"/>
+      <circle cx="520" cy="170" r="4"/>
+      <circle cx="580" cy="195" r="3.5"/>
+      <circle cx="640" cy="185" r="3"/>
+    </g>
   </g>
 
-  <!-- graph edges on the right -->
-  <g stroke="#7b4dd8" stroke-width="1.2" opacity="0.55" fill="none">
-    <line x1="400" y1="250" x2="470" y2="220"/>
-    <line x1="470" y1="220" x2="520" y2="265"/>
-    <line x1="520" y1="265" x2="580" y2="235"/>
-    <line x1="400" y1="250" x2="520" y2="265"/>
-    <line x1="470" y1="220" x2="580" y2="235"/>
-  </g>
-  <g fill="#7b4dd8">
-    <circle cx="400" cy="250" r="5"/>
-    <circle cx="470" cy="220" r="5"/>
-    <circle cx="520" cy="265" r="5"/>
-    <circle cx="580" cy="235" r="5"/>
+  <!-- floating glass code card (top-left) -->
+  <g transform="translate(40, 48)">
+    <rect width="300" height="128" rx="14" fill="#ffffff" opacity="0.07"/>
+    <rect width="300" height="128" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+    <!-- window dots -->
+    <g>
+      <circle cx="18" cy="22" r="4" fill="#ff5f57"/>
+      <circle cx="34" cy="22" r="4" fill="#febc2e"/>
+      <circle cx="50" cy="22" r="4" fill="#28c840"/>
+    </g>
+    <g font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="12">
+      <text x="18" y="56" fill="#a5b4fc">import</text>
+      <text x="63" y="56" fill="#ffffff">numpy</text>
+      <text x="113" y="56" fill="#a5b4fc">as</text>
+      <text x="138" y="56" fill="#f472b6">np</text>
+
+      <text x="18" y="76" fill="#a5b4fc">def</text>
+      <text x="45" y="76" fill="#60a5fa">model</text>
+      <text x="82" y="76" fill="#cbd5e1">(</text>
+      <text x="88" y="76" fill="#fcd34d">x</text>
+      <text x="98" y="76" fill="#cbd5e1">):</text>
+
+      <text x="30" y="96" fill="#cbd5e1">return</text>
+      <text x="75" y="96" fill="#f472b6">np</text>
+      <text x="90" y="96" fill="#cbd5e1">.</text>
+      <text x="95" y="96" fill="#60a5fa">sin</text>
+      <text x="115" y="96" fill="#cbd5e1">(</text>
+      <text x="121" y="96" fill="#fcd34d">x</text>
+      <text x="131" y="96" fill="#cbd5e1">)</text>
+      <text x="137" y="96" fill="#cbd5e1">* x</text>
+
+      <text x="18" y="116" fill="#64748b">#</text>
+      <text x="30" y="116" fill="#64748b">signal through noise</text>
+    </g>
   </g>
 
-  <!-- code-line motif, top-left -->
-  <g font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="13" fill="#5661d9" opacity="0.75">
-    <text x="78" y="88">&gt;&gt;&gt; <tspan fill="#8d93b2">import</tspan> numpy <tspan fill="#8d93b2">as</tspan> np</text>
-    <text x="78" y="108">&gt;&gt;&gt; x = np.linspace(0, π, 128)</text>
+  <!-- graph constellation bottom-right -->
+  <g transform="translate(470, 280)" opacity="0.95">
+    <g stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.45" fill="none">
+      <line x1="30" y1="40" x2="90" y2="10"/>
+      <line x1="90" y1="10" x2="150" y2="35"/>
+      <line x1="150" y1="35" x2="195" y2="70"/>
+      <line x1="30" y1="40" x2="90" y2="80"/>
+      <line x1="90" y1="80" x2="150" y2="35"/>
+      <line x1="90" y1="80" x2="195" y2="70"/>
+    </g>
+    <g filter="url(#soft-glow)">
+      <circle cx="30" cy="40" r="5.5" fill="#f472b6"/>
+      <circle cx="90" cy="10" r="5.5" fill="#a78bfa"/>
+      <circle cx="150" cy="35" r="5.5" fill="#60a5fa"/>
+      <circle cx="90" cy="80" r="5.5" fill="#06b6d4"/>
+      <circle cx="195" cy="70" r="5.5" fill="#fcd34d"/>
+    </g>
   </g>
 </svg>

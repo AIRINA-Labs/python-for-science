@@ -81,14 +81,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-770755c9e444f15e8003e71701f80c54.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8dbe8f71f5f5ad1d27b57fc2c4031034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-69a39647a2c5319745d529948828d440.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -117,12 +115,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+  (function () {
+    const saved = localStorage.getItem('quarto-color-scheme');
+    if (!saved) {
+      document.documentElement.setAttribute('data-bs-theme', 'dark');
+    }
+  })();
+</script>
 
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -271,10 +277,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         changeGiscusTheme();
       }
     };
-    const authorPrefersDark = false;
+    const authorPrefersDark = true;
     const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
     // Dark / light mode switch
     window.quartoToggleColorScheme = () => {
@@ -665,7 +669,7 @@ Lists are great for ordered collections, but what if you need to look up values 
 </li>
 </ol>
 </div>
-<div id="cell-6" class="cell">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.688814Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.688153Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.701076Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.699776Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: List operations</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cities <span class="op">=</span> []</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
@@ -1049,7 +1053,7 @@ A simple list is a list whose elements consist of unique values separated by com
 </li>
 </ul>
 </div>
-<div id="cell-14" class="cell" data-outputid="0ad0308e-d9de-48bb-d91e-39562c0c32a0" data-execution_count="1">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.709599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.708876Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.722643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.720303Z&quot;}}" data-outputid="0ad0308e-d9de-48bb-d91e-39562c0c32a0" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>voltage <span class="op">=</span> [<span class="op">-</span><span class="fl">2.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>courant <span class="op">=</span> [<span class="op">-</span><span class="fl">1.0</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.0</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>]</span>
@@ -1064,20 +1068,20 @@ A simple list is a list whose elements consist of unique values separated by com
 [-1.0, -0.5, 0.0, 0.5, 1.0]</code></pre>
 </div>
 </div>
-<div id="cell-15" class="cell" data-outputid="2d8c36f7-3a6e-4492-c399-7b6aee4984f8" data-execution_count="2">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.838999Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.838287Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.855598Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.854173Z&quot;}}" data-outputid="2d8c36f7-3a6e-4492-c399-7b6aee4984f8" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(voltage) <span class="co"># Returns the type of the variable 'courant'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
-<pre><code>list</code></pre>
-</div>
-</div>
-<div id="cell-16" class="cell" data-outputid="23eb2a7a-a60d-4063-834d-f1b6eec3896a" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(courant)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>list</code></pre>
 </div>
 </div>
-<div id="cell-17" class="cell" data-outputid="cc7e713f-2739-4350-e6e3-671bb2b838ff" data-scrolled="true" data-execution_count="4">
+<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.862139Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.861400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.873214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.871324Z&quot;}}" data-outputid="23eb2a7a-a60d-4063-834d-f1b6eec3896a" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(courant)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>list</code></pre>
+</div>
+</div>
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.879115Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.878414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.893839Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.892247Z&quot;}}" data-outputid="cc7e713f-2739-4350-e6e3-671bb2b838ff" data-scrolled="true" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(voltage.sort())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1142,13 +1146,13 @@ Unlike a simple list, a multi-dimensional list is a list where the individual el
 </li>
 </ul>
 </div>
-<div id="cell-19" class="cell" data-outputid="f680af26-c1bd-4e7b-9db3-44929b96968c">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.901246Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.900495Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.913744Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.912378Z&quot;}}" data-outputid="f680af26-c1bd-4e7b-9db3-44929b96968c" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>],[<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>]] <span class="co"># liste à deux dimensions (liste de listes)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [[[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">2</span>,<span class="dv">3</span>]],[[<span class="dv">4</span>,<span class="dv">5</span>],[<span class="dv">5</span>,<span class="dv">6</span>]]] <span class="co"># liste à trois dimensions (liste de listes de listes)</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>x,y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="40">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>([[1, 2, 3], [2, 3, 4], [3, 4, 5]], [[[1, 2], [2, 3]], [[4, 5], [5, 6]]])</code></pre>
 </div>
 </div>
@@ -1166,14 +1170,14 @@ font-family:'Segoe UI', sans-serif;
 Since a list is a sequence of indexed values, you can access each value or groups of values by specifying their index:
 </p>
 </div>
-<div id="cell-21" class="cell" data-outputid="b72e3390-2bd8-400e-8812-359fa9603d6c">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.922776Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.921959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.931246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.929955Z&quot;}}" data-outputid="b72e3390-2bd8-400e-8812-359fa9603d6c" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">list</span>([<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]) <span class="co"># Definition of a list</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># Displays all the elements of the list x</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['Monday', 'Tuesday', 'Wednesday', 1800, 20.357, 'Thursday', 'Friday']</code></pre>
 </div>
 </div>
-<div id="cell-22" class="cell" data-outputid="874c8e7e-c554-44aa-c85c-e3a72899ac16" data-execution_count="5">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.937606Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.936896Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.955775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.954514Z&quot;}}" data-outputid="874c8e7e-c554-44aa-c85c-e3a72899ac16" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>]) <span class="co"># Returns the first element of x: 'Monday' (Note: indexing starts at 0)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
@@ -1214,59 +1218,77 @@ Since a list is a sequence of indexed values, you can access each value or group
 <span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a><span class="co"># The same result can be obtained by using x.reverse()</span></span>
 <span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>x_rev <span class="op">=</span> x.reverse()</span>
 <span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>x_rev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> <span style="color:rgb(0,135,0)">print</span>(<span class="ansi-yellow-bg">x</span>[<span class="ansi-green-fg">0</span>]) <span style="font-style:italic;color:rgb(95,135,135)"># Returns the first element of x: 'Monday' (Note: indexing starts at 0)</span>
-<span class="ansi-green-fg">      2</span> <span style="color:rgb(0,135,0)">print</span>(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">================================================</span><span class="ansi-yellow-fg">"</span>)
-<span class="ansi-green-fg">      3</span> <span style="color:rgb(0,135,0)">print</span>(<span class="ansi-yellow-fg">'</span><span style="font-weight:bold;color:rgb(175,95,0)">\t</span><span class="ansi-yellow-fg">'</span>)
-
-<span class="ansi-red-fg">NameError</span>: name 'x' is not defined</pre>
-</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Monday
+================================================
+    
+1800
+================================================
+    
+['Tuesday', 'Wednesday']
+================================================
+    
+['Tuesday', 1800, 'Thursday']
+================================================
+    
+['Wednesday', 1800, 20.357, 'Thursday', 'Friday']
+================================================
+    
+['Monday', 'Tuesday', 'Wednesday']
+================================================
+    
+Friday
+================================================
+    
+Thursday
+================================================
+    
+['Monday', 'Wednesday', 20.357, 'Friday']
+================================================
+    
+['Friday', 'Thursday', 20.357, 1800, 'Wednesday', 'Tuesday', 'Monday']</code></pre>
 </div>
 </div>
 <p>With a multi-dimensional list, indexing is done at multiple levels. For example</p>
-<div id="cell-24" class="cell" data-outputid="64038bf7-3ff2-42bf-af0f-4f421bcb80da" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]]</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>]) <span class="co"># Returns the first sublist [1, 2, 3]</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>][<span class="dv">0</span>]) <span class="co"># Returns the first element of the first sublist, which is 1</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">2</span>]) <span class="co"># Returns the third sublist [3, 4, 5]</span></span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">2</span>][<span class="dv">1</span>]) <span class="co"># Returns the element at index 1 of the third sublist, which is 4</span></span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>:]) <span class="co"># Returns all sublists starting from index 1: [[2, 3, 4], [3, 4, 5]]</span></span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>:][<span class="dv">0</span>]) <span class="co"># Returns the first sublist from the sliced list: [2, 3, 4]</span></span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="op">-</span><span class="dv">1</span>]) <span class="co"># Returns the last sublist [3, 4, 5]</span></span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>][:<span class="dv">2</span>]) <span class="co"># Returns the first two elements of the second sublist: [2, 3]</span></span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>][<span class="dv">1</span>:]) <span class="co"># Returns elements from index 1 to the end of the second sublist: [3, 4]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.962205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.961473Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.979881Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.978547Z&quot;}}" data-outputid="64038bf7-3ff2-42bf-af0f-4f421bcb80da" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>]) <span class="co"># Returns the first sublist [1, 2, 3]</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>][<span class="dv">0</span>]) <span class="co"># Returns the first element of the first sublist, which is 1</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">2</span>]) <span class="co"># Returns the third sublist [3, 4, 5]</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">2</span>][<span class="dv">1</span>]) <span class="co"># Returns the element at index 1 of the third sublist, which is 4</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>:]) <span class="co"># Returns all sublists starting from index 1: [[2, 3, 4], [3, 4, 5]]</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>:][<span class="dv">0</span>]) <span class="co"># Returns the first sublist from the sliced list: [2, 3, 4]</span></span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="op">-</span><span class="dv">1</span>]) <span class="co"># Returns the last sublist [3, 4, 5]</span></span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>][:<span class="dv">2</span>]) <span class="co"># Returns the first two elements of the second sublist: [2, 3]</span></span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">1</span>][<span class="dv">1</span>:]) <span class="co"># Returns elements from index 1 to the end of the second sublist: [3, 4]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1, 2, 3], [2, 3, 4], [3, 4, 5]]
 ================================================
@@ -1335,19 +1357,19 @@ range(start, stop, step)
 Example:
 </p>
 </div>
-<div id="cell-26" class="cell" data-outputid="d67bdbcd-d861-4f28-f19d-c42f069227df" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="co"># Creates a sequence of integer values from 0 to 9</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>) <span class="co"># Creates a sequence of integer values from 2 to 9</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">2</span>) <span class="co"># Creates a sequence of integer values from 1 to 9 with a step of 2. It returns 1, 3, 5, 7, and 9</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.986352Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.985668Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.998299Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.995762Z&quot;}}" data-outputid="d67bdbcd-d861-4f28-f19d-c42f069227df" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="co"># Creates a sequence of integer values from 0 to 9</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>) <span class="co"># Creates a sequence of integer values from 2 to 9</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">2</span>) <span class="co"># Creates a sequence of integer values from 1 to 9 with a step of 2. It returns 1, 3, 5, 7, and 9</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>range(0, 10)
 ================================================
@@ -1372,10 +1394,10 @@ font-family:'Segoe UI', sans-serif;
 To display the generated values, you can use the <code>list()</code> function, as shown below:
 </p>
 </div>
-<div id="cell-28" class="cell" data-outputid="110a22f7-77b7-42e2-bc89-09fb013e61ff">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(x)) <span class="co"># Returns a list: values in square brackets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.005360Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.004702Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.013953Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.012687Z&quot;}}" data-outputid="110a22f7-77b7-42e2-bc89-09fb013e61ff" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(x)) <span class="co"># Returns a list: values in square brackets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
 </div>
@@ -1411,9 +1433,9 @@ To find the length of <code>x</code> (the number of elements in <code>x</code>),
 print(len(x)) # returns 7
 </div>
 </div>
-<div id="cell-30" class="cell" data-outputid="b4dc832c-faf5-4661-ede7-ebaa541299e5" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(x)) <span class="co"># returns 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.020214Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.019524Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.031603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.027759Z&quot;}}" data-outputid="b4dc832c-faf5-4661-ede7-ebaa541299e5" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(x)) <span class="co"># returns 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>7</code></pre>
 </div>
@@ -1437,11 +1459,11 @@ We can concatenate two lists to form a single list using the <code>+</code> oper
 x = [‘giraffe’, ‘tiger’]<br> y = [‘monkey’, ‘mouse’]<br> z = x + y<br> print(z) # returns [‘giraffe’, ‘tiger’, ‘monkey’, ‘mouse’]
 </div>
 </div>
-<div id="cell-32" class="cell" data-outputid="dce67395-d522-4cb6-8ab0-cf7c57317094" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="st">'tiger'</span>]</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="st">'monkey'</span>, <span class="st">'mouse'</span>]</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> y</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(z) <span class="co"># returns ['giraffe', 'tiger', 'monkey', 'mouse']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.038555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.037868Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.046962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.045715Z&quot;}}" data-outputid="dce67395-d522-4cb6-8ab0-cf7c57317094" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="st">'tiger'</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="st">'monkey'</span>, <span class="st">'mouse'</span>]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> y</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(z) <span class="co"># returns ['giraffe', 'tiger', 'monkey', 'mouse']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['giraffe', 'tiger', 'monkey', 'mouse']</code></pre>
 </div>
@@ -1465,11 +1487,11 @@ We can repeat the elements of a list using the multiplication operator <code>*</
 x = [‘giraffe’, 24, 18, ‘tiger’, 2400, 150]<br> y = x * 3<br> print(y) # returns [‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150]
 </div>
 </div>
-<div id="cell-34" class="cell" data-outputid="81b67781-f811-4ef5-a369-681afc99af4d" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="dv">24</span>, <span class="dv">18</span>, <span class="st">'tiger'</span>, <span class="dv">2400</span>, <span class="dv">150</span>]</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">*</span> <span class="dv">3</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y) <span class="co"># returns ['giraffe', 24, 18, 'tiger', 2400, 150, 'giraffe', 24, 18,</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>         <span class="co"># 'tiger', 2400, 150, 'giraffe', 24, 18, 'tiger', 2400, 150]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.053505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.052753Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.060920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.059806Z&quot;}}" data-outputid="81b67781-f811-4ef5-a369-681afc99af4d" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="dv">24</span>, <span class="dv">18</span>, <span class="st">'tiger'</span>, <span class="dv">2400</span>, <span class="dv">150</span>]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y) <span class="co"># returns ['giraffe', 24, 18, 'tiger', 2400, 150, 'giraffe', 24, 18,</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>         <span class="co"># 'tiger', 2400, 150, 'giraffe', 24, 18, 'tiger', 2400, 150]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['giraffe', 24, 18, 'tiger', 2400, 150, 'giraffe', 24, 18, 'tiger', 2400, 150, 'giraffe', 24, 18, 'tiger', 2400, 150]</code></pre>
 </div>
@@ -1493,14 +1515,14 @@ It is possible to modify a particular element in a list by using its index:
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]<br> x[3] = x[3] + 100<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday’]<br><br> x[6] = x[6] + ’ Saint’ # Note the space in ’ Saint’, otherwise you’ll get ‘FridaySaint’.<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday Saint’]
 </div>
 </div>
-<div id="cell-36" class="cell" data-outputid="64661f18-d245-4d20-faeb-2d3062e2b473" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">3</span>] <span class="op">=</span> x[<span class="dv">3</span>] <span class="op">+</span> <span class="dv">100</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># returns ['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday']</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"==================================================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">6</span>] <span class="op">=</span> x[<span class="dv">6</span>] <span class="op">+</span> <span class="st">' Saint'</span> <span class="co"># Note the space in ' Saint', otherwise you'll get 'FridaySaint'.</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># returns ['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday Saint']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.067143Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.066422Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.076370Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.075228Z&quot;}}" data-outputid="64661f18-d245-4d20-faeb-2d3062e2b473" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">3</span>] <span class="op">=</span> x[<span class="dv">3</span>] <span class="op">+</span> <span class="dv">100</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># returns ['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday']</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"==================================================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">6</span>] <span class="op">=</span> x[<span class="dv">6</span>] <span class="op">+</span> <span class="st">' Saint'</span> <span class="co"># Note the space in ' Saint', otherwise you'll get 'FridaySaint'.</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># returns ['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday Saint']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday']
 ==================================================================
@@ -1527,11 +1549,11 @@ New elements can be added in addition to the initial elements. For this, we use 
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.append(‘Saturday’)<br> x.append(‘Sunday’)<br> print(x)
 </div>
 </div>
-<div id="cell-38" class="cell" data-outputid="f7232c11-68e9-43da-8c99-a330cac499de">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Saturday'</span>)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Sunday'</span>)</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.082531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.081847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.090405Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.088994Z&quot;}}" data-outputid="f7232c11-68e9-43da-8c99-a330cac499de" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Saturday'</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Sunday'</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']</code></pre>
 </div>
@@ -1553,10 +1575,10 @@ As we can see, the <code>append()</code> function can only add one element to a 
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.extend([‘Saturday’, ‘Sunday’])<br> print(x)
 </div>
 </div>
-<div id="cell-40" class="cell" data-outputid="0fad5ced-4564-4ef0-fb12-e5a60060a615" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>x.extend([<span class="st">'Saturday'</span>, <span class="st">'Sunday'</span>])</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.096572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.095806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.104871Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.103453Z&quot;}}" data-outputid="0fad5ced-4564-4ef0-fb12-e5a60060a615" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>x.extend([<span class="st">'Saturday'</span>, <span class="st">'Sunday'</span>])</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']</code></pre>
 </div>
@@ -1610,32 +1632,32 @@ font-family:'Segoe UI', sans-serif;
 X, Y = set(‘abcd’), set(‘sbds’)<br> print(“X =”, X) # X = {‘a’, ‘c’, ‘b’, ‘d’}<br> print(“Y =”, Y) # Y = {‘s’, ‘b’, ‘d’} : only one element ‘s’<br><br> print(‘c’ in X) # True<br> print(‘a’ in Y) # False<br> print(X - Y) # {‘a’, ‘c’}<br> print(Y - X) # {‘s’}<br> print(X | Y) # {‘a’, ‘c’, ‘b’, ‘d’, ‘s’}<br> print(X &amp; Y) # {‘b’, ‘d’}
 </div>
 </div>
-<div id="cell-44" class="cell" data-outputid="c024b049-2f3b-4973-d4f1-d4a320148178" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> <span class="bu">set</span>(<span class="st">'abcd'</span>), <span class="bu">set</span>(<span class="st">'sbds'</span>)</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X ="</span>, X) <span class="co"># X = {'a', 'c', 'b', 'd'}</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Y ="</span>, Y) <span class="co"># Y = {'s', 'b', 'd'} : only one element 's'</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'c'</span> <span class="kw">in</span> X)  <span class="co"># True</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'a'</span> <span class="kw">in</span> Y)  <span class="co"># False</span></span>
-<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">-</span> Y)     <span class="co"># {'a', 'c'}</span></span>
-<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y <span class="op">-</span> X)     <span class="co"># {'s'}</span></span>
-<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">|</span> Y)     <span class="co"># {'a', 'c', 'b', 'd', 's'}</span></span>
-<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">&amp;</span> Y)     <span class="co"># {'b', 'd'}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.117383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.116592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.134214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.132965Z&quot;}}" data-outputid="c024b049-2f3b-4973-d4f1-d4a320148178" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> <span class="bu">set</span>(<span class="st">'abcd'</span>), <span class="bu">set</span>(<span class="st">'sbds'</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X ="</span>, X) <span class="co"># X = {'a', 'c', 'b', 'd'}</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Y ="</span>, Y) <span class="co"># Y = {'s', 'b', 'd'} : only one element 's'</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'c'</span> <span class="kw">in</span> X)  <span class="co"># True</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'a'</span> <span class="kw">in</span> Y)  <span class="co"># False</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">-</span> Y)     <span class="co"># {'a', 'c'}</span></span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y <span class="op">-</span> X)     <span class="co"># {'s'}</span></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">|</span> Y)     <span class="co"># {'a', 'c', 'b', 'd', 's'}</span></span>
+<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X <span class="op">&amp;</span> Y)     <span class="co"># {'b', 'd'}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>X = {'a', 'd', 'b', 'c'}
+<pre><code>X = {'c', 'd', 'a', 'b'}
 =========================================
 
 Y = {'s', 'd', 'b'}
@@ -1647,13 +1669,13 @@ True
 False
 =========================================
 
-{'a', 'c'}
+{'c', 'a'}
 =========================================
 
 {'s'}
 =========================================
 
-{'d', 'b', 'c', 's', 'a'}
+{'s', 'd', 'c', 'b', 'a'}
 =========================================
 
 {'d', 'b'}</code></pre>
@@ -1694,11 +1716,11 @@ font-family:'Segoe UI', sans-serif;
 In Pythonic design, a dictionary (also called a map) is a versatile collection of objects that adheres to the <code>key-value</code> principle. Unlike lists, where elements are accessed by their position or index, dictionaries use unique keys to identify and retrieve values. These keys are typically strings but can also be other immutable types, such as numbers or tuples. This key-value structure allows for efficient lookups, additions, and deletions, making dictionaries a powerful tool for organizing and managing data in a more intuitive and flexible way compared to lists.
 </p>
 </div>
-<div id="cell-47" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> {<span class="st">'Jean'</span>: (<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>), <span class="st">'Paul'</span>: (<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>), <span class="st">'Pierre'</span>: (<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>)}</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'biometrics'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'score'</span>: (<span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">15</span>), <span class="st">'rank'</span>: <span class="dv">25</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.141226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.140540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.150036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.148669Z&quot;}}" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> {<span class="st">'Jean'</span>: (<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>), <span class="st">'Paul'</span>: (<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>), <span class="st">'Pierre'</span>: (<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>)}</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'biometrics'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'score'</span>: (<span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">15</span>), <span class="st">'rank'</span>: <span class="dv">25</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <div style="
@@ -1736,29 +1758,29 @@ To access the elements of a dictionary, you use the keys. The method <code>keys(
 X = {‘name’: ‘Jean’, ‘age’: 25, ‘weight’: 70, ‘height’: 1.75}<br> print(X.keys()) # returns [‘name’, ‘age’, ‘weight’, ‘height’]<br> print(X.values()) # returns [‘Jean’, 25, 70, 1.75] <br> print(X[‘name’]) # returns ‘Jean’ <br> x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> print(x[‘Jean’]) # returns [25, 70, 1.75]<br> print(x[‘Jean’][0]) # returns 25<br> print(x[‘Jean’][0:2]) # returns [25, 70]
 </div>
 </div>
-<div id="cell-50" class="cell" data-outputid="2c33797b-a881-4015-94ea-c88b2b894d4d" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.keys())  <span class="co"># returns ['name', 'age', 'weight', 'height']</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.values()) <span class="co"># returns ['Jean', 25, 70, 1.75]</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X[<span class="st">'name'</span>])  <span class="co"># returns 'Jean'</span></span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
-<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>]) <span class="co"># returns [25, 70, 1.75]</span></span>
-<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>][<span class="dv">0</span>]) <span class="co"># returns 25</span></span>
-<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>][<span class="dv">0</span>:<span class="dv">2</span>]) <span class="co"># returns [25, 70]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.156771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.156069Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.169352Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.168124Z&quot;}}" data-outputid="2c33797b-a881-4015-94ea-c88b2b894d4d" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.keys())  <span class="co"># returns ['name', 'age', 'weight', 'height']</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.values()) <span class="co"># returns ['Jean', 25, 70, 1.75]</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X[<span class="st">'name'</span>])  <span class="co"># returns 'Jean'</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>]) <span class="co"># returns [25, 70, 1.75]</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>][<span class="dv">0</span>]) <span class="co"># returns 25</span></span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="st">'Jean'</span>][<span class="dv">0</span>:<span class="dv">2</span>]) <span class="co"># returns [25, 70]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>=========================================
 
@@ -1801,39 +1823,39 @@ Adding or modifying keys or values: You can modify a dictionary by either changi
 x = {} # Creates an empty dictionary. You could also use x = dict()<br> x[‘name’] = ‘Jean’ # Adds the key-value pair ‘name’ and ‘Jean’ to the initial dictionary x<br> x[‘biometrics’] = [25, 70, 1.75] # Adds the key-value pair ‘biometrics’ and [25, 70, 1.75] to dictionary x<br> x[‘biometrics’] = [30, 70, 1.80] # Modifies the values of the ‘biometrics’ key by redefining it<br> x[‘biometrics’][0] = 2 # Modifies the element at index 0 in the list of values corresponding to the ‘biometrics’ key (previously defined)<br><br> Y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> del Y[‘Jean’] # Deletes the key ‘Jean’ and all its corresponding values<br> del Y[‘Paul’][0] # Deletes the element at index 0 in the value sequence corresponding to the key ‘Paul’. For a key with a single value, use del x[‘keyName’] where ‘keyName’ is the name of the key with the single value.
 </div>
 </div>
-<div id="cell-52" class="cell" data-outputid="53070ed4-ca73-4d89-c7ff-6ba96e025fe8" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {} <span class="co"># Creates an empty dictionary. You could also use x = dict()</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'name'</span>] <span class="op">=</span> <span class="st">'Jean'</span> <span class="co"># Adds the key-value pair 'name' and 'Jean' to the initial dictionary x</span></span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>] <span class="op">=</span> [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>] <span class="co"># Adds the key-value pair 'biometrics' and [25, 70, 1.75] to dictionary x</span></span>
-<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>] <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">70</span>, <span class="fl">1.80</span>] <span class="co"># Modifies the values of the 'biometrics' key by redefining it</span></span>
-<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>][<span class="dv">0</span>] <span class="op">=</span> <span class="dv">2</span> <span class="co"># Modifies the element at index 0 in the list of values corresponding to the 'biometrics' key (previously defined)</span></span>
-<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
-<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y)</span>
-<span id="cb39-25"><a href="#cb39-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-26"><a href="#cb39-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-27"><a href="#cb39-27" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> Y[<span class="st">'Jean'</span>] <span class="co"># Deletes the key 'Jean' and all its corresponding values</span></span>
-<span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-29"><a href="#cb39-29" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> Y[<span class="st">'Paul'</span>][<span class="dv">0</span>] <span class="co"># Deletes the element at index 0 in the value sequence corresponding to the key 'Paul'. For a key with a single value, use del x['keyName'] where 'keyName' is the name of the key with the single value.</span></span>
-<span id="cb39-30"><a href="#cb39-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-32"><a href="#cb39-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.178450Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.177677Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.193160Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.191783Z&quot;}}" data-outputid="53070ed4-ca73-4d89-c7ff-6ba96e025fe8" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {} <span class="co"># Creates an empty dictionary. You could also use x = dict()</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'name'</span>] <span class="op">=</span> <span class="st">'Jean'</span> <span class="co"># Adds the key-value pair 'name' and 'Jean' to the initial dictionary x</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>] <span class="op">=</span> [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>] <span class="co"># Adds the key-value pair 'biometrics' and [25, 70, 1.75] to dictionary x</span></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>] <span class="op">=</span> [<span class="dv">30</span>, <span class="dv">70</span>, <span class="fl">1.80</span>] <span class="co"># Modifies the values of the 'biometrics' key by redefining it</span></span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'biometrics'</span>][<span class="dv">0</span>] <span class="op">=</span> <span class="dv">2</span> <span class="co"># Modifies the element at index 0 in the list of values corresponding to the 'biometrics' key (previously defined)</span></span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
+<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y)</span>
+<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> Y[<span class="st">'Jean'</span>] <span class="co"># Deletes the key 'Jean' and all its corresponding values</span></span>
+<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> Y[<span class="st">'Paul'</span>][<span class="dv">0</span>] <span class="co"># Deletes the element at index 0 in the value sequence corresponding to the key 'Paul'. For a key with a single value, use del x['keyName'] where 'keyName' is the name of the key with the single value.</span></span>
+<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{}
 =========================================
@@ -1875,12 +1897,12 @@ To rename a key in a dictionary, you use the <code>pop()</code> function as defi
 x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> x[‘John’] = x.pop(‘Jean’) # Renames the key ‘Jean’ to ‘John’<br> print(x)
 </div>
 </div>
-<div id="cell-54" class="cell" data-outputid="c9b79372-5908-4ac3-a4f7-2b93ff82876d" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'John'</span>] <span class="op">=</span> x.pop(<span class="st">'Jean'</span>) <span class="co"># Renames the key 'Jean' to 'John'</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.200306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.199598Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.209399Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.208231Z&quot;}}" data-outputid="c9b79372-5908-4ac3-a4f7-2b93ff82876d" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>x[<span class="st">'John'</span>] <span class="op">=</span> x.pop(<span class="st">'Jean'</span>) <span class="co"># Renames the key 'Jean' to 'John'</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'Jean': [25, 70, 1.75], 'Paul': [30, 65, 1.8], 'Pierre': [35, 75, 1.65]}
 {'Paul': [30, 65, 1.8], 'Pierre': [35, 75, 1.65], 'John': [25, 70, 1.75]}</code></pre>
