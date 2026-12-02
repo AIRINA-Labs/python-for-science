@@ -525,71 +525,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a id="lecture-5-iterable-objects-or-containers"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 5 of 18 — Progress: 28%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-📦 Lecture 5 — Iterable Objects or Containers
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>50 min</strong>
-</td>
-<td>
-<span>Beginner</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <p>
 By the end of this lecture, you will be able to:
@@ -637,7 +575,7 @@ Lists are great for ordered collections, but what if you need to look up values 
 </li>
 </ol>
 </div>
-<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.688814Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.688153Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.701076Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.699776Z&quot;}}" data-execution_count="1">
+<div id="cell-4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.688814Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.688153Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.701076Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.699776Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: List operations</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cities <span class="op">=</span> []</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
@@ -723,8 +661,7 @@ Click to show solution
 <span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(word_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -817,14 +754,6 @@ This lecture aims to present <code>iterable objects</code> and <code>containers<
 </div>
 <p><a id="python-data-structures-overview"></a></p>
 <hr>
-<div class="banner-back-to-toc">
-<h3 class="anchored">
-🏗️ Python Data Structures Overview
-</h3>
-<p>
-As mentioned in previous sections, a Python program always operates based on the manipulation of objects. The instructions are always executed on objects. Variables represent a particular type of Python object. In general, instructions in a Python program are defined from a collection of objects that come in various forms of value sequences.
-</p>
-</div>
 <hr>
 <div>
 <h4 class="anchored">
@@ -927,7 +856,7 @@ A simple list is a list whose elements consist of unique values separated by com
 </li>
 </ul>
 </div>
-<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.709599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.708876Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.722643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.720303Z&quot;}}" data-outputid="0ad0308e-d9de-48bb-d91e-39562c0c32a0" data-execution_count="2">
+<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.709599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.708876Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.722643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.720303Z&quot;}}" data-outputid="0ad0308e-d9de-48bb-d91e-39562c0c32a0" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>voltage <span class="op">=</span> [<span class="op">-</span><span class="fl">2.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>courant <span class="op">=</span> [<span class="op">-</span><span class="fl">1.0</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.0</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>]</span>
@@ -942,20 +871,20 @@ A simple list is a list whose elements consist of unique values separated by com
 [-1.0, -0.5, 0.0, 0.5, 1.0]</code></pre>
 </div>
 </div>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.838999Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.838287Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.855598Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.854173Z&quot;}}" data-outputid="2d8c36f7-3a6e-4492-c399-7b6aee4984f8" data-execution_count="3">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.838999Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.838287Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.855598Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.854173Z&quot;}}" data-outputid="2d8c36f7-3a6e-4492-c399-7b6aee4984f8" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(voltage) <span class="co"># Returns the type of the variable 'courant'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>list</code></pre>
 </div>
 </div>
-<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.862139Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.861400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.873214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.871324Z&quot;}}" data-outputid="23eb2a7a-a60d-4063-834d-f1b6eec3896a" data-execution_count="4">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.862139Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.861400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.873214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.871324Z&quot;}}" data-outputid="23eb2a7a-a60d-4063-834d-f1b6eec3896a" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(courant)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>list</code></pre>
 </div>
 </div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.879115Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.878414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.893839Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.892247Z&quot;}}" data-outputid="cc7e713f-2739-4350-e6e3-671bb2b838ff" data-scrolled="true" data-execution_count="5">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.879115Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.878414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.893839Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.892247Z&quot;}}" data-outputid="cc7e713f-2739-4350-e6e3-671bb2b838ff" data-scrolled="true" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(voltage.sort())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1012,7 +941,7 @@ Unlike a simple list, a multi-dimensional list is a list where the individual el
 </li>
 </ul>
 </div>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.901246Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.900495Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.913744Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.912378Z&quot;}}" data-outputid="f680af26-c1bd-4e7b-9db3-44929b96968c" data-execution_count="6">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.901246Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.900495Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.913744Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.912378Z&quot;}}" data-outputid="f680af26-c1bd-4e7b-9db3-44929b96968c" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>],[<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>]] <span class="co"># liste à deux dimensions (liste de listes)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [[[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">2</span>,<span class="dv">3</span>]],[[<span class="dv">4</span>,<span class="dv">5</span>],[<span class="dv">5</span>,<span class="dv">6</span>]]] <span class="co"># liste à trois dimensions (liste de listes de listes)</span></span>
@@ -1028,14 +957,14 @@ Unlike a simple list, a multi-dimensional list is a list where the individual el
 Since a list is a sequence of indexed values, you can access each value or groups of values by specifying their index:
 </p>
 </div>
-<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.922776Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.921959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.931246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.929955Z&quot;}}" data-outputid="b72e3390-2bd8-400e-8812-359fa9603d6c" data-execution_count="7">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.922776Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.921959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.931246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.929955Z&quot;}}" data-outputid="b72e3390-2bd8-400e-8812-359fa9603d6c" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">list</span>([<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]) <span class="co"># Definition of a list</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># Displays all the elements of the list x</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>['Monday', 'Tuesday', 'Wednesday', 1800, 20.357, 'Thursday', 'Friday']</code></pre>
 </div>
 </div>
-<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.937606Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.936896Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.955775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.954514Z&quot;}}" data-outputid="874c8e7e-c554-44aa-c85c-e3a72899ac16" data-execution_count="8">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.937606Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.936896Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.955775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.954514Z&quot;}}" data-outputid="874c8e7e-c554-44aa-c85c-e3a72899ac16" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[<span class="dv">0</span>]) <span class="co"># Returns the first element of x: 'Monday' (Note: indexing starts at 0)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
@@ -1108,7 +1037,7 @@ Thursday
 </div>
 </div>
 <p>With a multi-dimensional list, indexing is done at multiple levels. For example</p>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.962205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.961473Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.979881Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.978547Z&quot;}}" data-outputid="64038bf7-3ff2-42bf-af0f-4f421bcb80da" data-execution_count="9">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.962205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.961473Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.979881Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.978547Z&quot;}}" data-outputid="64038bf7-3ff2-42bf-af0f-4f421bcb80da" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]]</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
@@ -1207,7 +1136,7 @@ range(start, stop, step)
 Example:
 </p>
 </div>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.986352Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.985668Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.998299Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.995762Z&quot;}}" data-outputid="d67bdbcd-d861-4f28-f19d-c42f069227df" data-execution_count="10">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:25.986352Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:25.985668Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:25.998299Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:25.995762Z&quot;}}" data-outputid="d67bdbcd-d861-4f28-f19d-c42f069227df" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="co"># Creates a sequence of integer values from 0 to 9</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
@@ -1236,7 +1165,7 @@ range(1, 10, 2)</code></pre>
 To display the generated values, you can use the <code>list()</code> function, as shown below:
 </p>
 </div>
-<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.005360Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.004702Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.013953Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.012687Z&quot;}}" data-outputid="110a22f7-77b7-42e2-bc89-09fb013e61ff" data-execution_count="11">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.005360Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.004702Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.013953Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.012687Z&quot;}}" data-outputid="110a22f7-77b7-42e2-bc89-09fb013e61ff" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">range</span>(<span class="dv">10</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(x)) <span class="co"># Returns a list: values in square brackets [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1267,7 +1196,7 @@ To find the length of <code>x</code> (the number of elements in <code>x</code>),
 print(len(x)) # returns 7
 </div>
 </div>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.020214Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.019524Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.031603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.027759Z&quot;}}" data-outputid="b4dc832c-faf5-4661-ede7-ebaa541299e5" data-execution_count="12">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.020214Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.019524Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.031603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.027759Z&quot;}}" data-outputid="b4dc832c-faf5-4661-ede7-ebaa541299e5" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(x)) <span class="co"># returns 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1285,7 +1214,7 @@ We can concatenate two lists to form a single list using the <code>+</code> oper
 x = [‘giraffe’, ‘tiger’]<br> y = [‘monkey’, ‘mouse’]<br> z = x + y<br> print(z) # returns [‘giraffe’, ‘tiger’, ‘monkey’, ‘mouse’]
 </div>
 </div>
-<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.038555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.037868Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.046962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.045715Z&quot;}}" data-outputid="dce67395-d522-4cb6-8ab0-cf7c57317094" data-execution_count="13">
+<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.038555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.037868Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.046962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.045715Z&quot;}}" data-outputid="dce67395-d522-4cb6-8ab0-cf7c57317094" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="st">'tiger'</span>]</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="st">'monkey'</span>, <span class="st">'mouse'</span>]</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> y</span>
@@ -1305,7 +1234,7 @@ We can repeat the elements of a list using the multiplication operator <code>*</
 x = [‘giraffe’, 24, 18, ‘tiger’, 2400, 150]<br> y = x * 3<br> print(y) # returns [‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150]
 </div>
 </div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.053505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.052753Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.060920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.059806Z&quot;}}" data-outputid="81b67781-f811-4ef5-a369-681afc99af4d" data-execution_count="14">
+<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.053505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.052753Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.060920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.059806Z&quot;}}" data-outputid="81b67781-f811-4ef5-a369-681afc99af4d" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'giraffe'</span>, <span class="dv">24</span>, <span class="dv">18</span>, <span class="st">'tiger'</span>, <span class="dv">2400</span>, <span class="dv">150</span>]</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">*</span> <span class="dv">3</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y) <span class="co"># returns ['giraffe', 24, 18, 'tiger', 2400, 150, 'giraffe', 24, 18,</span></span>
@@ -1325,7 +1254,7 @@ It is possible to modify a particular element in a list by using its index:
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]<br> x[3] = x[3] + 100<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday’]<br><br> x[6] = x[6] + ’ Saint’ # Note the space in ’ Saint’, otherwise you’ll get ‘FridaySaint’.<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday Saint’]
 </div>
 </div>
-<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.067143Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.066422Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.076370Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.075228Z&quot;}}" data-outputid="64661f18-d245-4d20-faeb-2d3062e2b473" data-execution_count="15">
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.067143Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.066422Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.076370Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.075228Z&quot;}}" data-outputid="64661f18-d245-4d20-faeb-2d3062e2b473" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="dv">1800</span>, <span class="fl">20.357</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">3</span>] <span class="op">=</span> x[<span class="dv">3</span>] <span class="op">+</span> <span class="dv">100</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x) <span class="co"># returns ['Monday', 'Tuesday', 'Wednesday', 1900, 20.357, 'Thursday', 'Friday']</span></span>
@@ -1351,7 +1280,7 @@ New elements can be added in addition to the initial elements. For this, we use 
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.append(‘Saturday’)<br> x.append(‘Sunday’)<br> print(x)
 </div>
 </div>
-<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.082531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.081847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.090405Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.088994Z&quot;}}" data-outputid="f7232c11-68e9-43da-8c99-a330cac499de" data-execution_count="16">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.082531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.081847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.090405Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.088994Z&quot;}}" data-outputid="f7232c11-68e9-43da-8c99-a330cac499de" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Saturday'</span>)</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>x.append(<span class="st">'Sunday'</span>)</span>
@@ -1369,7 +1298,7 @@ As we can see, the <code>append()</code> function can only add one element to a 
 x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.extend([‘Saturday’, ‘Sunday’])<br> print(x)
 </div>
 </div>
-<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.096572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.095806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.104871Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.103453Z&quot;}}" data-outputid="0fad5ced-4564-4ef0-fb12-e5a60060a615" data-execution_count="17">
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.096572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.095806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.104871Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.103453Z&quot;}}" data-outputid="0fad5ced-4564-4ef0-fb12-e5a60060a615" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="st">'Monday'</span>, <span class="st">'Tuesday'</span>, <span class="st">'Wednesday'</span>, <span class="st">'Thursday'</span>, <span class="st">'Friday'</span>]</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>x.extend([<span class="st">'Saturday'</span>, <span class="st">'Sunday'</span>])</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1402,7 +1331,7 @@ However, we can mention that a <code>set</code> is an unordered iterable collect
 X, Y = set(‘abcd’), set(‘sbds’)<br> print(“X =”, X) # X = {‘a’, ‘c’, ‘b’, ‘d’}<br> print(“Y =”, Y) # Y = {‘s’, ‘b’, ‘d’} : only one element ‘s’<br><br> print(‘c’ in X) # True<br> print(‘a’ in Y) # False<br> print(X - Y) # {‘a’, ‘c’}<br> print(Y - X) # {‘s’}<br> print(X | Y) # {‘a’, ‘c’, ‘b’, ‘d’, ‘s’}<br> print(X &amp; Y) # {‘b’, ‘d’}
 </div>
 </div>
-<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.117383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.116592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.134214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.132965Z&quot;}}" data-outputid="c024b049-2f3b-4973-d4f1-d4a320148178" data-execution_count="18">
+<div id="cell-42" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.117383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.116592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.134214Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.132965Z&quot;}}" data-outputid="c024b049-2f3b-4973-d4f1-d4a320148178" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> <span class="bu">set</span>(<span class="st">'abcd'</span>), <span class="bu">set</span>(<span class="st">'sbds'</span>)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X ="</span>, X) <span class="co"># X = {'a', 'c', 'b', 'd'}</span></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
@@ -1451,9 +1380,6 @@ False
 {'d', 'b'}</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="1-dictionaries"></a></p>
 <hr>
 <div>
@@ -1470,7 +1396,7 @@ False
 In Pythonic design, a dictionary (also called a map) is a versatile collection of objects that adheres to the <code>key-value</code> principle. Unlike lists, where elements are accessed by their position or index, dictionaries use unique keys to identify and retrieve values. These keys are typically strings but can also be other immutable types, such as numbers or tuples. This key-value structure allows for efficient lookups, additions, and deletions, making dictionaries a powerful tool for organizing and managing data in a more intuitive and flexible way compared to lists.
 </p>
 </div>
-<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.141226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.140540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.150036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.148669Z&quot;}}" data-execution_count="19">
+<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.141226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.140540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.150036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.148669Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> {<span class="st">'Jean'</span>: (<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>), <span class="st">'Paul'</span>: (<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>), <span class="st">'Pierre'</span>: (<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>)}</span>
@@ -1496,7 +1422,7 @@ To access the elements of a dictionary, you use the keys. The method <code>keys(
 X = {‘name’: ‘Jean’, ‘age’: 25, ‘weight’: 70, ‘height’: 1.75}<br> print(X.keys()) # returns [‘name’, ‘age’, ‘weight’, ‘height’]<br> print(X.values()) # returns [‘Jean’, 25, 70, 1.75] <br> print(X[‘name’]) # returns ‘Jean’ <br> x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> print(x[‘Jean’]) # returns [25, 70, 1.75]<br> print(x[‘Jean’][0]) # returns 25<br> print(x[‘Jean’][0:2]) # returns [25, 70]
 </div>
 </div>
-<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.156771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.156069Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.169352Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.168124Z&quot;}}" data-outputid="2c33797b-a881-4015-94ea-c88b2b894d4d" data-execution_count="20">
+<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.156771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.156069Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.169352Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.168124Z&quot;}}" data-outputid="2c33797b-a881-4015-94ea-c88b2b894d4d" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> {<span class="st">'name'</span>: <span class="st">'Jean'</span>, <span class="st">'age'</span>: <span class="dv">25</span>, <span class="st">'weight'</span>: <span class="dv">70</span>, <span class="st">'height'</span>: <span class="fl">1.75</span>}</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1553,7 +1479,7 @@ Adding or modifying keys or values: You can modify a dictionary by either changi
 x = {} # Creates an empty dictionary. You could also use x = dict()<br> x[‘name’] = ‘Jean’ # Adds the key-value pair ‘name’ and ‘Jean’ to the initial dictionary x<br> x[‘biometrics’] = [25, 70, 1.75] # Adds the key-value pair ‘biometrics’ and [25, 70, 1.75] to dictionary x<br> x[‘biometrics’] = [30, 70, 1.80] # Modifies the values of the ‘biometrics’ key by redefining it<br> x[‘biometrics’][0] = 2 # Modifies the element at index 0 in the list of values corresponding to the ‘biometrics’ key (previously defined)<br><br> Y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> del Y[‘Jean’] # Deletes the key ‘Jean’ and all its corresponding values<br> del Y[‘Paul’][0] # Deletes the element at index 0 in the value sequence corresponding to the key ‘Paul’. For a key with a single value, use del x[‘keyName’] where ‘keyName’ is the name of the key with the single value.
 </div>
 </div>
-<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.178450Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.177677Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.193160Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.191783Z&quot;}}" data-outputid="53070ed4-ca73-4d89-c7ff-6ba96e025fe8" data-execution_count="21">
+<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.178450Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.177677Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.193160Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.191783Z&quot;}}" data-outputid="53070ed4-ca73-4d89-c7ff-6ba96e025fe8" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {} <span class="co"># Creates an empty dictionary. You could also use x = dict()</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=========================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
@@ -1619,7 +1545,7 @@ To rename a key in a dictionary, you use the <code>pop()</code> function as defi
 x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> x[‘John’] = x.pop(‘Jean’) # Renames the key ‘Jean’ to ‘John’<br> print(x)
 </div>
 </div>
-<div id="cell-54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.200306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.199598Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.209399Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.208231Z&quot;}}" data-outputid="c9b79372-5908-4ac3-a4f7-2b93ff82876d" data-execution_count="22">
+<div id="cell-51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:42:26.200306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:42:26.199598Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:42:26.209399Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:42:26.208231Z&quot;}}" data-outputid="c9b79372-5908-4ac3-a4f7-2b93ff82876d" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> {<span class="st">'Jean'</span>: [<span class="dv">25</span>, <span class="dv">70</span>, <span class="fl">1.75</span>], <span class="st">'Paul'</span>: [<span class="dv">30</span>, <span class="dv">65</span>, <span class="fl">1.80</span>], <span class="st">'Pierre'</span>: [<span class="dv">35</span>, <span class="dv">75</span>, <span class="fl">1.65</span>]}</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1630,13 +1556,10 @@ x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 
 {'Paul': [30, 65, 1.8], 'Pierre': [35, 75, 1.65], 'John': [25, 70, 1.75]}</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+Key takeaways
 </h3>
 <ul>
 <li>

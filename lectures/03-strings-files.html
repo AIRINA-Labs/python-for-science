@@ -535,71 +535,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a id="lecture-3-strings-and-files"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 3 of 18 — Progress: 17%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-📝 Lecture 3 — Strings and Files
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>45 min</strong>
-</td>
-<td>
-<span>Beginner</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <p>
 By the end of this lecture, you will be able to:
@@ -625,8 +563,7 @@ By the end of this lecture, you will be able to:
 <div class="transition-bridge">
 Strings don’t just live in memory — they come from and go to <strong>files</strong>. Let’s learn how Python reads and writes data to the file system.
 </div>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -742,29 +679,6 @@ This lecture aims to present <code>strings</code>, reviewing some of the most co
 </div>
 <p><a id="0-introduction"></a></p>
 <hr>
-<div class="banner-back-to-toc">
-<h3 class="anchored">
-📚 <b>0. Introduction</b>
-</h3>
-<p>
-Strings in Python are not merely standalone objects; rather, they are sequences of characters that represent text data. Similar to numerical data types, which consist of sequences of digits, strings consist of sequences of characters. These sequences are fundamental in Python programming, as they are often used to construct and manipulate more complex data structures like lists, tuples, and dictionaries.
-</p>
-<p>
-Python treats strings as immutable sequences, meaning that once a string is created, its contents cannot be changed. However, various operations can be performed on strings to generate new strings or extract specific information. These operations include concatenation, slicing, formatting, and various methods for searching and transforming the text. Understanding how to effectively manipulate strings is crucial, as strings are one of the most commonly used data types in Python, especially in tasks involving data processing, file handling, and user input.
-</p>
-<p>
-Moreover, strings serve as the foundation for more advanced objects and data structures. For instance, strings can be used to represent elements within lists or tuples, and they play a critical role in tasks ranging from basic text processing to complex data analysis. As we delve deeper into Python, we will explore the extensive functionality provided by string operations and how they integrate with other Python data types.
-</p>
-<p>
-In addition to handling strings, Python provides robust support for working with files, which is essential for tasks like reading input data, storing output, or simply managing data over the course of a program’s execution. Python uses the <code>open()</code> function to handle files, allowing you to open, read, write, and close them efficiently.
-</p>
-<p>
-The <code>open()</code> function is versatile, enabling you to open a file in various modes, such as reading (‘r’), writing (‘w’), appending (‘a’), or even reading and writing in binary mode (‘rb’, ‘wb’). Once a file is opened, you can perform operations like reading the entire file content into a string, reading it line by line, or writing data back into the file. After completing these operations, it is important to close the file using the <code>close()</code> method to free up system resources and ensure data integrity.
-</p>
-<p>
-Understanding how to work with files in Python is critical, especially when dealing with real-world data that often needs to be read from or written to external files. This capability, combined with string manipulation techniques, forms the backbone of many Python programs, enabling efficient data processing, storage, and retrieval.
-</p>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -781,7 +695,7 @@ Understanding how to work with files in Python is critical, especially when deal
 A string variable is defined in the traditional manner by direct assignment using the equality symbol (as discussed in the section on variable creation). The only distinction between string variables and numerical variables is that the values of string variables must be enclosed in quotation marks during assignment. The three examples below illustrate this.
 </p>
 </div>
-<div id="cell-12" class="cell">
+<div id="cell-10" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ch1 <span class="op">=</span> <span class="st">'Will you be at the meeting tonight?'</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ch2 <span class="op">=</span> <span class="st">'"Yes," he replies.'</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ch3 <span class="op">=</span> <span class="st">"Alright, I would appreciate it."</span></span>
@@ -890,7 +804,7 @@ ch = “Christelle”<br> print(ch[0]) # Returns ‘C’<br> print(ch[2]) # Retu
 These operations make it easy to manipulate and extract data from strings, which is crucial for text processing and data manipulation in Python.
 </p>
 </div>
-<div id="cell-15" class="cell">
+<div id="cell-13" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ch<span class="op">=</span><span class="st">"Christelle"</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ch[<span class="dv">0</span>]) <span class="co"># returns 'C'</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ch[<span class="dv">2</span>]) <span class="co"># returns 'r'</span></span>
@@ -922,7 +836,7 @@ To determine the length of a string, the <code>len()</code> function is used.
 ch = “This is a string of several words”<br> print(len(ch)) # returns 37; The string ‘ch’ consists of 37 characters, including spaces.
 </div>
 </div>
-<div id="cell-18" class="cell" data-execution_count="1">
+<div id="cell-16" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ch <span class="op">=</span> <span class="st">"This is a string of several words"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(ch)  <span class="co"># returns 36; The string 'ch' consists of 36 characters, including spaces.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
@@ -941,7 +855,7 @@ String addition refers to the process of placing strings together, one after the
 str1 = “Hello”<br> str2 = “World”<br> result = str1 + ” ” + str2 # Concatenates ‘Hello’ and ‘World’ with a space in between<br> print(result) # Outputs: Hello World
 </div>
 </div>
-<div id="cell-20" class="cell" data-execution_count="3">
+<div id="cell-18" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">"One small step for man,"</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="st">"one giant leap for mankind."</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> y  <span class="co"># Concatenates the two strings with a space in between</span></span>
@@ -968,7 +882,7 @@ If you want to concatenate <code>x</code>, <code>y</code>, and <code>z</code> to
 result = x + ” ” + str(y) + ” ” + z<br> print(result) # Outputs: ‘The price of the pen is 5 dollars’
 </div>
 </div>
-<div id="cell-22" class="cell" data-execution_count="4">
+<div id="cell-20" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">'The price of the pen is'</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="st">'dollars'</span></span>
@@ -990,11 +904,11 @@ Strings come with <a href="https://docs.python.org/2/library/stdtypes.html#strin
 These methods allow for operations such as converting text to different cases, searching for and replacing substrings, and checking string content for specific patterns. They are crucial for text processing and data manipulation tasks, enabling efficient handling and transformation of string data. Understanding and utilizing these methods effectively can greatly enhance the capability to work with and analyze text-based information in Python.
 </p>
 </div>
-<div id="cell-24" class="cell">
+<div id="cell-22" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>title <span class="op">=</span> <span class="st">"Python course"</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(title.replace)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-25" class="cell">
+<div id="cell-23" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>enfant, peluche <span class="op">=</span> <span class="st">"Calvin"</span>, <span class="st">'Hobbes'</span>  <span class="co"># Multiple assignment</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>titre <span class="op">=</span> enfant <span class="op">+</span> <span class="st">' et '</span> <span class="op">+</span> peluche  <span class="co"># +: String concatenation</span></span>
@@ -1052,7 +966,7 @@ Using the <code>str.format()</code> method
 We will illustrate just one example using the <code>str.format()</code> method. The formatting system allows for precise control over the conversion of variables into strings. It primarily relies on the <code>str.format()</code> method, which enables detailed specification of how variables should be inserted and formatted within a string. For more information, you can refer to the <a href="https://docs.python.org/2/library/string.html#formatstrings" target="_blank">formatting documentation</a>.
 </p>
 </div>
-<div id="cell-27" class="cell">
+<div id="cell-25" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{nom}</span><span class="st"> a </span><span class="sc">{age}</span><span class="st"> ans"</span>.<span class="bu">format</span>(nom<span class="op">=</span><span class="st">'Calvin'</span>, age<span class="op">=</span><span class="dv">6</span>)) <span class="co"># 'Calvin a 6 ans'</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
@@ -1095,10 +1009,10 @@ We will illustrate just one example using the <code>str.format()</code> method. 
 </li>
 </ul>
 </div>
-<div id="cell-29" class="cell">
+<div id="cell-27" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Calvin and Hobbes</span><span class="ch">\n</span><span class="st">Scientific progress goes 'boink'"</span>) <span class="co"># Calvin and Hobbes Scientific progress goes 'boink'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-30" class="cell">
+<div id="cell-28" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{0}</span><span class="st"> fois </span><span class="sc">{1}</span><span class="st"> font </span><span class="sc">{2}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span><span class="op">*</span><span class="dv">4</span>)) <span class="co"># Formatting and display</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Output: 3 fois 4 font 12</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A small exercise in this section is to display a multiplication table.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1135,33 +1049,23 @@ In concluding this section, we mention the study of regular expressions (regex o
 <li><a href="https://docs.python.org/3/library/stdtypes.html#str.isdigit"><code>isdigit()</code></a></li>
 </ol>
 <hr>
-<div class="banner-back-to-toc">
-<h4 class="anchored">
-💡 Note
-</h4>
-<p>
-It is important to distinguish between a character value and an alphabetical value. An alphabetical value is always a string, whereas a string is not necessarily an alphabetical value. In Python, a character value is always enclosed in quotes (single, double, or triple), while a numeric value is expressed without quotes. There are two main types of data: numeric data and character data. It is worth noting that a numeric value enclosed in quotes is automatically treated as a character value, even if it is not alphabetical. Keeping these details in mind is crucial when handling sequences of values in Python (see the example below):
-</p>
-<div>
-x = 12 # x is a numeric variable<br> y = “12” # y is a string formed by digits<br> z = “mon texte” # z is a string formed by alphabetical values<br> k = “Ce stylo coûte 5 euros” # k is a string formed by alphanumeric values
-</div>
 <p>
 For more details on string processing, refer to <a href="http://www.tutorialspoint.com/python/python_strings.htm" target="_blank">this page</a>.
 </p>
-</div>
+</main></div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="2-file-i-o"></a></p>
 <hr>
 <div>
-<h3 class="anchored">
+<h3>
 📁 2. File I/O
 </h3>
 <p>
 File I/O (Input/Output) in Python involves reading from and writing to files. Python provides several built-in functions and methods to handle files. The primary function for file manipulation is <code>open()</code>, which allows you to open a file and returns a file object. This file object provides methods for reading and writing data. Here’s a detailed overview with various examples:
 </p>
-<h4 class="anchored">
+<h4>
 Basic File Operations
 </h4>
 <p>
@@ -1237,14 +1141,14 @@ These examples cover a wide range of file operations in Python. Whether you are 
 </p>
 </div>
 <div>
-<h4 class="anchored">
+<h4>
 ℹ️ Help Information for open()
 </h4>
 <p>
 The help information for open is below:
 </p>
 </div>
-<div id="cell-36" class="cell">
+<div id="cell-34" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(<span class="bu">open</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1260,10 +1164,10 @@ aims class
 Rwanda 2025
 this is really cool</code></pre>
 <p>Now let’s open this file in Python:</p>
-<div id="cell-39" class="cell" data-execution_count="2">
+<div id="cell-37" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-40" class="cell" data-execution_count="3">
+<div id="cell-38" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> f.read(<span class="dv">3</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1276,22 +1180,22 @@ this is really cool</code></pre>
 We read the first three characters, where each character is a byte long.<br> We can see that the file handle points to the 4th byte (index number 3) in the file:
 </p>
 </div>
-<div id="cell-42" class="cell" data-execution_count="4">
+<div id="cell-40" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>f.tell()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>3</code></pre>
 </div>
 </div>
-<div id="cell-43" class="cell" data-execution_count="5">
+<div id="cell-41" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>f.read(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>'i'</code></pre>
 </div>
 </div>
-<div id="cell-44" class="cell" data-execution_count="6">
+<div id="cell-42" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>f.close() <span class="co"># close the old handle</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-45" class="cell" data-execution_count="7">
+<div id="cell-43" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>f.read()  <span class="co"># can't read anymore because the file is closed.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1310,7 +1214,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[7], line 1</span>
 The file we are using is a long series of characters, but two of the characters are new line characters. If we looked at the file in sequence, it would look like “abcdenfghijn”. Separating a file into lines is popular enough that there are two ways to read whole lines in a file. The first is to use the <code>readlines()</code> method:
 </p>
 </div>
-<div id="cell-47" class="cell" data-execution_count="8">
+<div id="cell-45" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> f.readlines()</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span>
@@ -1321,7 +1225,7 @@ The file we are using is a long series of characters, but two of the characters 
 </div>
 <p>A very important point about the readline method is that it <em>keeps</em> the newline character at the end of each line. You can use the strip() method to get rid of the string.</p>
 <p>File handles are also iterable, which means we can use them in for loops or list extensions:</p>
-<div id="cell-49" class="cell" data-execution_count="9">
+<div id="cell-47" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [line.strip() <span class="cf">for</span> line <span class="kw">in</span> f]</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>f.close()</span>
@@ -1330,7 +1234,7 @@ The file we are using is a long series of characters, but two of the characters 
 <pre><code>['fghij', 'aims class', 'Rwanda 2025', 'this is really cool']</code></pre>
 </div>
 </div>
-<div id="cell-50" class="cell">
+<div id="cell-48" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> []</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> f:</span>
@@ -1361,29 +1265,20 @@ Sometimes, you need to direct your output directly to a file handle. For instanc
 Writing to a file uses the <code>write()</code> command, which accepts a string.
 </p>
 </div>
-<div id="cell-52" class="cell">
+<div id="cell-50" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>outfile <span class="op">=</span> <span class="bu">open</span>(<span class="st">'outfile.txt'</span>,<span class="st">'w'</span>)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>outfile.write(<span class="st">'This is the first line!'</span>)</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>outfile.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
-<div class="banner-back-to-toc">
-<p>
-Another way to write to a file is to use <code>writelines()</code>, which accepts a list of strings and writes them in order.
-</p>
-<div>
-<p>
-<strong>⚠️ Caution!</strong> <code>writelines()</code> does not append newlines. If you really want to write a newline at the end of each string in the list, add it yourself.
-</p>
-</div>
-</div>
+
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading">
+Key takeaways
 </h3>
 <ul>
 <li>
@@ -1411,7 +1306,7 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
 <div>
 </div>
 <div>
-<h2 class="anchored">
+<h2>
 🏁 End of Lecture 3 — Strings and Files
 </h2>
 <p>
@@ -1449,7 +1344,7 @@ Course progress: 22% complete (4 of 18 lectures)
 
 
 
-</main> <!-- /main -->
+ <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -2010,7 +1905,7 @@ Course progress: 22% complete (4 of 18 lectures)
       </a>
   </div>
 </nav>
-</div> <!-- /content -->
+ <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">

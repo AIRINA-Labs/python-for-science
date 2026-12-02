@@ -269,6 +269,26 @@ p code, li code {
 .banner-exercise   { background: var(--tint-exercise);   border-left-color: var(--edge-exercise); }
 .banner-end        { background: var(--tint-end);        border-left-color: var(--edge-end); text-align: center; }
 
+/* lean learn block — replaces the old Learning Objectives banner */
+.learn-block {
+  border-left: 2px solid var(--accent);
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  margin: 1.4rem 0 1.6rem;
+  color: var(--ink-2);
+}
+.learn-block .learn-heading {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+.learn-block p { margin: 0.4rem 0; }
+.learn-block ul { margin: 0.4rem 0 0.1rem; padding-left: 0.6rem; list-style: none; }
+.learn-block li { padding: 0.18rem 0; font-size: 0.96rem; }
+
 .banner-course-header {
   background: linear-gradient(135deg, var(--bg-sub), var(--bg-elev));
   border: 1px solid var(--rule);

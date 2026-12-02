@@ -536,71 +536,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a id="lecture-14-list-comprehensions-generators"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 14 of 18 — Progress: 78%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-💨 Lecture 14 — List Comprehensions &amp; Generators
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>45 min</strong>
-</td>
-<td>
-<span>Intermediate</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <p>
 By the end of this lecture, you will be able to:
@@ -623,8 +561,7 @@ By the end of this lecture, you will be able to:
 </li>
 </ul>
 </div>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -673,22 +610,11 @@ By the end of this lecture, you will be able to:
 </li>
 </ul>
 </div>
-<div class="banner-back-to-toc">
-🔗 <b>Building on what you know:</b> In <a href="05-containers.html">Lecture 5</a> you learned about lists, dicts, and sets. In <a href="06-flow-control.html">Lecture 6</a> you wrote <code>for</code> loops to process them. This lecture teaches you the <b>Pythonic shorthand</b> for the most common loop patterns — creating, transforming, and filtering collections in a single, readable line.
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="1-list-comprehensions"></a></p>
 <hr>
-<div class="banner-back-to-toc">
-<h3 class="anchored">
-💨 1. List Comprehensions
-</h3>
-<p>
-A <b>list comprehension</b> is Python’s most iconic feature — a concise, readable way to create a new list by applying an expression to each item in an iterable. It replaces the common pattern of “create empty list, loop, append” with a single expressive line.
-</p>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -702,7 +628,7 @@ A <b>list comprehension</b> is Python’s most iconic feature — a concise, rea
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> iterable:</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    new_list.append(expression)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The comprehension is not only shorter — it’s also <strong>faster</strong> because Python optimizes it internally.</p>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.764740Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.764028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.788807Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.783592Z&quot;}}" data-execution_count="1">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.764740Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.764028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.788807Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.783592Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Traditional loop approach</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>squares_loop <span class="op">=</span> []</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
@@ -720,7 +646,7 @@ Comprehension: [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
 Same? True</code></pre>
 </div>
 </div>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.937567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.936829Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.952367Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.950521Z&quot;}}" data-execution_count="2">
+<div id="cell-7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.937567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.936829Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.952367Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.950521Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># More examples — the expression can be anything</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -739,9 +665,6 @@ Same? True</code></pre>
 Sines: [0.0, 0.5, 0.7071, 0.866, 1.0]</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="1-2-filtering-with-conditions"></a></p>
 </section>
 <section id="filtering-with-conditions" class="level3">
@@ -749,7 +672,7 @@ Sines: [0.0, 0.5, 0.7071, 0.866, 1.0]</code></pre>
 <p>Add an <code>if</code> clause to include only items that meet a condition:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>new_list <span class="op">=</span> [expression <span class="cf">for</span> item <span class="kw">in</span> iterable <span class="cf">if</span> condition]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This replaces the “loop + if + append” pattern that you used in <a href="06-flow-control.html"></a><a href="06-flow-control.html">Lecture 6</a>.</p>
-<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.959252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.958565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.973062Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.971867Z&quot;}}" data-execution_count="3">
+<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.959252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.958565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.973062Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.971867Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Even numbers from 0 to 19</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>evens <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>) <span class="cf">if</span> x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Evens: </span><span class="sc">{</span>evens<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -768,9 +691,6 @@ Long words: ['Python', 'powerful', 'language', 'science']
 Even squares: [0, 4, 16, 36, 64, 100, 144, 196, 256, 324]</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="1-3-if-else-in-comprehensions"></a></p>
 </section>
 <section id="if-else-in-comprehensions" class="level3">
@@ -779,7 +699,7 @@ Even squares: [0, 4, 16, 36, 64, 100, 144, 196, 256, 324]</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering (no else):     [expr for x in items if condition]</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Transforming (with else): [expr_true if condition else expr_false for x in items]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is a common source of confusion — remember: <strong>if-only goes after</strong>, <strong>if-else goes before</strong>.</p>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.979484Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.978818Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.993937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.992704Z&quot;}}" data-execution_count="4">
+<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:36.979484Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:36.978818Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:36.993937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:36.992704Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify numbers</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="st">"even"</span> <span class="cf">if</span> x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"odd"</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(labels)</span>
@@ -801,15 +721,12 @@ Cleaned:  [4, 0, 7, 0, 3, 0, 8]
 Grades: ['Pass', 'Fail', 'Pass', 'Pass', 'Fail', 'Pass', 'Pass']</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="1-4-nested-comprehensions"></a></p>
 </section>
 <section id="nested-comprehensions" class="level3">
 <h3 class="anchored" data-anchor-id="nested-comprehensions">1.4 Nested Comprehensions</h3>
 <p>You can nest <code>for</code> loops inside a comprehension. This is especially useful for working with matrices and multi-dimensional data — something you’ll encounter frequently with <a href="10-numpy-1.html">NumPy</a>.</p>
-<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.001165Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.000387Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.012549Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.011392Z&quot;}}" data-execution_count="5">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.001165Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.000387Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.012549Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.011392Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flatten a 2D matrix into a 1D list</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>          [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>],</span>
@@ -831,7 +748,7 @@ Grades: ['Pass', 'Fail', 'Pass', 'Pass', 'Fail', 'Pass', 'Pass']</code></pre>
 [5, 10, 15, 20, 25]</code></pre>
 </div>
 </div>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.019938Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.019142Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.031610Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.030233Z&quot;}}" data-execution_count="6">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.019938Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.019142Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.031610Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.030233Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All unique pairs (i, j) where i &lt; j</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> [(i, j) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>) <span class="cf">if</span> i <span class="op">&lt;</span> j]</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pairs: </span><span class="sc">{</span>pairs<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -846,19 +763,8 @@ Original:   [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 Transposed: [[1, 4, 7], [2, 5, 8], [3, 6, 9]]</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="2-dictionary-set-comprehensions"></a></p>
 <hr>
-<div class="banner-back-to-toc">
-<h3 class="anchored">
-📖 2. Dictionary &amp; Set Comprehensions
-</h3>
-<p>
-The same comprehension syntax works for <b>dictionaries</b> (with <code>{key: value}</code>) and <b>sets</b> (with <code>{value}</code>). Recall these data structures from <a href="05-containers.html">Lecture 5</a>.
-</p>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -867,7 +773,7 @@ The same comprehension syntax works for <b>dictionaries</b> (with <code>{key: va
 <section id="dictionary-comprehensions" class="level3">
 <h3 class="anchored" data-anchor-id="dictionary-comprehensions">2.1 Dictionary Comprehensions</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>new_dict <span class="op">=</span> {key_expr: value_expr <span class="cf">for</span> item <span class="kw">in</span> iterable}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.039868Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.039156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.055002Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.053611Z&quot;}}" data-execution_count="7">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.039868Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.039156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.055002Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.053611Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Square lookup table</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {x: x <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">11</span>)}</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span>
@@ -895,15 +801,12 @@ Inverted: {1: 'a', 2: 'b', 3: 'c'}
 Expensive items: {'cherry': 3.0, 'date': 2.5}</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="2-2-set-comprehensions"></a></p>
 </section>
 <section id="set-comprehensions" class="level3">
 <h3 class="anchored">2.2 Set Comprehensions</h3>
 <p>Same syntax as list comprehensions but with curly braces <code>{}</code>. Duplicates are automatically removed — that’s what sets do!</p>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.061574Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.060870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.071818Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.070171Z&quot;}}" data-execution_count="8">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.061574Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.060870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.071818Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.070171Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Unique lengths of words</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [<span class="st">"hello"</span>, <span class="st">"world"</span>, <span class="st">"hi"</span>, <span class="st">"hey"</span>, <span class="st">"howdy"</span>, <span class="st">"help"</span>]</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>unique_lengths <span class="op">=</span> {<span class="bu">len</span>(w) <span class="cf">for</span> w <span class="kw">in</span> words}</span>
@@ -917,9 +820,6 @@ Expensive items: {'cherry': 3.0, 'date': 2.5}</code></pre>
 First letters: {'h', 'w'}</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="3-generator-expressions"></a></p>
 <hr>
 <div>
@@ -931,7 +831,7 @@ A <b>generator expression</b> looks like a list comprehension but uses parenthes
 </p>
 </div>
 <p>This matters enormously when working with large datasets. Imagine processing a 10GB file: a list comprehension would try to load everything into RAM, while a generator processes one item at a time.</p>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.079035Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.078387Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.904494Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.903220Z&quot;}}" data-execution_count="9">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.079035Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.078387Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.904494Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.903220Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List comprehension: creates the entire list in memory</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>sum_list <span class="op">=</span> <span class="bu">sum</span>([x <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1_000_000</span>)])</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -943,7 +843,7 @@ A <b>generator expression</b> looks like a list comprehension but uses parenthes
 <pre><code>Results match? True</code></pre>
 </div>
 </div>
-<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.910996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.910297Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.943845Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.941795Z&quot;}}" data-execution_count="10">
+<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.910996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.910297Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.943845Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.941795Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Memory comparison — the difference is dramatic</span></span>
@@ -959,9 +859,6 @@ Generator size:        200 bytes
 Ratio: 4005x more memory for the list!</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="4-generator-functions-with-yield"></a></p>
 <hr>
 <div>
@@ -972,7 +869,7 @@ Ratio: 4005x more memory for the list!</code></pre>
 A <b>generator function</b> uses <code>yield</code> instead of <code>return</code>. Each time you call <code>next()</code> on it, the function resumes from where it paused and runs until the next <code>yield</code>. This lets you create infinite or very large sequences without storing them in memory.
 </p>
 </div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.950652Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.949940Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.962112Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.960115Z&quot;}}" data-execution_count="11">
+<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.950652Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.949940Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.962112Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.960115Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> countdown(n):</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Count down from n to 1."""</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Starting countdown from </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -992,7 +889,7 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 </div>
 </div>
 <p>One of the most elegant uses of generators is creating <strong>infinite sequences</strong>. You can’t store infinity in a list, but a generator computes values on demand:</p>
-<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.968269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.967531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.977630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.976463Z&quot;}}" data-execution_count="12">
+<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.968269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.967531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.977630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.976463Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fibonacci():</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Infinite Fibonacci sequence generator."""</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> <span class="dv">0</span>, <span class="dv">1</span></span>
@@ -1008,7 +905,7 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <pre><code>Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377]</code></pre>
 </div>
 </div>
-<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.984272Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.983576Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.992145Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.990950Z&quot;}}" data-execution_count="13">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.984272Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.983576Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:37.992145Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:37.990950Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_large_file(filepath):</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Memory-efficient line-by-line file reader.</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1022,9 +919,6 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: reading our sample data</span></span>
 <span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="co"># for num, line in read_large_file("sample_data.csv"):</span></span>
 <span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="co">#     print(f"Line {num}: {line}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="5-choosing-the-right-tool"></a></p>
 <hr>
@@ -1079,9 +973,6 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 </tr>
 </tbody>
 </table>
-<div class="banner-back-to-toc">
-💡 <b>Rule of thumb:</b> If the logic fits in one line and is easy to read, use a comprehension. If you find yourself squinting at a nested comprehension, break it into a regular loop — readability counts!
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -1103,7 +994,7 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <p><strong>Exercise 3:</strong> Write a <strong>generator function</strong> <code>prime_numbers()</code> that yields prime numbers indefinitely. Use it to print the first 20 primes.</p>
 <p><strong>Exercise 4:</strong> Use a nested comprehension to transpose the following 3x4 matrix, then flatten it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>], [<span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.999721Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.998944Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.006323Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.005122Z&quot;}}" data-execution_count="14">
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:37.999721Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:37.998944Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.006323Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.005122Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1116,7 +1007,7 @@ Click to show solution
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fizzbuzz_numbers)  <span class="co"># [15, 30, 45, 60, 75, 90]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-46" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.012492Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.011787Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.018912Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.017656Z&quot;}}" data-execution_count="15">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.012492Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.011787Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.018912Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.017656Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1135,7 +1026,7 @@ Click to show solution
 <span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(passed)  <span class="co"># {'Alice': 85, 'Charlie': 91}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-48" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.025182Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.024498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.030801Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.029415Z&quot;}}" data-execution_count="16">
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.025182Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.024498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.030801Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.029415Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1163,32 +1054,21 @@ Click to show solution
 <span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(first_20)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.037122Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.036444Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.044662Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.043291Z&quot;}}" data-execution_count="17">
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:49:38.037122Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:49:38.036444Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:49:38.044662Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:49:38.043291Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
-<div class="banner-back-to-toc">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], [<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>], [<span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>]]</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Transpose: swap rows and columns</span></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>transposed <span class="op">=</span> [[row[i] <span class="cf">for</span> row <span class="kw">in</span> matrix] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(matrix[<span class="dv">0</span>]))]</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Transposed: </span><span class="sc">{</span>transposed<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Flatten: single list of all elements</span></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>flattened <span class="op">=</span> [x <span class="cf">for</span> row <span class="kw">in</span> matrix <span class="cf">for</span> x <span class="kw">in</span> row]</span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flattened:  </span><span class="sc">{</span>flattened<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </details>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+Key takeaways
 </h3>
 <ul>
 <li>

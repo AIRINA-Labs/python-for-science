@@ -533,71 +533,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a id="lecture-13-object-oriented-programming"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 13 of 18 — Progress: 72%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-🏗️ Lecture 13 — Object-Oriented Programming
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>60 min</strong>
-</td>
-<td>
-<span>Intermediate</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <p>
 By the end of this lecture, you will be able to:
@@ -620,8 +558,7 @@ By the end of this lecture, you will be able to:
 </li>
 </ul>
 </div>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -670,9 +607,6 @@ By the end of this lecture, you will be able to:
 </li>
 </ul>
 </div>
-<div class="banner-back-to-toc">
-🔗 <b>Building on what you know:</b> In <a href="07-functions.html">Lecture 7</a>, you learned to organize code into <b>functions</b> and <b>modules</b>. Object-Oriented Programming takes this further by bundling data <i>and</i> functions into reusable, self-contained <b>objects</b>. Everything you use in Python — strings, lists, DataFrames, even NumPy arrays — is an object. This lecture teaches you to create your own.
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -689,7 +623,7 @@ Object-Oriented Programming (OOP) is a programming paradigm that organizes code 
 <p>Imagine you are building a simulation of a solar system. With <strong>procedural programming</strong>, you would have separate lists for planet names, masses, positions, and velocities — plus functions that take all of these as arguments. As the simulation grows, managing all these scattered variables becomes chaotic.</p>
 <p>With <strong>OOP</strong>, each planet is a single object that <em>knows</em> its own name, mass, position, and velocity, and <em>knows how to</em> update its position, compute gravitational pull, and draw itself. The code becomes a natural model of the real-world system.</p>
 <p>Let’s see a simple comparison. First, the <strong>procedural</strong> approach:</p>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.148540Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.147763Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.169284Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.167492Z&quot;}}" data-execution_count="1">
+<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.148540Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.147763Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.169284Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.167492Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Procedural approach — data and behavior are separate</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area_circle(radius):</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">3.14159</span> <span class="op">*</span> radius <span class="op">**</span> <span class="dv">2</span></span>
@@ -706,7 +640,7 @@ Circumference: 31.4159</code></pre>
 </div>
 </div>
 <p>Now the <strong>object-oriented</strong> approach — data and behavior live together:</p>
-<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.309432Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.308691Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.321995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.320780Z&quot;}}" data-execution_count="2">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.309432Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.308691Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.321995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.320780Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-Oriented approach — data and behavior are bundled</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -729,22 +663,11 @@ Circumference: 31.4159</code></pre>
 </div>
 </div>
 <p>Notice how the OOP version doesn’t need to pass <code>radius</code> to every function — the circle <em>knows</em> its own radius. This becomes increasingly powerful as your objects grow more complex.</p>
-<div class="banner-back-to-toc">
-💡 <b>The four pillars of OOP</b> are: <b>Encapsulation</b> (bundling data and methods), <b>Abstraction</b> (hiding complexity), <b>Inheritance</b> (reusing code via parent-child relationships), and <b>Polymorphism</b> (one interface, many implementations). We will cover each in this lecture.
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="2-classes-and-objects"></a></p>
 <hr>
-<div class="banner-back-to-toc">
-<h3 class="anchored">
-🏗️ 2. Classes and Objects
-</h3>
-<p>
-A <b>class</b> is a blueprint or template. An <b>object</b> (or <b>instance</b>) is a concrete realization of that blueprint. Think of a class as a cookie cutter and objects as the cookies — each cookie has the same shape but can have different decorations (attributes).
-</p>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -752,7 +675,7 @@ A <b>class</b> is a blueprint or template. An <b>object</b> (or <b>instance</b>)
 <section id="defining-a-class" class="level3">
 <h3 class="anchored" data-anchor-id="defining-a-class">2.1 Defining a Class</h3>
 <p>Use the <code>class</code> keyword to define a class. The special method <code>__init__</code> is called the <strong>constructor</strong> — Python calls it automatically whenever you create a new object. Inside <code>__init__</code>, you set up the object’s initial state by assigning <strong>attributes</strong> to <code>self</code>.</p>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.329675Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.328974Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.343232Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.341661Z&quot;}}" data-execution_count="3">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.329675Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.328974Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.343232Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.341661Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Student:</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A class representing a student."""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -781,16 +704,13 @@ Hi, I'm Bob, 24 years old, studying Computer Science.
 Alice is now 23, Bob is still 24</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="2-2-the-self-parameter"></a></p>
 </section>
 <section id="the-self-parameter" class="level3">
 <h3 class="anchored" data-anchor-id="the-self-parameter">2.2 The <code>self</code> Parameter</h3>
 <p>Every instance method receives <code>self</code> as its first parameter. <code>self</code> is a reference to the <strong>specific object</strong> calling the method. Python passes it automatically — you never write <code>alice.introduce(alice)</code>, just <code>alice.introduce()</code>.</p>
 <p>This is what makes each object independent: <code>self.count</code> in one Counter is different from <code>self.count</code> in another.</p>
-<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.352138Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.350992Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.366617Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.363490Z&quot;}}" data-execution_count="4">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.352138Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.350992Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.366617Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.363490Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Counter:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.count <span class="op">=</span> <span class="dv">0</span></span>
@@ -819,9 +739,6 @@ Alice is now 23, Bob is still 24</code></pre>
 c2: 1</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="3-instance-vs-class-attributes"></a></p>
 <hr>
 <div>
@@ -833,7 +750,7 @@ c2: 1</code></pre>
 </p>
 </div>
 <p>This is similar to the difference between a variable inside a function (local) and a variable at module level (global) — a concept you learned in <a href="07-functions.html"></a><a href="07-functions.html">Lecture 7</a>.</p>
-<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.374114Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.373263Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.385373Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.383554Z&quot;}}" data-execution_count="5">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.374114Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.373263Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.385373Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.383554Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Dog:</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    species <span class="op">=</span> <span class="st">"Canis familiaris"</span>  <span class="co"># class attribute (shared by all dogs)</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -852,9 +769,6 @@ c2: 1</code></pre>
 Bella is a Canis familiaris
 Same species object? True</code></pre>
 </div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="4-types-of-methods"></a></p>
 <hr>
@@ -902,7 +816,7 @@ Python supports three kinds of methods inside a class. Knowing when to use each 
 </tr>
 </tbody>
 </table>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.392640Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.391859Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.405525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.403391Z&quot;}}" data-execution_count="6">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.392640Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.391859Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.405525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.403391Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MathUtils:</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    pi <span class="op">=</span> <span class="fl">3.14159</span>  <span class="co"># class attribute</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -933,9 +847,6 @@ Circle area (r=5): 78.54
 3 + 4 = 7</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="5-inheritance"></a></p>
 <hr>
 <div>
@@ -948,7 +859,7 @@ Circle area (r=5): 78.54
 </div>
 <p>In scientific computing, inheritance is everywhere. For example, in Matplotlib, <code>Axes3D</code> inherits from <code>Axes</code> — it has all the 2D plotting methods plus 3D-specific ones. In scikit-learn, all classifiers inherit from a common <code>BaseEstimator</code> class.</p>
 <p>Here is a simple example:</p>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.414451Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.413722Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.433453Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.432225Z&quot;}}" data-execution_count="7">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.414451Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.413722Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.433453Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.432225Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Animal:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, sound):</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name <span class="op">=</span> name</span>
@@ -995,15 +906,12 @@ Rex says Woof!
 Rex fetches the ball!</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="5-1-method-overriding"></a></p>
 </section>
 <section id="method-overriding" class="level3">
 <h3 class="anchored">5.1 Method Overriding</h3>
 <p>A child class can <strong>override</strong> (replace) a parent’s method to provide specialized behavior. The parent can even define “abstract” methods that <em>require</em> children to implement them:</p>
-<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.441950Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.441258Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.459316Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.456231Z&quot;}}" data-execution_count="8">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.441950Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.441258Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.459316Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.456231Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Shape:</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Base class — defines the interface but not the implementation."""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> area(<span class="va">self</span>):</span>
@@ -1039,9 +947,6 @@ Rex fetches the ball!</code></pre>
 I am a Circle with area 78.54
 I am a Rectangle with area 20.00</code></pre>
 </div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="6-encapsulation"></a></p>
 <hr>
@@ -1086,7 +991,7 @@ I am a Rectangle with area 20.00</code></pre>
 </tbody>
 </table>
 <p>Python trusts programmers (“we’re all adults here”), so nothing is truly private. But the conventions are widely respected.</p>
-<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.467210Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.466521Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.484075Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.482601Z&quot;}}" data-execution_count="9">
+<div id="cell-29" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.467210Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.466521Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.484075Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.482601Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BankAccount:</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, owner, balance<span class="op">=</span><span class="dv">0</span>):</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.owner <span class="op">=</span> owner          <span class="co"># public</span></span>
@@ -1124,9 +1029,6 @@ I am a Rectangle with area 20.00</code></pre>
 Withdrew 200. New balance: 1300
 Balance: 1300</code></pre>
 </div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="7-special-dunder-methods"></a></p>
 <hr>
@@ -1185,7 +1087,7 @@ Python lets you define <b>special methods</b> (named with double underscores, he
 </tr>
 </tbody>
 </table>
-<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.491491Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.490721Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.512037Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.508785Z&quot;}}" data-execution_count="10">
+<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.491491Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.490721Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.512037Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.508785Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Vector:</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A 2D vector that supports arithmetic operations."""</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, x, y):</span>
@@ -1229,9 +1131,6 @@ v1 * 3 = (9, 12)
 v1 == v2? False</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-🧠 <b>NumPy connection:</b> This is exactly how NumPy arrays work! When you write <code>arr1 + arr2</code>, NumPy’s <code><strong>add</strong></code> method performs element-wise addition. The operator overloading you just learned is the foundation of NumPy’s elegant syntax.
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -1246,7 +1145,7 @@ v1 == v2? False</code></pre>
 </p>
 </div>
 <p>You’ve already seen polymorphism in action: <code>len()</code> works on strings, lists, dicts, and tuples — each type implements <code>__len__</code> differently. The same principle applies to your own classes:</p>
-<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.519701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.519011Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.530368Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.529147Z&quot;}}" data-execution_count="11">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.519701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.519011Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.530368Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.529147Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Dog:</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> speak(<span class="va">self</span>):</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Woof!"</span></span>
@@ -1270,9 +1169,6 @@ Duck: Quack!</code></pre>
 </div>
 </div>
 <p>Python doesn’t check that these classes share a common parent — it only checks that the object has a <code>speak()</code> method when you call it. This flexibility is one of Python’s greatest strengths.</p>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="9-practice-exercises"></a></p>
 <hr>
 <div>
@@ -1283,7 +1179,7 @@ Duck: Quack!</code></pre>
 <p><strong>Exercise 1:</strong> Create a <code>Book</code> class with attributes <code>title</code>, <code>author</code>, and <code>pages</code>. Add: - A method <code>is_long()</code> that returns <code>True</code> if the book has more than 300 pages - A <code>__str__</code> method for nice printing - A <code>__lt__</code> method so books can be sorted by page count</p>
 <p><strong>Exercise 2:</strong> Create a <code>Library</code> class that holds a list of <code>Book</code> objects. Add methods: - <code>add_book(book)</code> — add a book to the library - <code>find_by_author(author)</code> — return all books by a given author - <code>__len__()</code> — return the number of books - <code>__getitem__(index)</code> — support indexing like <code>library[0]</code></p>
 <p><strong>Exercise 3:</strong> Create a class hierarchy for geometric shapes: - Base class <code>Shape</code> with an abstract <code>area()</code> and <code>perimeter()</code> method - Subclasses: <code>Square</code>, <code>Triangle</code>, <code>Circle</code> - A function <code>total_area(shapes)</code> that takes a list of mixed shapes and returns the total area</p>
-<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.537263Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.536581Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.544784Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.543393Z&quot;}}" data-execution_count="12">
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.537263Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.536581Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.544784Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.543393Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1320,7 +1216,7 @@ Click to show solution
 <span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Sorted: </span><span class="sc">{</span>[<span class="bu">str</span>(b) <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">sorted</span>(books)]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.550860Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.550113Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.557137Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.555621Z&quot;}}" data-execution_count="13">
+<div id="cell-42" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.550860Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.550113Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.557137Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.555621Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -1356,76 +1252,21 @@ Click to show solution
 <span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Books by Eric Matthes: </span><span class="sc">{</span>[<span class="bu">str</span>(b) <span class="cf">for</span> b <span class="kw">in</span> lib.find_by_author(<span class="st">'Eric Matthes'</span>)]<span class="sc">}</span><span class="ss">"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-53" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.563274Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.562588Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.570592Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.569032Z&quot;}}" data-execution_count="14">
+<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T14:48:50.563274Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T14:48:50.562588Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T14:48:50.570592Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T14:48:50.569032Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
-<div class="banner-back-to-toc">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Shape:</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> area(<span class="va">self</span>):</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">NotImplementedError</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> perimeter(<span class="va">self</span>):</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">NotImplementedError</span></span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Square(Shape):</span>
-<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, side):</span>
-<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.side <span class="op">=</span> side</span>
-<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> area(<span class="va">self</span>):</span>
-<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.side <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> perimeter(<span class="va">self</span>):</span>
-<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">4</span> <span class="op">*</span> <span class="va">self</span>.side</span>
-<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Triangle(Shape):</span>
-<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, a, b, c):</span>
-<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.a, <span class="va">self</span>.b, <span class="va">self</span>.c <span class="op">=</span> a, b, c</span>
-<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> area(<span class="va">self</span>):</span>
-<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> (<span class="va">self</span>.a <span class="op">+</span> <span class="va">self</span>.b <span class="op">+</span> <span class="va">self</span>.c) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> math.sqrt(s <span class="op">*</span> (s <span class="op">-</span> <span class="va">self</span>.a) <span class="op">*</span> (s <span class="op">-</span> <span class="va">self</span>.b) <span class="op">*</span> (s <span class="op">-</span> <span class="va">self</span>.c))</span>
-<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> perimeter(<span class="va">self</span>):</span>
-<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.a <span class="op">+</span> <span class="va">self</span>.b <span class="op">+</span> <span class="va">self</span>.c</span>
-<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Circle(Shape):</span>
-<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, radius):</span>
-<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.radius <span class="op">=</span> radius</span>
-<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> area(<span class="va">self</span>):</span>
-<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> math.pi <span class="op">*</span> <span class="va">self</span>.radius <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> perimeter(<span class="va">self</span>):</span>
-<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> math.pi <span class="op">*</span> <span class="va">self</span>.radius</span>
-<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total_area(shapes):</span>
-<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(s.area() <span class="cf">for</span> s <span class="kw">in</span> shapes)</span>
-<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a><span class="co"># Test</span></span>
-<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>shapes <span class="op">=</span> [Square(<span class="dv">5</span>), Triangle(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>), Circle(<span class="dv">7</span>)]</span>
-<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> shapes:</span>
-<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>s<span class="sc">.</span><span class="va">__class__</span><span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: area=</span><span class="sc">{</span>s<span class="sc">.</span>area()<span class="sc">:.2f}</span><span class="ss">, perimeter=</span><span class="sc">{</span>s<span class="sc">.</span>perimeter()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total area: </span><span class="sc">{</span>total_area(shapes)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </details>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+Key takeaways
 </h3>
 <ul>
 <li>

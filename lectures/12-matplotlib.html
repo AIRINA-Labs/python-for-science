@@ -575,71 +575,9 @@ window.Quarto = {
 </header>
 
 
-<p><a id="lecture-12-matplotlib"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 12 of 18 — Progress: 67%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-🎨 Lecture 12 — Matplotlib
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>50 min</strong>
-</td>
-<td>
-<span>Intermediate</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <p>
 By the end of this lecture, you will be able to:
@@ -687,7 +625,7 @@ Line plots show trends over continuous data. For <strong>distributions</strong>,
 </li>
 </ol>
 </div>
-<div id="cell-6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:44.831269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:44.830229Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:50.608972Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:50.605259Z&quot;}}" data-execution_count="1">
+<div id="cell-4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:44.831269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:44.830229Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:50.608972Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:50.605259Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -710,8 +648,7 @@ Line plots show trends over continuous data. For <strong>distributions</strong>,
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 5 (Challenge): Styled figure with LaTeX</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -787,14 +724,14 @@ You’ve just finished analyzing COVID-19 case data for 5 African countries over
 <p>of the previous code.</p>
 <p>This is the preferred format to import the main Matplotlib submodule for plotting, <code>pyplot</code>. It’s the best practice and in order to avoid pollution of the global namespace. The same import style is used in the official documentation, so we want to be consistent with that.</p>
 <p>Important commands are explained with interactive examples.</p>
-<div id="cell-12" class="cell">
+<div id="cell-10" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mandatory/necessary imports</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mpl_toolkits.mplot3d <span class="im">import</span> Axes3D  <span class="co"># for 3D plotting</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:50.648014Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:50.646719Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:50.695643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:50.694102Z&quot;}}" data-execution_count="3">
+<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:50.648014Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:50.646719Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:50.695643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:50.694102Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># check version</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>matplotlib.__version__</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -802,13 +739,10 @@ You’ve just finished analyzing COVID-19 case data for 5 African countries over
 </div>
 </div>
 <p>Let’s now see a simple plotting and understand the ingredients that goes into customizing our plot as per our will and wish.</p>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="simple-curve-plot"></a></p>
 <section id="simple-curve-plot" class="level2">
 <h2 class="anchored" data-anchor-id="simple-curve-plot"><strong>Simple curve plot</strong></h2>
-<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:50.917863Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:50.916846Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:52.476490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:52.469596Z&quot;}}" data-execution_count="4">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:50.917863Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:50.916846Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:52.476490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:52.469596Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get 10 linearly spaced points in the interval [0, 5)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
@@ -834,7 +768,7 @@ You’ve just finished analyzing COVID-19 case data for 5 African countries over
 </div>
 </div>
 </div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:52.507453Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:52.499592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:52.542962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:52.536235Z&quot;}}" data-execution_count="5">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:52.507453Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:52.499592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:52.542962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:52.536235Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -842,14 +776,11 @@ You’ve just finished analyzing COVID-19 case data for 5 African countries over
  3.33333333 3.88888889 4.44444444 5.        ]</code></pre>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="cosine-sine-plot"></a></p>
 <section id="cosine-sine-plot" class="level3">
 <h3 class="anchored" data-anchor-id="cosine-sine-plot"><strong>Cosine &amp; Sine Plot</strong></h3>
 <p>Starting with default settings, we would like to draw a <code>cosine</code> and <code>sine</code> functions on the same plot. Then, we will make it look prettier by customizing the default settings.</p>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:52.551239Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:52.550409Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:53.528118Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:53.524615Z&quot;}}" data-execution_count="6">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:52.551239Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:52.550409Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:53.528118Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:53.524615Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 256 linearly spaced values between -pi and +pi</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># both endpoints would be included; check (X[0], X[-1])</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.linspace(<span class="op">-</span>np.pi, np.pi, <span class="dv">256</span>, endpoint<span class="op">=</span><span class="va">True</span>)</span>
@@ -874,7 +805,7 @@ You’ve just finished analyzing COVID-19 case data for 5 African countries over
 <section id="the-above-plot-doesnt-seem-too-appealing.-so-lets-customizing-the-default-settings-a-bit." class="level4">
 <h4 class="anchored" data-anchor-id="the-above-plot-doesnt-seem-too-appealing.-so-lets-customizing-the-default-settings-a-bit.">The above plot doesn’t seem too appealing. So, let’s customizing the default settings a bit.</h4>
 <p><em>Matplotlib</em> allows the aspect ratio, DPI and figure size to be specified when the Figure object is created, using the <code>figsize</code> and <code>dpi</code> keyword arguments. <code>figsize</code> is a tuple of the <code>width</code> and <code>height</code> of the figure in inches, and <code>dpi</code> is the dots-per-inch (pixel per inch). To create an <span class="math inline">\(800\times 600\)</span> pixel, <span class="math inline">\(100\)</span> dots-per-inch figure, we can do:</p>
-<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:53.543007Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:53.542088Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:57.415286Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:57.413624Z&quot;}}" data-execution_count="7">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:53.543007Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:53.542088Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:57.415286Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:57.413624Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a new figure of size 800x600, using 100 dots per inch</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">100</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -923,7 +854,7 @@ The default plot looks decent, but a good visualization requires <strong>fine co
 <section id="setting-axes-limits" class="level2">
 <h2 class="anchored" data-anchor-id="setting-axes-limits">Setting axes limits</h2>
 <p>Instead of hard-coding the <code>xlim</code> and <code>ylim</code> values, we can take these values from the array itself and then set the limits accordingly. We can also change the <code>linewidth</code> and <code>color</code> kwargs as per our wish.</p>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:57.427772Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:57.426583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:58.387799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:58.385803Z&quot;}}" data-execution_count="8">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:57.427772Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:57.426583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:58.387799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:58.385803Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -951,14 +882,11 @@ The default plot looks decent, but a good visualization requires <strong>fine co
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="setting-axes-ticks"></a></p>
 </section>
 <section id="setting-axes-ticks" class="level2">
 <h2 class="anchored" data-anchor-id="setting-axes-ticks">Setting axes ticks</h2>
-<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:58.396662Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:58.395615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:58.983363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:58.981937Z&quot;}}" data-execution_count="9">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:58.396662Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:58.395615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:25:58.983363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:25:58.981937Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -990,15 +918,12 @@ The default plot looks decent, but a good visualization requires <strong>fine co
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="setting-axes-tick-labels"></a></p>
 </section>
 <section id="setting-axes-tick-labels" class="level2">
 <h2 class="anchored" data-anchor-id="setting-axes-tick-labels">Setting axes tick labels</h2>
 <p>We fixed the aexs ticks but their label is not very explicit. We could guess that 3.142 is π but it would be better to make it explicit. When we set tick values, we can also provide a corresponding label in the second argument list. Note that we’ll use latex to allow for nice rendering of the label.</p>
-<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:58.992252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:58.991213Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:00.721824Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:00.719310Z&quot;}}" data-execution_count="10">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:25:58.992252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:25:58.991213Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:00.721824Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:00.719310Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1044,7 +969,7 @@ When a plot has multiple lines, how does the reader know which is which? <strong
 </section>
 <section id="adding-legends" class="level2">
 <h2 class="anchored" data-anchor-id="adding-legends">Adding legends</h2>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:00.729379Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:00.728397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:01.467401Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:01.463456Z&quot;}}" data-execution_count="11">
+<div id="cell-29" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:00.729379Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:00.728397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:01.467401Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:01.463456Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1083,9 +1008,6 @@ When a plot has multiple lines, how does the reader know which is which? <strong
 </figure>
 </div>
 </div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="figure-and-subplots"></a></p>
 <hr>
@@ -1142,7 +1064,7 @@ When a plot has multiple lines, how does the reader know which is which? <strong
 <p><strong>Subplot</strong></p>
 <p>With subplot you can arrange plots in a regular grid. You need to specify the number of rows and columns and the number of the plot.</p>
 <p>The following plot shows how to use the <em>figure title</em>, <em>axis labels</em>, and <em>legends</em> in a subplot:</p>
-<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:01.479626Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:01.478099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:02.886042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:02.884466Z&quot;}}" data-execution_count="12">
+<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:01.479626Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:01.478099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:02.886042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:02.884466Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1190,7 +1112,7 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 <h2 class="anchored" data-anchor-id="formatting-text-latex-fontsize-font-family"><strong>Formatting text: LaTeX, fontsize, font family</strong></h2>
 <p>Matplotlib has great support for <span class="math inline">\(LaTeX\)</span>. All we need to do is to use dollar signs encapsulate LaTeX in any text (legend, title, label, etc.). For example, <code>"$y=x^3$"</code>.</p>
 <p>But here we might run into a slightly subtle problem with <span class="math inline">\(LaTeX\)</span> code and Python text strings. In <span class="math inline">\(LaTeX\)</span>, we frequently use the backslash in commands, for example <code>\alpha</code> to produce the symbol α. But the backslash already has a meaning in Python strings (the escape code character). To avoid Python messing up our latex code, we need to use “raw” text strings. Raw text strings are prepended with an <code>'r'</code>, like <code>r"\alpha"</code> or <code>r'\alpha'</code> instead of <code>"\alpha"</code> or <code>'\alpha'</code>:</p>
-<div id="cell-43" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:02.897130Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:02.895356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:03.650490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:03.648777Z&quot;}}" data-execution_count="13">
+<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:02.897130Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:02.895356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:03.650490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:03.648777Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>,<span class="dv">4</span>), dpi<span class="op">=</span><span class="dv">100</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>ax.plot(x, x<span class="op">**</span><span class="dv">2</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="vs">y = </span><span class="ch">\a</span><span class="vs">lpha</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
@@ -1208,15 +1130,12 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="line-and-marker-styles"></a></p>
 </section>
 <section id="line-and-marker-styles" class="level2">
 <h2 class="anchored" data-anchor-id="line-and-marker-styles"><strong>Line and marker styles</strong></h2>
 <p>To change the line width, we can use the <code>linewidth</code> or <code>lw</code> keyword argument. The line style can be selected using the <code>linestyle</code> or <code>ls</code> keyword arguments:</p>
-<div id="cell-46" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:03.661284Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:03.659486Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:04.169117Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:04.163858Z&quot;}}" data-execution_count="14">
+<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:03.661284Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:03.659486Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:04.169117Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:04.163858Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>,<span class="dv">6</span>))</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># possible marker symbols: marker = '+', 'o', '*', 's', ',', '.', '1', '2', '3', '4', ...</span></span>
@@ -1234,15 +1153,12 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="logarithmic-scale"></a></p>
 </section>
 <section id="logarithmic-scale" class="level2">
 <h2 class="anchored" data-anchor-id="logarithmic-scale"><strong>Logarithmic scale</strong></h2>
 <p>It is also possible to set a logarithmic scale for one or both axes. This functionality is in fact only one application of a more general transformation system in Matplotlib. Each of the axes’ scales are set seperately using <code>set_xscale</code> and <code>set_yscale</code> methods which accept one parameter (with the value <code>"log"</code> in this case):</p>
-<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:04.185458Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:04.182007Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:06.716683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:06.712959Z&quot;}}" data-execution_count="15">
+<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:04.185458Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:04.182007Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:06.716683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:06.712959Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># plot normal scale</span></span>
@@ -1268,14 +1184,11 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="histogram-plot"></a></p>
 </section>
 <section id="histogram-plot" class="level2">
 <h2 class="anchored" data-anchor-id="histogram-plot"><strong>Histogram plot</strong></h2>
-<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:06.727748Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:06.726163Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:08.197622Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:08.194839Z&quot;}}" data-execution_count="16">
+<div id="cell-43" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:06.727748Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:06.726163Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:08.197622Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:08.194839Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.random.randn(<span class="dv">100000</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1299,9 +1212,6 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="common-types-of-plots"></a></p>
 </section>
 <section id="common-types-of-plots" class="level2">
@@ -1309,7 +1219,7 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 <ul>
 <li><strong>Scatter plot</strong> A simple scatter plot of random values drawn from the standard Gaussian distribution.</li>
 </ul>
-<div id="cell-55" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:08.211110Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:08.207119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:08.881788Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:08.877413Z&quot;}}" data-execution_count="17">
+<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:08.211110Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:08.207119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:08.881788Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:08.877413Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1346,7 +1256,7 @@ Scientific figures often need <strong>mathematical notation</strong>. Matplotlib
 <li><strong>Contour plot</strong><br>
 A contour plot represents a 3-dimensional surface by plotting constant z slices, called contours, on a 2-dimensional grid.</li>
 </ul>
-<div id="cell-57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:08.894412Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:08.892603Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:09.869042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:09.862701Z&quot;}}" data-execution_count="18">
+<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:08.894412Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:08.892603Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:09.869042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:09.862701Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set figure size and dpi (dots per inch)</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1384,7 +1294,7 @@ A contour plot represents a 3-dimensional surface by plotting constant z slices,
 Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first need to create an axes instance of the class <code>Axes3D</code>. 3D axes can be added to a matplotlib figure canvas in exactly the same way as 2D axes, but a conventient way to create a 3D axis instance is to use the projection=‘3d’ keyword argument to the add_axes or add_subplot functions.</p>
 <p>Note: You can’t rotate the plot in jupyter notebook. Plot it as a standalone module to zoom around and visualize it by rotating.</p></li>
 </ul>
-<div id="cell-59" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:09.881166Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:09.879658Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:10.049891Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:10.044975Z&quot;}}" data-execution_count="19">
+<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:09.881166Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:09.879658Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:10.049891Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:10.044975Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># create figure and set figure size and dpi (dots per inch)</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
@@ -1415,7 +1325,7 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <ul>
 <li><strong>3D Surface Plot</strong></li>
 </ul>
-<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:10.061403Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:10.060547Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:10.087569Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:10.083904Z&quot;}}" data-execution_count="20">
+<div id="cell-51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:10.061403Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:10.060547Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:10.087569Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:10.083904Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="op">=</span> <span class="fl">0.7</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>phi_ext <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="fl">0.5</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1427,7 +1337,7 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>X,Y <span class="op">=</span> np.meshgrid(phi_p, phi_m)</span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> flux_qubit_potential(X, Y).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:10.099767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:10.095682Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:24.380246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:24.377363Z&quot;}}" data-execution_count="21">
+<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:10.099767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:10.095682Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:24.380246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:24.377363Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">25</span>, <span class="dv">10</span>))</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># `ax` is a 3D-aware axis instance, because of the projection='3d' keyword argument to add_subplot</span></span>
@@ -1453,7 +1363,7 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <ul>
 <li><strong>3D Wireframe Plot</strong></li>
 </ul>
-<div id="cell-64" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:24.407808Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:24.406998Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:25.496150Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:25.493208Z&quot;}}" data-execution_count="22">
+<div id="cell-54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:24.407808Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:24.406998Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:25.496150Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:25.493208Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">25</span>, <span class="dv">10</span>))</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># `ax` is a 3D-aware axis instance, because of the projection='3d' keyword argument to add_subplot</span></span>
@@ -1475,7 +1385,7 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <ul>
 <li><strong>Coutour plots with axis level projections</strong></li>
 </ul>
-<div id="cell-66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:25.531404Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:25.529916Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:27.516098Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:27.514495Z&quot;}}" data-execution_count="23">
+<div id="cell-56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:25.531404Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:25.529916Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:27.516098Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:27.514495Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">8</span>))</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># `ax` is a 3D-aware axis instance, because of the projection='3d' keyword argument to add_subplot</span></span>
@@ -1500,7 +1410,7 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 </div>
 </div>
 <p><strong>Changing viewing angle</strong> - We can change the perspective of a 3D plot using the <code>view_init</code> function, which takes two arguments: the elevation and the azimuth angles (unit degrees)</p>
-<div id="cell-68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:27.533042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:27.532197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:29.940599Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:29.939124Z&quot;}}" data-execution_count="24">
+<div id="cell-58" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T15:26:27.533042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T15:26:27.532197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T15:26:29.940599Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T15:26:29.939124Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co"># `ax` is a 3D-aware axis instance, because of the projection='3d' keyword argument to add_subplot</span></span>
@@ -1522,13 +1432,10 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 </div>
 </div>
 </div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+Key takeaways
 </h3>
 <ul>
 <li>

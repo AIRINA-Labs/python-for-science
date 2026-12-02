@@ -525,71 +525,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a id="lecture-16-decorators-context-managers"></a></p>
-<div class="banner banner-course-header">
-<div>
-</div>
-<div>
-<p>
-Lecture 16 of 18 — Progress: 89%
-</p>
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-<h1>
-PyPro-SCiDaS
-</h1>
-<p>
-An Initiation to Programming using Python (Init2Py)
-</p>
-<div>
-<h2 class="anchored">
-🎀 Lecture 16 — Decorators &amp; Context Managers
-</h2>
-</div>
-<p>
-Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<table>
-<tbody><tr>
-<td>
-🧑‍🏫 Instructor: <strong>Yaé Gaba</strong>
-</td>
-<td>
-📘 Course: <strong>Init2Py</strong>
-</td>
-<td>
-📅 Date: <strong>October 2025</strong>
-</td>
-<td>
-🎓 Semester: <strong>Semester 1, 2025–2026</strong>
-</td>
-<td>
-⏱️ Estimated: <strong>50 min</strong>
-</td>
-<td>
-<span>Advanced</span>
-</td>
-</tr>
-<tr>
-<td colspan="4">
-🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
-</td>
-</tr>
-<tr>
-<td colspan="4">
-✉️ <a href="mailto:yaeulrich.gaba@gmail.com">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank">Website</a>
-</td>
-</tr>
-</tbody></table>
-</div>
-</div>
-</div>
-<div class="banner-index-link">
-<a href="../index.html">📚 Course Index</a>
-</div>
-<div class="banner banner-objective">
-<h3 class="anchored">
-🎯 Learning Objectives
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+What you’ll learn
 </h3>
 <ul>
 <li>
@@ -609,8 +547,7 @@ Python Proficiency for Scientific Computing and Data Science
 </li>
 </ul>
 </div>
-<p><a id="table-of-contents"></a></p>
-<div class="banner banner-takeaway">
+<div class="learn-block">
 <h3 class="anchored">
 📑 Table of Contents
 </h3>
@@ -650,9 +587,6 @@ Python Proficiency for Scientific Computing and Data Science
 </li>
 </ul>
 </div>
-<div class="banner-back-to-toc">
-<strong>🌉 Building on what you know:</strong> <span>In <a href="07-functions.html">Lecture 7</a> you learned that functions are first-class objects — they can be passed as arguments and returned from other functions. In <a href="13-oop.html">Lecture 13</a> you saw <code><span class="citation" data-cites="staticmethod">@staticmethod</span></code> and <code><span class="citation" data-cites="classmethod">@classmethod</span></code>. Now we’ll unpack what the <code>@</code> symbol actually does and how to build your own decorators.</span>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -667,22 +601,19 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 </p>
 </div>
 
-<div id="cell-7" class="cell">
+<div id="cell-5" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can be assigned to variablesdef greet(name):    return f"Hello, {name}!"say_hello = greet  # No parentheses — we're storing the function itselfprint(say_hello("Alice"))print(type(say_hello))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Notice that we didn’t call <code>greet()</code> — we assigned the function <em>itself</em> (without parentheses) to a new variable. Both <code>greet</code> and <code>say_hello</code> now point to the same function object in memory. This is what “first-class” means: functions are values, just like numbers or strings.Now, if functions are values, we should be able to pass them as arguments to other functions:</p>
-<div id="cell-9" class="cell">
+<div id="cell-7" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can be passed as argumentsdef apply_twice(func, value):    """Apply a function twice to a value."""    return func(func(value))def add_exclamation(text):    return text + "!"print(apply_twice(add_exclamation, "Hello"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This ability to pass functions around is powerful — it’s the foundation of Python’s <code>map()</code>, <code>filter()</code>, and <code>sorted(key=...)</code> that you’ve seen in earlier lectures. But what if we want to <em>create</em> new functions on the fly? That’s where <strong>closures</strong> come in:</p>
-<div id="cell-11" class="cell">
+<div id="cell-9" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can return other functions (closures)def make_multiplier(n):    """Return a function that multiplies by n."""    def multiplier(x):        return x * n    return multiplierdouble = make_multiplier(2)triple = make_multiplier(3)print(double(5))   # 10print(triple(5))   # 15print(double(triple(4)))  # 24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div>
 <strong>💡 Note:</strong> <span>A <strong>closure</strong> is a function that remembers values from its enclosing scope even after that scope has finished executing. The <code>multiplier</code> function above “closes over” the variable <code>n</code>. Closures are the foundation of decorators.</span>
-</div>
-<div class="banner-back-to-toc">
-<strong>🔬 In scientific computing:</strong> <span>Closures are widely used in scientific libraries. NumPy’s <code>np.vectorize()</code>, SciPy’s <code>minimize()</code> with callback functions, and Matplotlib’s event handlers all rely on functions that remember their enclosing state. Understanding closures will help you write more effective numerical code.</span>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -698,11 +629,11 @@ A decorator is a function that takes another function, extends or modifies its b
 </p>
 </div>
 
-<div id="cell-15" class="cell">
+<div id="cell-13" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time<span class="co"># A decorator that measures execution timedef timer(func):    """Decorator that prints how long a function takes to run."""    def wrapper(*args, **kwargs):        start = time.time()        result = func(*args, **kwargs)        elapsed = time.time() - start        print(f"{func.__name__} took {elapsed:.4f} seconds")        return result    return wrapper# Manual decorationdef slow_sum(n):    return sum(range(n))slow_sum = timer(slow_sum)  # Wrap the functionslow_sum(1_000_000)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let’s unpack what just happened step by step:1. We defined <code>timer(func)</code> — a function that accepts a function and returns a <em>new</em> function (<code>wrapper</code>)2. <code>wrapper</code> adds timing logic <em>around</em> the original function call3. We replaced <code>slow_sum</code> with the wrapped version: <code>slow_sum = timer(slow_sum)</code>Now every call to <code>slow_sum()</code> automatically gets timed, and we never touched the original function’s code. This pattern — <code>func = decorator(func)</code> — is so common that Python provides the <code>@</code> syntax as shorthand:</p>
-<div id="cell-17" class="cell">
+<div id="cell-15" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> timer(func):</span>
@@ -724,9 +655,6 @@ A decorator is a function that takes another function, extends or modifies its b
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result: </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The <code>@decorator</code> syntax is purely syntactic sugar — it does exactly the same thing as the manual approach. But it’s cleaner, more readable, and makes it immediately obvious that the function is being modified. You’ll see <code>@</code> decorators everywhere in professional Python code.</p>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="3-preserving-function-identity-with-functools-wraps"></a></p>
 <div>
 <h2 class="anchored">
@@ -738,7 +666,7 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 </p>
 </div>
 
-<div id="cell-20" class="cell">
+<div id="cell-18" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -764,9 +692,6 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 <strong>💡 Note:</strong> <span><strong>Best practice:</strong> Always use <code><span class="citation" data-cites="functools.wraps">@functools.wraps</span>(func)</code> in your decorators. Without it, debugging becomes harder because tracebacks show <code>wrapper</code> instead of the real function name.</span>
 </div>
 <p>With <code>@wraps</code> in our toolbox, we now have the complete decorator recipe:<code>from functools import wrapsdef my_decorator(func):    @wraps(func)    def wrapper(*args, **kwargs):        # ... do something before ...        result = func(*args, **kwargs)        # ... do something after ...        return result    return wrapper</code>This three-part structure — outer function, <code>@wraps</code>, inner wrapper — is the template you’ll use for virtually every decorator you write. Let’s put it to work with some real-world patterns:</p>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="4-practical-decorator-patterns"></a></p>
 <div>
 <h2 class="anchored">
@@ -778,19 +703,16 @@ Decorators are used everywhere in Python — from web frameworks (Flask’s <cod
 </p>
 </div>
 
-<div id="cell-24" class="cell">
+<div id="cell-22" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps<span class="co"># 1. A logging decoratordef log_calls(func):    @wraps(func)    def wrapper(*args, **kwargs):        print(f"Calling {func.__name__}({args}, {kwargs})")        result = func(*args, **kwargs)        print(f"  → returned {result}")        return result    return wrapper@log_callsdef add(a, b):    return a + badd(3, 5)add(10, b=20)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The <code>@log_calls</code> decorator is invaluable during debugging — you can temporarily add it to any function to see exactly what’s being called with what arguments, without modifying the function’s code.Next, let’s tackle a more advanced pattern: <strong>decorator factories</strong>. What if your decorator needs to accept its own parameters (like “retry up to 3 times”)?</p>
-<div id="cell-26" class="cell">
+<div id="cell-24" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. A retry decorator (useful for network calls)import randomdef retry(max_attempts=3):    """Decorator factory — takes parameters and returns a decorator."""    def decorator(func):        @wraps(func)        def wrapper(*args, **kwargs):            for attempt in range(1, max_attempts + 1):                try:                    return func(*args, **kwargs)                except Exception as e:                    print(f"  Attempt {attempt} failed: {e}")                    if attempt == max_attempts:                        raise        return wrapper    return decorator@retry(max_attempts=3)def unreliable_api():    """Simulates a flaky API call."""    if random.random() &lt; 0.7:        raise ConnectionError("Server unreachable")    return {"status": "ok"}try:    result = unreliable_api()    print(f"Success: {result}")except ConnectionError:    print("All attempts failed.")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Notice the three nested layers here: <code>retry(max_attempts=3)</code> returns <code>decorator</code>, which wraps <code>func</code> into <code>wrapper</code>. The call <code>@retry(max_attempts=3)</code> first evaluates <code>retry(max_attempts=3)</code> to get the actual decorator, then applies it to the function. This “decorator factory” pattern is how <code>@lru_cache(maxsize=128)</code> and <code>@pytest.mark.parametrize(...)</code> work under the hood.</p>
-<div id="cell-28" class="cell">
+<div id="cell-26" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Built-in: functools.lru_cache for memoizationfrom functools import lru_cache@lru_cache(maxsize=128)def fibonacci(n):    """Compute the nth Fibonacci number (with caching)."""    if n &lt; 2:        return n    return fibonacci(n - 1) + fibonacci(n - 2)# Without caching this would be extremely slow for large nprint([fibonacci(i) for i in range(20)])print(f"Cache info: {fibonacci.cache_info()}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="banner-back-to-toc">
-<strong>🔬 In scientific computing:</strong> <span><code><span class="citation" data-cites="lru_cache">@lru_cache</span></code> is a game-changer for scientific computing. If you have a function that’s called repeatedly with the same inputs (e.g., computing basis functions, evaluating polynomials at grid points, or recursive dynamic programming), caching can turn O(2<sup>n</sup>) algorithms into O(n) with a single line. The Fibonacci example above would take minutes for <code>fibonacci(40)</code> without caching — with it, the result is instant.</span>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -806,16 +728,13 @@ In <a href="13-oop.html">Lecture 13</a> we used getter methods like <code>get_ba
 </p>
 </div>
 
-<div id="cell-31" class="cell">
+<div id="cell-29" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Temperature:    <span class="st">"""Temperature with automatic Celsius ↔ Fahrenheit conversion."""</span>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, celsius<span class="op">=</span><span class="dv">0</span>):        <span class="va">self</span>._celsius <span class="op">=</span> celsius    <span class="op">@</span>property    <span class="kw">def</span> celsius(<span class="va">self</span>):        <span class="st">"""Get the temperature in Celsius."""</span>        <span class="cf">return</span> <span class="va">self</span>._celsius    <span class="op">@</span>celsius.setter    <span class="kw">def</span> celsius(<span class="va">self</span>, value):        <span class="cf">if</span> value <span class="op">&lt;</span> <span class="op">-</span><span class="fl">273.15</span>:            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Temperature below absolute zero!"</span>)        <span class="va">self</span>._celsius <span class="op">=</span> value    <span class="op">@</span>property    <span class="kw">def</span> fahrenheit(<span class="va">self</span>):        <span class="st">"""Get the temperature in Fahrenheit (read-only)."""</span>        <span class="cf">return</span> <span class="va">self</span>._celsius <span class="op">*</span> <span class="dv">9</span><span class="op">/</span><span class="dv">5</span> <span class="op">+</span> <span class="dv">32</span><span class="er">temp</span> <span class="op">=</span> Temperature(<span class="dv">25</span>)<span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>temp<span class="sc">.</span>celsius<span class="sc">}</span><span class="ss">°C = </span><span class="sc">{</span>temp<span class="sc">.</span>fahrenheit<span class="sc">}</span><span class="ss">°F"</span>)temp.celsius <span class="op">=</span> <span class="dv">100</span>  <span class="co"># Uses the setterprint(f"{temp.celsius}°C = {temp.fahrenheit}°F")try:    temp.celsius = -300  # Below absolute zero!except ValueError as e:    print(f"Error: {e}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div>
 <strong>💡 Note:</strong> <span><code><span class="citation" data-cites="property">@property</span></code> is the Pythonic way to control attribute access. Use it instead of Java-style <code>get_x()</code> / <code>set_x()</code> methods. Your class users write <code>obj.x</code> — they never need to know that validation is happening behind the scenes.</span>
 </div>
 <p>The beauty of <code>@property</code> is that you can start with a simple attribute (<code>self.celsius = value</code>) and later add validation or computed behavior <em>without changing the public interface</em>. Code that uses <code>temp.celsius</code> keeps working unchanged. This is why Python doesn’t need Java’s convention of writing getters and setters for every attribute from the start — you can add them later when needed.</p>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
-</div>
 <p><a id="6-context-managers-and-the-with-statement"></a></p>
 <div>
 <h2 class="anchored">
@@ -827,19 +746,16 @@ You’ve been using context managers since <a href="03-strings-files.html">Lectu
 </p>
 </div>
 
-<div id="cell-35" class="cell">
+<div id="cell-33" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You already know this pattern:# with open("data.txt", "w") as f:#     f.write("hello")# File is automatically closed, even if an error occurs# What's actually happening behind the scenes?# 1. f = open("data.txt").__enter__()  ← setup# 2. ... your code runs ...# 3. f.__exit__()                       ← cleanup (always runs)# Let's see it explicitly:f = open("testfile.txt", "w")print(f"File closed? {f.closed}")f.write("test data")f.close()print(f"File closed? {f.closed}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The problem with manual <code>open()</code>/<code>close()</code> is obvious: if an error occurs between <code>open()</code> and <code>close()</code>, the file stays open — leaking resources. You could wrap it in <code>try</code>/<code>finally</code>, but that’s verbose. Context managers solve this elegantly: the <code>__exit__</code> method is <em>guaranteed</em> to run, whether the block succeeds, raises an exception, or even uses <code>return</code> or <code>break</code>.Let’s build our own context manager to see the protocol in action:</p>
-<div id="cell-37" class="cell">
+<div id="cell-35" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Building a context manager as a classclass Timer:    """Context manager that measures execution time of a block."""    def __enter__(self):        self.start = time.time()        print("⏱️ Timer started...")        return self  # The value bound to 'as' variable    def __exit__(self, exc_type, exc_val, exc_tb):        self.elapsed = time.time() - self.start        print(f"⏱️ Elapsed: {self.elapsed:.4f} seconds")        return False  # Don't suppress exceptions# Usagewith Timer() as t:    total = sum(range(1_000_000))    print(f"Sum: {total}")print(f"Stored elapsed time: {t.elapsed:.4f}s")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Key points about the context manager protocol:- <code>__enter__</code> runs when entering the <code>with</code> block. Its return value is bound to the <code>as</code> variable.- <code>__exit__</code> runs when leaving the <code>with</code> block — <em>always</em>, even if an exception occurred.- <code>__exit__</code> receives exception info (<code>exc_type</code>, <code>exc_val</code>, <code>exc_tb</code>). Return <code>True</code> to suppress the exception, <code>False</code> to propagate it.Context managers aren’t just for files — any resource that needs setup and cleanup is a candidate:</p>
-<div id="cell-39" class="cell">
+<div id="cell-37" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Another example: managing a temporary directoryimport tempfile, osclass TempDirectory:    """Context manager that creates and cleans up a temp directory."""    def __enter__(self):        self.path = tempfile.mkdtemp()        print(f"Created temp dir: {self.path}")        return self.path    def __exit__(self, exc_type, exc_val, exc_tb):        import shutil        shutil.rmtree(self.path)        print(f"Cleaned up temp dir: {self.path}")        return Falsewith TempDirectory() as tmp:    filepath = os.path.join(tmp, "test.txt")    with open(filepath, "w") as f:        f.write("temporary data")    print(f"File exists: {os.path.exists(filepath)}")# After the with block, the directory is gone# print(f"Dir exists: {os.path.exists(tmp)}")  # Would be False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="banner-back-to-toc">
-<strong>🔬 In scientific computing:</strong> <span>Context managers are everywhere in scientific Python: <code>h5py.File()</code> for HDF5 data, <code>torch.no_grad()</code> in PyTorch for disabling gradient tracking during inference, <code>np.errstate()</code> for controlling NumPy’s floating-point error behavior, and database connections in SQLAlchemy. The pattern is always the same: <em>acquire resource → use → release</em>.</span>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -855,15 +771,12 @@ Writing a whole class with <code><strong>enter</strong></code> and <code><strong
 </p>
 </div>
 
-<div id="cell-42" class="cell">
+<div id="cell-40" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> contextmanager<span class="op">@</span>contextmanagerdef timer():    <span class="st">"""Measure execution time of a code block."""</span>    start <span class="op">=</span> time.time()    <span class="bu">print</span>(<span class="st">"⏱️ Timer started..."</span>)    <span class="cf">yield</span>  <span class="co"># Control passes to the 'with' block here    elapsed = time.time() - start    print(f"⏱️ Elapsed: {elapsed:.4f} seconds")with timer():    total = sum(range(2_000_000))    print(f"Sum: {total}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Notice the structure: everything <em>before</em> <code>yield</code> is the setup (<code>__enter__</code>), and everything <em>after</em> <code>yield</code> is the teardown (<code>__exit__</code>). The <code>yield</code> statement is where your <code>with</code> block’s code runs. If you need to pass a value to the <code>as</code> variable, use <code>yield value</code>.Here’s another practical example — a context manager that suppresses specific exceptions:</p>
-<div id="cell-44" class="cell">
+<div id="cell-42" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">@contextmanagerdef</span> suppress_errors(<span class="op">*</span>exception_types):    <span class="st">"""Silently ignore specified exceptions."""</span>    <span class="cf">try</span>:        <span class="cf">yield</span>    <span class="cf">except</span> exception_types <span class="im">as</span> e:        <span class="bu">print</span>(<span class="ss">f"(Suppressed: </span><span class="sc">{</span><span class="bu">type</span>(e)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">)"</span>)<span class="cf">with</span> suppress_errors(<span class="pp">ZeroDivisionError</span>, <span class="pp">ValueError</span>):    result <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">0</span>    <span class="bu">print</span>(<span class="st">"This line won't run"</span>)<span class="bu">print</span>(<span class="st">"But execution continues here!"</span>)<span class="co"># Python provides this built-in as contextlib.suppress:from contextlib import suppresswith suppress(FileNotFoundError):    os.remove("nonexistent_file.txt")print("No crash!")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="banner-back-to-toc">
-<a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="8-stacking-decorators-real-world-patterns"></a></p>
 <div>
@@ -876,13 +789,10 @@ You can apply multiple decorators to a single function. They are applied bottom-
 </p>
 </div>
 
-<div id="cell-47" class="cell">
+<div id="cell-44" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wrapsdef bold(func):    <span class="op">@</span>wraps(func)    <span class="kw">def</span> wrapper(<span class="op">*</span>args, <span class="op">**</span>kwargs):        <span class="cf">return</span> <span class="ss">f"&lt;b&gt;</span><span class="sc">{</span>func(<span class="op">*</span>args, <span class="op">**</span>kwargs)<span class="sc">}</span><span class="ss">&lt;/b&gt;"</span>    <span class="cf">return</span> wrapperdef italic(func):    <span class="op">@</span>wraps(func)    <span class="kw">def</span> wrapper(<span class="op">*</span>args, <span class="op">**</span>kwargs):        <span class="cf">return</span> <span class="ss">f"&lt;i&gt;</span><span class="sc">{</span>func(<span class="op">*</span>args, <span class="op">**</span>kwargs)<span class="sc">}</span><span class="ss">&lt;/i&gt;"</span>    <span class="cf">return</span> wrapper<span class="op">@</span>bold       <span class="co"># Applied second (outer layer)@italic     # Applied first (inner layer)def greet(name):    return f"Hello, {name}!"# Equivalent to: greet = bold(italic(greet))print(greet("Alice"))  # &lt;b&gt;&lt;i&gt;Hello, Alice!&lt;/i&gt;&lt;/b&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Reading stacked decorators:</strong> Read them from <em>bottom to top</em> to understand the wrapping order, but from <em>top to bottom</em> to understand the execution order. In the example above:1. <code>italic</code> wraps <code>greet</code> first (bottom decorator, inner layer)2. <code>bold</code> wraps the italic-wrapped function (top decorator, outer layer)3. When called: <code>bold</code> runs first → calls <code>italic</code> → calls original <code>greet</code></p>
-<div class="banner-back-to-toc">
-<strong>🔗 Related lectures:</strong><br><a href="07-functions.html">⚙️ Lecture 7: Functions</a> &nbsp;|&nbsp; <a href="08-recursion-lambda.html">🔄 Lecture 8: Closures &amp; Lambda</a> &nbsp;|&nbsp; <a href="13-oop.html">🏗️ Lecture 13: OOP</a>
-</div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
@@ -895,7 +805,7 @@ You can apply multiple decorators to a single function. They are applied bottom-
 </div>
 
 <p><strong>Exercise 1 (Beginner):</strong> Write a <code>@count_calls</code> decorator that tracks how many times a function has been called. Store the count as an attribute of the wrapper function (<code>wrapper.call_count</code>).<em>Hint:</em> Initialize <code>wrapper.call_count = 0</code> after defining <code>wrapper</code> but before returning it. Increment it inside <code>wrapper</code> on each call.<strong>Exercise 2 (Intermediate):</strong> Write a <code>@validate_positive</code> decorator that raises <code>ValueError</code> if any positional argument is negative. It should work with any function that takes numeric arguments.<em>Hint:</em> Loop through <code>args</code> inside the wrapper and check <code>if arg &lt; 0</code>. Use <code>func.__name__</code> in the error message.<strong>Exercise 3 (Intermediate):</strong> Create a <code>DatabaseConnection</code> context manager class that:- Prints “Connecting to database…” on enter- Prints “Connection closed.” on exit- If an exception occurs, prints “Rolling back transaction…” before closing<em>Hint:</em> Check if <code>exc_type is not None</code> in <code>__exit__</code> to detect exceptions.<strong>Exercise 4 (Advanced):</strong> Rewrite your <code>DatabaseConnection</code> from Exercise 3 using <code>@contextmanager</code>. Use a <code>try</code>/<code>finally</code> block around the <code>yield</code> to ensure cleanup always runs.</p>
-<div id="cell-52" class="cell">
+<div id="cell-49" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: count_calls decorator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -924,7 +834,7 @@ Click to show solution
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"greet was called </span><span class="sc">{</span>greet<span class="sc">.</span>call_count<span class="sc">}</span><span class="ss"> times"</span>)  <span class="co"># 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-54" class="cell">
+<div id="cell-51" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: validate_positive decorator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -958,7 +868,7 @@ Click to show solution
 <span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Error: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-56" class="cell">
+<div id="cell-53" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: DatabaseConnection context manager (class)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
@@ -993,50 +903,21 @@ Click to show solution
 <span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Handled the error outside the context manager."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="cell-58" class="cell">
+<div id="cell-55" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: DatabaseConnection using @contextmanager</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
-<div class="banner-back-to-toc">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> contextmanager</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">@contextmanager</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> database_connection():</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Connecting to database..."</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> <span class="st">"db_connection"</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Rolling back transaction... (</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">finally</span>:</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Connection closed."</span>)</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Normal usage</span></span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> database_connection() <span class="im">as</span> db:</span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Running queries on </span><span class="sc">{</span>db<span class="sc">}</span><span class="ss">..."</span>)</span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage with an exception</span></span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> database_connection() <span class="im">as</span> db:</span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Running queries on </span><span class="sc">{</span>db<span class="sc">}</span><span class="ss">..."</span>)</span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"Query failed!"</span>)</span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">RuntimeError</span>:</span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Handled the error outside the context manager."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </details>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 <p><a id="key-takeaways"></a></p>
-<div class="banner banner-takeaway">
-<h3 class="anchored">
-🎯 Key Takeaways
+<div class="learn-block">
+<h3 class="learn-heading anchored">
+Key takeaways
 </h3>
 <ul>
 <li>
