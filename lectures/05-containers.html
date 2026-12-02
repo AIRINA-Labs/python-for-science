@@ -546,9 +546,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-5-iterable-objects-or-containers"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -642,7 +641,7 @@ By the end of this lecture, you will be able to:
 </ul>
 </div>
 <div class="transition-bridge" style="background: transparent; border-left: 3px solid #b0bec5; padding: 10px 18px; margin: 20px 0 10px; color: #546e7a; font-size: 0.95em; font-style: italic; font-family: 'Segoe UI', sans-serif;">
-<p>Lists are great for ordered collections, but what if you need to look up values by a <strong>key</strong> rather than a position? That’s where dictionaries shine.</p>
+Lists are great for ordered collections, but what if you need to look up values by a <strong>key</strong> rather than a position? That’s where dictionaries shine.
 </div>
 <div style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border-left: 5px solid #e91e63; border-radius: 0 12px 12px 0; padding: 20px 25px; margin: 25px 0 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'Segoe UI', sans-serif;">
 <h3 style="color: #880E4F; margin-top: 0; font-size: 1.2em;" class="anchored">
@@ -860,7 +859,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -869,7 +868,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Let’s dive into Python data structures and master collection management!</i> 🚀</p>
+✨ <i>Let’s dive into Python data structures and master collection management!</i> 🚀
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -909,13 +908,13 @@ font-family:'Segoe UI', sans-serif;
 A <b>list</b> object is a sequence of values (numerical and/or characters) that are <b>indexed</b> and specified within <b>square brackets</b>, separated by commas.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [1, 5, 8, 10, 4, 50, 8] # List consisting only of numbers<br> y = [“Olivier”, “ENGEL”, “Strasbourg”] # List consisting only of characters<br> z = [1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”] # Mixed list</p>
+x = [1, 5, 8, 10, 4, 50, 8] # List consisting only of numbers<br> y = [“Olivier”, “ENGEL”, “Strasbourg”] # List consisting only of characters<br> z = [1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”] # Mixed list
 </div>
 <p style="color:#424242; line-height:1.6;">
 A list object can be generated manually or automatically using the <code>list()</code> function.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = list(range(1, 10))<br> print(x) # returns [1, 2, 3, 4, 5, 6, 7, 8, 9]</p>
+x = list(range(1, 10))<br> print(x) # returns [1, 2, 3, 4, 5, 6, 7, 8, 9]
 </div>
 </div>
 <hr>
@@ -935,13 +934,13 @@ font-family:'Segoe UI', sans-serif;
 A <b>tuple</b> object is a sequence of values (numerical and/or characters) that are <b>indexed</b> and specified within <b>parentheses</b>, separated by commas.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = (1, 5, 8, 10, 4, 50, 8) # Tuple consisting only of numbers<br> y = (“Olivier”, “ENGEL”, “Strasbourg”) # Tuple consisting only of characters<br> z = (1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”) # Mixed tuple</p>
+x = (1, 5, 8, 10, 4, 50, 8) # Tuple consisting only of numbers<br> y = (“Olivier”, “ENGEL”, “Strasbourg”) # Tuple consisting only of characters<br> z = (1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”) # Mixed tuple
 </div>
 <p style="color:#424242; line-height:1.6;">
 A tuple object can be generated manually or automatically using the <code>tuple()</code> function.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = tuple(range(1, 10))<br> print(x) # returns (1, 2, 3, 4, 5, 6, 7, 8, 9)</p>
+x = tuple(range(1, 10))<br> print(x) # returns (1, 2, 3, 4, 5, 6, 7, 8, 9)
 </div>
 </div>
 <hr>
@@ -961,13 +960,13 @@ font-family:'Segoe UI', sans-serif;
 A <b>set</b> object is a sequence of values (numerical and/or characters) that are <b>non-duplicated</b> and <b>non-indexed</b>, and specified within <b>curly braces</b>, separated by commas.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = {1, 5, 8, 10, 4, 50, 8} # Set consisting only of numbers<br> y = {“Olivier”, “ENGEL”, “Strasbourg”} # Set consisting only of characters<br> z = {1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”} # Mixed set</p>
+x = {1, 5, 8, 10, 4, 50, 8} # Set consisting only of numbers<br> y = {“Olivier”, “ENGEL”, “Strasbourg”} # Set consisting only of characters<br> z = {1, “Olivier”, 5, 8, “ENGEL”, 10, 4, 50, “Strasbourg”} # Mixed set
 </div>
 <p style="color:#424242; line-height:1.6;">
 A set object can be generated manually or automatically using the <code>set()</code> function.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>v = [2, 4, “orange”, “meat”, 4, “orange”]<br> V = set(v)<br> print(V) # returns {2, ‘orange’, 4, ‘meat’}</p>
+v = [2, 4, “orange”, “meat”, 4, “orange”]<br> V = set(v)<br> print(V) # returns {2, ‘orange’, 4, ‘meat’}
 </div>
 </div>
 <hr>
@@ -987,7 +986,7 @@ font-family:'Segoe UI', sans-serif;
 A <b>dictionary</b> object is a sequence of values (numerical and/or characters) that are <b>indexed by keys</b> and specified within <b>curly braces</b>, separated by commas. Each <code>key</code> corresponds to one or more <code>values</code>.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = {‘name’: ‘Jean’, ‘weight’: 70, ‘height’: 1.75} # Keys with unique values<br> y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]} # Key with list values</p>
+x = {‘name’: ‘Jean’, ‘weight’: 70, ‘height’: 1.75} # Keys with unique values<br> y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]} # Key with list values
 </div>
 <p style="color:#424242; line-height:1.6;">
 A dictionary object can be generated manually or automatically using the <code>dict()</code> function.
@@ -1319,7 +1318,7 @@ Value sequences are variables that are frequently encountered in Python programs
 The function has the following syntax:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>range(start, stop, step)</p>
+range(start, stop, step)
 </div>
 <ul style="color:#424242; line-height:1.7;">
 <li>
@@ -1403,13 +1402,13 @@ To find the number of elements in a list, we use the <code>len()</code> function
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]</p>
+x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]
 </div>
 <p style="color:#424242; line-height:1.6;">
 To find the length of <code>x</code> (the number of elements in <code>x</code>), we do:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>print(len(x)) # returns 7</p>
+print(len(x)) # returns 7
 </div>
 </div>
 <div id="cell-30" class="cell" data-outputid="b4dc832c-faf5-4661-ede7-ebaa541299e5" data-execution_count="8">
@@ -1435,7 +1434,7 @@ We can concatenate two lists to form a single list using the <code>+</code> oper
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘giraffe’, ‘tiger’]<br> y = [‘monkey’, ‘mouse’]<br> z = x + y<br> print(z) # returns [‘giraffe’, ‘tiger’, ‘monkey’, ‘mouse’]</p>
+x = [‘giraffe’, ‘tiger’]<br> y = [‘monkey’, ‘mouse’]<br> z = x + y<br> print(z) # returns [‘giraffe’, ‘tiger’, ‘monkey’, ‘mouse’]
 </div>
 </div>
 <div id="cell-32" class="cell" data-outputid="dce67395-d522-4cb6-8ab0-cf7c57317094" data-execution_count="9">
@@ -1463,7 +1462,7 @@ We can repeat the elements of a list using the multiplication operator <code>*</
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘giraffe’, 24, 18, ‘tiger’, 2400, 150]<br> y = x * 3<br> print(y) # returns [‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150]</p>
+x = [‘giraffe’, 24, 18, ‘tiger’, 2400, 150]<br> y = x * 3<br> print(y) # returns [‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150, ‘giraffe’, 24, 18, ‘tiger’, 2400, 150]
 </div>
 </div>
 <div id="cell-34" class="cell" data-outputid="81b67781-f811-4ef5-a369-681afc99af4d" data-execution_count="10">
@@ -1491,7 +1490,7 @@ It is possible to modify a particular element in a list by using its index:
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]<br> x[3] = x[3] + 100<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday’]<br><br> x[6] = x[6] + ’ Saint’ # Note the space in ’ Saint’, otherwise you’ll get ‘FridaySaint’.<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday Saint’]</p>
+x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1800, 20.357, ‘Thursday’, ‘Friday’]<br> x[3] = x[3] + 100<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday’]<br><br> x[6] = x[6] + ’ Saint’ # Note the space in ’ Saint’, otherwise you’ll get ‘FridaySaint’.<br> print(x) # returns [‘Monday’, ‘Tuesday’, ‘Wednesday’, 1900, 20.357, ‘Thursday’, ‘Friday Saint’]
 </div>
 </div>
 <div id="cell-36" class="cell" data-outputid="64661f18-d245-4d20-faeb-2d3062e2b473" data-execution_count="11">
@@ -1525,7 +1524,7 @@ New elements can be added in addition to the initial elements. For this, we use 
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.append(‘Saturday’)<br> x.append(‘Sunday’)<br> print(x)</p>
+x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.append(‘Saturday’)<br> x.append(‘Sunday’)<br> print(x)
 </div>
 </div>
 <div id="cell-38" class="cell" data-outputid="f7232c11-68e9-43da-8c99-a330cac499de">
@@ -1551,7 +1550,7 @@ font-family:'Segoe UI', sans-serif;
 As we can see, the <code>append()</code> function can only add one element to a list at a time. Therefore, we can use the <code>extend()</code> function when we want to add multiple elements at once. Example:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.extend([‘Saturday’, ‘Sunday’])<br> print(x)</p>
+x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]<br> x.extend([‘Saturday’, ‘Sunday’])<br> print(x)
 </div>
 </div>
 <div id="cell-40" class="cell" data-outputid="0fad5ced-4564-4ef0-fb12-e5a60060a615" data-execution_count="12">
@@ -1608,7 +1607,7 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>X, Y = set(‘abcd’), set(‘sbds’)<br> print(“X =”, X) # X = {‘a’, ‘c’, ‘b’, ‘d’}<br> print(“Y =”, Y) # Y = {‘s’, ‘b’, ‘d’} : only one element ‘s’<br><br> print(‘c’ in X) # True<br> print(‘a’ in Y) # False<br> print(X - Y) # {‘a’, ‘c’}<br> print(Y - X) # {‘s’}<br> print(X | Y) # {‘a’, ‘c’, ‘b’, ‘d’, ‘s’}<br> print(X &amp; Y) # {‘b’, ‘d’}</p>
+X, Y = set(‘abcd’), set(‘sbds’)<br> print(“X =”, X) # X = {‘a’, ‘c’, ‘b’, ‘d’}<br> print(“Y =”, Y) # Y = {‘s’, ‘b’, ‘d’} : only one element ‘s’<br><br> print(‘c’ in X) # True<br> print(‘a’ in Y) # False<br> print(X - Y) # {‘a’, ‘c’}<br> print(Y - X) # {‘s’}<br> print(X | Y) # {‘a’, ‘c’, ‘b’, ‘d’, ‘s’}<br> print(X &amp; Y) # {‘b’, ‘d’}
 </div>
 </div>
 <div id="cell-44" class="cell" data-outputid="c024b049-2f3b-4973-d4f1-d4a320148178" data-execution_count="13">
@@ -1734,7 +1733,7 @@ To access the elements of a dictionary, you use the keys. The method <code>keys(
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>X = {‘name’: ‘Jean’, ‘age’: 25, ‘weight’: 70, ‘height’: 1.75}<br> print(X.keys()) # returns [‘name’, ‘age’, ‘weight’, ‘height’]<br> print(X.values()) # returns [‘Jean’, 25, 70, 1.75] <br> print(X[‘name’]) # returns ‘Jean’ <br> x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> print(x[‘Jean’]) # returns [25, 70, 1.75]<br> print(x[‘Jean’][0]) # returns 25<br> print(x[‘Jean’][0:2]) # returns [25, 70]</p>
+X = {‘name’: ‘Jean’, ‘age’: 25, ‘weight’: 70, ‘height’: 1.75}<br> print(X.keys()) # returns [‘name’, ‘age’, ‘weight’, ‘height’]<br> print(X.values()) # returns [‘Jean’, 25, 70, 1.75] <br> print(X[‘name’]) # returns ‘Jean’ <br> x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> print(x[‘Jean’]) # returns [25, 70, 1.75]<br> print(x[‘Jean’][0]) # returns 25<br> print(x[‘Jean’][0:2]) # returns [25, 70]
 </div>
 </div>
 <div id="cell-50" class="cell" data-outputid="2c33797b-a881-4015-94ea-c88b2b894d4d" data-execution_count="15">
@@ -1799,7 +1798,7 @@ Adding or modifying keys or values: You can modify a dictionary by either changi
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = {} # Creates an empty dictionary. You could also use x = dict()<br> x[‘name’] = ‘Jean’ # Adds the key-value pair ‘name’ and ‘Jean’ to the initial dictionary x<br> x[‘biometrics’] = [25, 70, 1.75] # Adds the key-value pair ‘biometrics’ and [25, 70, 1.75] to dictionary x<br> x[‘biometrics’] = [30, 70, 1.80] # Modifies the values of the ‘biometrics’ key by redefining it<br> x[‘biometrics’][0] = 2 # Modifies the element at index 0 in the list of values corresponding to the ‘biometrics’ key (previously defined)<br><br> Y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> del Y[‘Jean’] # Deletes the key ‘Jean’ and all its corresponding values<br> del Y[‘Paul’][0] # Deletes the element at index 0 in the value sequence corresponding to the key ‘Paul’. For a key with a single value, use del x[‘keyName’] where ‘keyName’ is the name of the key with the single value.</p>
+x = {} # Creates an empty dictionary. You could also use x = dict()<br> x[‘name’] = ‘Jean’ # Adds the key-value pair ‘name’ and ‘Jean’ to the initial dictionary x<br> x[‘biometrics’] = [25, 70, 1.75] # Adds the key-value pair ‘biometrics’ and [25, 70, 1.75] to dictionary x<br> x[‘biometrics’] = [30, 70, 1.80] # Modifies the values of the ‘biometrics’ key by redefining it<br> x[‘biometrics’][0] = 2 # Modifies the element at index 0 in the list of values corresponding to the ‘biometrics’ key (previously defined)<br><br> Y = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> del Y[‘Jean’] # Deletes the key ‘Jean’ and all its corresponding values<br> del Y[‘Paul’][0] # Deletes the element at index 0 in the value sequence corresponding to the key ‘Paul’. For a key with a single value, use del x[‘keyName’] where ‘keyName’ is the name of the key with the single value.
 </div>
 </div>
 <div id="cell-52" class="cell" data-outputid="53070ed4-ca73-4d89-c7ff-6ba96e025fe8" data-execution_count="16">
@@ -1873,7 +1872,7 @@ To rename a key in a dictionary, you use the <code>pop()</code> function as defi
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> x[‘John’] = x.pop(‘Jean’) # Renames the key ‘Jean’ to ‘John’<br> print(x)</p>
+x = {‘Jean’: [25, 70, 1.75], ‘Paul’: [30, 65, 1.80], ‘Pierre’: [35, 75, 1.65]}<br> x[‘John’] = x.pop(‘Jean’) # Renames the key ‘Jean’ to ‘John’<br> print(x)
 </div>
 </div>
 <div id="cell-54" class="cell" data-outputid="c9b79372-5908-4ac3-a4f7-2b93ff82876d" data-execution_count="17">
@@ -1917,9 +1916,8 @@ Choose the right container: lists for ordered data, dicts for lookups, sets for 
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
 <h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
@@ -1930,7 +1928,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 33%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">

@@ -519,8 +519,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#accessing-an-element-from-the-list" id="toc-accessing-an-element-from-the-list" class="nav-link active" data-scroll-target="#accessing-an-element-from-the-list"><span class="header-section-number">4</span> Accessing an element from the list<br></a></li>
+  <li><a href="#accessing-the-first-element-of-the-last-list-in-list_c" id="toc-accessing-the-first-element-of-the-last-list-in-list_c" class="nav-link" data-scroll-target="#accessing-the-first-element-of-the-last-list-in-list_c"><span class="header-section-number">5</span> Accessing the first element of the last list in list_C<br></a></li>
+  <li><a href="#given-list_b" id="toc-given-list_b" class="nav-link" data-scroll-target="#given-list_b"><span class="header-section-number">6</span> Given list_B</a></li>
+  <li><a href="#creating-a-sublist-from-index-0-to-2-not-including-2" id="toc-creating-a-sublist-from-index-0-to-2-not-including-2" class="nav-link" data-scroll-target="#creating-a-sublist-from-index-0-to-2-not-including-2"><span class="header-section-number">7</span> Creating a sublist from index 0 to 2 (not including 2)</a></li>
+  <li><a href="#given-list_b-1" id="toc-given-list_b-1" class="nav-link" data-scroll-target="#given-list_b-1"><span class="header-section-number">8</span> Given list_B</a></li>
+  <li><a href="#slicing-with-start0-end5-and-step2" id="toc-slicing-with-start0-end5-and-step2" class="nav-link" data-scroll-target="#slicing-with-start0-end5-and-step2"><span class="header-section-number">9</span> Slicing with start=0, end=5, and step=2</a></li>
+  <li><a href="#given-list_b-2" id="toc-given-list_b-2" class="nav-link" data-scroll-target="#given-list_b-2"><span class="header-section-number">10</span> Given list_B<br></a></li>
+  <li><a href="#filtering-rows" id="toc-filtering-rows" class="nav-link" data-scroll-target="#filtering-rows"><span class="header-section-number">11</span> Filtering rows<br></a></li>
+  <li><a href="#this-is-a-comment" id="toc-this-is-a-comment" class="nav-link" data-scroll-target="#this-is-a-comment"><span class="header-section-number">12</span> This is a comment<br><br></a></li>
+  <li><a href="#if-then-else" id="toc-if-then-else" class="nav-link" data-scroll-target="#if-then-else"><span class="header-section-number">13</span> <strong>If-Then-Else</strong><br></a></li>
+  <li><a href="#definition-of-a-function" id="toc-definition-of-a-function" class="nav-link" data-scroll-target="#definition-of-a-function"><span class="header-section-number">14</span> Definition of a function<br></a>
+  <ul class="collapse">
+  <li><a href="#programming-structures" id="toc-programming-structures" class="nav-link" data-scroll-target="#programming-structures"><span class="header-section-number">14.1</span> Programming Structures</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -546,9 +565,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-1-introduction-to-python"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -738,7 +756,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -747,7 +765,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Let’s begin our programming journey and discover the unique coder within you!</i> 🚀</p>
+✨ <i>Let’s begin our programming journey and discover the unique coder within you!</i> 🚀
 </div>
 <div style="
 background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
@@ -849,7 +867,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -858,7 +876,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Building on the shoulders of giants in scientific computing education!</i> 🎓</p>
+✨ <i>Building on the shoulders of giants in scientific computing education!</i> 🎓
 </div>
 <div style="
 background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
@@ -1055,7 +1073,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -1064,7 +1082,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Ready to begin your Python journey? Let’s start coding!</i> 🐍</p>
+✨ <i>Ready to begin your Python journey? Let’s start coding!</i> 🐍
 </div>
 <div style="
 background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
@@ -1178,14 +1196,14 @@ font-family:'Segoe UI', sans-serif;
 Open a Jupyter notebook by running this command in your terminal:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>jupyter notebook</p>
+jupyter notebook
 </div>
 <p style="color:#424242; line-height:1.6;">
 This will launch the notebook interface in your default web browser.
 </p>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -1194,7 +1212,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Ready to launch your first Jupyter Notebook and start coding interactively!</i> 🚀</p>
+✨ <i>Ready to launch your first Jupyter Notebook and start coding interactively!</i> 🚀
 </div>
 <div style="
 background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
@@ -1290,14 +1308,14 @@ font-family:'Segoe UI', sans-serif;
 Run Python scripts (<code>.py</code> files) directly from within Jupyter using the magic command:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>%run script_name.py</p>
+%run script_name.py
 </div>
 <p style="color:#424242; line-height:1.6;">
 <small>💡 <b>Note:</b> The script must be in the same directory as your current notebook.</small>
 </p>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -1305,7 +1323,7 @@ margin-top: 25px;
 box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;">
-<p>✨ <i>Master these basics and you’ll be navigating Jupyter like a pro!</i> 🎯</p>
+✨ <i>Master these basics and you’ll be navigating Jupyter like a pro!</i> 🎯
 </div>
 <div id="cell-10" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run an external Python script</span></span>
@@ -1344,7 +1362,7 @@ font-family:'Segoe UI', sans-serif;
 To get help on the <code>int</code> type in Python, use the following command in a Jupyter notebook or Python environment:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>help(int)</p>
+help(int)
 </div>
 <p style="color:#424242; line-height:1.6;">
 This displays comprehensive information about the <code>int</code> type, including its methods, attributes, and usage examples.
@@ -1379,7 +1397,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -1387,7 +1405,7 @@ margin-top: 25px;
 box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;">
-<p>✨ <i>Don’t hesitate to use help() whenever you need guidance - it’s your built-in Python tutor!</i> 🎓</p>
+✨ <i>Don’t hesitate to use help() whenever you need guidance - it’s your built-in Python tutor!</i> 🎓
 </div>
 <div id="cell-12" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
@@ -1430,13 +1448,13 @@ font-family:'Segoe UI', sans-serif;
 To reset the notebook with confirmation prompt:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>%reset</p>
+%reset
 </div>
 <p style="color:#424242; line-height:1.6;">
 To force reset without confirmation:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>%reset -f</p>
+%reset -f
 </div>
 <p style="color:#424242; line-height:1.6;">
 <small>⚠️ <b>Note:</b> This clears all variables but keeps the kernel running with imported libraries intact.</small>
@@ -1471,7 +1489,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -1479,7 +1497,7 @@ margin-top: 25px;
 box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;">
-<p>✨ <i>Use %reset for a clean slate while keeping your imported libraries ready to go!</i> 🧼</p>
+✨ <i>Use %reset for a clean slate while keeping your imported libraries ready to go!</i> 🧼
 </div>
 <div id="cell-15" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>my_char1 <span class="op">=</span> <span class="st">"Let's do the necessary."</span></span>
@@ -1524,7 +1542,7 @@ font-family:'Segoe UI', sans-serif;
 Variable declaration is implicit in Python (integer, float, boolean, string).
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>a = 4 # is an integer<br> b = 2. # is a float<br><br> # Note:<br> a/2 # the result is 1.5 in Python 3.4<br> # but 1 in 2.7</p>
+a = 4 # is an integer<br> b = 2. # is a float<br><br> # Note:<br> a/2 # the result is 1.5 in Python 3.4<br> # but 1 in 2.7
 </div>
 </div>
 <div id="cell-22" class="cell">
@@ -1554,7 +1572,7 @@ Comparison operators: <code>==, &gt;, &lt;, !=</code> return a boolean result (<
 <code>a == b</code> checks if the value of <code>a</code> is equal to the value of <code>b</code>.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>a = 5<br> b = 10<br> print(a == b) # This will print False because 5 is not equal to 10</p>
+a = 5<br> b = 10<br> print(a == b) # This will print False because 5 is not equal to 10
 </div>
 </div>
 <div id="cell-24" class="cell">
@@ -1577,7 +1595,7 @@ font-family:'Segoe UI', sans-serif;
 In Python, <code>type(a)</code> is used to determine the type of the variable <code>a</code>.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>a = 5<br> print(type(a)) # This will print &lt;class ‘int’&gt;<br><br> b = 3.14<br> print(type(b)) # This will print &lt;class ‘float’&gt;<br><br> c = “Hello”<br> print(type(c)) # This will print &lt;class ‘str’&gt;</p>
+a = 5<br> print(type(a)) # This will print &lt;class ‘int’&gt;<br><br> b = 3.14<br> print(type(b)) # This will print &lt;class ‘float’&gt;<br><br> c = “Hello”<br> print(type(c)) # This will print &lt;class ‘str’&gt;
 </div>
 </div>
 <div id="cell-26" class="cell">
@@ -1600,7 +1618,7 @@ font-family:'Segoe UI', sans-serif;
 In Python, concatenating strings is straightforward using the <code>+</code> operator.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>a = ‘bonjour’<br> b = ‘tout le’<br> c = ‘monde’<br> d = ‘la famille’<br><br> result = a + b + c<br> print(result) # This will print ‘bonjour tout le monde’</p>
+a = ‘bonjour’<br> b = ‘tout le’<br> c = ‘monde’<br> d = ‘la famille’<br><br> result = a + b + c<br> print(result) # This will print ‘bonjour tout le monde’
 </div>
 </div>
 <div id="cell-28" class="cell">
@@ -1633,7 +1651,7 @@ Lists
 Lists allow combinations of different types.<br> <small>📝 <b>Note:</b> The first element of a list is indexed by <b>0</b>, not by 1.</small>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>liste_A = [1, 34, 52, ‘Slt’]<br> liste_B = [0, 3, 209, 4025, 554, 6, 1]<br> liste_C = [0, 53, 562, ‘rdv’, [17, “l”, 298, 43]]</p>
+liste_A = [1, 34, 52, ‘Slt’]<br> liste_B = [0, 3, 209, 4025, 554, 6, 1]<br> liste_C = [0, 53, 562, ‘rdv’, [17, “l”, 298, 43]]
 </div>
 </div>
 <div id="cell-31" class="cell">
@@ -1657,10 +1675,11 @@ font-family:'Segoe UI', sans-serif;
 <p style="color:#424242; line-height:1.6;">
 Access elements in a list using indexing:
 </p>
-<section id="accessing-an-element-from-the-list" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="4">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<section id="accessing-an-element-from-the-list" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Accessing an element from the list<br></h1>
-<p>liste_A[1]</p>
-</section>
+liste_A[1]
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <small>This returns <code>34</code>, as indexing starts from <code>0</code>.</small>
 </p>
@@ -1691,10 +1710,12 @@ font-family:'Segoe UI', sans-serif;
 <p style="color:#424242; line-height:1.6;">
 To access elements within a nested list, use multiple indices:
 </p>
-<section id="accessing-the-first-element-of-the-last-list-in-list_c" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="5">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+
+<section id="accessing-the-first-element-of-the-last-list-in-list_c" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Accessing the first element of the last list in list_C<br></h1>
-<p>liste_C[-1][0]</p>
-</section>
+liste_C[-1][0]
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <small>This returns <code>17</code>, as <code>list_C[-1]</code> refers to <code>[17, “l”, 298, 43]</code>.</small>
 </p>
@@ -1719,15 +1740,15 @@ font-family:'Segoe UI', sans-serif;
 The expression <code>liste_B[0:2]</code> is used to create a sublist from <code>liste_B</code>, including elements from index <code>0</code> up to but not including index <code>2</code>. In Python, slicing is performed using the format <code>list[start:end]</code>, where <code>start</code> is the index to begin the slice (inclusive) and <code>end</code> is the index to end the slice (exclusive).
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+
 <section id="given-list_b" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Given list_B</h1>
 <p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
 </section>
 <section id="creating-a-sublist-from-index-0-to-2-not-including-2" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Creating a sublist from index 0 to 2 (not including 2)</h1>
-<p>sous_liste = liste_B[0:2] print(sous_liste) # Output: [0, 3]</p>
-</section>
-</div>
+sous_liste = liste_B[0:2] print(sous_liste) # Output: [0, 3]
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 Here, <code>sous_liste</code> will contain the elements <code>[0, 3]</code>, which are the elements at indices <code>0</code> and <code>1</code> of <code>liste_B</code>.
 </p>
@@ -1765,15 +1786,15 @@ In this case:
 </li>
 </ul>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+
 <section id="given-list_b-1" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Given list_B</h1>
 <p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
 </section>
 <section id="slicing-with-start0-end5-and-step2" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Slicing with start=0, end=5, and step=2</h1>
-<p>sous_liste = liste_B[0:5:2] print(sous_liste) # Output: [0, 209, 554]</p>
-</section>
-</div>
+sous_liste = liste_B[0:5:2] print(sous_liste) # Output: [0, 209, 554]
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 In this example, <code>sous_liste</code> contains <code>[0, 209, 554]</code>, which are the elements at indices <code>0</code>, <code>2</code>, and <code>4</code> of <code>liste_B</code>.
 </p>
@@ -1801,10 +1822,13 @@ font-family:'Segoe UI', sans-serif;
 <p style="color:#424242; line-height:1.6; margin-bottom: 16px;">
 The expression <code style="background: #f5f5f5; padding: 2px 6px; border-radius: 4px;">liste_B[::-1]</code> creates a reversed copy of the list.
 </p>
-<section id="given-list_b-2" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 16px; border-radius: 8px; font-family: 'Monaco', 'Consolas', monospace; margin: 16px 0; line-height: 1.5;" data-number="10">
+<div style="background: #2E3440; color: #D8DEE9; padding: 16px; border-radius: 8px; font-family: 'Monaco', 'Consolas', monospace; margin: 16px 0; line-height: 1.5;">
+</div></div></section>
+
+<section id="given-list_b-2" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Given list_B<br></h1>
-<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed_list = liste_B[::-1]<br> print(reversed_list) # Output: [1, 6, 554, 4025, 209, 3, 0]</p>
-</section>
+liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed_list = liste_B[::-1]<br> print(reversed_list) # Output: [1, 6, 554, 4025, 209, 3, 0]
+</section></div>
 <div style="background: #FFF3E0; padding: 12px; border-radius: 6px; border-left: 4px solid #FF9800; margin: 16px 0;">
 <p style="color:#424242; line-height:1.6; margin: 0;">
 <strong>How it works:</strong>
@@ -1821,7 +1845,7 @@ The expression <code style="background: #f5f5f5; padding: 2px 6px; border-radius
 </li>
 </ul>
 </div>
-</div>
+</main></div>
 <div id="cell-45" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Methods on lists</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>List <span class="op">=</span> [<span class="dv">333</span>,<span class="dv">276</span>,<span class="dv">4827</span>,<span class="dv">187</span>,<span class="dv">984</span>]</span>
@@ -1835,9 +1859,8 @@ The expression <code style="background: #f5f5f5; padding: 2px 6px; border-radius
 <div id="cell-47" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>List.count(<span class="dv">3</span>) <span class="co"># "Counts the number of times the entry '3' appears"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
 <section id="observe-the-difference-between-the-two-methods-.append-and-.extend." class="level4" data-number="10.0.0.1">
-<h4 data-number="10.0.0.1" class="anchored"><span class="header-section-number">10.0.0.1</span> Observe the difference between the two methods <code>.append()</code> and <code>.extend()</code>.</h4>
+<h4 data-number="10.0.0.1" data-anchor-id="observe-the-difference-between-the-two-methods-.append-and-.extend."><span class="header-section-number">10.0.0.1</span> Observe the difference between the two methods <code>.append()</code> and <code>.extend()</code>.</h4>
 <div id="cell-49" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>List.extend([<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>])</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1855,7 +1878,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 📦 Tuple
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -1879,7 +1902,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📚 Dictionary
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -1899,7 +1922,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 🔑 Dictionary Methods
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -1924,7 +1947,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📊 Create a DataFrame with Pandas
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -1934,7 +1957,7 @@ To create a DataFrame with pandas, you can follow these steps:
 <strong>1. Import pandas:</strong> First, ensure that you have pandas installed and import it into your Python environment.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>import pandas as pd</p>
+import pandas as pd
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>2. Create a DataFrame:</strong> You can create a DataFrame using various methods such as from a dictionary, list of lists, or other data structures.
@@ -1943,37 +1966,40 @@ To create a DataFrame with pandas, you can follow these steps:
 <strong>- From a dictionary:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>data = {<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column1’: [1, 2, 3],<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column2’: [‘A’, ‘B’, ‘C’]<br> }<br> df = pd.DataFrame(data)</p>
+data = {<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column1’: [1, 2, 3],<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column2’: [‘A’, ‘B’, ‘C’]<br> }<br> df = pd.DataFrame(data)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>- From a list of lists:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>data = [<br> &nbsp;&nbsp;&nbsp;&nbsp;[1, ‘A’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[2, ‘B’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[3, ‘C’]<br>]<br> df = pd.DataFrame(data, columns=[‘Column1’, ‘Column2’])</p>
+data = [<br> &nbsp;&nbsp;&nbsp;&nbsp;[1, ‘A’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[2, ‘B’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[3, ‘C’]<br>]<br> df = pd.DataFrame(data, columns=[‘Column1’, ‘Column2’])
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>- From a CSV file:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>df = pd.read_csv(‘path_to_file.csv’)</p>
+df = pd.read_csv(‘path_to_file.csv’)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>3. Inspect the DataFrame:</strong> Use methods to view the DataFrame and understand its structure.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>print(df.head()) # View the first few rows<br> print(df.info()) # Get a summary of the DataFrame<br> print(df.describe()) # Get statistical summaries of numerical columns</p>
+print(df.head()) # View the first few rows<br> print(df.info()) # Get a summary of the DataFrame<br> print(df.describe()) # Get statistical summaries of numerical columns
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>4. Manipulate the DataFrame:</strong> Perform operations such as filtering, sorting, and aggregating.
 </p>
-<section id="filtering-rows" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="11">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+</div></div></section>
+
+<section id="filtering-rows" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Filtering rows<br></h1>
-<p>filtered_df = df[df[‘Column1’] &gt; 1]<br><br> # Sorting by a column<br> sorted_df = df.sort_values(by=‘Column1’)<br><br> # Adding a new column<br> df[‘NewColumn’] = df[‘Column1’] * 10</p>
-</section>
+filtered_df = df[df[‘Column1’] &gt; 1]<br><br> # Sorting by a column<br> sorted_df = df.sort_values(by=‘Column1’)<br><br> # Adding a new column<br> df[‘NewColumn’] = df[‘Column1’] * 10
+
 <p style="color:#424242; line-height:1.6;">
 This basic overview should help you get started with creating and manipulating DataFrames in pandas.
 </p>
-</div>
+
 <div id="cell-61" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd  <span class="co"># Importing the pandas library with the alias "pd"</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using lists and dictionaries.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1995,7 +2021,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h3 style="color:#0D47A1; margin-top:0;" class="anchored" data-anchor-id="observe-the-difference-between-the-two-methods-.append-and-.extend.">
+<h3 style="color:#0D47A1; margin-top:0;" data-anchor-id="filtering-rows">
 🐍 3. Python Syntax
 </h3>
 <p style="color:#424242; line-height:1.6;">
@@ -2012,7 +2038,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 🔤 3.1 Variables and Data Types
 </h4>
 <ul style="color:#424242; line-height:1.7;">
@@ -2034,7 +2060,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 ⚡ 3.2 Operators
 </h4>
 <ul style="color:#424242; line-height:1.7;">
@@ -2059,20 +2085,20 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 🔄 3.3 Control Flow
 </h4>
 <p style="color:#424242; line-height:1.6;">
 <strong>Conditional Statements:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>if condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> elif another_condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block</p>
+if condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> elif another_condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>Loops:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>for item in sequence:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br><br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block</p>
+for item in sequence:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br><br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block
 </div>
 </div>
 <hr>
@@ -2085,11 +2111,11 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 📞 3.4 Functions
 </h4>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>def function_name(parameters):<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> result = function_name(arguments)</p>
+def function_name(parameters):<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> result = function_name(arguments)
 </div>
 </div>
 <hr>
@@ -2102,11 +2128,11 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 🗂️ 3.5 Lists and Dictionaries
 </h4>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>my_list = [1, 2, 3, ‘a’, ‘b’]<br> my_dict = {‘key1’: ‘value1’, ‘key2’: ‘value2’}</p>
+my_list = [1, 2, 3, ‘a’, ‘b’]<br> my_dict = {‘key1’: ‘value1’, ‘key2’: ‘value2’}
 </div>
 </div>
 <hr>
@@ -2119,11 +2145,11 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 🛡️ 3.6 Exception Handling
 </h4>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
-<p>try:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code that might raise an exception<br> except ExceptionType as e:<br> &nbsp;&nbsp;&nbsp;&nbsp;# handle the exception</p>
+try:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code that might raise an exception<br> except ExceptionType as e:<br> &nbsp;&nbsp;&nbsp;&nbsp;# handle the exception
 </div>
 </div>
 <hr>
@@ -2136,14 +2162,16 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 💬 3.7 Comments
 </h4>
-<section id="this-is-a-comment" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="12">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+</div></div></section>
+<section id="this-is-a-comment" class="level1" data-number="12">
 <h1 data-number="12"><span class="header-section-number">12</span> This is a comment<br><br></h1>
-<p>’’‘<br> This is a multi-line comment<br>’’’</p>
-</section>
-</div>
+’’‘<br> This is a multi-line comment<br>’’’
+
+
 <hr>
 <div style="
 background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
@@ -2154,7 +2182,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;" data-anchor-id="this-is-a-comment">
 📐 3.8 Indentation
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2170,14 +2198,16 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 🔄 Conditional Structure
 </h4>
-<section id="if-then-else" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="13">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+</div></div></section>
+<section id="if-then-else" class="level1" data-number="13">
 <h1 data-number="13"><span class="header-section-number">13</span> <strong>If-Then-Else</strong><br></h1>
-<p>a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;print(b)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = -1<br> print(b)</p>
-</section>
-</div>
+a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;print(b)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = -1<br> print(b)
+
+
 <div id="cell-65" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># **If-Then-Else**</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="op">-</span><span class="dv">23</span></span>
@@ -2197,14 +2227,14 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;" data-anchor-id="if-then-else">
 🔄 Iterative Structure
 </h4>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>for i in range(4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)</p>
+for i in range(4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>for i in range(1,8,2):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)</p>
+for i in range(1,8,2):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)
 </div>
 </div>
 <div id="cell-67" class="cell">
@@ -2226,14 +2256,16 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 📞 Functions
 </h4>
-<section id="definition-of-a-function" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="14">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+</div></div></section>
+<section id="definition-of-a-function" class="level1" data-number="14">
 <h1 data-number="14"><span class="header-section-number">14</span> Definition of a function<br></h1>
-<p>def pythagorus(x,y):<br> &nbsp;&nbsp;&nbsp;&nbsp;““” “Calculate the hypotenuse of a triangle” “““<br> &nbsp;&nbsp;&nbsp;&nbsp;r = pow(x<strong>2+y</strong>2,0.5)<br> &nbsp;&nbsp;&nbsp;&nbsp;return x,y,r<br> pythagorus(5,6)</p>
-</section>
-</div>
+def pythagorus(x,y):<br> &nbsp;&nbsp;&nbsp;&nbsp;““” “Calculate the hypotenuse of a triangle” “““<br> &nbsp;&nbsp;&nbsp;&nbsp;r = pow(x<strong>2+y</strong>2,0.5)<br> &nbsp;&nbsp;&nbsp;&nbsp;return x,y,r<br> pythagorus(5,6)
+
+
 <div id="cell-70" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the pythagorus() function</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pythagorus(x,y):</span>
@@ -2262,7 +2294,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📦 Modules
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2276,7 +2308,7 @@ A module is a file containing Python functions and commands, saved with a <code>
 <strong>Step 1: Create the Module File</strong><br> Create a new text file and add the following functions:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def DitBonjour():<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“Bonjour”)<br> def DivPar2(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return x/2</p>
+def DitBonjour():<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“Bonjour”)<br> def DivPar2(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return x/2
 </div>
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 <strong>Step 2: Save the Module</strong><br> Save the file as <code>testM.py</code> in your current working directory.
@@ -2285,7 +2317,7 @@ A module is a file containing Python functions and commands, saved with a <code>
 <strong>Step 3: Import and Use</strong><br> Now you can import all functions from this module in another Python script using:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>import testM<br> testM.DitBonjour() # Output: Bonjour<br> result = testM.DivPar2(10) # Returns 5.0</p>
+import testM<br> testM.DitBonjour() # Output: Bonjour<br> result = testM.DivPar2(10) # Returns 5.0
 </div>
 </div>
 </div>
@@ -2339,7 +2371,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h3 style="color:#0D47A1; margin-top:0;">
 🔬 4. Scientific Computing
 </h3>
 <p style="color:#424242; line-height:1.6;">
@@ -2356,7 +2388,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📦 4.0 Packages
 </h4>
 </div>
@@ -2370,7 +2402,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 🔢 NumPy
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2387,7 +2419,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 ⚗️ SciPy
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2404,7 +2436,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 📊 Matplotlib
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2433,7 +2465,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📊 4.1 Array Type
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2442,7 +2474,7 @@ This is by far the most commonly used data structure for scientific computing in
 <p style="color:#424242; line-height:1.6;">
 Data tables (<i>data frames</i>), which are the basis for statistical analysis and aggregate objects of different types, are described using the <code>pandas</code> library.
 </p>
-<h4 style="color:#388E3C; margin-top:20px;" class="anchored">
+<h4 style="color:#388E3C; margin-top:20px;">
 Definition of the <code>array</code> Type
 </h4>
 </div>
@@ -2473,9 +2505,8 @@ Definition of the <code>array</code> Type
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(a[:,<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
 <section id="methods-of-type-array" class="level4" data-number="14.0.0.1">
-<h4 data-number="14.0.0.1" class="anchored" data-anchor-id="methods-of-type-array"><span class="header-section-number">14.0.0.1</span> Methods of type <code>array</code></h4>
+<h4 data-number="14.0.0.1" data-anchor-id="methods-of-type-array"><span class="header-section-number">14.0.0.1</span> Methods of type <code>array</code></h4>
 <div id="cell-95" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>np.arange(<span class="dv">21</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2513,7 +2544,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 🎲 Random Matrix Generation
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2535,7 +2566,7 @@ The <code>numpy.random</code> module provides a whole range of functions for gen
 </div>
 </section>
 <section id="other-functions" class="level4" data-number="14.0.0.2">
-<h4 data-number="14.0.0.2" class="anchored" data-anchor-id="other-functions"><span class="header-section-number">14.0.0.2</span> Other functions</h4>
+<h4 data-number="14.0.0.2" data-anchor-id="other-functions"><span class="header-section-number">14.0.0.2</span> Other functions</h4>
 <div id="cell-108" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([[<span class="dv">0</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">4</span>,<span class="dv">5</span>]])</span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>np.ndim(a) <span class="co"># Number of dimensions)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2549,7 +2580,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 🔧 Array Functions
 </h4>
 <p style="color:#424242; line-height:1.6;">
@@ -2578,7 +2609,7 @@ and many other functions.
 </div>
 </section>
 <section id="operations-on-arrays" class="level4" data-number="14.0.0.3">
-<h4 data-number="14.0.0.3" class="anchored" data-anchor-id="operations-on-arrays"><span class="header-section-number">14.0.0.3</span> Operations on <code>arrays</code></h4>
+<h4 data-number="14.0.0.3" data-anchor-id="operations-on-arrays"><span class="header-section-number">14.0.0.3</span> Operations on <code>arrays</code></h4>
 <div id="cell-111" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">6</span>).reshape(<span class="dv">3</span>,<span class="dv">2</span>)</span>
@@ -2602,7 +2633,7 @@ and many other functions.
 <p>In other notebooks that are fully developed on this topic, we will discuss the <code>NumPy</code> and <code>SciPy</code> libraries in more detail (should time permit). We conclude this introductory notebook with what we call <strong>programming structures</strong>, which form the backbone of this course.</p>
 </section>
 <section id="programming-structures" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="programming-structures"><span class="header-section-number">14.1</span> Programming Structures</h2>
+<h2 data-number="14.1" data-anchor-id="programming-structures"><span class="header-section-number">14.1</span> Programming Structures</h2>
 <ul>
 <li>Blocks are defined by <strong>indentation</strong> (usually by 4 spaces);</li>
 <li>One statement per line <em>generally</em> (or statements separated by <code>;</code>);</li>
@@ -2634,7 +2665,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h3 style="color:#0D47A1; margin-top:0;">
 🏗️ Programming Structures
 </h3>
 <p style="color:#424242; line-height:1.6;">
@@ -2651,7 +2682,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 📐 Basic Syntax Rules
 </h4>
 <ul style="color:#424242; line-height:1.7;">
@@ -2676,7 +2707,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+<h4 style="color:#0D47A1; margin-top:0;">
 ⚡ Boolean Expressions
 </h4>
 <ul style="color:#424242; line-height:1.7;">
@@ -2707,7 +2738,7 @@ font-size: 1.05em;
 box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 ">
-<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+<h4 style="color:#388E3C; margin-top:0;">
 🔄 Control Structures
 </h4>
 <ul style="color:#424242; line-height:1.7;">
@@ -2734,7 +2765,7 @@ These structures will be discussed in detail in upcoming notebooks.
 </p>
 </div>
 <div style="background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border-left: 5px solid #4CAF50; border-radius: 0 12px 12px 0; padding: 20px 25px; margin: 25px 0 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'Segoe UI', sans-serif;">
-<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;" class="anchored">
+<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;">
 🎯 Key Takeaways
 </h3>
 <ul style="list-style-type: none; padding-left: 5px;">
@@ -2759,12 +2790,11 @@ NumPy and Matplotlib are essential libraries for numerical computing and plottin
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
-<h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
+<h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;">
 🏁 End of Lecture 1 — Introduction to Python
 </h2>
 <p style="color: rgba(0,0,0,0.6); font-size: 0.9em; margin: 5px 0 15px;">
@@ -2772,7 +2802,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 11%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
@@ -2802,8 +2831,7 @@ Course progress: 11% complete (2 of 18 lectures)
 
 
 </section>
-</div>
-</main></div>
+</section>
 
  <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -3374,7 +3402,7 @@ Course progress: 11% complete (2 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

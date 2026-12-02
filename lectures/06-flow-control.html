@@ -519,8 +519,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#loop-with-the-continue-statement" id="toc-loop-with-the-continue-statement" class="nav-link active" data-scroll-target="#loop-with-the-continue-statement"><span class="header-section-number">9</span> Loop with the continue statement<br></a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/06-flow-control.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -546,9 +552,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-6-flow-control-and-loops"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -642,7 +647,7 @@ By the end of this lecture, you will be able to:
 </ul>
 </div>
 <div class="transition-bridge" style="background: transparent; border-left: 3px solid #b0bec5; padding: 10px 18px; margin: 20px 0 10px; color: #546e7a; font-size: 0.95em; font-style: italic; font-family: 'Segoe UI', sans-serif;">
-<p>Sometimes you need to <strong>exit a loop early</strong> or <strong>skip an iteration</strong>. That’s what <code>break</code> and <code>continue</code> do.</p>
+Sometimes you need to <strong>exit a loop early</strong> or <strong>skip an iteration</strong>. That’s what <code>break</code> and <code>continue</code> do.
 </div>
 <div style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border-left: 5px solid #e91e63; border-radius: 0 12px 12px 0; padding: 20px 25px; margin: 25px 0 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'Segoe UI', sans-serif;">
 <h3 style="color: #880E4F; margin-top: 0; font-size: 1.2em;" class="anchored">
@@ -857,7 +862,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -866,7 +871,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Let’s dive into Python flow control and master program execution!</i> 🚀</p>
+✨ <i>Let’s dive into Python flow control and master program execution!</i> 🚀
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -906,7 +911,7 @@ Conditional statements are operations that the program executes when a logical e
 The general structure of an <code>if…else</code> block is as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>if logical_expression:<br> &nbsp;&nbsp;&nbsp;&nbsp;statement1<br> &nbsp;&nbsp;&nbsp;&nbsp;statement2<br> &nbsp;&nbsp;&nbsp;&nbsp;…<br> &nbsp;&nbsp;&nbsp;&nbsp;statementn<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;other_block_of_statements</p>
+if logical_expression:<br> &nbsp;&nbsp;&nbsp;&nbsp;statement1<br> &nbsp;&nbsp;&nbsp;&nbsp;statement2<br> &nbsp;&nbsp;&nbsp;&nbsp;…<br> &nbsp;&nbsp;&nbsp;&nbsp;statementn<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;other_block_of_statements
 </div>
 <p style="color:#424242; line-height:1.6;">
 Note the <code>:</code> symbol following the <code>if</code> or <code>else</code> keyword, which indicates the end of the <code>if</code> or <code>else</code> declaration and the beginning of the statement definitions. Also, note that the <code>else</code> clause is optional, meaning there can be an <code>if</code> clause without an <code>else</code> clause.
@@ -955,7 +960,7 @@ font-family:'Segoe UI', sans-serif;
 The <code>if…elif…else</code> clause is used when there are multiple logical conditions, each associated with instructions to execute when they are met.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = 0<br> if x &gt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is positive”)<br> elif x &lt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is negative”)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is zero”)</p>
+x = 0<br> if x &gt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is positive”)<br> elif x &lt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is negative”)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is zero”)
 </div>
 </div>
 <div id="cell-15" class="cell" data-execution_count="2">
@@ -1004,7 +1009,7 @@ font-family:'Segoe UI', sans-serif;
 The previous examples illustrate first-level <code>if</code> clauses. In complex programs, it is very common to have nested <code>if</code> clauses, meaning that <code>if</code> clauses are defined inside other <code>if</code> clauses, sometimes at multiple levels. See the example below:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>a = 15<br> b = 10<br><br> if a &gt; b:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“a is greater than b”)<br> &nbsp;&nbsp;&nbsp;&nbsp;if a - b &gt; 5:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(“The difference between a and b is greater than 5”)<br> &nbsp;&nbsp;&nbsp;&nbsp;else:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(“The difference between a and b is 5 or less”)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“a is not greater than b”)</p>
+a = 15<br> b = 10<br><br> if a &gt; b:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“a is greater than b”)<br> &nbsp;&nbsp;&nbsp;&nbsp;if a - b &gt; 5:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(“The difference between a and b is greater than 5”)<br> &nbsp;&nbsp;&nbsp;&nbsp;else:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(“The difference between a and b is 5 or less”)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“a is not greater than b”)
 </div>
 <p style="color:#424242; line-height:1.6;">
 In this example, there is an <code>if</code> statement nested within another <code>if</code> statement. This structure allows for more granular control over the conditions and the corresponding actions in your program.
@@ -1052,7 +1057,7 @@ The difference between a and b is 5 or less</code></pre>
 </div>
 </div>
 <div class="transition-bridge" style="background: transparent; border-left: 3px solid #b0bec5; padding: 10px 18px; margin: 20px 0 10px; color: #546e7a; font-size: 0.95em; font-style: italic; font-family: 'Segoe UI', sans-serif;">
-<p>Conditions let us make decisions, but often we need to <strong>repeat</strong> an action many times. That’s the job of loops.</p>
+Conditions let us make decisions, but often we need to <strong>repeat</strong> an action many times. That’s the job of loops.
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -1114,7 +1119,7 @@ After introducing conditional structures, we turn our attention to loop structur
 The general syntax for defining <code>while</code> loop instructions is as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>Initialize increment variable<br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;block_of_instructions<br> &nbsp;&nbsp;&nbsp;&nbsp;increment</p>
+Initialize increment variable<br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;block_of_instructions<br> &nbsp;&nbsp;&nbsp;&nbsp;increment
 </div>
 <p style="color:#424242; line-height:1.6;">
 As with the <code>if</code> structure, the condition is first evaluated, and if it is true, the block of instructions is executed. However, with the <code>while</code> loop, after executing the block of instructions, the condition is evaluated again. This process repeats until the condition becomes false. Therefore, it is essential to define an increment variable whose value changes after each execution so that the condition can eventually become false. This increment is necessary to prevent the instructions from being evaluated indefinitely, creating an infinite loop (or endless loop). Such a situation requires forcibly stopping the program’s execution.
@@ -1173,7 +1178,7 @@ To perform such a repetition, we have a loop structure that saves us from initia
 The general syntax for defining <code>for… in…</code> loop instructions is as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>for element in sequence_of_values :<br> &nbsp;&nbsp;&nbsp;&nbsp;block of instructions</p>
+for element in sequence_of_values :<br> &nbsp;&nbsp;&nbsp;&nbsp;block of instructions
 </div>
 </div>
 <div id="cell-25" class="cell" data-execution_count="7">
@@ -1309,7 +1314,7 @@ A banane costs 32 Rwandan francs.</code></pre>
 </div>
 </div>
 <div class="transition-bridge" style="background: transparent; border-left: 3px solid #b0bec5; padding: 10px 18px; margin: 20px 0 10px; color: #546e7a; font-size: 0.95em; font-style: italic; font-family: 'Segoe UI', sans-serif;">
-<p>Writing a loop to build a list is so common that Python offers a <strong>shorthand</strong> — list comprehensions.</p>
+Writing a loop to build a list is so common that Python offers a <strong>shorthand</strong> — list comprehensions.
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -1335,7 +1340,7 @@ In Python, a convenient and expressive syntax for creating lists is provided by 
 The syntax for defining a list comprehension is similar to the mathematical notation for defining a set comprehension:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>[expression for item in iterable if condition]</p>
+[expression for item in iterable if condition]
 </div>
 <p style="color:#424242; line-height:1.6;">
 Here’s a breakdown of the components:
@@ -1361,7 +1366,7 @@ Here’s a breakdown of the components:
 Suppose you want to create a list of squares for all even numbers between 1 and 10. Using a list comprehension, you can achieve this concisely:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>squares = [x**2 for x in range(1, 11) if x % 2 == 0]<br> print(squares)</p>
+squares = [x**2 for x in range(1, 11) if x % 2 == 0]<br> print(squares)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>Explanation:</strong>
@@ -1384,7 +1389,7 @@ Suppose you want to create a list of squares for all even numbers between 1 and 
 The output will be:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>[4, 16, 36, 64, 100]</p>
+[4, 16, 36, 64, 100]
 </div>
 <p style="color:#424242; line-height:1.6;">
 This approach is both readable and efficient for generating lists based on specific criteria or transformations.
@@ -1496,10 +1501,11 @@ When <code>i</code> becomes greater than 2, the <code>break</code> statement is 
 Therefore, the loop stops, and the value of <code>i</code> at the time the loop is exited is printed. In this case, the output will be <code>3</code>.
 </li>
 </ul>
-<section id="loop-with-the-continue-statement" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="9">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<section id="loop-with-the-continue-statement" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Loop with the continue statement<br></h1>
-<p>for i in range(5):<br> &nbsp;&nbsp;&nbsp;&nbsp;if i == 2:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)</p>
-</section>
+for i in range(5):<br> &nbsp;&nbsp;&nbsp;&nbsp;if i == 2:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)
+</section></div>
 </div>
 <div id="cell-42" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through the sequence</span></span>
@@ -1563,9 +1569,8 @@ List comprehensions (<code>[x**2 for x in range(10)]</code>) provide a concise w
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
 <h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
@@ -1576,7 +1581,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 39%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
@@ -1603,6 +1607,7 @@ Course progress: 39% complete (7 of 18 lectures)
 </tbody></table>
 </div>
 <hr>
+
 
 
 
@@ -2175,7 +2180,7 @@ Course progress: 39% complete (7 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/06-flow-control.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/06-flow-control.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

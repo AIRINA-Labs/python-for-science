@@ -519,8 +519,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-a-file-in-read-mode" id="toc-opening-a-file-in-read-mode" class="nav-link active" data-scroll-target="#opening-a-file-in-read-mode"><span class="header-section-number">6</span> Opening a file in read mode<br></a></li>
+  <li><a href="#read-entire-file" id="toc-read-entire-file" class="nav-link" data-scroll-target="#read-entire-file"><span class="header-section-number">7</span> Read entire file<br></a></li>
+  <li><a href="#write-a-string-to-a-file" id="toc-write-a-string-to-a-file" class="nav-link" data-scroll-target="#write-a-string-to-a-file"><span class="header-section-number">8</span> Write a string to a file<br></a></li>
+  <li><a href="#reading-a-file-using-with-statement" id="toc-reading-a-file-using-with-statement" class="nav-link" data-scroll-target="#reading-a-file-using-with-statement"><span class="header-section-number">9</span> Reading a file using with statement<br></a></li>
+  <li><a href="#binary-mode-example" id="toc-binary-mode-example" class="nav-link" data-scroll-target="#binary-mode-example"><span class="header-section-number">10</span> Binary mode example<br></a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -546,9 +556,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-3-strings-and-files"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -642,7 +651,7 @@ By the end of this lecture, you will be able to:
 </ul>
 </div>
 <div class="transition-bridge" style="background: transparent; border-left: 3px solid #b0bec5; padding: 10px 18px; margin: 20px 0 10px; color: #546e7a; font-size: 0.95em; font-style: italic; font-family: 'Segoe UI', sans-serif;">
-<p>Strings don’t just live in memory — they come from and go to <strong>files</strong>. Let’s learn how Python reads and writes data to the file system.</p>
+Strings don’t just live in memory — they come from and go to <strong>files</strong>. Let’s learn how Python reads and writes data to the file system.
 </div>
 <p><a id="table-of-contents"></a></p>
 <div style="background: linear-gradient(135deg, #e3f2fd 0%, #e8eaf6 100%); border-left: 5px solid #667eea; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: Segoe UI, sans-serif;">
@@ -682,7 +691,7 @@ You now know how to create variables of different types and perform operations o
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 <p><a id="instructor"></a></p>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(135deg, #f3e5f5 0%, #e8f5e9 100%);
 border-radius: 12px;
 padding: 18px 25px;
@@ -790,7 +799,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -799,7 +808,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Let’s dive into Python strings and master text processing fundamentals!</i> 🚀</p>
+✨ <i>Let’s dive into Python strings and master text processing fundamentals!</i> 🚀
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -980,7 +989,7 @@ Examples of slicing:
 <strong>Examples:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>ch = “Christelle”<br> print(ch[0]) # Returns ‘C’<br> print(ch[2]) # Returns ‘r’<br> print(ch[-1]) # Returns ‘e’, the last character<br> print(ch[:6]) # Returns ‘Christ’<br> print(ch[6:]) # Returns ‘elle’<br> print(ch[0:10:2]) # Returns ‘Crsel’</p>
+ch = “Christelle”<br> print(ch[0]) # Returns ‘C’<br> print(ch[2]) # Returns ‘r’<br> print(ch[-1]) # Returns ‘e’, the last character<br> print(ch[:6]) # Returns ‘Christ’<br> print(ch[6:]) # Returns ‘elle’<br> print(ch[0:10:2]) # Returns ‘Crsel’
 </div>
 <p style="color:#424242; line-height:1.6;">
 These operations make it easy to manipulate and extract data from strings, which is crucial for text processing and data manipulation in Python.
@@ -1031,7 +1040,7 @@ font-family:'Segoe UI', sans-serif;
 To determine the length of a string, the <code>len()</code> function is used.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>ch = “This is a string of several words”<br> print(len(ch)) # returns 37; The string ‘ch’ consists of 37 characters, including spaces.</p>
+ch = “This is a string of several words”<br> print(len(ch)) # returns 37; The string ‘ch’ consists of 37 characters, including spaces.
 </div>
 </div>
 <div id="cell-18" class="cell" data-execution_count="1">
@@ -1058,7 +1067,7 @@ font-family:'Segoe UI', sans-serif;
 String addition refers to the process of placing strings together, one after the other, to form a single string. This operation is known as <b>concatenation</b>. To perform concatenation, the <code>+</code> symbol is used between the string variable names. The resulting string is then assigned to a new variable. Examples:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>str1 = “Hello”<br> str2 = “World”<br> result = str1 + ” ” + str2 # Concatenates ‘Hello’ and ‘World’ with a space in between<br> print(result) # Outputs: Hello World</p>
+str1 = “Hello”<br> str2 = “World”<br> result = str1 + ” ” + str2 # Concatenates ‘Hello’ and ‘World’ with a space in between<br> print(result) # Outputs: Hello World
 </div>
 </div>
 <div id="cell-20" class="cell" data-execution_count="3">
@@ -1087,13 +1096,13 @@ font-family:'Segoe UI', sans-serif;
 Be cautious when using the concatenation operator to combine a numeric value with a string to form a single string. For example:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = ‘The price of the pen is’<br> y = 5<br> z = ‘dollars’</p>
+x = ‘The price of the pen is’<br> y = 5<br> z = ‘dollars’
 </div>
 <p style="color:#424242; line-height:1.6;">
 If you want to concatenate <code>x</code>, <code>y</code>, and <code>z</code> to obtain the sentence ‘The price of the pen is 5 dollars’, you can’t directly do <code>x + y + z</code> because <code>y</code> is a numeric type. You need to first convert <code>y</code> to a string using the <code>str()</code> function. Here’s how it should be done:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>result = x + ” ” + str(y) + ” ” + z<br> print(result) # Outputs: ‘The price of the pen is 5 dollars’</p>
+result = x + ” ” + str(y) + ” ” + z<br> print(result) # Outputs: ‘The price of the pen is 5 dollars’
 </div>
 </div>
 <div id="cell-22" class="cell" data-execution_count="4">
@@ -1173,7 +1182,7 @@ font-family:'Segoe UI', sans-serif;
 It is often necessary to retrieve the value of a variable and incorporate it into a string to form a new, usable string for other purposes. For instance, consider a variable <code>prix</code> defined as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>prix = 2</p>
+prix = 2
 </div>
 <p style="color:#424242; line-height:1.6;">
 We want to display a message like <code>“The price of the pen is 2 euros”</code>.
@@ -1311,7 +1320,7 @@ font-family:'Segoe UI', sans-serif;
 It is important to distinguish between a character value and an alphabetical value. An alphabetical value is always a string, whereas a string is not necessarily an alphabetical value. In Python, a character value is always enclosed in quotes (single, double, or triple), while a numeric value is expressed without quotes. There are two main types of data: numeric data and character data. It is worth noting that a numeric value enclosed in quotes is automatically treated as a character value, even if it is not alphabetical. Keeping these details in mind is crucial when handling sequences of values in Python (see the example below):
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = 12 # x is a numeric variable<br> y = “12” # y is a string formed by digits<br> z = “mon texte” # z is a string formed by alphabetical values<br> k = “Ce stylo coûte 5 euros” # k is a string formed by alphanumeric values</p>
+x = 12 # x is a numeric variable<br> y = “12” # y is a string formed by digits<br> z = “mon texte” # z is a string formed by alphabetical values<br> k = “Ce stylo coûte 5 euros” # k is a string formed by alphanumeric values
 </div>
 <p style="color:#424242; line-height:1.6;">
 For more details on string processing, refer to <a href="http://www.tutorialspoint.com/python/python_strings.htm" target="_blank" style="color:#1565C0; text-decoration:none;">this page</a>.
@@ -1343,61 +1352,70 @@ Basic File Operations
 <p style="color:#424242; line-height:1.6;">
 <strong>1. Opening and Closing a File</strong><br> To open a file, use the <code>open()</code> function. The basic syntax is <code>open(filename, mode)</code>, where <code>filename</code> is the name of the file and <code>mode</code> is the mode of operation (<code>‘r’</code> for read, <code>‘w’</code> for write, <code>‘a’</code> for append, etc.). To close a file, use the <code>close()</code> method of the file object.
 </p>
-<section id="opening-a-file-in-read-mode" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="6">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<section id="opening-a-file-in-read-mode" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Opening a file in read mode<br></h1>
-<p>file = open(‘example.txt’, ‘r’)<br> # Perform operations on the file<br> file.close()</p>
-</section>
+file = open(‘example.txt’, ‘r’)<br> # Perform operations on the file<br> file.close()
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <strong>2. Reading from a File</strong><br> <code>read()</code> method reads the entire content of the file. <code>readline()</code> method reads a single line from the file, and <code>readlines()</code> method reads all lines into a list.
 </p>
-<section id="read-entire-file" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="7">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="read-entire-file" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Read entire file<br></h1>
-<p>file = open(‘example.txt’, ‘r’)<br> content = file.read()<br> print(content)<br> file.close()<br><br> # Read line by line<br> file = open(‘example.txt’, ‘r’)<br> line = file.readline()<br> while line:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(line, end=’‘)<br> &nbsp;&nbsp;&nbsp;&nbsp;line = file.readline()<br> file.close()<br><br> # Read all lines into a list<br> file = open(’example.txt’, ‘r’)<br> lines = file.readlines()<br> print(lines)<br> file.close()</p>
-</section>
+file = open(‘example.txt’, ‘r’)<br> content = file.read()<br> print(content)<br> file.close()<br><br> # Read line by line<br> file = open(‘example.txt’, ‘r’)<br> line = file.readline()<br> while line:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(line, end=’‘)<br> &nbsp;&nbsp;&nbsp;&nbsp;line = file.readline()<br> file.close()<br><br> # Read all lines into a list<br> file = open(’example.txt’, ‘r’)<br> lines = file.readlines()<br> print(lines)<br> file.close()
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <strong>3. Writing to a File</strong><br> <code>write()</code> method writes a string to the file. <code>writelines()</code> method writes a list of strings to the file.
 </p>
-<section id="write-a-string-to-a-file" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="8">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="write-a-string-to-a-file" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Write a string to a file<br></h1>
-<p>file = open(‘example.txt’, ‘w’)<br> file.write(‘Hello, World!’)<br> file.close()<br><br> # Write multiple lines to a file<br> lines = [‘First line’, ‘Second line’, ‘Third line’]<br> file = open(‘example.txt’, ‘w’)<br> file.writelines(lines)<br> file.close()</p>
-</section>
+file = open(‘example.txt’, ‘w’)<br> file.write(‘Hello, World!’)<br> file.close()<br><br> # Write multiple lines to a file<br> lines = [‘First line’, ‘Second line’, ‘Third line’]<br> file = open(‘example.txt’, ‘w’)<br> file.writelines(lines)<br> file.close()
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <strong>4. Appending to a File</strong><br> To append data to an existing file, open the file in append mode (<code>‘a’</code>).
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>file = open(‘example.txt’, ‘a’)<br> file.write(‘This is an appended line.’)<br> file.close()</p>
+file = open(‘example.txt’, ‘a’)<br> file.write(‘This is an appended line.’)<br> file.close()
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>5. Using <code>with</code> Statement</strong><br> The <code>with</code> statement is used for resource management. It ensures that the file is properly closed after its suite finishes, even if an exception is raised.
 </p>
-<section id="reading-a-file-using-with-statement" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="9">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="reading-a-file-using-with-statement" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Reading a file using with statement<br></h1>
-<p>with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)<br><br> # Writing to a file using with statement<br> with open(‘example.txt’, ‘w’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.write(‘This is a new content.’)</p>
-</section>
+with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)<br><br> # Writing to a file using with statement<br> with open(‘example.txt’, ‘w’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.write(‘This is a new content.’)
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <strong>6. File Modes</strong><br> <code>‘r’</code>: Read (default mode, opens the file for reading)<br> <code>‘w’</code>: Write (creates a new file or truncates an existing file)<br> <code>‘a’</code>: Append (opens the file for appending)<br> <code>‘b’</code>: Binary (reads or writes in binary mode, e.g., <code>‘rb’</code> or <code>‘wb’</code>)<br> <code>‘t’</code>: Text (default mode, opens the file in text mode, e.g., <code>‘rt’</code> or <code>‘wt’</code>)
 </p>
-<section id="binary-mode-example" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="10">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="binary-mode-example" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Binary mode example<br></h1>
-<p>with open(‘example.jpg’, ‘rb’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;# Process binary data</p>
-</section>
+with open(‘example.jpg’, ‘rb’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;# Process binary data
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <strong>7. File Positioning</strong><br> <code>seek(offset, whence)</code>: Moves the file pointer to a specific position.<br> <code>tell()</code>: Returns the current file pointer position.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.seek(10) # Move to the 10th byte<br> &nbsp;&nbsp;&nbsp;&nbsp;print(file.tell()) # Print the current file pointer position<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read(20) # Read 20 bytes from the current position<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)</p>
+with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.seek(10) # Move to the 10th byte<br> &nbsp;&nbsp;&nbsp;&nbsp;print(file.tell()) # Print the current file pointer position<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read(20) # Read 20 bytes from the current position<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>8. Working with File Paths</strong><br> Use the <code>os</code> and <code>pathlib</code> modules to handle file paths.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>import os<br> from pathlib import Path<br><br> # Get current working directory<br> print(os.getcwd())<br><br> # Join paths<br> file_path = os.path.join(‘folder’, ‘example.txt’)<br><br> # Using pathlib<br> path = Path(‘folder’) / ‘example.txt’</p>
+import os<br> from pathlib import Path<br><br> # Get current working directory<br> print(os.getcwd())<br><br> # Join paths<br> file_path = os.path.join(‘folder’, ‘example.txt’)<br><br> # Using pathlib<br> path = Path(‘folder’) / ‘example.txt’
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>9. Handling File Exceptions</strong><br> Use <code>try</code> and <code>except</code> blocks to handle file-related exceptions.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>try:<br> &nbsp;&nbsp;&nbsp;&nbsp;with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> except FileNotFoundError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘File not found.’)<br> except IOError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘An IOError occurred.’)</p>
+try:<br> &nbsp;&nbsp;&nbsp;&nbsp;with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> except FileNotFoundError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘File not found.’)<br> except IOError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘An IOError occurred.’)
 </div>
 <p style="color:#424242; line-height:1.6;">
 These examples cover a wide range of file operations in Python. Whether you are reading from, writing to, or managing files, Python’s file I/O capabilities provide a flexible and powerful way to handle file data.
@@ -1614,9 +1632,8 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
 <h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
@@ -1627,7 +1644,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 22%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
@@ -1654,6 +1670,7 @@ Course progress: 22% complete (4 of 18 lectures)
 </tbody></table>
 </div>
 <hr>
+
 
 
 
@@ -2226,7 +2243,7 @@ Course progress: 22% complete (4 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -519,8 +519,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#example-call" id="toc-example-call" class="nav-link active" data-scroll-target="#example-call"><span class="header-section-number">10</span> Example call:<br></a></li>
+  <li><a href="#main-program" id="toc-main-program" class="nav-link" data-scroll-target="#main-program"><span class="header-section-number">11</span> Main program<br></a></li>
+  <li><a href="#myprogram.py" id="toc-myprogram.py" class="nav-link" data-scroll-target="#myprogram.py"><span class="header-section-number">12</span> myprogram.py<br></a></li>
+  <li><a href="#main.py" id="toc-main.py" class="nav-link" data-scroll-target="#main.py"><span class="header-section-number">13</span> main.py<br></a></li>
+  <li><a href="#a-module-named-cube_m.py" id="toc-a-module-named-cube_m.py" class="nav-link" data-scroll-target="#a-module-named-cube_m.py"><span class="header-section-number">14</span> A module named cube_m.py<br></a></li>
+  <li><a href="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" id="toc-using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="nav-link" data-scroll-target="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py"><span class="header-section-number">15</span> Using this module. We import the function cube() from the file cube_m.py:<br></a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -546,9 +557,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-7-functions-modules-and-packages"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -757,7 +767,7 @@ font-family:'Segoe UI', sans-serif;
 </ul>
 </div>
 <hr>
-<div data-align="center" style="
+<div align="center" style="
 background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
 border-radius: 10px;
 padding: 15px;
@@ -766,7 +776,7 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 font-family:'Segoe UI', sans-serif;
 font-size:1.05em;
 ">
-<p>✨ <i>Let’s dive into Python functions and modules to build organized programs!</i> 🚀</p>
+✨ <i>Let’s dive into Python functions and modules to build organized programs!</i> 🚀
 </div>
 <hr>
 <div style="
@@ -842,22 +852,22 @@ font-family:'Segoe UI', sans-serif;
 <strong>The <code>print()</code> function</strong>: As we already know, the <strong>print()</strong> function displays the values of specified objects on the screen:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>print(“Hello”, “everyone”)<br> x = 12<br> print(x)<br> y = [1, “Monday”, “12”, 5, 3, “test value”]<br> print(y)</p>
+print(“Hello”, “everyone”)<br> x = 12<br> print(x)<br> y = [1, “Monday”, “12”, 5, 3, “test value”]<br> print(y)
 </div>
 <p style="color:#424242; line-height:1.6;">
 You can replace the default separator (a space) with another character (or even no character) using the <code>sep</code> argument:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>print(“Hello”, “everyone”, sep=“****”)<br> print(“Hello”, “everyone”, sep=““)</p>
+print(“Hello”, “everyone”, sep=“****”)<br> print(“Hello”, “everyone”, sep=““)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>The <code>input()</code> function</strong>: The <strong>input()</strong> function allows the user to enter a value for a given argument:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>prenom = input(“Enter your first name:”)<br> print(“Hello,”, prenom)</p>
+prenom = input(“Enter your first name:”)<br> print(“Hello,”, prenom)
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>print(“Please enter any positive number:”, end=” “)<br> ch = input()<br> num = int(ch) # Convert the string to an integer<br> print(”The square of”, num, “is”, num**2)</p>
+print(“Please enter any positive number:”, end=” “)<br> ch = input()<br> num = int(ch) # Convert the string to an integer<br> print(”The square of”, num, “is”, num**2)
 </div>
 <p style="color:#424242; line-height:1.6;">
 <strong>Note</strong>: It is important to note that the <code>input()</code> function always returns a string. If you need the user to enter a numeric value, you will have to convert the entered value (which will be of type string) into a numeric type using built-in functions like <code>int()</code> (for integers) or <code>float()</code> (for floating-point numbers).
@@ -880,7 +890,7 @@ font-family:'Segoe UI', sans-serif;
 To define a function in Python, use the <code>def</code> keyword to declare the function name. The general syntax for defining a function is as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def functionName([parameter1, parameter2, …, parameterN]):<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Documentation for the function.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;&lt;block_of_instructions&gt;</p>
+def functionName([parameter1, parameter2, …, parameterN]):<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Documentation for the function.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;&lt;block_of_instructions&gt;
 </div>
 <p style="color:#424242; line-height:1.6;">
 In the function definition, the first string of characters (called a docstring) serves as documentation for the function, accessible via the interpreter using, for example, <code>help(functionName)</code>, or <code>functionName?</code> in <i>Jupyter</i>. It should be relevant, concise, and comprehensive. It may also include usage examples.
@@ -903,7 +913,7 @@ font-family:'Segoe UI', sans-serif;
 The example below illustrates the definition of a simple function without arguments. The purpose of this function is to print the first 20 values of the multiplication table for 8.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def print_multiples_of_eight():<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Prints the first 20 multiples of 8.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, 21):<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f”8 x {i} = {8 * i}“)<br><br> # Calling the function<br> print_multiples_of_eight()</p>
+def print_multiples_of_eight():<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Prints the first 20 multiples of 8.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, 21):<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f”8 x {i} = {8 * i}“)<br><br> # Calling the function<br> print_multiples_of_eight()
 </div>
 </div>
 <div id="cell-11" class="cell" data-execution_count="1">
@@ -934,7 +944,7 @@ font-family:'Segoe UI', sans-serif;
 To execute the function <code>multiplication_table_8()</code> that we just defined, simply reference it by its name as follows (anywhere in the main program):
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>multiplication_table_8()</p>
+multiplication_table_8()
 </div>
 </div>
 <div id="cell-13" class="cell" data-execution_count="2">
@@ -1167,12 +1177,13 @@ font-family:'Segoe UI', sans-serif;
 Example without the <code>return</code> statement, often referred to as a <b>procedure</b>. In this case, the function implicitly returns the value <code>None</code>:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def table(base, start, end):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Displays the multiplication table of &lt;base&gt; from &lt;start&gt; to &lt;end&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;n = start<br> &nbsp;&nbsp;&nbsp;&nbsp;while n &lt;= end:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(n, ‘x’, base, ‘=’, n * base, end=” “)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n += 1</p>
+def table(base, start, end):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Displays the multiplication table of &lt;base&gt; from &lt;start&gt; to &lt;end&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;n = start<br> &nbsp;&nbsp;&nbsp;&nbsp;while n &lt;= end:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(n, ‘x’, base, ‘=’, n * base, end=” “)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n += 1
 </div>
-<section id="example-call" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="10">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<section id="example-call" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Example call:<br></h1>
-<p>table(7, 2, 11)<br> # 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br> # 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77</p>
-</section>
+table(7, 2, 11)<br> # 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br> # 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77
+</section></div>
 </div>
 <div id="cell-21" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> table(base, start, end):</span>
@@ -1232,7 +1243,7 @@ font-family:'Segoe UI', sans-serif;
 Example with a single <code>return</code> statement:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def squareArea(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> # Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, squareArea(side))</p>
+def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def squareArea(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> # Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, squareArea(side))
 </div>
 <p style="color:#424242; line-height:1.6;">
 <small>The <code>return</code> statement sends a value back to the caller and exits the function.</small>
@@ -1287,12 +1298,14 @@ font-family:'Segoe UI', sans-serif;
 Example with multiple returns:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>PI = 3.14<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol</p>
+PI = 3.14<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
 </div>
-<section id="main-program" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="11">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="main-program" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Main program<br></h1>
-<p>radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))</p>
-</section>
+radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
+</section></div>
 <p style="color:#424242; line-height:1.6;">
 <small>Multiple values can be returned as a tuple and unpacked by the caller.</small>
 </p>
@@ -1338,13 +1351,13 @@ font-family:'Segoe UI', sans-serif;
 🔄 0.2. Passing a Function as a Parameter
 </h4>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def tabulate(function, lowerBound, upperBound, numSteps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Display the values of &lt;function&gt;. Conditions: (lowerBound &lt; upperBound) and (numSteps &gt; 0)”““<br> &nbsp;&nbsp;&nbsp;&nbsp;h, x = (upperBound - lowerBound) / float(numSteps), lowerBound<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upperBound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:.2f}) = {:.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += h</p>
+def tabulate(function, lowerBound, upperBound, numSteps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Display the values of &lt;function&gt;. Conditions: (lowerBound &lt; upperBound) and (numSteps &gt; 0)”““<br> &nbsp;&nbsp;&nbsp;&nbsp;h, x = (upperBound - lowerBound) / float(numSteps), lowerBound<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upperBound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:.2f}) = {:.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += h
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def myFunction(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5</p>
+def myFunction(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>tabulate(myFunction, -5, 5, 10)<br> # f(-5.00) = -260.00<br> # f(-4.00) = -137.00<br> # …<br> # f(5.00) = 250.00</p>
+tabulate(myFunction, -5, 5, 10)<br> # f(-5.00) = -260.00<br> # f(-4.00) = -137.00<br> # …<br> # f(5.00) = 250.00
 </div>
 <p style="color:#424242; line-height:1.6;">
 <small>Functions can be passed as arguments to other functions, enabling higher-order programming.</small>
@@ -1396,10 +1409,10 @@ font-family:'Segoe UI', sans-serif;
 Here’s the improved version of the code with a more structured and readable output:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def tabulate(function, lower_bound, upper_bound, num_steps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays the values of &lt;function&gt; within the range from &lt;lower_bound&gt; to &lt;upper_bound&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;The function is evaluated at evenly spaced points determined by &lt;num_steps&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;function (callable): The function to be tabulated.<br> &nbsp;&nbsp;&nbsp;&nbsp;lower_bound (float): The starting point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;upper_bound (float): The ending point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;num_steps (int): The number of intervals in the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Conditions:<br> &nbsp;&nbsp;&nbsp;&nbsp;- lower_bound &lt; upper_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;- num_steps &gt; 0<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;step_size = (upper_bound - lower_bound) / float(num_steps)<br> &nbsp;&nbsp;&nbsp;&nbsp;x = lower_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Tabulation of the function from {:.2f} to {:.2f} with {} steps:“.format(lower_bound, upper_bound, num_steps))<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”———————————————————-“)<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upper_bound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:+.2f}) = {:+.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += step_size<br><br> def my_function(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““A sample function: f(x) = 2x^3 + x - 5”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5<br><br> # Tabulate the function my_function from -5 to 5 with 10 steps<br> tabulate(my_function, -5, 5, 10)</p>
+def tabulate(function, lower_bound, upper_bound, num_steps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays the values of &lt;function&gt; within the range from &lt;lower_bound&gt; to &lt;upper_bound&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;The function is evaluated at evenly spaced points determined by &lt;num_steps&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;function (callable): The function to be tabulated.<br> &nbsp;&nbsp;&nbsp;&nbsp;lower_bound (float): The starting point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;upper_bound (float): The ending point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;num_steps (int): The number of intervals in the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Conditions:<br> &nbsp;&nbsp;&nbsp;&nbsp;- lower_bound &lt; upper_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;- num_steps &gt; 0<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;step_size = (upper_bound - lower_bound) / float(num_steps)<br> &nbsp;&nbsp;&nbsp;&nbsp;x = lower_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Tabulation of the function from {:.2f} to {:.2f} with {} steps:“.format(lower_bound, upper_bound, num_steps))<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”———————————————————-“)<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upper_bound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:+.2f}) = {:+.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += step_size<br><br> def my_function(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““A sample function: f(x) = 2x^3 + x - 5”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5<br><br> # Tabulate the function my_function from -5 to 5 with 10 steps<br> tabulate(my_function, -5, 5, 10)
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>Tabulation of the function from -5.00 to 5.00 with 10 steps:<br> ———————————————————-<br> f(-5.00) = -260.00<br> f(-4.00) = -137.00<br> f(-3.00) = -68.00<br> f(-2.00) = -27.00<br> f(-1.00) = -8.00<br> f(+0.00) = -5.00<br> f(+1.00) = -2.00<br> f(+2.00) = +19.00<br> f(+3.00) = +82.00<br> f(+4.00) = +203.00<br> f(+5.00) = +395.00</p>
+Tabulation of the function from -5.00 to 5.00 with 10 steps:<br> ———————————————————-<br> f(-5.00) = -260.00<br> f(-4.00) = -137.00<br> f(-3.00) = -68.00<br> f(-2.00) = -27.00<br> f(-1.00) = -8.00<br> f(+0.00) = -5.00<br> f(+1.00) = -2.00<br> f(+2.00) = +19.00<br> f(+3.00) = +82.00<br> f(+4.00) = +203.00<br> f(+5.00) = +395.00
 </div>
 </div>
 <hr>
@@ -1543,7 +1556,7 @@ font-family:'Segoe UI', sans-serif;
 When defining a function, it is often recommended to set default values for certain arguments, especially optional ones. By defining default values for a function’s arguments, it becomes possible to call the function with only some of the expected arguments. Here are some examples:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def greeting(name, title=‘Mr.’):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays a greeting message with the given name and an optional title.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;name (str): The name of the person to greet.<br> &nbsp;&nbsp;&nbsp;&nbsp;title (str, optional): The title of the person (default is ‘Mr.’).<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;None<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Hello”, title, name)</p>
+def greeting(name, title=‘Mr.’):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays a greeting message with the given name and an optional title.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;name (str): The name of the person to greet.<br> &nbsp;&nbsp;&nbsp;&nbsp;title (str, optional): The title of the person (default is ‘Mr.’).<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;None<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Hello”, title, name)
 </div>
 <div style="background: #FFF3E0; padding: 12px; border-radius: 6px; border-left: 4px solid #FF9800; margin: 16px 0;">
 <p style="color:#424242; line-height:1.6; margin: 0;">
@@ -1579,7 +1592,7 @@ font-family:'Segoe UI', sans-serif;
 <strong>Example Usage:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>greeting(‘Smith’)<br> # Output: Hello Mr.&nbsp;Smith</p>
+greeting(‘Smith’)<br> # Output: Hello Mr.&nbsp;Smith
 </div>
 </div>
 <div id="cell-34" class="cell" data-execution_count="14">
@@ -1619,7 +1632,7 @@ font-family:'Segoe UI', sans-serif;
 <strong>Example:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>greeting(‘Smith’, ‘Ms.’)<br> # Output: Hello Ms.&nbsp;Smith</p>
+greeting(‘Smith’, ‘Ms.’)<br> # Output: Hello Ms.&nbsp;Smith
 </div>
 </div>
 <div id="cell-37" class="cell" data-execution_count="15">
@@ -1662,7 +1675,7 @@ font-family:'Segoe UI', sans-serif;
 Arguments without default values must be specified before arguments with default values. If this rule is not followed, Python will raise an error during execution. For example, the following function definition is incorrect:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def greeting(title=‘Mr.’, name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;This function is incorrectly defined and will raise an error because the argument<br> &nbsp;&nbsp;&nbsp;&nbsp;with a default value (‘title’) comes before an argument without a default value (‘name’).<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;title (str, optional): The title of the person (default is ‘Mr.’).<br> &nbsp;&nbsp;&nbsp;&nbsp;name (str): The name of the person to greet.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;None<br> &nbsp;&nbsp;&nbsp;&nbsp;”“”</p>
+def greeting(title=‘Mr.’, name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;This function is incorrectly defined and will raise an error because the argument<br> &nbsp;&nbsp;&nbsp;&nbsp;with a default value (‘title’) comes before an argument without a default value (‘name’).<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;title (str, optional): The title of the person (default is ‘Mr.’).<br> &nbsp;&nbsp;&nbsp;&nbsp;name (str): The name of the person to greet.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;None<br> &nbsp;&nbsp;&nbsp;&nbsp;”“”
 </div>
 <div style="background: #FFF3E0; padding: 12px; border-radius: 6px; border-left: 4px solid #FF9800; margin: 16px 0;">
 <p style="color:#424242; line-height:1.6; margin: 0;">
@@ -1703,7 +1716,7 @@ font-family:'Segoe UI', sans-serif;
 A function that <strong>calls itself</strong> to solve a problem by breaking it into smaller subproblems. It must have a <strong>base case</strong> to stop recursion.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def fact(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1: # base case<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1<br> &nbsp;&nbsp;&nbsp;&nbsp;return n * fact(n-1) # recursive step</p>
+def fact(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1: # base case<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1<br> &nbsp;&nbsp;&nbsp;&nbsp;return n * fact(n-1) # recursive step
 </div>
 </div>
 <div id="cell-42" class="cell" data-execution_count="17">
@@ -1735,7 +1748,7 @@ font-family:'Segoe UI', sans-serif;
 Defined by (F(0)=0,; F(1)=1,; F(n)=F(n-1)+F(n-2)) for (n ).
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>from functools import lru_cache<br><br> <span class="citation" data-cites="lru_cache">(<a href="#ref-lru_cache" role="doc-biblioref"><strong>lru_cache?</strong></a>)</span>(None)<br> def fib(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return n<br> &nbsp;&nbsp;&nbsp;&nbsp;return fib(n-1) + fib(n-2)<br><br> # first 10 terms<br> print([fib(i) for i in range(10)]) # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</p>
+from functools import lru_cache<br><br> <span class="citation" data-cites="lru_cache">@lru_cache</span>(None)<br> def fib(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return n<br> &nbsp;&nbsp;&nbsp;&nbsp;return fib(n-1) + fib(n-2)<br><br> # first 10 terms<br> print([fib(i) for i in range(10)]) # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 </div>
 </div>
 <hr>
@@ -1755,7 +1768,7 @@ font-family:'Segoe UI', sans-serif;
 Defined by (a_0 = a0,; a_n = r a_{n-1}).
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a0<br> &nbsp;&nbsp;&nbsp;&nbsp;return r * geom(n-1, a0, r)<br><br> # first 6 terms with a0=3, r=2: 3, 6, 12, 24, 48, 96<br> print([geom(i, a0=3, r=2) for i in range(6)])</p>
+def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a0<br> &nbsp;&nbsp;&nbsp;&nbsp;return r * geom(n-1, a0, r)<br><br> # first 6 terms with a0=3, r=2: 3, 6, 12, 24, 48, 96<br> print([geom(i, a0=3, r=2) for i in range(6)])
 </div>
 </div>
 <hr>
@@ -1822,13 +1835,13 @@ A lambda function is an anonymous function, meaning it is a function that consis
 The general syntax for defining a lambda function is as follows:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>lambda arg1, arg2, …, argN : instruction_block (or formula)</p>
+lambda arg1, arg2, …, argN : instruction_block (or formula)
 </div>
 <p style="color:#424242; line-height:1.6;">
 The example below illustrates the definition of a lambda function:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>lambda x, y : x * y</p>
+lambda x, y : x * y
 </div>
 </div>
 <hr>
@@ -1845,7 +1858,7 @@ font-family:'Segoe UI', sans-serif;
 Note that even though a lambda function is not defined with a name, to retrieve the returned value when calling the function, you must assign it to a variable. The example below illustrates calling the previous lambda function with x=2 and y=3.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = lambda x, y : x * y<br> x(2,3)</p>
+x = lambda x, y : x * y<br> x(2,3)
 </div>
 </div>
 <div id="cell-48" class="cell">
@@ -1934,7 +1947,7 @@ font-family:'Segoe UI', sans-serif;
 </p>
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38</p>
+def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38
 </div>
 </div>
 <div id="cell-53" class="cell" data-execution_count="19">
@@ -2009,7 +2022,7 @@ font-family:'Segoe UI', sans-serif;
 However, you can modify this default behavior by allowing the function to modify the value of a global variable. To do this, you must explicitly declare the variable as global within the function. Example:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 20 38</p>
+def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 20 38
 </div>
 </div>
 <hr>
@@ -2099,7 +2112,7 @@ font-family:'Segoe UI', sans-serif;
 Use <code>*args</code> to pass a variable number of positional arguments as a tuple.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> # Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78</p>
+def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> # Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78
 </div>
 </div>
 <div id="cell-58" class="cell" data-execution_count="21">
@@ -2132,7 +2145,7 @@ font-family:'Segoe UI', sans-serif;
 If the function has multiple arguments, the <i>tuple</i> is in the last position. It is also possible to pass a tuple (or actually a sequence) to the call, which will be unpacked into a list of parameters for a “classic” function:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12</p>
+def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12
 </div>
 </div>
 <div id="cell-60" class="cell" data-execution_count="22">
@@ -2168,7 +2181,7 @@ font-family:'Segoe UI', sans-serif;
 Use <code>**kargs</code> to pass a variable number of keyword arguments as a dictionary.
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}</p>
+def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
 </div>
 </div>
 <div id="cell-63" class="cell" data-execution_count="23">
@@ -2228,7 +2241,7 @@ font-family:'Segoe UI', sans-serif;
 In the definition of the <code>volumeSphere</code> function, the string does not play any functional role in the script; it is treated by Python as a simple comment but is stored as internal documentation for the function. This documentation is stored in an attribute called <code><strong>doc</strong></code>. To display this attribute, you use:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>print(volumeSphere.__doc__)</p>
+print(volumeSphere.__doc__)
 </div>
 </div>
 <div id="cell-67" class="cell" data-execution_count="25">
@@ -2304,15 +2317,15 @@ There are two possible syntaxes:
 <li>
 The <code>import nom_module</code> command imports all objects from the module:
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<pre><code>import tkinter
-&lt;/div&gt;</code></pre>
-</div></li>
+import tkinter
+</div>
+</li>
 <li>
 The <code>from &lt;nom_module&gt; import obj1, obj2</code> command imports only the specified objects <code>obj1, obj2…</code> from the module:
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<pre><code>from math import pi, sin, log
-&lt;/div&gt;</code></pre>
-</div></li>
+from math import pi, sin, log
+</div>
+</li>
 </ul>
 <p style="color:#424242; line-height:1.6;">
 It is recommended to import in the following order:
@@ -2347,8 +2360,8 @@ It is often said that Python comes “batteries included” due to its standard 
 </p>
 </div>
 <div id="cell-70" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dir</span>(math)  <span class="co"># To see the list of functions and attributes in the module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dir</span>(math)  <span class="co"># To see the list of functions and attributes in the module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="26">
 <pre><code>['__doc__',
  '__loader__',
@@ -2420,7 +2433,7 @@ It is often said that Python comes “batteries included” due to its standard 
 </div>
 </div>
 <div id="cell-71" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(math.gamma)  <span class="co"># Displays the documentation for the gamma function in the math module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(math.gamma)  <span class="co"># Displays the documentation for the gamma function in the math module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Help on built-in function gamma in module math:
 
@@ -2430,12 +2443,12 @@ gamma(x, /)
 </div>
 </div>
 <div id="cell-72" class="cell" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin  <span class="co"># Imports the sine function</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, sin, tan, pi  <span class="co"># Imports the cosine, sine, tangent functions, and the value of pi (3.14)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin  <span class="co"># Imports the sine function</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, sin, tan, pi  <span class="co"># Imports the cosine, sine, tangent functions, and the value of pi (3.14)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-73" class="cell" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span>  <span class="co"># Imports all functions and constants from the math module (equivalent to import math)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span>  <span class="co"># Imports all functions and constants from the math module (equivalent to import math)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <div style="
@@ -2453,16 +2466,16 @@ font-family:'Segoe UI', sans-serif;
 </p>
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Returns the square root of v<br> y = exp(v) # Returns the exponential of v<br> z = log(v) # Returns the natural logarithm of v</p>
+from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Returns the square root of v<br> y = exp(v) # Returns the exponential of v<br> z = log(v) # Returns the natural logarithm of v
 </div>
 </div>
 <div id="cell-75" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="dv">16</span>  <span class="co"># defines a variable v</span></span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> sqrt(v)  <span class="co"># Returns the square root of v</span></span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> exp(v)   <span class="co"># Returns the exponential of v</span></span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> log(v)   <span class="co"># Returns the natural logarithm of v</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v, x, y, z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="dv">16</span>  <span class="co"># defines a variable v</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> sqrt(v)  <span class="co"># Returns the square root of v</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> exp(v)   <span class="co"># Returns the exponential of v</span></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> log(v)   <span class="co"># Returns the natural logarithm of v</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v, x, y, z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <div style="
@@ -2480,32 +2493,32 @@ font-family:'Segoe UI', sans-serif;
 </p>
 </div>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>from random import random, randint, seed, uniform, randrange, sample, shuffle # Imports some useful functions from random</p>
+from random import random, randint, seed, uniform, randrange, sample, shuffle # Imports some useful functions from random
 </div>
 </div>
 <div id="cell-77" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.random()  <span class="co"># Returns a random number between 0.0 and 1.0</span></span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.random()  <span class="co"># Returns a random number between 0.0 and 1.0</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0.8583860290511665</code></pre>
 </div>
 </div>
 <div id="cell-78" class="cell" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.randint(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random integer between 5 and 17 (inclusive)</span></span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.randint(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random integer between 5 and 17 (inclusive)</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>8</code></pre>
 </div>
 </div>
 <div id="cell-79" class="cell" data-execution_count="32">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.uniform(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random floating-point number between 5 and 17</span></span>
-<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.uniform(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random floating-point number between 5 and 17</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>8.888314572814354</code></pre>
 </div>
@@ -2601,16 +2614,20 @@ You can create your own module by gathering several functions into a single scri
 Once the script is saved in the current directory, you can import the module like a standard module, and all its functions (and variables) become accessible. The module is imported using the command:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>import myprogram</p>
+import myprogram
 </div>
-<section id="myprogram.py" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="12">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="myprogram.py" class="level1" data-number="12">
 <h1 data-number="12"><span class="header-section-number">12</span> myprogram.py<br></h1>
-<p>def greet(name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns a greeting message.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return f”Hello, {name}!“<br><br> def add(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““Returns the sum of two numbers.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b</p>
-</section>
-<section id="main.py" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="13">
+def greet(name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns a greeting message.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return f”Hello, {name}!“<br><br> def add(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““Returns the sum of two numbers.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b
+</section></div>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="main.py" class="level1" data-number="13">
 <h1 data-number="13"><span class="header-section-number">13</span> main.py<br></h1>
-<p>import myprogram<br><br> print(myprogram.greet(“Alice”)) # Output: Hello, Alice!<br> print(myprogram.add(5, 7)) # Output: 12</p>
-</section>
+import myprogram<br><br> print(myprogram.greet(“Alice”)) # Output: Hello, Alice!<br> print(myprogram.add(5, 7)) # Output: 12
+</section></div>
 </div>
 <hr>
 <div style="
@@ -2632,10 +2649,12 @@ font-family:'Segoe UI', sans-serif;
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 Open your preferred text editor and write the following code, which you should save as <code>cube_m.py</code>:
 </p>
-<section id="a-module-named-cube_m.py" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="14">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="a-module-named-cube_m.py" class="level1" data-number="14">
 <h1 data-number="14"><span class="header-section-number">14</span> A module named cube_m.py<br></h1>
-<p>def cube(y):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Calculates the cube of the parameter &lt;y&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return y**3<br><br><br> # Self-test —————————————————-<br> if <strong>name</strong> == “<strong>main</strong>”: # False when imported ==&gt; ignored<br> &nbsp;&nbsp;&nbsp;&nbsp;help(cube)<br> &nbsp;&nbsp;&nbsp;&nbsp;# displays the docstring of the function<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of 9:”, cube(9)) # cube of 9: 729</p>
-</section>
+def cube(y):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Calculates the cube of the parameter &lt;y&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return y**3<br><br><br> # Self-test —————————————————-<br> if <strong>name</strong> == “<strong>main</strong>”: # False when imported ==&gt; ignored<br> &nbsp;&nbsp;&nbsp;&nbsp;help(cube)<br> &nbsp;&nbsp;&nbsp;&nbsp;# displays the docstring of the function<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of 9:”, cube(9)) # cube of 9: 729
+</section></div>
 </div>
 <div style="background: #E3F2FD; padding: 15px; border-radius: 8px; border-left: 4px solid #2196F3; margin: 15px 0;">
 <p style="color:#1565C0; margin:0 0 10px 0;">
@@ -2644,10 +2663,12 @@ Open your preferred text editor and write the following code, which you should s
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 Create another file and import the function <code>cube()</code> from <code>cube_m.py</code>:
 </p>
-<section id="using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="15">
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+
+<section id="using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="level1" data-number="15">
 <h1 data-number="15"><span class="header-section-number">15</span> Using this module. We import the function cube() from the file cube_m.py:<br></h1>
-<p>from cube_m import cube<br><br> for i in range(1, 4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of”, i, “=”, cube(i), end=” “)<br> # cube of 1 = 1 cube of 2 = 8 cube of 3 = 27</p>
-</section>
+from cube_m import cube<br><br> for i in range(1, 4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of”, i, “=”, cube(i), end=” “)<br> # cube of 1 = 1 cube of 2 = 8 cube of 3 = 27
+</section></div>
 </div>
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
@@ -2695,19 +2716,19 @@ font-family:'Segoe UI', sans-serif;
 In a terminal, do the following:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>mkdir monpackage<br> cd monpackage<br> touch <strong>init</strong>.py<br> touch mesfonctions.py<br> touch mesattributs.py</p>
+mkdir monpackage<br> cd monpackage<br> touch <strong>init</strong>.py<br> touch mesfonctions.py<br> touch mesattributs.py
 </div>
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 <strong>mesfonctions.py</strong> - contains two Python functions:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>def additionner(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br><br> def soustraire(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a - b</p>
+def additionner(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br><br> def soustraire(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a - b
 </div>
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 <strong>mesattributs.py</strong> - contains two constants:
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>x = 100<br> y = 95</p>
+x = 100<br> y = 95
 </div>
 </div>
 <div style="background: #E3F2FD; padding: 15px; border-radius: 8px; border-left: 4px solid #2196F3; margin: 15px 0;">
@@ -2721,7 +2742,7 @@ This sequence of code demonstrates how to use the functions and constants define
 <strong>1. Importing and Using Functions:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>from monpackage import mesfonctions<br> mesfonctions.additionner(23, 89) == 112 # Returns True</p>
+from monpackage import mesfonctions<br> mesfonctions.additionner(23, 89) == 112 # Returns True
 </div>
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 Here, the <code>additionner</code> function is imported from the <code>mesfonctions</code> module within the <code>monpackage</code> package. The function returns <code>112</code>, which matches the expected result.
@@ -2730,7 +2751,7 @@ Here, the <code>additionner</code> function is imported from the <code>mesfoncti
 <strong>2. Importing and Using Constants:</strong>
 </p>
 <div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
-<p>from monpackage import mesattributs<br> mesattributs.x == 100 # Returns True</p>
+from monpackage import mesattributs<br> mesattributs.x == 100 # Returns True
 </div>
 <p style="color:#424242; line-height:1.6; margin: 8px 0;">
 Here, the constant <code>x</code> is imported from the <code>mesattributs</code> module. The expression evaluates to <code>True</code> since the value of <code>x</code> is indeed <code>100</code>.
@@ -2738,16 +2759,16 @@ Here, the constant <code>x</code> is imported from the <code>mesattributs</code>
 </div>
 </div>
 <div id="cell-86" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesfonctions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesfonctions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-87" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>mesfonctions.additionner(<span class="dv">23</span>,<span class="dv">89</span>) <span class="op">==</span> <span class="dv">112</span>  <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>mesfonctions.additionner(<span class="dv">23</span>,<span class="dv">89</span>) <span class="op">==</span> <span class="dv">112</span>  <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-88" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesattributs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesattributs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-89" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>mesattributs.x <span class="op">==</span> <span class="dv">100</span> <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>mesattributs.x <span class="op">==</span> <span class="dv">100</span> <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -2779,9 +2800,8 @@ Functions can be passed as arguments to other functions, enabling powerful abstr
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
 <h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
@@ -2792,7 +2812,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 44%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
@@ -2821,11 +2840,9 @@ Course progress: 44% complete (8 of 18 lectures)
 <hr>
 
 
-</main></div>
 
 
-
- <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -3386,7 +3403,7 @@ Course progress: 44% complete (8 of 18 lectures)
       </a>
   </div>
 </nav>
- <!-- /content -->
+</div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
@@ -3394,7 +3411,7 @@ Course progress: 44% complete (8 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

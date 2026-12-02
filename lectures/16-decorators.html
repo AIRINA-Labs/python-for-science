@@ -546,9 +546,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a id="lecture-16-decorators-context-managers"></a></p>
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1;">
 <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
@@ -620,7 +619,7 @@ Python Proficiency for Scientific Computing and Data Science
 ✅ Write your own decorators using closures and <code>functools.wraps</code>
 </li>
 <li style="margin: 8px 0; color: #333;">
-✅ Use built-in decorators: <code><span class="citation" data-cites="property">(<a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>)</span></code>, <code><span class="citation" data-cites="staticmethod">(<a href="#ref-staticmethod" role="doc-biblioref"><strong>staticmethod?</strong></a>)</span></code>, <code><span class="citation" data-cites="classmethod">(<a href="#ref-classmethod" role="doc-biblioref"><strong>classmethod?</strong></a>)</span></code>
+✅ Use built-in decorators: <code><span class="citation" data-cites="property">@property</span></code>, <code><span class="citation" data-cites="staticmethod">@staticmethod</span></code>, <code><span class="citation" data-cites="classmethod">@classmethod</span></code>
 </li>
 <li style="margin: 8px 0; color: #333;">
 ✅ Understand context managers and the <code>with</code> statement
@@ -652,7 +651,7 @@ Python Proficiency for Scientific Computing and Data Science
 <a href="#4-practical-decorator-patterns" style="color: #424242; text-decoration: none;">4. ● 4. Practical Decorator Patterns</a>
 </li>
 <li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
-<a href="#5-the-property-decorator" style="color: #424242; text-decoration: none;">5. ● 5. The <span class="citation" data-cites="property">(</span></a><a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>) Decorator
+<a href="#5-the-property-decorator" style="color: #424242; text-decoration: none;">5. ● 5. The <span class="citation" data-cites="property">@property</span> Decorator</a>
 </li>
 <li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
 <a href="#6-context-managers-and-the-with-statement" style="color: #424242; text-decoration: none;">6. ● 6. Context Managers and the with Statement</a>
@@ -672,7 +671,7 @@ Python Proficiency for Scientific Computing and Data Science
 </ul>
 </div>
 <div style="background: linear-gradient(135deg, #fff8e1, #fff3e0); border-left: 4px solid #FF9800; border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 15px 0; font-family: 'Segoe UI', sans-serif;">
-<strong style="color: #E65100;">🌉 Building on what you know:</strong> <span style="color: #333;">In <a href="07-functions.html" style="color: #1565C0;">Lecture 7</a> you learned that functions are first-class objects — they can be passed as arguments and returned from other functions. In <a href="13-oop.html" style="color: #1565C0;">Lecture 13</a> you saw <code><span class="citation" data-cites="staticmethod">(<a href="#ref-staticmethod" role="doc-biblioref"><strong>staticmethod?</strong></a>)</span></code> and <code><span class="citation" data-cites="classmethod">(<a href="#ref-classmethod" role="doc-biblioref"><strong>classmethod?</strong></a>)</span></code>. Now we’ll unpack what the <code>@</code> symbol actually does and how to build your own decorators.</span>
+<strong style="color: #E65100;">🌉 Building on what you know:</strong> <span style="color: #333;">In <a href="07-functions.html" style="color: #1565C0;">Lecture 7</a> you learned that functions are first-class objects — they can be passed as arguments and returned from other functions. In <a href="13-oop.html" style="color: #1565C0;">Lecture 13</a> you saw <code><span class="citation" data-cites="staticmethod">@staticmethod</span></code> and <code><span class="citation" data-cites="classmethod">@classmethod</span></code>. Now we’ll unpack what the <code>@</code> symbol actually does and how to build your own decorators.</span>
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -745,7 +744,7 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wrapsdef timer(func):    <span class="op">@</span>wraps(func)  <span class="co"># Preserves func.__name__, func.__doc__, etc.    def wrapper(*args, **kwargs):        start = time.time()        result = func(*args, **kwargs)        elapsed = time.time() - start        print(f"{func.__name__} took {elapsed:.4f}s")        return result    return wrapper@timerdef slow_sum(n):    """Sum numbers from 0 to n-1."""    return sum(range(n))print(slow_sum.__name__)  # slow_sum (not "wrapper")print(slow_sum.__doc__)   # Sum numbers from 0 to n-1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div style="background: #fff3e0; border-left: 4px solid #E65100; border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 15px 0; font-family: 'Segoe UI', sans-serif;">
-<strong style="color: #E65100;">💡 Note:</strong> <span style="color: #333;"><strong>Best practice:</strong> Always use <code><span class="citation" data-cites="functools.wraps">(<a href="#ref-functools.wraps" role="doc-biblioref"><strong>functools.wraps?</strong></a>)</span>(func)</code> in your decorators. Without it, debugging becomes harder because tracebacks show <code>wrapper</code> instead of the real function name.</span>
+<strong style="color: #E65100;">💡 Note:</strong> <span style="color: #333;"><strong>Best practice:</strong> Always use <code><span class="citation" data-cites="functools.wraps">@functools.wraps</span>(func)</code> in your decorators. Without it, debugging becomes harder because tracebacks show <code>wrapper</code> instead of the real function name.</span>
 </div>
 <p>With <code>@wraps</code> in our toolbox, we now have the complete decorator recipe:<code>from functools import wrapsdef my_decorator(func):    @wraps(func)    def wrapper(*args, **kwargs):        # ... do something before ...        result = func(*args, **kwargs)        # ... do something after ...        return result    return wrapper</code>This three-part structure — outer function, <code>@wraps</code>, inner wrapper — is the template you’ll use for virtually every decorator you write. Let’s put it to work with some real-world patterns:</p>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
@@ -758,7 +757,7 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 <li>Practical Decorator Patterns
 </li></ol></h2>
 <p style="color: #555; margin: 10px 0 0; font-size: 0.95em;">
-Decorators are used everywhere in Python — from web frameworks (Flask’s <code><span class="citation" data-cites="app.route">(<a href="#ref-app.route" role="doc-biblioref"><strong>app.route?</strong></a>)</span></code>) to testing (<code><span class="citation" data-cites="pytest.mark.parametrize">(<a href="#ref-pytest.mark.parametrize" role="doc-biblioref"><strong>pytest.mark.parametrize?</strong></a>)</span></code>) to caching (<code><span class="citation" data-cites="lru_cache">(<a href="#ref-lru_cache" role="doc-biblioref"><strong>lru_cache?</strong></a>)</span></code>). Let’s build some useful ones.
+Decorators are used everywhere in Python — from web frameworks (Flask’s <code><span class="citation" data-cites="app.route">@app.route</span></code>) to testing (<code><span class="citation" data-cites="pytest.mark.parametrize">@pytest.mark.parametrize</span></code>) to caching (<code><span class="citation" data-cites="lru_cache">@lru_cache</span></code>). Let’s build some useful ones.
 </p>
 </div>
 
@@ -774,7 +773,7 @@ Decorators are used everywhere in Python — from web frameworks (Flask’s <cod
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Built-in: functools.lru_cache for memoizationfrom functools import lru_cache@lru_cache(maxsize=128)def fibonacci(n):    """Compute the nth Fibonacci number (with caching)."""    if n &lt; 2:        return n    return fibonacci(n - 1) + fibonacci(n - 2)# Without caching this would be extremely slow for large nprint([fibonacci(i) for i in range(20)])print(f"Cache info: {fibonacci.cache_info()}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div style="background: #e8f5e9; border-left: 4px solid #2E7D32; border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 15px 0; font-family: 'Segoe UI', sans-serif;">
-<strong style="color: #2E7D32;">🔬 In scientific computing:</strong> <span style="color: #333;"><code><span class="citation" data-cites="lru_cache">(<a href="#ref-lru_cache" role="doc-biblioref"><strong>lru_cache?</strong></a>)</span></code> is a game-changer for scientific computing. If you have a function that’s called repeatedly with the same inputs (e.g., computing basis functions, evaluating polynomials at grid points, or recursive dynamic programming), caching can turn O(2<sup>n</sup>) algorithms into O(n) with a single line. The Fibonacci example above would take minutes for <code>fibonacci(40)</code> without caching — with it, the result is instant.</span>
+<strong style="color: #2E7D32;">🔬 In scientific computing:</strong> <span style="color: #333;"><code><span class="citation" data-cites="lru_cache">@lru_cache</span></code> is a game-changer for scientific computing. If you have a function that’s called repeatedly with the same inputs (e.g., computing basis functions, evaluating polynomials at grid points, or recursive dynamic programming), caching can turn O(2<sup>n</sup>) algorithms into O(n) with a single line. The Fibonacci example above would take minutes for <code>fibonacci(40)</code> without caching — with it, the result is instant.</span>
 </div>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
@@ -783,10 +782,10 @@ Decorators are used everywhere in Python — from web frameworks (Flask’s <cod
 <div style="  background: linear-gradient(135deg, #e0f7fa, #e0f2f1);  border-left: 5px solid #00838F;  border-radius: 0 12px 12px 0;  padding: 15px 20px;  margin: 30px 0 15px;">
 <h2 style="margin: 0; color: #00838F; font-family: 'Segoe UI', sans-serif;" class="anchored">
 <ol start="5" type="1">
-<li>The <code><span class="citation" data-cites="property">(<a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>)</span></code> Decorator
+<li>The <code><span class="citation" data-cites="property">@property</span></code> Decorator
 </li></ol></h2>
 <p style="color: #555; margin: 10px 0 0; font-size: 0.95em;">
-In <a href="13-oop.html" style="color: #1565C0;">Lecture 13</a> we used getter methods like <code>get_balance()</code>. Python’s <code><span class="citation" data-cites="property">(<a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>)</span></code> decorator provides a much cleaner approach — it lets you access a method as if it were a simple attribute.
+In <a href="13-oop.html" style="color: #1565C0;">Lecture 13</a> we used getter methods like <code>get_balance()</code>. Python’s <code><span class="citation" data-cites="property">@property</span></code> decorator provides a much cleaner approach — it lets you access a method as if it were a simple attribute.
 </p>
 </div>
 
@@ -794,7 +793,7 @@ In <a href="13-oop.html" style="color: #1565C0;">Lecture 13</a> we used getter m
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Temperature:    <span class="st">"""Temperature with automatic Celsius ↔ Fahrenheit conversion."""</span>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, celsius<span class="op">=</span><span class="dv">0</span>):        <span class="va">self</span>._celsius <span class="op">=</span> celsius    <span class="op">@</span>property    <span class="kw">def</span> celsius(<span class="va">self</span>):        <span class="st">"""Get the temperature in Celsius."""</span>        <span class="cf">return</span> <span class="va">self</span>._celsius    <span class="op">@</span>celsius.setter    <span class="kw">def</span> celsius(<span class="va">self</span>, value):        <span class="cf">if</span> value <span class="op">&lt;</span> <span class="op">-</span><span class="fl">273.15</span>:            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Temperature below absolute zero!"</span>)        <span class="va">self</span>._celsius <span class="op">=</span> value    <span class="op">@</span>property    <span class="kw">def</span> fahrenheit(<span class="va">self</span>):        <span class="st">"""Get the temperature in Fahrenheit (read-only)."""</span>        <span class="cf">return</span> <span class="va">self</span>._celsius <span class="op">*</span> <span class="dv">9</span><span class="op">/</span><span class="dv">5</span> <span class="op">+</span> <span class="dv">32</span><span class="er">temp</span> <span class="op">=</span> Temperature(<span class="dv">25</span>)<span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>temp<span class="sc">.</span>celsius<span class="sc">}</span><span class="ss">°C = </span><span class="sc">{</span>temp<span class="sc">.</span>fahrenheit<span class="sc">}</span><span class="ss">°F"</span>)temp.celsius <span class="op">=</span> <span class="dv">100</span>  <span class="co"># Uses the setterprint(f"{temp.celsius}°C = {temp.fahrenheit}°F")try:    temp.celsius = -300  # Below absolute zero!except ValueError as e:    print(f"Error: {e}")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div style="background: #e8f5e9; border-left: 4px solid #2E7D32; border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 15px 0; font-family: 'Segoe UI', sans-serif;">
-<strong style="color: #2E7D32;">💡 Note:</strong> <span style="color: #333;"><code><span class="citation" data-cites="property">(<a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>)</span></code> is the Pythonic way to control attribute access. Use it instead of Java-style <code>get_x()</code> / <code>set_x()</code> methods. Your class users write <code>obj.x</code> — they never need to know that validation is happening behind the scenes.</span>
+<strong style="color: #2E7D32;">💡 Note:</strong> <span style="color: #333;"><code><span class="citation" data-cites="property">@property</span></code> is the Pythonic way to control attribute access. Use it instead of Java-style <code>get_x()</code> / <code>set_x()</code> methods. Your class users write <code>obj.x</code> — they never need to know that validation is happening behind the scenes.</span>
 </div>
 <p>The beauty of <code>@property</code> is that you can start with a simple attribute (<code>self.celsius = value</code>) and later add validation or computed behavior <em>without changing the public interface</em>. Code that uses <code>temp.celsius</code> keeps working unchanged. This is why Python doesn’t need Java’s convention of writing getters and setters for every attribute from the start — you can add them later when needed.</p>
 <div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
@@ -1027,16 +1026,16 @@ Click to show solution
 In Python, functions are first-class objects — they can be passed around and returned.
 </li>
 <li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
-A <strong>decorator</strong> wraps a function to add behavior: <code><span class="citation" data-cites="decorator">(<a href="#ref-decorator" role="doc-biblioref"><strong>decorator?</strong></a>)</span></code> syntax.
+A <strong>decorator</strong> wraps a function to add behavior: <code><span class="citation" data-cites="decorator">@decorator</span></code> syntax.
 </li>
 <li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
-Use <code><span class="citation" data-cites="functools.wraps">(<a href="#ref-functools.wraps" role="doc-biblioref"><strong>functools.wraps?</strong></a>)</span></code> to preserve the original function’s name and docstring.
+Use <code><span class="citation" data-cites="functools.wraps">@functools.wraps</span></code> to preserve the original function’s name and docstring.
 </li>
 <li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
 The <code>with</code> statement and context managers handle resource setup/teardown automatically.
 </li>
 <li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
-<code><span class="citation" data-cites="property">(<a href="#ref-property" role="doc-biblioref"><strong>property?</strong></a>)</span></code> lets you define computed attributes that look like regular attributes.
+<code><span class="citation" data-cites="property">@property</span></code> lets you define computed attributes that look like regular attributes.
 </li>
 </ul>
 </div>
@@ -1044,9 +1043,8 @@ The <code>with</code> statement and context managers handle resource setup/teard
 <a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
 </div>
 —
-<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
 <div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
-
 </div>
 <div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
 <h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
@@ -1057,7 +1055,6 @@ PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
 </p>
 <div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
 <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 94%; border-radius: 10px;">
-
 </div>
 </div>
 <p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
@@ -1086,17 +1083,8 @@ Course progress: 94% complete (17 of 18 lectures)
 <hr>
 
 
-</main></div>
 
-
-
-
-
-
-
-
-
- <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1657,7 +1645,7 @@ Course progress: 94% complete (17 of 18 lectures)
       </a>
   </div>
 </nav>
- <!-- /content -->
+</div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
