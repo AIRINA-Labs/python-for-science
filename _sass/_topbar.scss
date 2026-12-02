@@ -1,0 +1,101 @@
+/*-- scss:rules --*/
+/* sticky slim top bar — compresses on scroll via .nav-compressed class
+   (toggled by assets/site.js). ARIA landmarks live in the markup. */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+  transition: min-height var(--dur-med) var(--ease),
+              padding    var(--dur-med) var(--ease),
+              box-shadow var(--dur-med) var(--ease);
+}
+.navbar.nav-compressed {
+  min-height: 44px;
+  padding: 4px var(--sp-4);
+  box-shadow: var(--shadow-sm);
+}
+.navbar.nav-compressed .navbar-brand { font-size: 0.98rem; }
+
+/* skip-link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: -40px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--dur-fast) var(--ease);
+  z-index: var(--z-modal);
+}
+.skip-link:focus { top: var(--sp-2); color: var(--accent-fg); }
+
+/* breadcrumb on lecture pages — injected by site.js */
+.breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: var(--sp-5) 0 var(--sp-3);
+}
+.breadcrumb-trail a {
+  color: var(--ink-mute);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.breadcrumb-trail a:hover { color: var(--accent); }
+.breadcrumb-trail .sep {
+  color: var(--rule-strong);
+}
+.breadcrumb-trail .current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* sidebar polish — active row uses the gold accent + a soft glow left-bar */
+.sidebar .sidebar-item .sidebar-link {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  transition: background var(--dur-fast) var(--ease),
+              color      var(--dur-fast) var(--ease);
+}
+.sidebar .sidebar-item .sidebar-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+.sidebar .sidebar-item .sidebar-link.active,
+.sidebar .sidebar-item.active > .sidebar-link {
+  position: relative;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+}
+.sidebar .sidebar-item .sidebar-link.active::before,
+.sidebar .sidebar-item.active > .sidebar-link::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 10%; bottom: 10%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+/* make part dividers more distinct */
+.sidebar .sidebar-item-section {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--rule);
+}
+.sidebar .sidebar-item-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }

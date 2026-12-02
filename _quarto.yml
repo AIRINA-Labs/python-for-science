@@ -69,15 +69,19 @@ format:
         - darkly
         - _sass/_tokens.scss
         - _sass/_base.scss
+        - _sass/_topbar.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
       light:
         - cosmo
         - _sass/_tokens.scss
         - _sass/_base.scss
+        - _sass/_topbar.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
     css: []
+    include-after-body:
+      - assets/site-include.html
     toc: true
     toc-depth: 3
     toc-title: "On this page"
