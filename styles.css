@@ -1,0 +1,17 @@
+/* Widen the article container past Quarto's default */
+.content {
+  max-width: 1100px;
+}
+
+/* Tighter line length for prose, keep code cells wide */
+.quarto-layout-cell > p,
+.quarto-layout-cell > ul,
+.quarto-layout-cell > ol {
+  max-width: 72ch;
+}
+
+/* Subtle part header styling in the sidebar */
+.sidebar-item-container .sidebar-item-section > .sidebar-item-text {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

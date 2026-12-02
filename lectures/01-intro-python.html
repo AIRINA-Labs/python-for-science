@@ -1,0 +1,3388 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Lecture 1 — Introduction to Python – PyPro-SCiDaS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lectures/02-variables.html" rel="next">
+<link href="../lectures/00-shell.html" rel="prev">
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-770755c9e444f15e8003e71701f80c54.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/00-shell.html">Foundations</a></li><li class="breadcrumb-item"><a href="../lectures/01-intro-python.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">PyPro-SCiDaS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AIRINA-Labs/python-for-science" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">PyPro-SCiDaS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/00-shell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/01-intro-python.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/02-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Lecture 2 — Variables, Types, and Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/03-strings-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Lecture 3 — Strings and Files</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/04-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lecture 4 — Version Control with Git</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Core Language</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-containers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lecture 5 — Iterable Objects and Containers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-flow-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Lecture 6 — Flow Control and Loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Lecture 7 — Functions, Modules, and Packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-recursion-lambda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lecture 8 — Recursion and Lambda</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/09-errors-debugging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Lecture 9 — Errors and Debugging</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Scientific Stack</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/10-numpy-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Lecture 10 — NumPy, Part 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/11-numpy-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Lecture 11 — NumPy, Part 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/12-matplotlib.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Lecture 12 — Matplotlib</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Advanced Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/13-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Lecture 13 — Object-Oriented Programming</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/14-comprehensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/15-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Lecture 15 — Pandas for Data Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/16-decorators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Lecture 16 — Decorators and Context Managers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/17-data-apis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Lecture 17 — Data Formats and APIs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Supplements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/lab-prerequisites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Prerequisites</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/lab-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Lab 0 — Taking Control of a Jupyter Notebook</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">PyPro: Challenge 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PyPro: Challenge 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PyPro: Challenge 3</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/00-shell.html">Foundations</a></li><li class="breadcrumb-item"><a href="../lectures/01-intro-python.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="lecture-1-introduction-to-python"></a></p>
+<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
+
+</div>
+<div style="position: relative; z-index: 1;">
+<p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
+Lecture 1 of 18 — Progress: 6%
+</p>
+<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4CAF50;margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFD700;margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span>
+<h1 style="color: #ffffff; font-size: 2.2em; margin: 15px 0 5px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); font-family: 'Segoe UI', sans-serif;">
+PyPro-SCiDaS
+</h1>
+<p style="color: rgba(255,255,255,0.85); font-size: 1.05em; margin: 5px 0 15px; font-family: 'Segoe UI', sans-serif;">
+An Initiation to Programming using Python (Init2Py)
+</p>
+<div style="  background: rgba(255,255,255,0.12);  backdrop-filter: blur(10px);  border: 1px solid rgba(255,255,255,0.2);  border-radius: 12px;  padding: 15px 20px;  display: inline-block;  margin: 10px 0;">
+<h2 style="color: #ffffff; font-size: 1.4em; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); font-family: 'Segoe UI', sans-serif;" class="anchored">
+🐍 Lecture 1 — Introduction to Python
+</h2>
+</div>
+<p style="color: #ffffff; font-size: 0.8em; margin: 15px 0 0; font-family: 'Segoe UI', sans-serif;">
+Python Proficiency for Scientific Computing and Data Science
+</p>
+<div style="background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 12px 20px; margin: 15px auto 5px; display: inline-block; text-align: center;">
+<table style="margin: 0 auto; border-collapse: collapse;">
+<tbody><tr>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+🧑‍🏫 Instructor: <strong style="color:#000;">Yaé Gaba</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+📘 Course: <strong style="color:#000;">Init2Py</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+📅 Date: <strong style="color:#000;">October 2025</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+🎓 Semester: <strong style="color:#000;">Semester 1, 2025–2026</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+⏱️ Estimated: <strong style="color:#000;">90 min</strong>
+</td>
+<td style="padding: 5px 15px; font-size: 0.9em;">
+<span style="background: #2E7D32; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.85em; font-weight: 600;">Beginner</span>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 8px 15px 3px; color: rgba(0,0,0,0.9); font-size: 0.85em; text-align: center; border-top: 1px solid rgba(0,0,0,0.1);">
+🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank" style="color:#000; text-decoration: none;"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank" style="color:#000; text-decoration: none;"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 3px 15px 2px; color: rgba(0,0,0,0.9); font-size: 0.8em; text-align: center;">
+✉️ <a href="mailto:yaeulrich.gaba@gmail.com" style="color: #1a237e; text-decoration: none;">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank" style="color: #0077B5; text-decoration: none;">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank" style="color: #667eea; text-decoration: none;">Website</a>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+<div style="text-align: right; margin: -10px 0 10px;">
+<a href="../index.html" style="  color: #667eea;  text-decoration: none;  font-size: 0.85em;  font-family: 'Segoe UI', sans-serif;  padding: 4px 12px;  border: 1px solid #667eea;  border-radius: 20px;">📚 Course Index</a>
+</div>
+<div style="
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  border-left: 5px solid #4CAF50;
+  border-radius: 0 12px 12px 0;
+  padding: 20px 25px;
+  margin: 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-family: 'Segoe UI', sans-serif;
+">
+<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;" class="anchored">
+🎯 Learning Objectives
+</h3>
+<p style="color: #555; font-size: 0.95em; margin-bottom: 10px;">
+By the end of this lecture, you will be able to:
+</p>
+<ul style="list-style-type: none; padding-left: 5px; font-size: 0.95em;">
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Understand what Python is and why it is popular in science
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Run Python code in Jupyter Notebooks
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Use basic Python syntax: expressions, statements, and comments
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Work with fundamental data types: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Perform basic input/output with <code>print()</code> and <code>input()</code>
+</li>
+</ul>
+</div>
+<p><a id="table-of-contents"></a></p>
+<div style="background: linear-gradient(135deg, #e3f2fd 0%, #e8eaf6 100%); border-left: 5px solid #667eea; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: Segoe UI, sans-serif;">
+<h3 style="color: #1a237e; margin-top: 0; font-size: 1.1em;" class="anchored">
+📑 Table of Contents
+</h3>
+<ul style="list-style-type: none; padding-left: 5px; margin: 0;">
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#lecture-1-introduction-to-python" style="color: #424242; text-decoration: none;">● 🐍 Lecture 1 — Introduction to Python</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<ol type="1">
+<li>● Only one function has been called. Prefer this method for large libraries.
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#programming-structures" style="color: #424242; text-decoration: none;">2. ● Programming Structures</a>
+</li>
+</ol></li></ul>
+</div>
+
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🎯 <b>Our Learning Philosophy</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Our primary goal is to <b>spark interest</b> in computer programming by making it accessible and engaging. Rather than focusing heavily on pure algorithmics, we emphasize <b>practical, modern object-oriented programming</b> that opens doors to diverse applications. We believe programming is a vast universe where everyone can find their unique area of interest and develop specialized skills.
+</p>
+<p style="color:#424242; line-height:1.6;">
+We’ve chosen <b>Python</b> as our teaching language because of its modern design, growing popularity, and gentle learning curve — perfect for beginners while remaining powerful enough for professional development. The journey culminates in each student completing an <b>original programming project</b> that showcases their unique talents and contributions.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+📚 <b>What You’ll Learn</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+🐍 <b>Python Fundamentals</b> — from basic syntax to advanced concepts
+</li>
+<li>
+🛠️ <b>Multiple Approaches</b> — interactive commands, scripts, IDEs, and notebooks
+</li>
+<li>
+🏗️ <b>Data Structures</b> — the backbone of all software development
+</li>
+<li>
+⚡ <b>Control Structures &amp; Functions</b> — building logical, reusable code
+</li>
+<li>
+🎨 <b>Classes &amp; Modules</b> — object-oriented programming and code organization
+</li>
+<li>
+🚀 <b>Final Project</b> — creating something original and meaningful
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+border-radius: 10px;
+padding: 18px 22px;
+font-size:1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#C2185B;" class="anchored">
+🔗 <b>Resources</b>
+</h3>
+<ul style="list-style-type: none; padding-left: 10px; color:#424242;">
+<li>
+🐍 <b>Official Python Website:</b> <a href="https://www.python.org/" target="_blank" style="color:#AD1457; text-decoration:none;"> python.org</a>
+</li>
+<li>
+📓 <b>Learning Materials:</b> Comprehensive notebooks covering all topics in detail
+</li>
+<li>
+💡 <b>Practice Opportunities:</b> Hands-on exercises and project guidance
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Let’s begin our programming journey and discover the unique coder within you!</i> 🚀</p>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+📚 <b>Course Sources &amp; Contributors</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+This course synthesizes material from several outstanding educational initiatives and the work of dedicated educators in the scientific computing community. We’re proud to build upon these foundational resources.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+👥 <b>Primary Contributors</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+🎓 <b>Introduction to Programming using Python</b> (2016) - African Institute for Mathematical Sciences (AIMS)
+<ul style="color:#666; margin-top:5px;">
+<li>
+<a href="https://www.linkedin.com/in/jordan-f-masakuna-phd-194a68b4/" target="_blank" style="color:#1565C0; text-decoration:none;">Jordan Masakuna</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/in/gabayae/" target="_blank" style="color:#1565C0; text-decoration:none;">Yaé Gaba</a>
+</li>
+<li>
+Jeff Sanders
+</li>
+</ul>
+</li>
+<li>
+📊 <b>Data Science with Python</b> by Moussa Keita (2017)
+</li>
+<li>
+🛠️ <b>Software Carpentry</b> - Programming with Python curriculum
+</li>
+<li>
+🐍 <b>Programming with Python</b> (2019) - AIMS
+<ul style="color:#666; margin-top:5px;">
+<li>
+<a href="https://www.linkedin.com/in/paul-taylor-909ab3a3/" target="_blank" style="color:#1565C0; text-decoration:none;">Paul Taylor</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/in/yves-semegni-129a4b248/" target="_blank" style="color:#1565C0; text-decoration:none;">Yves Semegni</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/in/martha-kamkuemah-019790174/" target="_blank" style="color:#1565C0; text-decoration:none;">Martha Kamkwema</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/in/nathalie-wandji-b09889235/" target="_blank" style="color:#1565C0; text-decoration:none;">Nathalie Wandji</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/in/gabayae/" target="_blank" style="color:#1565C0; text-decoration:none;">Yaé Gaba</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+border-radius: 10px;
+padding: 18px 22px;
+font-size:1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#C2185B;" class="anchored">
+🔗 <b>Resources</b>
+</h3>
+<ul style="list-style-type: none; padding-left: 10px; color:#424242;">
+<li>
+🌍 <b>AIMS South Africa:</b> <a href="http://aims.ac.za/" target="_blank" style="color:#AD1457; text-decoration:none;"> aims.ac.za</a>
+</li>
+<li>
+📘 <b>IPuP Repository:</b> <a href="https://github.com/gabayae/scientific-computing" target="_blank" style="color:#AD1457; text-decoration:none;"> github.com/gabayae/scientific-computing</a>
+</li>
+<li>
+🛠️ <b>Software Carpentry:</b> <a href="https://software-carpentry.org/lessons/" target="_blank" style="color:#AD1457; text-decoration:none;"> software-carpentry.org</a>
+</li>
+<li>
+🐍 <b>Python Course:</b> <a href="https://python.aims.ac.za" target="_blank" style="color:#AD1457; text-decoration:none;"> python.aims.ac.za</a>
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Building on the shoulders of giants in scientific computing education!</i> 🎓</p>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🐍 <b>0.0. Why Python?</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Python is an excellent choice for both <b>beginners</b> and <b>experienced programmers</b>. It’s a high-level language with syntax that encourages writing <b>clear, high-quality code</b>. Learning is made easier through interactive interfaces like <b>Jupyter notebooks</b>, and its popularity extends far beyond academia—it’s trusted by major players like <b>Google, YouTube, and NASA</b>.
+</p>
+<p style="color:#424242; line-height:1.6;">
+As a <b>general-purpose, interpreted language</b>, Python offers exceptional <b>portability</b> across platforms (Mac OS X, Unix, Windows). Its <b>object-oriented approach</b> and comprehensive library ecosystem make it ideal for web development (Django), scientific computing, data analysis, and Big Data applications.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+✨ <b>Key Features</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+📖 <b>Simple &amp; Readable</b> syntax - easy to learn and use
+</li>
+<li>
+⚡ <b>Interpreted Language</b> - interactive use with no compilation needed
+</li>
+<li>
+🚀 <b>High-Level</b> - dynamic typing and automatic memory management
+</li>
+<li>
+🔄 <b>Multi-Paradigm</b> - supports imperative and object-oriented programming
+</li>
+<li>
+🆓 <b>Free &amp; Open-Source</b> - strong community support across platforms
+</li>
+<li>
+📚 <b>Rich Libraries</b> - comprehensive standard and external libraries
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🎯 <b>0.1. Prerequisites</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+This notebook introduces Python and covers essential commands for getting started. The content is accessible to <b>both beginners and experienced users</b>, making it suitable for learning programming fundamentals or getting acquainted with data analysis.
+</p>
+<p style="color:#424242; line-height:1.6;">
+For deeper exploration, we recommend:
+</p>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+📘 <b>Official Python Tutorial:</b> <a href="https://docs.python.org/3/tutorial/index.html" target="_blank" style="color:#1565C0; text-decoration:none;">Python 3.4 Documentation</a>
+</li>
+<li>
+📊 <b>Sheppard’s Book:</b> Python for Econometrics, Statistics, and Data Analysis
+</li>
+<li>
+🐼 <b>Mac Kinney’s Book:</b> Essential guide to pandas library (covered later)
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+🔧 <b>0.2. Installation &amp; Key Libraries</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Install Python from the <a href="https://www.python.org/downloads/" target="_blank" style="color:#1565C0; text-decoration:none;"><b>official site</b></a>. Essential scientific libraries include:
+</p>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+🐍 <b>IPython:</b> <a href="https://ipython.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Interactive Python shell</a> - <a href="https://ipython.readthedocs.io/en/stable/" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+🔢 <b>NumPy:</b> <a href="https://numpy.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Vectors and arrays</a> - <a href="https://numpy.org/doc/stable/" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+⚗️ <b>SciPy:</b> <a href="https://scipy.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Numerical algorithms</a> - <a href="https://docs.scipy.org/doc/scipy/" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+📊 <b>Matplotlib:</b> <a href="https://matplotlib.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Data visualization</a> - <a href="https://matplotlib.org/stable/contents.html" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+🐼 <b>Pandas:</b> <a href="https://pandas.pydata.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Data structures &amp; analysis</a> - <a href="https://pandas.pydata.org/docs/" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+📈 <b>Statsmodels:</b> <a href="https://www.statsmodels.org/stable/index.html" target="_blank" style="color:#1565C0; text-decoration:none;">Statistical modeling</a> - <a href="https://www.statsmodels.org/stable/" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+🤖 <b>Scikit-learn:</b> <a href="https://scikit-learn.org/stable/" target="_blank" style="color:#1565C0; text-decoration:none;">Machine learning</a> - <a href="https://scikit-learn.org/stable/documentation.html" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+<li>
+∫ <b>SymPy:</b> <a href="https://www.sympy.org/en/index.html" target="_blank" style="color:#1565C0; text-decoration:none;">Symbolic computation</a> - <a href="https://docs.sympy.org/latest/index.html" target="_blank" style="color:#757575; text-decoration:none; font-size:0.9em;">Documentation</a>
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔄 <b>0.3. Python 2.7 vs 3.5+</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+While Python 2.7 was the final 2.x version, all future development focuses on <b>Python 3</b>. Key differences include:
+</p>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<b>Print Function:</b> <code>print “text”</code> (2.7) vs <code>print(“text”)</code> (3+)
+</li>
+<li>
+<b>Division:</b> <code>9/5 = 1</code> (2.7) vs <code>9/5 = 1.8</code> (3+)
+</li>
+<li>
+<b>Range:</b> <code>xrange</code> (2.7) vs <code>range</code> (3+)
+</li>
+<li>
+<b>Unicode:</b> ASCII default (2.7) vs Unicode default (3+)
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+Use <code>from <strong>future</strong> import …</code> for compatibility features in Python 2.7.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+border-radius: 10px;
+padding: 18px 22px;
+font-size:1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#C2185B;" class="anchored">
+🔗 <b>Additional Resources</b>
+</h3>
+<ul style="list-style-type: none; padding-left: 10px; color:#424242;">
+<li>
+🌐 <b>Official Python:</b> <a href="http://www.python.org" target="_blank" style="color:#AD1457; text-decoration:none;"> python.org</a>
+</li>
+<li>
+📖 <b>Python 2 vs 3 Guide:</b> <a href="https://sebastianraschka.com/Articles/2014_python_2_3_key_diff.html" target="_blank" style="color:#AD1457; text-decoration:none;"> Key Differences</a>
+</li>
+<li>
+🚀 <b>Beginner’s Choice:</b> <a href="https://learntocodewith.me/programming/python/python-2-vs-python-3/" target="_blank" style="color:#AD1457; text-decoration:none;"> Python 2 or 3?</a>
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Ready to begin your Python journey? Let’s start coding!</i> 🐍</p>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🚀 <b>1. Using Python</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Python executes programs or scripts, and can run interactively using a command interpreter (<code>IDLE</code>) or <code>IPython</code>. In educational settings, we prefer using <b>Jupyter notebooks</b> (formerly IPython notebooks) through a web browser (avoiding Internet Explorer).
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+💻 <b>Python Environments &amp; IDEs</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+🛠️ <b>PyCharm:</b> <a href="https://www.jetbrains.com/pycharm/" target="_blank" style="color:#1565C0; text-decoration:none;">Popular IDE</a> with code analysis, debugger, and web development tools
+</li>
+<li>
+🔬 <b>Spyder:</b> <a href="https://www.spyder-ide.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Scientific computing IDE</a> with interactive console and variable explorer
+</li>
+<li>
+⚡ <b>PyDev:</b> <a href="https://www.pydev.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Eclipse plugin</a> with code completion and debugging
+</li>
+<li>
+📊 <b>Rodeo:</b> <a href="https://github.com/yhat/rodeo" target="_blank" style="color:#1565C0; text-decoration:none;">Data science IDE</a> with RStudio-like interface
+</li>
+<li>
+📝 <b>Sublime Text:</b> <a href="https://www.sublimetext.com/" target="_blank" style="color:#1565C0; text-decoration:none;">Versatile editor</a> with Python plugin support
+</li>
+<li>
+🔧 <b>LiClipse:</b> <a href="https://www.liclipse.com/" target="_blank" style="color:#1565C0; text-decoration:none;">Enhanced Eclipse IDE</a> with Python support
+</li>
+<li>
+🥷 <b>Ninja IDE:</b> <a href="https://ninja-ide.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Cross-platform IDE</a> with debugger and code completion
+</li>
+<li>
+🐉 <b>Komodo IDE:</b> <a href="https://www.activestate.com/products/komodo-ide/" target="_blank" style="color:#1565C0; text-decoration:none;">Multi-language IDE</a> with debugging and version control
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6; margin-top:15px;">
+We’ll primarily use <b>Jupyter Notebook</b> - allowing you to save commands, do complex development, and maintain complete analysis history.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+📓 <b>Jupyter Notebook Features</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Commands are grouped into <b>cells</b> with results displayed after execution. Notebooks are saved as <code>.ipynb</code> files and support:
+</p>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+📝 <b>LaTeX integration</b> for mathematical formulas
+</li>
+<li>
+🎨 <b>HTML tags</b> and <a href="http://fr.wikipedia.org/wiki/Markdown" target="_blank" style="color:#1565C0; text-decoration:none;">Markdown</a> for layout
+</li>
+<li>
+💾 <b>Export to <code>.py</code> files</b> for pure Python code extraction
+</li>
+<li>
+📄 <b>Multiple formats:</b> HTML, PDF, or slideshow presentations
+</li>
+<li>
+🔧 <b>Extensions:</b> Available via <a href="https://pypi.org/project/jupyter-contrib-nbextensions/" target="_blank" style="color:#1565C0; text-decoration:none;">jupyter-contrib-nbextensions</a>
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+According to the <a href="http://jupyter.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Jupyter project</a>, this environment supports multiple programming languages and is essential for ensuring <b>reproducible analyses</b>.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+border-radius: 10px;
+padding: 18px 22px;
+font-size:1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#C2185B;" class="anchored">
+🎯 <b>Getting Started</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Open a Jupyter notebook by running this command in your terminal:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>jupyter notebook</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This will launch the notebook interface in your default web browser.
+</p>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Ready to launch your first Jupyter Notebook and start coding interactively!</i> 🚀</p>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+📝 <b>Guidelines for Effective Notebook Use</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+While Jupyter notebooks are intuitive with self-explanatory tabs, here are some essential tips. For comprehensive tutorials, visit the <a href="http://jupyter.org/" target="_blank" style="color:#1565C0; text-decoration:none;">Jupyter project site</a>.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+⌨️ <b>Basic Workflow</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+📝 <b>Enter Python commands</b> in a cell
+</li>
+<li>
+⚡ <b>Execute with:</b>
+<ul style="color:#666; margin-top:5px;">
+<li>
+<code>Shift + Enter</code> - runs current cell and moves to next
+</li>
+<li>
+<code>Ctrl + Enter</code> - runs current cell and stays in place
+</li>
+</ul>
+</li>
+<li>
+📋 <b>Add documentation</b> using comment cells with HTML or <a href="http://fr.wikipedia.org/wiki/Markdown" target="_blank" style="color:#1565C0; text-decoration:none;">Markdown</a>
+</li>
+<li>
+🔄 <b>Iterate</b> by adding cells as needed
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+💾 <b>Export &amp; Save Options</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+💾 <b>Save</b> the original <code>.ipynb</code> notebook file
+</li>
+<li>
+🌐 <b>Export to HTML</b> for web page sharing
+</li>
+<li>
+🐍 <b>Export to <code>.py</code></b> for operational Python scripts
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+📁 <b>Executing External Files</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Run Python scripts (<code>.py</code> files) directly from within Jupyter using the magic command:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>%run script_name.py</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<small>💡 <b>Note:</b> The script must be in the same directory as your current notebook.</small>
+</p>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;">
+<p>✨ <i>Master these basics and you’ll be navigating Jupyter like a pro!</i> 🎯</p>
+</div>
+<div id="cell-10" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run an external Python script</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>run hello.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🆘 <b>Getting Help</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Python provides built-in help features to explore functions, types, and modules. Use the <code>help()</code> function to get detailed information about any Python object.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+📚 <b>Using the Help Function</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+To get help on the <code>int</code> type in Python, use the following command in a Jupyter notebook or Python environment:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>help(int)</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This displays comprehensive information about the <code>int</code> type, including its methods, attributes, and usage examples.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔍 <b>Other Help Methods</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+❓ Use <code>?</code> after an object in Jupyter: <code>int?</code>
+</li>
+<li>
+📖 Use <code>??</code> for source code: <code>int??</code>
+</li>
+<li>
+📋 Use <code>dir()</code> to list available methods: <code>dir(int)</code>
+</li>
+<li>
+📝 Use <code>.__doc__</code> for documentation string: <code>print(int.__doc__)</code>
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;">
+<p>✨ <i>Don’t hesitate to use help() whenever you need guidance - it’s your built-in Python tutor!</i> 🎓</p>
+</div>
+<div id="cell-12" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(<span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-13" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect object details (Jupyter feature)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔄 <b>Resetting Jupyter</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The magic command <code>%reset</code> clears all variables from the current notebook session, giving you a fresh start without restarting the kernel.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+⚡ <b>Reset Commands</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+To reset the notebook with confirmation prompt:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>%reset</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+To force reset without confirmation:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>%reset -f</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<small>⚠️ <b>Note:</b> This clears all variables but keeps the kernel running with imported libraries intact.</small>
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🎯 <b>When to Use Reset</b>
+</h3>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+🧹 Starting a fresh analysis with clean workspace
+</li>
+<li>
+🔄 Testing code without previous variable interference
+</li>
+<li>
+📊 Debugging variable-related issues
+</li>
+<li>
+🚀 Preparing to demonstrate code from scratch
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;">
+<p>✨ <i>Use %reset for a clean slate while keeping your imported libraries ready to go!</i> 🧼</p>
+</div>
+<div id="cell-15" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>my_char1 <span class="op">=</span> <span class="st">"Let's do the necessary."</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-16" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset all variables in the namespace</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-17" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-18" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>my_char2 <span class="op">=</span> <span class="st">"Have we done it?"</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-19" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset all variables in the namespace</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reset <span class="op">-</span>f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-20" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔢 <b>2. Data Types</b>
+</h3>
+<h4 style="color:#1976D2; margin-top:10px;" class="anchored">
+2.0 Scalars and Strings
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Variable declaration is implicit in Python (integer, float, boolean, string).
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>a = 4 # is an integer<br> b = 2. # is a float<br><br> # Note:<br> a/2 # the result is 1.5 in Python 3.4<br> # but 1 in 2.7</p>
+</div>
+</div>
+<div id="cell-22" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">4</span>  <span class="co"># is an integer</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">2.</span>  <span class="co"># is a float</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Note:</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>a<span class="op">/</span><span class="dv">2</span>  <span class="co"># the result is 1.5 in Python 3.4</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>     <span class="co"># but 1 in 2.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+⚖️ <b>Comparison Operators</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Comparison operators: <code>==, &gt;, &lt;, !=</code> return a boolean result (<code>True</code> or <code>False</code>).
+</p>
+<p style="color:#424242; line-height:1.6;">
+<code>a == b</code> checks if the value of <code>a</code> is equal to the value of <code>b</code>.
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>a = 5<br> b = 10<br> print(a == b) # This will print False because 5 is not equal to 10</p>
+</div>
+</div>
+<div id="cell-24" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">==</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔍 <b>Checking Variable Types</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+In Python, <code>type(a)</code> is used to determine the type of the variable <code>a</code>.
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>a = 5<br> print(type(a)) # This will print &lt;class ‘int’&gt;<br><br> b = 3.14<br> print(type(b)) # This will print &lt;class ‘float’&gt;<br><br> c = “Hello”<br> print(type(c)) # This will print &lt;class ‘str’&gt;</p>
+</div>
+</div>
+<div id="cell-26" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔗 <b>String Concatenation</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+In Python, concatenating strings is straightforward using the <code>+</code> operator.
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>a = ‘bonjour’<br> b = ‘tout le’<br> c = ‘monde’<br> d = ‘la famille’<br><br> result = a + b + c<br> print(result) # This will print ‘bonjour tout le monde’</p>
+</div>
+</div>
+<div id="cell-28" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># String concatenation</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="st">'bonjour '</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="st">'tout le '</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="st">'monde'</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="st">'la famille'</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> b <span class="op">+</span> c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-29" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+📋 <b>2.1 Basic Structures</b>
+</h3>
+<h4 style="color:#1976D2; margin-top:10px;" class="anchored">
+Lists
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Lists allow combinations of different types.<br> <small>📝 <b>Note:</b> The first element of a list is indexed by <b>0</b>, not by 1.</small>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>liste_A = [1, 34, 52, ‘Slt’]<br> liste_B = [0, 3, 209, 4025, 554, 6, 1]<br> liste_C = [0, 53, 562, ‘rdv’, [17, “l”, 298, 43]]</p>
+</div>
+</div>
+<div id="cell-31" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">### Initializing Lists</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>liste_A <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">34</span>, <span class="dv">52</span>, <span class="st">'Slt'</span>]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>liste_B <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">209</span>, <span class="dv">4025</span>, <span class="dv">554</span>, <span class="dv">6</span>, <span class="dv">1</span>]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>liste_C <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">53</span>, <span class="dv">562</span>, <span class="st">'rdv'</span>, [<span class="dv">17</span>, <span class="st">"l"</span>, <span class="dv">298</span>, <span class="dv">43</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📍 <b>Accessing List Elements</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Access elements in a list using indexing:
+</p>
+<section id="accessing-an-element-from-the-list" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Accessing an element from the list<br></h1>
+<p>liste_A[1]</p>
+</section>
+<p style="color:#424242; line-height:1.6;">
+<small>This returns <code>34</code>, as indexing starts from <code>0</code>.</small>
+</p>
+</div>
+<div id="cell-33" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Entry of a list</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>liste_A[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-34" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>liste_C[<span class="op">-</span><span class="dv">1</span>] <span class="co">#  last entry</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-35" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>liste_C[<span class="dv">3</span>] <span class="op">=</span> <span class="dv">45</span> <span class="co"># Modify an entry of the list</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>liste_C</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔄 <b>Accessing Nested Lists</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+To access elements within a nested list, use multiple indices:
+</p>
+<section id="accessing-the-first-element-of-the-last-list-in-list_c" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Accessing the first element of the last list in list_C<br></h1>
+<p>liste_C[-1][0]</p>
+</section>
+<p style="color:#424242; line-height:1.6;">
+<small>This returns <code>17</code>, as <code>list_C[-1]</code> refers to <code>[17, “l”, 298, 43]</code>.</small>
+</p>
+</div>
+<div id="cell-37" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access elements by index</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>liste_C[<span class="op">-</span><span class="dv">1</span>][<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+✂️ <b>List Slicing</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+The expression <code>liste_B[0:2]</code> is used to create a sublist from <code>liste_B</code>, including elements from index <code>0</code> up to but not including index <code>2</code>. In Python, slicing is performed using the format <code>list[start:end]</code>, where <code>start</code> is the index to begin the slice (inclusive) and <code>end</code> is the index to end the slice (exclusive).
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<section id="given-list_b" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Given list_B</h1>
+<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
+</section>
+<section id="creating-a-sublist-from-index-0-to-2-not-including-2" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Creating a sublist from index 0 to 2 (not including 2)</h1>
+<p>sous_liste = liste_B[0:2] print(sous_liste) # Output: [0, 3]</p>
+</section>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Here, <code>sous_liste</code> will contain the elements <code>[0, 3]</code>, which are the elements at indices <code>0</code> and <code>1</code> of <code>liste_B</code>.
+</p>
+</div>
+<div id="cell-39" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>liste_B[<span class="dv">0</span>:<span class="dv">2</span>] <span class="co">#  Sublist, runs throuh liste_B at the indices 0 and 1.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🎯 <b>Slicing with Step</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+The expression <code>liste_B[0:5:2]</code> is used for slicing with a step. It extracts elements from <code>liste_B</code> starting at index <code>0</code>, up to but not including index <code>5</code>, with a step of <code>2</code>.
+</p>
+<p style="color:#424242; line-height:1.6;">
+In this case:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<code>0</code> is the starting index (inclusive).
+</li>
+<li>
+<code>5</code> is the ending index (exclusive).
+</li>
+<li>
+<code>2</code> is the step, meaning every second element is selected.
+</li>
+</ul>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<section id="given-list_b-1" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Given list_B</h1>
+<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]</p>
+</section>
+<section id="slicing-with-start0-end5-and-step2" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Slicing with start=0, end=5, and step=2</h1>
+<p>sous_liste = liste_B[0:5:2] print(sous_liste) # Output: [0, 209, 554]</p>
+</section>
+</div>
+<p style="color:#424242; line-height:1.6;">
+In this example, <code>sous_liste</code> contains <code>[0, 209, 554]</code>, which are the elements at indices <code>0</code>, <code>2</code>, and <code>4</code> of <code>liste_B</code>.
+</p>
+</div>
+<div id="cell-41" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>liste_B[<span class="dv">0</span>:<span class="dv">5</span>:<span class="dv">2</span>] <span class="co"># start:end:step</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="what-is-happening-here" class="level4" data-number="9.0.0.1">
+<h4 data-number="9.0.0.1" class="anchored" data-anchor-id="what-is-happening-here"><span class="header-section-number">9.0.0.1</span> What is happening here ?</h4>
+<div id="cell-43" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>liste_B[::<span class="op">-</span><span class="dv">1</span>]<span class="co"># Understand what is happening here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔄 Reversing a List
+</h4>
+<p style="color:#424242; line-height:1.6; margin-bottom: 16px;">
+The expression <code style="background: #f5f5f5; padding: 2px 6px; border-radius: 4px;">liste_B[::-1]</code> creates a reversed copy of the list.
+</p>
+<section id="given-list_b-2" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 16px; border-radius: 8px; font-family: 'Monaco', 'Consolas', monospace; margin: 16px 0; line-height: 1.5;" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Given list_B<br></h1>
+<p>liste_B = [0, 3, 209, 4025, 554, 6, 1]<br><br> # Reversing the list<br> reversed_list = liste_B[::-1]<br> print(reversed_list) # Output: [1, 6, 554, 4025, 209, 3, 0]</p>
+</section>
+<div style="background: #FFF3E0; padding: 12px; border-radius: 6px; border-left: 4px solid #FF9800; margin: 16px 0;">
+<p style="color:#424242; line-height:1.6; margin: 0;">
+<strong>How it works:</strong>
+</p>
+<ul style="color:#424242; line-height:1.6; margin: 8px 0 0 0; padding-left: 20px;">
+<li>
+<code>start:</code> omitted - defaults to beginning
+</li>
+<li>
+<code>:end</code> omitted - defaults to end
+</li>
+<li>
+<code>::-1</code> step of -1 reverses the order
+</li>
+</ul>
+</div>
+</div>
+<div id="cell-45" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Methods on lists</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>List <span class="op">=</span> [<span class="dv">333</span>,<span class="dv">276</span>,<span class="dv">4827</span>,<span class="dv">187</span>,<span class="dv">984</span>]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>List.sort()</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-46" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>List.append(<span class="st">'hi'</span>) <span class="co"># Add an entry an the end</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-47" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>List.count(<span class="dv">3</span>) <span class="co"># "Counts the number of times the entry '3' appears"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="observe-the-difference-between-the-two-methods-.append-and-.extend." class="level4" data-number="10.0.0.1">
+<h4 data-number="10.0.0.1" class="anchored"><span class="header-section-number">10.0.0.1</span> Observe the difference between the two methods <code>.append()</code> and <code>.extend()</code>.</h4>
+<div id="cell-49" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>List.extend([<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>])</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-50" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>List.append([<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">12</span>])</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(List)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+📦 Tuple
+</h4>
+<p style="color:#424242; line-height:1.6;">
+A tuple is similar to a list but cannot be modified; it is defined by parentheses.
+</p>
+</div>
+<div id="cell-52" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>MyTuple <span class="op">=</span> (<span class="dv">2020</span>,<span class="dv">34</span>,<span class="dv">42</span>,<span class="st">'h'</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>MyTuple[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-53" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>MyTuple[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">10</span> <span class="co"># TypeError: "tuple" object</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># You cannot modify an entry in a tuple, unlike lists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📚 Dictionary
+</h4>
+<p style="color:#424242; line-height:1.6;">
+A dictionary is similar to a list, but each entry is assigned by a key/name and is defined with curly braces. This object is used for constructing column indexes (variables) of the <i>DataFrame</i> type in the <code>pandas</code> library.
+</p>
+</div>
+<div id="cell-55" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> {<span class="st">'Jan'</span>:<span class="dv">31</span> , <span class="st">'Feb'</span>: <span class="dv">29</span>, <span class="st">'Mar'</span>:<span class="dv">31</span>, <span class="st">'Apr'</span>:<span class="dv">30</span>}</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>months[<span class="st">'Apr'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔑 Dictionary Methods
+</h4>
+<p style="color:#424242; line-height:1.6;">
+The methods <code>.values()</code>, <code>.keys()</code>, and <code>.items()</code> are very useful for working with dictionaries.
+</p>
+</div>
+<div id="cell-57" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>months.values()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-58" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>months.keys()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-59" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>months.items()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📊 Create a DataFrame with Pandas
+</h4>
+<p style="color:#424242; line-height:1.6;">
+To create a DataFrame with pandas, you can follow these steps:
+</p>
+<p style="color:#424242; line-height:1.6;">
+<strong>1. Import pandas:</strong> First, ensure that you have pandas installed and import it into your Python environment.
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>import pandas as pd</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>2. Create a DataFrame:</strong> You can create a DataFrame using various methods such as from a dictionary, list of lists, or other data structures.
+</p>
+<p style="color:#424242; line-height:1.6;">
+<strong>- From a dictionary:</strong>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>data = {<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column1’: [1, 2, 3],<br> &nbsp;&nbsp;&nbsp;&nbsp;‘Column2’: [‘A’, ‘B’, ‘C’]<br> }<br> df = pd.DataFrame(data)</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>- From a list of lists:</strong>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>data = [<br> &nbsp;&nbsp;&nbsp;&nbsp;[1, ‘A’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[2, ‘B’],<br> &nbsp;&nbsp;&nbsp;&nbsp;[3, ‘C’]<br>]<br> df = pd.DataFrame(data, columns=[‘Column1’, ‘Column2’])</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>- From a CSV file:</strong>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>df = pd.read_csv(‘path_to_file.csv’)</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>3. Inspect the DataFrame:</strong> Use methods to view the DataFrame and understand its structure.
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>print(df.head()) # View the first few rows<br> print(df.info()) # Get a summary of the DataFrame<br> print(df.describe()) # Get statistical summaries of numerical columns</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>4. Manipulate the DataFrame:</strong> Perform operations such as filtering, sorting, and aggregating.
+</p>
+<section id="filtering-rows" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Filtering rows<br></h1>
+<p>filtered_df = df[df[‘Column1’] &gt; 1]<br><br> # Sorting by a column<br> sorted_df = df.sort_values(by=‘Column1’)<br><br> # Adding a new column<br> df[‘NewColumn’] = df[‘Column1’] * 10</p>
+</section>
+<p style="color:#424242; line-height:1.6;">
+This basic overview should help you get started with creating and manipulating DataFrames in pandas.
+</p>
+</div>
+<div id="cell-61" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd  <span class="co"># Importing the pandas library with the alias "pd"</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using lists and dictionaries.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-62" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gender and the number of hours spent in front of the TV.</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="co"># m = male; f = female</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Gender'</span>: [<span class="st">'f'</span>, <span class="st">'f'</span>, <span class="st">'m'</span>, <span class="st">'f'</span>, <span class="st">'m'</span>, <span class="st">'m'</span>, <span class="st">'f'</span>, <span class="st">'m'</span>, <span class="st">'f'</span>, <span class="st">'f'</span>],</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'TV'</span>: [<span class="fl">3.4</span>, <span class="fl">3.5</span>, <span class="fl">2.6</span>, <span class="fl">4.7</span>, <span class="fl">4.1</span>, <span class="fl">4.0</span>, <span class="fl">5.1</span>, <span class="fl">4.0</span>, <span class="fl">3.7</span>, <span class="fl">2.1</span>]})</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored" data-anchor-id="observe-the-difference-between-the-two-methods-.append-and-.extend.">
+🐍 3. Python Syntax
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Here’s an overview of basic Python syntax:
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔤 3.1 Variables and Data Types
+</h4>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<strong>Variables:</strong> Store values. Python uses dynamic typing
+</li>
+<li>
+<strong>Data Types:</strong> Includes integers (<code>int</code>), floating-point numbers (<code>float</code>), booleans (<code>bool</code>), and strings (<code>str</code>)
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+⚡ 3.2 Operators
+</h4>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>
+</li>
+<li>
+<strong>Comparison:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>
+</li>
+<li>
+<strong>Logical:</strong> <code>and</code>, <code>or</code>, <code>not</code>
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔄 3.3 Control Flow
+</h4>
+<p style="color:#424242; line-height:1.6;">
+<strong>Conditional Statements:</strong>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>if condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> elif another_condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<strong>Loops:</strong>
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>for item in sequence:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br><br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block</p>
+</div>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+📞 3.4 Functions
+</h4>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>def function_name(parameters):<br> &nbsp;&nbsp;&nbsp;&nbsp;# code block<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> result = function_name(arguments)</p>
+</div>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🗂️ 3.5 Lists and Dictionaries
+</h4>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>my_list = [1, 2, 3, ‘a’, ‘b’]<br> my_dict = {‘key1’: ‘value1’, ‘key2’: ‘value2’}</p>
+</div>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🛡️ 3.6 Exception Handling
+</h4>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;">
+<p>try:<br> &nbsp;&nbsp;&nbsp;&nbsp;# code that might raise an exception<br> except ExceptionType as e:<br> &nbsp;&nbsp;&nbsp;&nbsp;# handle the exception</p>
+</div>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+💬 3.7 Comments
+</h4>
+<section id="this-is-a-comment" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0;" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> This is a comment<br><br></h1>
+<p>’’‘<br> This is a multi-line comment<br>’’’</p>
+</section>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+📐 3.8 Indentation
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Python uses indentation to define code blocks. Consistent indentation is crucial for defining scope in control flow statements and function definitions.
+</p>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔄 Conditional Structure
+</h4>
+<section id="if-then-else" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> <strong>If-Then-Else</strong><br></h1>
+<p>a = -23<br> if a &gt; 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;print(b)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;b = -1<br> print(b)</p>
+</section>
+</div>
+<div id="cell-65" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># **If-Then-Else**</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="op">-</span><span class="dv">23</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> a <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(b)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔄 Iterative Structure
+</h4>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<p>for i in range(4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)</p>
+</div>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<p>for i in range(1,8,2):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)</p>
+</div>
+</div>
+<div id="cell-67" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through the sequence</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-68" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through the sequence</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">8</span>,<span class="dv">2</span>):</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+📞 Functions
+</h4>
+<section id="definition-of-a-function" class="level1" style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Definition of a function<br></h1>
+<p>def pythagorus(x,y):<br> &nbsp;&nbsp;&nbsp;&nbsp;““” “Calculate the hypotenuse of a triangle” “““<br> &nbsp;&nbsp;&nbsp;&nbsp;r = pow(x<strong>2+y</strong>2,0.5)<br> &nbsp;&nbsp;&nbsp;&nbsp;return x,y,r<br> pythagorus(5,6)</p>
+</section>
+</div>
+<div id="cell-70" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the pythagorus() function</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pythagorus(x,y):</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" "Calculate the hypotenuse of a triangle" """</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">pow</span>(x<span class="op">**</span><span class="dv">2</span><span class="op">+</span>y<span class="op">**</span><span class="dv">2</span>,<span class="fl">0.5</span>)</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x,y,r</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>pythagorus(<span class="dv">5</span>,<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-71" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example of a call</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>pythagorus(x<span class="op">=</span><span class="dv">5</span>,y<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-72" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># integrated help</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(pythagorus)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-73" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>pythagorus.__doc__</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📦 Modules
+</h4>
+<p style="color:#424242; line-height:1.6;">
+A module is a file containing Python functions and commands, saved with a <code>.py</code> extension. You can import and use these functions in other scripts using the <code>import</code> command.
+</p>
+<div style="background: #E8F5E8; padding: 15px; border-radius: 8px; border-left: 4px solid #4CAF50; margin: 15px 0;">
+<p style="color:#2E7D32; margin:0 0 10px 0;">
+<strong>🧑‍🏫 Tutorial Steps:</strong>
+</p>
+<p style="color:#424242; line-height:1.6; margin: 8px 0;">
+<strong>Step 1: Create the Module File</strong><br> Create a new text file and add the following functions:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<p>def DitBonjour():<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“Bonjour”)<br> def DivPar2(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return x/2</p>
+</div>
+<p style="color:#424242; line-height:1.6; margin: 8px 0;">
+<strong>Step 2: Save the Module</strong><br> Save the file as <code>testM.py</code> in your current working directory.
+</p>
+<p style="color:#424242; line-height:1.6; margin: 8px 0;">
+<strong>Step 3: Import and Use</strong><br> Now you can import all functions from this module in another Python script using:
+</p>
+<div style="background: #2E3440; color: #D8DEE9; padding: 12px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; margin: 10px 0; line-height: 1.5;">
+<p>import testM<br> testM.DitBonjour() # Output: Bonjour<br> result = testM.DivPar2(10) # Returns 5.0</p>
+</div>
+</div>
+</div>
+<div id="cell-75" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> testM <span class="co"># import the module</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>testM.DitBonjour()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-76" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>testM.DivPar2(<span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-77" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(testM.DivPar2(<span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-78" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># We can also do</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> testM <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>DitBonjour()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-79" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(DivPar2(<span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-80" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Or</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> testM <span class="im">as</span> tm</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>tm.DitBonjour()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-81" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tm.DivPar2(<span class="dv">10</span>))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co"># deletion of objects</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-82" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># deletion of objects</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-83" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> testM <span class="im">import</span> DitBonjour</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co">## Only one function has been called. Prefer this method for large libraries.</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>DitBonjour()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-84" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(DivPar2(<span class="dv">10</span>)) <span class="co"># error</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔬 4. Scientific Computing
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Here are three of the main libraries essential for scientific computing. Two other libraries: <code>pandas</code> and <code>scikit-learn</code>, are covered in detail in specific notebooks.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📦 4.0 Packages
+</h4>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🔢 NumPy
+</h4>
+<p style="color:#424242; line-height:1.6;">
+This library defines the <code>array</code> data type and the associated computation functions. It also includes some linear algebra and statistical functions. However, numerical functions are much more extensive in <code>SciPy</code>.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+⚗️ SciPy
+</h4>
+<p style="color:#424242; line-height:1.6;">
+This library is a very comprehensive collection of modules for linear algebra, statistics, and other numerical algorithms. The <a href="http://docs.scipy.org/doc/scipy/reference" target="_blank" style="color:#1565C0; text-decoration:none;">documentation site</a> provides a complete list.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+📊 Matplotlib
+</h4>
+<p style="color:#424242; line-height:1.6;">
+This library offers visualization/graph functions with commands similar to those in Matlab. It is also known as <code>pylab</code>. The <a href="http://matplotlib.org/1.3.1/gallery.html" target="_blank" style="color:#1565C0; text-decoration:none;">gallery</a> of this library features a wide range of example plots with Python code to generate them.
+</p>
+</div>
+<div id="cell-86" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pylab <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>gaussian <span class="op">=</span> <span class="kw">lambda</span> x: np.exp(<span class="op">-</span>(<span class="fl">0.5</span><span class="op">-</span>x)<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="fl">1.5</span>)</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>x<span class="op">=</span>np.arange(<span class="op">-</span><span class="dv">2</span>,<span class="fl">2.5</span>,<span class="fl">0.01</span>)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>y<span class="op">=</span>gaussian(x)</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>plot(x,y)</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>xlabel(<span class="st">"x values"</span>)</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>ylabel(<span class="st">"y values"</span>)</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>title(<span class="st">"Gaussian function"</span>)</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📊 4.1 Array Type
+</h4>
+<p style="color:#424242; line-height:1.6;">
+This is by far the most commonly used data structure for scientific computing in Python. It describes arrays or multi-index <i>matrices</i> of dimension ( n = 1, 2, 3, , 40 ). All elements are of the same type (boolean, integer, real, complex).
+</p>
+<p style="color:#424242; line-height:1.6;">
+Data tables (<i>data frames</i>), which are the basis for statistical analysis and aggregate objects of different types, are described using the <code>pandas</code> library.
+</p>
+<h4 style="color:#388E3C; margin-top:20px;" class="anchored">
+Definition of the <code>array</code> Type
+</h4>
+</div>
+<div id="cell-88" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>array_1d <span class="op">=</span> np.array([<span class="dv">44</span>,<span class="dv">33</span>,<span class="dv">22</span>])</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(array_1d )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-89" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>array_2d <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>],[<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">0</span>],[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">3</span>]]) <span class="co"># rows &amp; columns</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(array_2d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-90" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="dv">121</span>,<span class="dv">245</span>,<span class="dv">398</span>,<span class="dv">872</span>]</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>my_array <span class="op">=</span> np.array(my_list)</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_array)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-91" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([[<span class="dv">0</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">4</span>,<span class="dv">5</span>]])</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>a[<span class="dv">2</span>,<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-92" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access elements by index</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>a[:,<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-93" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(a[:,<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="methods-of-type-array" class="level4" data-number="14.0.0.1">
+<h4 data-number="14.0.0.1" class="anchored" data-anchor-id="methods-of-type-array"><span class="header-section-number">14.0.0.1</span> Methods of type <code>array</code></h4>
+<div id="cell-95" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>np.arange(<span class="dv">21</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-96" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>np.ones(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-97" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>np.ones((<span class="dv">7</span>,<span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-98" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>np.eye(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-99" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>np.linspace(<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-100" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>np.mgrid[<span class="dv">0</span>:<span class="dv">3</span>,<span class="dv">0</span>:<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-101" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.diag([<span class="dv">111</span>,<span class="dv">202</span>,<span class="dv">904</span>])</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(D)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.diag(D))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-102" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">10</span><span class="op">*</span>n<span class="op">+</span>m <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)]</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>)])</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(M)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+🎲 Random Matrix Generation
+</h4>
+<p style="color:#424242; line-height:1.6;">
+The <code>numpy.random</code> module provides a whole range of functions for generating random matrices.
+</p>
+</div>
+<div id="cell-104" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> random</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>random.rand(<span class="dv">7</span>,<span class="dv">3</span>) <span class="co"># uniform sampling</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-105" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>random.randn(<span class="dv">8</span>,<span class="dv">5</span>) <span class="co"># **Sampling from the N(0,1) Distribution**</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-106" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> random.randn(<span class="dv">1000</span>)</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> plt.hist(v,<span class="dv">30</span>) <span class="co"># **histogram with 30 Bins**</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="other-functions" class="level4" data-number="14.0.0.2">
+<h4 data-number="14.0.0.2" class="anchored" data-anchor-id="other-functions"><span class="header-section-number">14.0.0.2</span> Other functions</h4>
+<div id="cell-108" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([[<span class="dv">0</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">3</span>],[<span class="dv">4</span>,<span class="dv">5</span>]])</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>np.ndim(a) <span class="co"># Number of dimensions)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔧 Array Functions
+</h4>
+<p style="color:#424242; line-height:1.6;">
+There are many functions you can test, including:
+</p>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<code>np.size(a)</code> for the number of elements
+</li>
+<li>
+<code>np.shape(a)</code> which returns a tuple containing the dimensions of <code>a</code>
+</li>
+<li>
+<code>np.transpose(a)</code> or <code>a.T</code> for the transpose
+</li>
+<li>
+<code>a.min()</code> or <code>np.min(a)</code> for the minimum value
+</li>
+<li>
+<code>a.sum()</code> or <code>np.sum(a)</code> for the sum of the values
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+and many other functions.
+</p>
+</div>
+</section>
+<section id="operations-on-arrays" class="level4" data-number="14.0.0.3">
+<h4 data-number="14.0.0.3" class="anchored" data-anchor-id="operations-on-arrays"><span class="header-section-number">14.0.0.3</span> Operations on <code>arrays</code></h4>
+<div id="cell-111" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">6</span>).reshape(<span class="dv">3</span>,<span class="dv">2</span>)</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.arange(<span class="dv">3</span>,<span class="dv">9</span>).reshape(<span class="dv">3</span>,<span class="dv">2</span>)</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> np.transpose(b)</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-112" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">*</span> b <span class="co"># term-by-term product (element-wise product)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-113" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>np.dot(a,c) <span class="co"># matrix product (or dot product)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-114" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>np.power(a,<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="programming-structures"></a></p>
+<p>In other notebooks that are fully developed on this topic, we will discuss the <code>NumPy</code> and <code>SciPy</code> libraries in more detail (should time permit). We conclude this introductory notebook with what we call <strong>programming structures</strong>, which form the backbone of this course.</p>
+</section>
+<section id="programming-structures" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="programming-structures"><span class="header-section-number">14.1</span> Programming Structures</h2>
+<ul>
+<li>Blocks are defined by <strong>indentation</strong> (usually by 4 spaces);</li>
+<li>One statement per line <em>generally</em> (or statements separated by <code>;</code>);</li>
+<li><strong>Comments</strong> start with <code>#</code> and extend to the end of the line;</li>
+<li><strong>Boolean Expression</strong>: a condition is an expression that evaluates to <code>True</code> or <code>False</code>:
+<ul>
+<li><code>False</code>: false logical test (e.g., 3 == 4), null value, empty string (’’), empty list ([]), etc.,</li>
+<li><code>True</code>: true logical test (e.g., 2 + 2 == 4), any non-null value or object (and thus evaluating to True by default <em>except exceptions</em>);</li>
+<li><strong>Logical Tests</strong>: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, etc.;</li>
+<li><strong>Logical Operators</strong>: <code>and</code>, <code>or</code>, <code>not</code>;</li>
+<li><strong>Ternary Operator</strong>: <code>value **if** condition **else** value</code>;</li>
+</ul></li>
+<li><strong>Conditional Expression</strong>: <code>**if** condition1 : ... [**elif** condition2 : ...] [**else**: ...]</code>;<br>
+</li>
+<li><strong>For Loop</strong>: <code>**for** element **in** iterable</code>, executes on each element of an iterable object:
+<ul>
+<li><code>continue</code>: interrupts the current iteration and resumes the loop at the next iteration,</li>
+<li><code>break</code>: completely interrupts the loop;</li>
+</ul></li>
+<li><strong>While Loop</strong>: <code>while condition</code>: repeats as long as the condition is true, or after an explicit exit with <code>break</code>.</li>
+</ul>
+<p>These structures will be discussed in detail in upcoming notebooks.</p>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#0D47A1; margin-top:0;" class="anchored">
+🏗️ Programming Structures
+</h3>
+<p style="color:#424242; line-height:1.6;">
+In other notebooks that are fully developed on this topic, we will discuss the <code>NumPy</code> and <code>SciPy</code> libraries in more detail (should time permit). We conclude this introductory notebook with what we call <b>programming structures</b>, which form the backbone of this course.
+</p>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+📐 Basic Syntax Rules
+</h4>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+Blocks are defined by <b>indentation</b> (usually by 4 spaces)
+</li>
+<li>
+One statement per line <i>generally</i> (or statements separated by <code>;</code>)
+</li>
+<li>
+<b>Comments</b> start with <code>#</code> and extend to the end of the line
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #fff8e1 0%, #e3f2fd 100%);
+border-left: 6px solid #1976D2;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#0D47A1; margin-top:0;" class="anchored">
+⚡ Boolean Expressions
+</h4>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<code>False</code>: false logical test (e.g., 3 == 4), null value, empty string (’’), empty list ([]), etc.
+</li>
+<li>
+<code>True</code>: true logical test (e.g., 2 + 2 == 4), any non-null value or object
+</li>
+<li>
+<b>Logical Tests</b>: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, etc.
+</li>
+<li>
+<b>Logical Operators</b>: <code>and</code>, <code>or</code>, <code>not</code>
+</li>
+<li>
+<b>Ternary Operator</b>: <code>value <strong>if</strong> condition <strong>else</strong> value</code>
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h4 style="color:#388E3C; margin-top:0;" class="anchored">
+🔄 Control Structures
+</h4>
+<ul style="color:#424242; line-height:1.7;">
+<li>
+<b>Conditional Expression</b>: <code><strong>if</strong> condition1 : … [<strong>elif</strong> condition2 : …] [<strong>else</strong>: …]</code>
+</li>
+<li>
+<b>For Loop</b>: <code><strong>for</strong> element <strong>in</strong> iterable</code>, executes on each element of an iterable object:
+<ul style="color:#666; margin-top:5px;">
+<li>
+<code>continue</code>: interrupts current iteration and resumes loop
+</li>
+<li>
+<code>break</code>: completely interrupts the loop
+</li>
+</ul>
+</li>
+<li>
+<b>While Loop</b>: <code>while condition</code>: repeats as long as condition is true, or after explicit exit with <code>break</code>
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6; margin-top:15px;">
+These structures will be discussed in detail in upcoming notebooks.
+</p>
+</div>
+<div style="background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border-left: 5px solid #4CAF50; border-radius: 0 12px 12px 0; padding: 20px 25px; margin: 25px 0 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'Segoe UI', sans-serif;">
+<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;" class="anchored">
+🎯 Key Takeaways
+</h3>
+<ul style="list-style-type: none; padding-left: 5px;">
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Python is a high-level, interpreted language ideal for scientific computing and data science.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Jupyter Notebooks provide an interactive environment combining code, text, and visualizations.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Python supports multiple data types: integers, floats, strings, lists, tuples, and dictionaries.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Functions are defined with <code>def</code> and can accept arguments and return values.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+NumPy and Matplotlib are essential libraries for numerical computing and plotting.
+</li>
+</ul>
+</div>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+—
+<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
+
+</div>
+<div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
+<h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
+🏁 End of Lecture 1 — Introduction to Python
+</h2>
+<p style="color: rgba(0,0,0,0.6); font-size: 0.9em; margin: 5px 0 15px;">
+PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
+</p>
+<div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
+<div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 11%; border-radius: 10px;">
+
+</div>
+</div>
+<p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
+Course progress: 11% complete (2 of 18 lectures)
+</p>
+<p style="color: rgba(0,0,0,0.5); font-size: 0.7em; margin: 10px 0 0;">
+© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color: rgba(0,0,0,0.6); text-decoration: underline;">CC BY-NC 4.0</a>
+</p>
+</div>
+</div>
+<div style="  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);  border-radius: 0 0 16px 16px;  padding: 15px 20px;  margin-top: -5px;  box-shadow: 0 4px 12px rgba(0,0,0,0.08);  font-family: 'Segoe UI', sans-serif;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody><tr>
+<td style="padding: 10px; width: 45%;">
+<a href="00-shell.html" style="text-decoration: none;"><span style="color: #888; font-size: 0.8em;">← Previous</span><br><span style="color: #1565C0; font-weight: 600;">🐚 Lecture 0: The Shell</span></a>
+</td>
+<td style="text-align: center; width: 10%;">
+<a href="../index.html" style="text-decoration: none; font-size: 1.5em; color: #667eea;" title="Course Index">📚</a>
+</td>
+<td style="padding: 10px; text-align: right; width: 45%;">
+<a href="02-variables.html" style="text-decoration: none;"><span style="color: #888; font-size: 0.8em;">Next →</span><br><span style="color: #1565C0; font-weight: 600;">📦 Lecture 2: Variables, Types, and Assignment</span></a>
+</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+
+
+</section>
+</div>
+</main></div>
+
+ <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../lectures/00-shell.html" class="pagination-link" aria-label="Lecture 0 — The Shell">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lectures/02-variables.html" class="pagination-link" aria-label="Lecture 2 — Variables, Types, and Assignment">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Lecture 2 — Variables, Types, and Assignment</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+ <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/01-intro-python.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

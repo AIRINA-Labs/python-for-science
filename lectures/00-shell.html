@@ -1,0 +1,5143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Lecture 0 — The Shell – PyPro-SCiDaS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lectures/01-intro-python.html" rel="next">
+<link href="../index.html" rel="prev">
+<link href="../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-770755c9e444f15e8003e71701f80c54.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3e175f3088456071d3d79c04597c6fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/00-shell.html">Foundations</a></li><li class="breadcrumb-item"><a href="../lectures/00-shell.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">PyPro-SCiDaS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AIRINA-Labs/python-for-science" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">PyPro-SCiDaS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/00-shell.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/01-intro-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/02-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Lecture 2 — Variables, Types, and Assignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/03-strings-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Lecture 3 — Strings and Files</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/04-git.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lecture 4 — Version Control with Git</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Core Language</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/05-containers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lecture 5 — Iterable Objects and Containers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/06-flow-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Lecture 6 — Flow Control and Loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/07-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Lecture 7 — Functions, Modules, and Packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/08-recursion-lambda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lecture 8 — Recursion and Lambda</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/09-errors-debugging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Lecture 9 — Errors and Debugging</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Scientific Stack</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/10-numpy-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Lecture 10 — NumPy, Part 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/11-numpy-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Lecture 11 — NumPy, Part 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/12-matplotlib.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Lecture 12 — Matplotlib</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Advanced Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/13-oop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Lecture 13 — Object-Oriented Programming</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/14-comprehensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/15-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Lecture 15 — Pandas for Data Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/16-decorators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Lecture 16 — Decorators and Context Managers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/17-data-apis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Lecture 17 — Data Formats and APIs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Supplements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/lab-prerequisites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Prerequisites</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/lab-0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Lab 0 — Taking Control of a Jupyter Notebook</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">PyPro: Challenge 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">PyPro: Challenge 2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/challenge-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">PyPro: Challenge 3</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/00-shell.html">Foundations</a></li><li class="breadcrumb-item"><a href="../lectures/00-shell.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Lecture 0 — The Shell</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="lecture-0-the-shell"></a></p>
+<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 30px 25px 20px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);  margin-bottom: 20px;  position: relative;  overflow: hidden;">
+<div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 40%);  pointer-events: none;">
+
+</div>
+<div style="position: relative; z-index: 1;">
+<p style="color: rgba(255,255,255,0.9); font-size: 0.85em; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; font-family: 'Segoe UI', sans-serif;">
+Lecture 0 of 18 — Progress: 0%
+</p>
+<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFD700;margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);margin:0 3px;"></span>
+<h1 style="color: #ffffff; font-size: 2.2em; margin: 15px 0 5px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); font-family: 'Segoe UI', sans-serif;">
+PyPro-SCiDaS
+</h1>
+<p style="color: rgba(255,255,255,0.85); font-size: 1.05em; margin: 5px 0 15px; font-family: 'Segoe UI', sans-serif;">
+An Initiation to Programming using Python (Init2Py)
+</p>
+<div style="  background: rgba(255,255,255,0.12);  backdrop-filter: blur(10px);  border: 1px solid rgba(255,255,255,0.2);  border-radius: 12px;  padding: 15px 20px;  display: inline-block;  margin: 10px 0;">
+<h2 style="color: #ffffff; font-size: 1.4em; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); font-family: 'Segoe UI', sans-serif;" class="anchored">
+🐚 Lecture 0 — The Shell
+</h2>
+</div>
+<p style="color: #ffffff; font-size: 0.8em; margin: 15px 0 0; font-family: 'Segoe UI', sans-serif;">
+Python Proficiency for Scientific Computing and Data Science
+</p>
+<div style="background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 12px 20px; margin: 15px auto 5px; display: inline-block; text-align: center;">
+<table style="margin: 0 auto; border-collapse: collapse;">
+<tbody><tr>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+🧑‍🏫 Instructor: <strong style="color:#000;">Yaé Gaba</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+📘 Course: <strong style="color:#000;">Init2Py</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+📅 Date: <strong style="color:#000;">October 2025</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+🎓 Semester: <strong style="color:#000;">Semester 1, 2025–2026</strong>
+</td>
+<td style="padding: 5px 15px; color: rgba(0,0,0,0.9); font-size: 0.9em; border-right: 1px solid rgba(0,0,0,0.15);">
+⏱️ Estimated: <strong style="color:#000;">30 min</strong>
+</td>
+<td style="padding: 5px 15px; font-size: 0.9em;">
+<span style="background: #2E7D32; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.85em; font-weight: 600;">Beginner</span>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 8px 15px 3px; color: rgba(0,0,0,0.9); font-size: 0.85em; text-align: center; border-top: 1px solid rgba(0,0,0,0.1);">
+🏛️ <a href="https://airina-labs.github.io/AIRINA-Labs/" target="_blank" style="color:#000; text-decoration: none;"><strong>AI Research and Innovation Nexus for Africa (AIRINA Labs)</strong></a>, AI.Technipreneurs, Bénin<br>&amp; <a href="https://acas-yde.org/" target="_blank" style="color:#000; text-decoration: none;"><strong>African Center for Advanced Studies (ACAS)</strong></a>, Cameroon
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 3px 15px 2px; color: rgba(0,0,0,0.9); font-size: 0.8em; text-align: center;">
+✉️ <a href="mailto:yaeulrich.gaba@gmail.com" style="color: #1a237e; text-decoration: none;">yaeulrich.gaba@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp; 🔗 <a href="https://www.linkedin.com/in/gabayae/" target="_blank" style="color: #0077B5; text-decoration: none;">LinkedIn</a> | 🌐 <a href="https://gabayae.github.io/" target="_blank" style="color: #667eea; text-decoration: none;">Website</a>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+<div style="text-align: right; margin: -10px 0 10px;">
+<a href="../index.html" style="  color: #667eea;  text-decoration: none;  font-size: 0.85em;  font-family: 'Segoe UI', sans-serif;  padding: 4px 12px;  border: 1px solid #667eea;  border-radius: 20px;">📚 Course Index</a>
+</div>
+<div style="
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  border-left: 5px solid #4CAF50;
+  border-radius: 0 12px 12px 0;
+  padding: 20px 25px;
+  margin: 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-family: 'Segoe UI', sans-serif;
+">
+<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;" class="anchored">
+🎯 Learning Objectives
+</h3>
+<p style="color: #555; font-size: 0.95em; margin-bottom: 10px;">
+By the end of this lecture, you will be able to:
+</p>
+<ul style="list-style-type: none; padding-left: 5px; font-size: 0.95em;">
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Understand what a shell/terminal is and why it matters
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Navigate the filesystem using <code>cd</code>, <code>ls</code>, <code>pwd</code>
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Create, move, copy, and remove files and directories
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Use pipes and redirection to chain commands
+</li>
+<li style="margin: 8px 0; color: #424242; line-height: 1.5;">
+✅ Search files with <code>grep</code> and <code>find</code>
+</li>
+</ul>
+</div>
+<p><a id="table-of-contents"></a></p>
+<div style="background: linear-gradient(135deg, #e3f2fd 0%, #e8eaf6 100%); border-left: 5px solid #667eea; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: Segoe UI, sans-serif;">
+<h3 style="color: #1a237e; margin-top: 0; font-size: 1.1em;" class="anchored">
+📑 Table of Contents
+</h3>
+<ul style="list-style-type: none; padding-left: 5px; margin: 0;">
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#lecture-0-the-shell" style="color: #424242; text-decoration: none;">● 🐚 Lecture 0 — The Shell</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#what-is-linux" style="color: #424242; text-decoration: none;">1. ● 🐧 What Is Linux?</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#linux-shell-or-terminal" style="color: #424242; text-decoration: none;">2. ● 💻 Linux Shell or “Terminal”</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#let-s-get-started-basic-commands" style="color: #424242; text-decoration: none;">3. ● 🚀 Let’s Get Started — Basic Commands</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#moving-around-the-file-system" style="color: #424242; text-decoration: none;">4. ● 📂 Moving Around the File System</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#navigating-and-managing-files-directories" style="color: #424242; text-decoration: none;">5. ● 📁 Navigating and Managing Files &amp; Directories</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#examining-the-contents-of-other-directories" style="color: #424242; text-decoration: none;">6. ● 🗂️ Examining the Contents of Other Directories</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#full-vs-relative-paths" style="color: #424242; text-decoration: none;">7. ● 🌍 Full vs.&nbsp;Relative Paths</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#saving-time-with-shortcuts" style="color: #424242; text-decoration: none;">8. ● ⚡ Saving Time with Shortcuts</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#saving-time-with-wildcards" style="color: #424242; text-decoration: none;">9. ● ✨ Saving Time with Wildcards</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#editing-files-in-the-terminal-nano-vi-and-vim" style="color: #424242; text-decoration: none;">10. ● 📝 Editing Files in the Terminal — nano, vi, and vim</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#saving-time-with-tab-completion" style="color: #424242; text-decoration: none;">11. ● ⚡ Saving Time with Tab Completion</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#command-history" style="color: #424242; text-decoration: none;">12. ● ⏳ Command History</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#examining-files" style="color: #424242; text-decoration: none;">13. ● 📄 Examining Files</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#viewing-large-files-with-less" style="color: #424242; text-decoration: none;">14. ● 📘 Viewing Large Files with less</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#redirection-sending-output-to-files" style="color: #424242; text-decoration: none;">15. ● 🔁 Redirection — Sending Output to Files</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#creating-moving-copying-and-removing-files" style="color: #424242; text-decoration: none;">16. ● 📦 Creating, Moving, Copying, and Removing Files</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#counting-words-lines-and-characters" style="color: #424242; text-decoration: none;">17. ● 🔢 Counting Words, Lines, and Characters</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#the-awesome-power-of-the-pipe" style="color: #424242; text-decoration: none;">18. ● 🚀 The Awesome Power of the Pipe (|)</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#a-sorting-example-introducing-sort" style="color: #424242; text-decoration: none;">19. ● 🔤 A Sorting Example — Introducing sort</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#sorting-by-columns-using-sort-k-and-n" style="color: #424242; text-decoration: none;">20. ● 📊 Sorting by Columns — Using sort -k and -n</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#searching-files-with-grep" style="color: #424242; text-decoration: none;">21. ● 🔎 Searching Files with grep</a>
+</li>
+<li style="margin: 4px 0; padding-left: 0px; color: #424242; font-size: 0.9em;">
+<a href="#finding-files-with-find-and-xargs" style="color: #424242; text-decoration: none;">22. ● 🗂️ Finding Files with find and xargs</a>
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #f9fbe7 0%, #e8f5e9 100%);
+border-left: 6px solid #4CAF50;
+padding: 18px 22px;
+border-radius:10px;
+font-size: 1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#388E3C; margin-top:0;" class="anchored">
+🧾 <b>Summary</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+This notebook introduces students to the <b>Unix/Linux Shell</b>, an essential tool for every data scientist and programmer.<br>
+You’ll learn fundamental concepts such as <b>command-line navigation</b>, <b>file management</b>, <b>scripting</b>, and <b>automation</b> —<br>
+skills that form the foundation for efficient workflows in <b>scientific computing</b> and <b>data science</b>.
+</p>
+</div>
+<hr>
+<div style=" background: linear-gradient(135deg, #E3F2FD 0%, #E1F5FE 100%); border-radius: 10px; padding: 18px 22px; font-size:1.05em; box-shadow: 0 2px 6px rgba(0,0,0,0.05); font-family:'Segoe UI', sans-serif; ">
+<h3 style="color:#1976D2;" class="anchored">
+🔩 <b>Key Concepts</b>
+</h3>
+<ul style="list-style-type: none; padding-left: 10px; color:#424242;">
+<li>
+🗺️ <b>Navigation:</b> Moving between directories with <code>cd</code>, <code>pwd</code>, <code>ls</code>
+</li>
+<li>
+📁 <b>File Operations:</b> Creating, copying, moving, and deleting files &amp; directories
+</li>
+<li>
+🔍 <b>File Inspection:</b> Viewing file contents with <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>
+</li>
+<li>
+⚡ <b>Basic Scripting:</b> Writing and executing simple shell scripts
+</li>
+<li>
+🔄 <b>Automation:</b> Using loops and commands to automate repetitive tasks
+</li>
+<li>
+🔧 <b>Shell Environment:</b> Understanding PATH, variables, and configuration
+</li>
+</ul>
+</div>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+border-radius: 10px;
+padding: 18px 22px;
+font-size:1.05em;
+box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#C2185B;" class="anchored">
+🔗 <b>Resources</b>
+</h3>
+<ul style="list-style-type: none; padding-left: 10px; color:#424242;">
+<li>
+📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank" style="color:#AD1457; text-decoration:none;">PyPro-SCiDaS — The Shell</a>
+</li>
+<li>
+💡 Feel free to explore, fork, and practice before the session!
+</li>
+</ul>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Let’s open the terminal and start exploring the power of the shell!</i> 🚀</p>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="what-is-linux"></a></p>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #F1F8E9 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🐧 What Is Linux?
+</h2>
+<div data-align="center" style="margin: 15px 0;">
+<img src="linux-pic.jpeg" alt="Linux Penguin Illustration" width="30%" style="border-radius:15px; box-shadow:0px 0px 10px rgba(0,0,0,0.25);">
+<p style="font-size:0.9em; color:#555; margin-top:8px;">
+<i>Fig 1 — The Linux Tux Mascot and Open Source Spirit</i>
+</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+An <b>Operating System (OS)</b> is the essential software that allows users to run and manage other applications on a computing device.<br>
+It serves as a bridge between the user and the computer’s hardware, enabling efficient communication between both.
+</p>
+<p style="color:#424242;">
+An operating system consists of many parts, but its two <b>core components</b> are:
+</p>
+<ul style="list-style-type: circle; color:#1B5E20; line-height:1.6;">
+<li>
+<b>Kernel 🧩</b> — The core of the system that directly interacts with the hardware, managing resources like memory and CPU.
+</li>
+<li>
+<b>Shell 💬</b> — The command interface that interprets user input and communicates it to the kernel.
+</li>
+</ul>
+<div data-align="center" style="margin: 20px 0;">
+<img src="OS.png" alt="Kernel and Shell Diagram" width="40%" style="border-radius:15px; box-shadow:0px 0px 10px rgba(0,0,0,0.25);">
+<p style="font-size:0.9em; color:#555; margin-top:8px;">
+<i>Fig 2 — Relationship between User, Shell, and Kernel</i>
+</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+<b>Linux</b> is the <b>kernel</b> of a family of operating systems inspired by UNIX.<br>
+Created in 1991 by <b>Linus Torvalds</b>, Linux is <b>free and open source</b> — anyone can study, modify, or redistribute it.<br>
+This openness has given rise to hundreds of <b>distributions (“distros”)</b>, each tailored for different users and purposes.
+</p>
+<ul style="list-style-type: square; color:#2E7D32; line-height:1.6;">
+<li>
+🐧 Ubuntu Linux
+</li>
+<li>
+🎩 Red Hat Enterprise Linux
+</li>
+<li>
+🍃 Linux Mint
+</li>
+<li>
+📦 Debian
+</li>
+<li>
+🔥 Fedora
+</li>
+</ul>
+<p style="color:#424242; margin-top:10px;">
+Each <b>distro</b> uses the Linux kernel but adds its own package manager, desktop environment, and default applications — forming the rich ecosystem that powers servers, supercomputers, and millions of devices worldwide.
+</p>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Linux is everywhere — from servers and smartphones to spacecraft. Let’s dive deeper into its core and learn how to work with its powerful Shell!</i> 🚀</p>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="linux-shell-or-terminal"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFF8E1 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#F57C00;" class="anchored">
+💻 Linux Shell or “Terminal”
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b>Shell</b> is the beating heart of Linux 🧠 — a program that receives commands from the user, sends them to the operating system for processing, and displays the results.<br>
+While most Linux distributions include a <b>GUI (Graphical User Interface)</b>, the <b>CLI (Command Line Interface)</b> remains the most direct and powerful way to interact with your system.
+</p>
+<div data-align="center" style="margin: 15px 0;">
+<img src="terminal.png" alt="Linux Terminal Interface" width="40%" style="border-radius:12px; box-shadow:0px 0px 10px rgba(0,0,0,0.25);">
+<p style="font-size:0.9em; color:#555; margin-top:8px;">
+<i>Fig 2 — The Terminal provides access to the Linux Shell</i>
+</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+A <b>shell</b> in a Linux operating system takes input in the form of commands, processes them, and returns output.<br>
+It serves as the interface through which users control programs, run scripts, and automate tasks.<br>
+The <b>terminal</b> is the window or application that gives you access to the shell — think of it as the doorway to your system’s inner workings 🧩.
+</p>
+<hr>
+<h3 style="color:#1565C0;" class="anchored">
+🧠 Why Learn the Shell?
+</h3>
+<div style="
+background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+border-left: 6px solid #4CAF50;
+border-radius:8px;
+padding: 15px 20px;
+margin-top:10px;
+">
+<ol style="color:#424242; line-height:1.6;">
+<li>
+The shell is <b>common in scientific and technical computing</b>.<br>
+You’ll encounter it frequently in data science, machine learning, and software engineering workflows.
+</li>
+<li>
+The shell is a <b>powerful and efficient way</b> to interact with your computer.<br>
+Graphical interfaces and command lines complement each other — mastering both dramatically expands what you can accomplish.
+</li>
+</ol>
+</div>
+<hr>
+<h3 style="color:#8E24AA;" class="anchored">
+⚙️ Types of Shells
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The shell itself is just another program — and many varieties exist.<br>
+The most common (and the one we’ll use) is the <b>Bourne-Again SHell (bash)</b>.<br>
+Even if <b>bash</b> isn’t your system’s default shell, it’s usually installed and can be launched simply by typing:
+</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="let-s-get-started-basic-commands"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🚀 Let’s Get Started — Basic Commands
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Before diving into complex operations, let’s begin by opening the <b>Terminal</b> — our main workspace for interacting with Linux.
+</p>
+<div style="
+background-color:#f6f8fa;
+border-left: 6px solid #4CAF50;
+border-radius:8px;
+padding:12px 18px;
+margin:10px 0;">
+<p><b>💡 Tip:</b> To open the terminal quickly, press<br>
+<code style="background-color:#eee; padding:2px 6px; border-radius:4px;">Ctrl + Alt + T</code></p>
+</div>
+<p style="color:#424242;">
+Once open, you’ll see the command prompt — this is where you’ll type instructions for your computer.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🧪 Example: Manipulating Experimental Data Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+We’ll learn shell basics through a hands-on activity using experimental data from a <b>hearing test</b>.<br>
+To begin, let’s retrieve a small dataset from GitHub using the commands below.<br>
+Make sure you have an Internet connection before proceeding 🌐. Clone the lesson repository by typing this in the terminal
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ git clone https://github.com/gabayae/the-shell.git InPy</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Then you move into the new folder by doing:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd InPy</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+These two commands will:
+</p>
+<ul style="line-height:1.6; color:#424242;">
+<li>
+⬇️ <b>Download</b> all the lesson materials and data into a folder called <code>InPy</code>.
+</li>
+<li>
+📂 <b>Navigate</b> inside that folder so you can start working with the files immediately.
+</li>
+</ul>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Once you’re inside the folder, you’re ready to explore — let’s begin by listing, navigating, and inspecting files using essential Linux commands!</i> ⚙️</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFF3E0 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#F57C00;" class="anchored">
+🔤 The <code>echo</code> Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+One of the simplest and most frequently used commands in Linux is <b><code>echo</code></b>.<br>
+It simply prints text or variables to the terminal. Try this command in your terminal:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:15px 0;">
+<p>$ echo “Hello, World”</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+After pressing <b>Enter</b>, the terminal will display:
+</p>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>Hello, World</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The <code>echo</code> command is especially handy for:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+🖨️ Printing messages or text directly to the terminal.
+</li>
+<li>
+📜 Displaying the value of variables in shell scripts.
+</li>
+<li>
+⚙️ Generating known outputs to pass into other programs.
+</li>
+</ul>
+<div style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 12px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>💡 <i>Tip:</i> Combine <code>echo</code> with variables (like <code><span class="math inline">\(USER&lt;/code&gt; or &lt;code&gt;\)</span>HOME</code>) to display dynamic system information.</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="moving-around-the-file-system"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #E8F5E9 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📂 Moving Around the File System
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Let’s explore how to <b>navigate the file system</b> using command-line tools.<br>
+While it’s easy to move around with a <b>GUI (Graphical User Interface)</b> — by simply clicking folders —<br>
+you’ll soon see that doing it from the <b>shell</b> is just as simple, faster, and far more powerful 🚀.
+</p>
+<div data-align="center" style="margin: 15px 0;">
+<img src="vlad_homedir.png" alt="Vlad's Home Directory" width="45%" style="border-radius:15px; box-shadow:0px 0px 10px rgba(0,0,0,0.25);">
+<p style="font-size:0.9em; color:#555; margin-top:8px;">
+<i>Fig 1 — Example of a user’s home directory structure</i>
+</p>
+</div>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+1️⃣ The <code>pwd</code> Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Before you can move around, you need to know where you currently are in the system.<br>
+The command <b><code>pwd</code></b> stands for <b>print working directory</b> — it shows your current location in the directory tree 🌲.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ pwd</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Output might look like:
+</p>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/home/student</p>
+</div>
+<p style="color:#424242;">
+That means you’re currently in your <b>home directory</b>.
+</p>
+<hr>
+<h3 style="color:#1976D2;" class="anchored">
+2️⃣ The <code>ls</code> Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>ls</code></b> command lists the files and folders in your current directory.<br>
+Directories are often called “folders” in GUIs — but in the shell, they’re just special types of files.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+🔹 <b>Colors and symbols:</b>
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<span style="color:#1565C0;">Blue</span> — Directories
+</li>
+<li>
+<span style="color:#757575;">White</span> — Regular files
+</li>
+<li>
+<span style="color:#FF5722;">Green*</span> — Executable files
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+If your terminal doesn’t show colors, you can use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls -F</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The <code>-F</code> option adds helpful symbols:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b>/</b> after a name — indicates a directory
+</li>
+<li>
+<b>*</b> — indicates an executable file
+</li>
+</ul>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+3️⃣ The <code>whoami</code> Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Whenever you open a terminal, you start inside your <b>home directory</b>.<br>
+Each user has a unique home directory where they can create, modify, or delete files freely.
+</p>
+<p style="color:#424242; line-height:1.6;">
+For instance, if your username is <code>me</code>, typing <code>pwd</code> might show:
+</p>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/home/me</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+To verify your username at any time, use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ whoami</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The terminal will print your current user ID — confirming who’s logged in 👤.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Now that you know where you are and how to explore directories, let’s learn how to move between them — using commands like <code>cd</code>, <code>mkdir</code>, and <code>rmdir</code>!</i> 🗺️</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="navigating-and-managing-files-directories"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📁 Navigating and Managing Files &amp; Directories
+</h2>
+<hr>
+<h3 style="color:#1976D2;" class="anchored">
+4️⃣ The <code>cd</code> Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Use the <b><code>cd</code></b> command to <b>change directories</b> (i.e., move from one folder to another).<br>
+For example, if you’re in your <b>home folder</b> and want to go to the <b>Downloads</b> folder:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd Downloads</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+🔸 <b>Note:</b> The <code>cd</code> command is <b>case-sensitive</b>.<br>
+You must type folder names exactly as they appear.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+5️⃣ The <code>mkdir</code> and <code>rmdir</code> Commands
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Use <b><code>mkdir</code></b> (make directory) to create a new folder.<br>
+For example, to make a directory called <b>MyFirstDirectory</b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ mkdir MyFirstDirectory</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+To delete an <b>empty</b> directory, use <b><code>rmdir</code></b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ rmdir MyFirstDirectory</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+If the directory contains files, you’ll need to use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ rm -r MyFirstDirectory</p>
+</div>
+<p style="color:#424242;">
+⚠️ Be careful — <code>rm -r</code> permanently deletes everything inside the directory!
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+6️⃣ The <code>touch</code> and <code>rm</code> Commands
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>touch</code></b> command is used to <b>create empty files</b>.<br>
+For instance, type:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ touch testfile</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Then use <code>ls</code> to confirm the file exists:
+</p>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>testfile</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+To delete this file, use <b><code>rm</code></b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ rm testfile</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Run <code>ls</code> again — you’ll notice that <b>testfile</b> is gone.<br>
+The <code>rm</code> command permanently removes files.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+7️⃣ The <code>man</code> and <code>–help</code> Commands
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Whenever you’re unsure about how a command works, Linux provides built-in documentation.<br>
+You can access it using <b><code>man</code></b> (manual) or the <b><code>–help</code></b> option.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ man cd</p>
+</div>
+<p style="color:#424242;">
+or
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd –help</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+These commands display the manual pages or usage options for <code>cd</code>.<br>
+Press <b>q</b> to quit the manual viewer.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Nice work! You now know how to navigate, create, delete, and explore the Linux file system.<br>
+Next, we’ll dive into file viewing and editing commands — <code>cat</code>, <code>head</code>, and <code>nano</code>!</i> 🧭</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="examining-the-contents-of-other-directories"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🗂️ Examining the Contents of Other Directories
+</h2>
+<p style="color:#424242; line-height:1.6;">
+By default, the <b><code>ls</code></b> command lists the contents of your <b>current working directory</b> —<br>
+the folder you’re currently in. You can always confirm your location with:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ pwd</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+However, you can also use <code>ls</code> to explore other directories <b>without moving into them</b>.<br>
+This is a great way to peek into folders and check their contents remotely 📁.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🔍 Viewing Another Directory’s Contents
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s assume you’re in your home directory.<br>
+To list the contents of the <b>InPy</b> directory, run:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls InPy</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This displays all files and subdirectories inside <b>InPy</b> — without you having to actually “enter” it.
+</p>
+<p style="color:#424242; line-height:1.6;">
+You can also check the contents of a subdirectory, such as <b>shell-lesson</b>, by using a <b>path</b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls InPy/shell-lesson</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This command lists everything in <code>shell-lesson</code> — even though you haven’t moved there yet.<br>
+💡 You can think of this as “looking through the window” of another folder.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🚀 Jumping Directly into a Directory
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>cd</code></b> command also supports paths!<br>
+If you want to jump straight into a folder without visiting its parent first, just type:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd InPy/shell-lesson</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+✅ This instantly moves you into the <b>shell-lesson</b> directory, skipping any intermediate levels.<br>
+Try running <code>pwd</code> afterward — you’ll see that you’re now inside <code>InPy/shell-lesson</code>.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Understanding how to access files in different directories is essential for automation and scripting.<br>
+Next, we’ll explore <b>relative and absolute paths</b> — the two ways Linux describes file locations.</i> 🌍</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="full-vs-relative-paths"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFF8E1 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🌍 Full vs.&nbsp;Relative Paths
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>cd</code></b> command takes an argument — the name or path of the directory you want to move to.<br>
+Directories in Linux are arranged in a <b>hierarchical tree structure</b>, where each directory can contain files and subdirectories.
+</p>
+<p style="color:#424242; line-height:1.6;">
+You can refer to a directory in two ways:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b>📍 Absolute (Full) Path</b> — shows the complete route from the top-level directory (<code>/</code>) to your destination.
+</li>
+<li>
+<b>🧭 Relative Path</b> — shows the route from your current location to the destination.
+</li>
+</ul>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🔹 Example: Viewing Your Full Path
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Navigate to your home directory, then use <b><code>pwd</code></b> to check your current location:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ pwd</p>
+</div>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/home/me</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This means:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<code>/</code> — the <b>root directory</b> (the top of the hierarchy)
+</li>
+<li>
+<code>home</code> — a folder inside the root directory
+</li>
+<li>
+<code>me</code> — your <b>personal home directory</b> inside <code>home</code>
+</li>
+</ul>
+<div data-align="center" style="margin: 15px 0;">
+<img src="filesystem.png" alt="Linux File System Hierarchy" width="45%" style="border-radius:15px; box-shadow:0px 0px 10px rgba(0,0,0,0.25);">
+<p style="font-size:0.9em; color:#555; margin-top:8px;">
+<i>Fig 1 — The Linux file system hierarchy</i>
+</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🧭 Navigating with Absolute vs.&nbsp;Relative Paths
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s navigate directly to a subdirectory using an <b>absolute path</b> (the full location from the root):
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd /home/me/InPy/shell-lesson</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+✅ This command moves you to <code>shell-lesson</code> from anywhere in the system,<br>
+because it specifies the complete route starting from <code>/</code>.
+</p>
+<p style="color:#424242; line-height:1.6;">
+Now, go back to your home directory and try this instead:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd InPy/shell-lesson</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This version uses a <b>relative path</b>. It assumes you are already in your home directory<br>
+and navigates “relative” to that starting point.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+🧩 Key Differences
+</h3>
+<table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.95em;">
+<tbody><tr style="background-color:#E3F2FD;">
+<th style="padding:8px; text-align:left;">
+Type
+</th>
+<th style="padding:8px; text-align:left;">
+Starts With
+</th>
+<th style="padding:8px; text-align:left;">
+Example
+</th>
+<th style="padding:8px; text-align:left;">
+Use Case
+</th>
+</tr>
+<tr style="background-color:#FAFAFA;">
+<td style="padding:8px;">
+<b>Absolute Path</b>
+</td>
+<td style="padding:8px;">
+/
+</td>
+<td style="padding:8px;">
+<code>/home/me/InPy/shell-lesson</code>
+</td>
+<td style="padding:8px;">
+Can be run from anywhere
+</td>
+</tr>
+<tr style="background-color:#FFFFFF;">
+<td style="padding:8px;">
+<b>Relative Path</b>
+</td>
+<td style="padding:8px;">
+(no slash)
+</td>
+<td style="padding:8px;">
+<code>InPy/shell-lesson</code>
+</td>
+<td style="padding:8px;">
+Shorter when working locally
+</td>
+</tr>
+</tbody></table>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Remember: absolute paths always start with <code>/</code>.<br>
+Relative paths depend on where you currently are — and often save you typing!</i> 💡</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E8F5E9 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 18px 22px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s explore one of the most important directories in Linux — the system’s command storage!
+</p>
+<p style="color:#424242; line-height:1.6;">
+👉 Now, list the contents of the <b><code>/bin</code></b> directory.<br>
+This is where many essential system commands (like <code>ls</code>, <code>pwd</code>, and <code>echo</code>) live.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls /bin</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+🔍 <b>Question:</b> Do you recognize any commands in this list?<br>
+(You’ll likely see many familiar ones — they’re the very tools you’ve been using!)
+</p>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="saving-time-with-shortcuts"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+⚡ Saving Time with Shortcuts
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The Linux shell provides a few powerful shortcuts to help you <b>navigate faster</b> and <b>save typing time</b>.<br>
+These shortcuts are especially useful when working across directories.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🏠 The Tilde <code>~</code> — Your Home Shortcut
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The tilde character (<code>~</code>) represents your <b>home directory</b>.<br>
+From anywhere in the system, you can use it to quickly refer back home.<br>
+For example:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls ~</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This command prints the contents of your home directory —<br>
+no need to type the full absolute path like <code>/home/me</code>.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⬆️ The Double Dot <code>..</code> — One Level Up
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The double dot (<code>..</code>) always refers to the <b>parent directory</b> (the folder one level above your current location).<br>
+Try this:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls ..</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+If you’re in <code>/home/me/InPy/shell-lesson</code>,<br>
+this will list the contents of <code>/home/me/InPy</code>.
+</p>
+<p style="color:#424242; line-height:1.6;">
+You can also “chain” dots to move further up:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls ../../</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This prints the contents of <code>/home/me</code> —<br>
+two levels above your current directory.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+📍 The Single Dot <code>.</code> — Your Current Directory
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The single dot (<code>.</code>) refers to your <b>current directory</b>.<br>
+Thus, the following commands are all equivalent:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls<br>
+$ ls .<br>
+$ ls ././././.</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+They each print the contents of your current directory.<br>
+It may not seem useful now — but as you begin working with scripts and relative paths,<br>
+you’ll use <code>.</code> frequently to reference the current location.
+</p>
+<hr>
+<h3 style="color:#1976D2;" class="anchored">
+🧭 Shortcut Summary
+</h3>
+<table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.95em;">
+<tbody><tr style="background-color:#E3F2FD;">
+<th style="padding:8px; text-align:left;">
+Shortcut
+</th>
+<th style="padding:8px; text-align:left;">
+Meaning
+</th>
+<th style="padding:8px; text-align:left;">
+Example
+</th>
+<th style="padding:8px; text-align:left;">
+Result
+</th>
+</tr>
+<tr style="background-color:#FAFAFA;">
+<td style="padding:8px;">
+<code>~</code>
+</td>
+<td style="padding:8px;">
+Home directory
+</td>
+<td style="padding:8px;">
+<code>ls ~</code>
+</td>
+<td style="padding:8px;">
+Lists contents of <code>/home/me</code>
+</td>
+</tr>
+<tr style="background-color:#FFFFFF;">
+<td style="padding:8px;">
+<code>..</code>
+</td>
+<td style="padding:8px;">
+Parent directory
+</td>
+<td style="padding:8px;">
+<code>ls ..</code>
+</td>
+<td style="padding:8px;">
+Lists contents one level up
+</td>
+</tr>
+<tr style="background-color:#FAFAFA;">
+<td style="padding:8px;">
+<code>.</code>
+</td>
+<td style="padding:8px;">
+Current directory
+</td>
+<td style="padding:8px;">
+<code>ls .</code>
+</td>
+<td style="padding:8px;">
+Lists current contents
+</td>
+</tr>
+</tbody></table>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Shortcuts like <code>~</code>, <code>.</code>, and <code>..</code> make command-line navigation faster, smarter, and cleaner —<br>
+and you’ll use them constantly as you automate your workflows!</i> ⚙️</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #e8f5e9 0%, #fffde7 100%);
+border-left: 6px solid #4caf50;
+border-radius: 14px;
+padding: 28px 30px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+font-family:'Segoe UI', system-ui, sans-serif;
+position:relative;
+overflow:hidden;
+">
+<!-- Soft decorative glow -->
+<div style="
+position:absolute;
+left:-80px;
+bottom:-80px;
+width:230px;
+height:230px;
+background:radial-gradient(circle, rgba(76,175,80,0.22), transparent 70%);
+border-radius:50%;
+filter:blur(45px);
+animation:pulseAccentAlt 18s ease-in-out infinite alternate;
+">
+
+</div>
+<div style="position:relative; z-index:10;">
+<h3 style="
+  color:#2e7d32;
+  font-size:1.7em;
+  font-weight:800;
+  margin-top:0;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+" class="anchored">
+🧠 <b>Exercise — Finding the Largest File</b>
+</h3>
+<p style="color:#374151; line-height:1.8; font-size:1.05em;">
+Let’s combine several shell tools you’ve learned —<br>
+<b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> —<br>
+to locate the <b>largest file</b> in a directory based on its character count.
+</p>
+<hr style="border:none; border-top:1px solid #d7ccc8; margin:22px 0;">
+<!-- TASK -->
+<h4 style="color:#1565c0; font-size:1.3em; font-weight:800;" class="anchored">
+📋 <b>Task</b>
+</h4>
+<blockquote style="
+  color:#374151;
+  line-height:1.75;
+  border-left:4px solid #4caf50;
+  padding-left:12px;
+  margin:10px 0 22px 0;
+  background:rgba(255,255,255,0.7);
+  border-radius:6px;
+" class="blockquote">
+Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands<br>
+so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
+</blockquote>
+<hr style="border:none; border-top:1px solid #d7ccc8; margin:22px 0;">
+<!-- HINT -->
+<h4 style="color:#6a1b9a; font-size:1.3em; font-weight:800;" class="anchored">
+💡 <b>Hint</b>
+</h4>
+<p style="color:#374151; line-height:1.75;">
+To display the <b>smallest</b> file instead, you could use:
+</p>
+<pre style="
+  background:#0f0f0f;
+  color:#c8e6c9;
+  padding:18px 20px;
+  border-radius:12px;
+  font-family:'Courier New', monospace;
+  box-shadow:0 8px 22px rgba(0,0,0,0.35);
+  margin:12px 0 18px 0;
+  font-size:0.98em;
+">$ wc bert/* | sort -k 3 -n | head -n 1</pre>
+<p style="color:#374151; line-height:1.8;">
+Now, think carefully — how would you modify this command so that it prints the<br>
+<b>largest</b> file instead? 🤔<br>
+<span style="display:inline-block; margin-top:4px;"> (Hint: use the command that prints the <b>last line</b> instead of the first one.) </span>
+</p>
+<hr style="border:none; border-top:1px solid #d7ccc8; margin:22px 0;">
+<!-- EXPECTED COMMAND -->
+<h4 style="color:#f57c00; font-size:1.3em; font-weight:800;" class="anchored">
+✅ <b>Expected Command</b>
+</h4>
+<pre style="
+  background:#0f0f0f;
+  color:#c8e6c9;
+  padding:18px 20px;
+  border-radius:12px;
+  font-family:'Courier New', monospace;
+  box-shadow:0 8px 22px rgba(0,0,0,0.35);
+  margin:12px 0 18px 0;
+  font-size:0.98em;
+">$ wc bert/* | sort -k 3 -n | tail -n 1</pre>
+<p style="color:#374151; line-height:1.8;">
+This prints only the <b><code>wc</code> summary</b> for the <b>largest file</b> —<br>
+i.e., the one with the greatest number of characters.<br>
+A simple, elegant, and powerful demonstration of command chaining ⚡.
+</p>
+<!-- TIP BOX -->
+<div data-align="center" style="
+  background:linear-gradient(90deg, #fffde7 0%, #e8f5e9 45%, #e3f2fd 100%);
+  border-radius:14px;
+  padding:18px 20px;
+  margin-top:26px;
+  box-shadow:0 10px 26px rgba(0,0,0,0.12);
+  font-size:1.08em;
+  color:#4e342e;
+">
+<p>✨ <i>Tip:</i><br> An alternative is to sort in reverse order first:<br> <b><code>wc bert/* | sort -k 3 -n -r | head -n 1</code></b> —<br>
+same result, different perspective 🔄</p>
+</div>
+</div>
+</div>
+<hr>
+<style>
+@keyframes pulseAccentAlt {
+from { transform:scale(1); opacity:0.8; }
+to   { transform:scale(1.15); opacity:1; }
+}
+</style>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="saving-time-with-wildcards"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+✨ Saving Time with Wildcards
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Wildcards are special symbols that help you <b>select multiple files or directories</b> with a single command.<br>
+They make file manipulation faster, easier, and more flexible.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🧩 The Asterisk <code>*</code> — Match Everything
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Navigate to the <code>shell-lesson/data/thomas</code> directory, which contains hearing test data files for <b>Thomas</b>.<br>
+If you type <code>ls</code>, you’ll see several files — each named with four digits (e.g., <code>0241</code>, <code>0481</code>, etc.).
+</p>
+<p style="color:#424242; line-height:1.6;">
+By default, <b><code>ls</code></b> lists everything in the current directory.<br>
+But you can use the <code>*</code> wildcard to match groups of filenames.
+</p>
+<hr>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls *</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This command lists <b>all files</b> in the current directory — exactly like plain <code>ls</code>.<br>
+But now, you can start filtering specific filename patterns!
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🎯 Using Patterns to Filter Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Try listing only the files that end with the number <b>1</b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls *1</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+You’ll see every file that ends with <b>1</b>.<br>
+The <code>*</code> stands for “anything before 1”.
+</p>
+<p style="color:#424242; line-height:1.6;">
+You can also use wildcards with full paths. For example:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls /usr/bin/*.sh</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This lists every file in <code>/usr/bin</code> that ends with <b>.sh</b> —<br>
+in other words, every <b>shell script</b> in that directory.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+🧠 Combining Wildcards
+</h3>
+<p style="color:#424242; line-height:1.6;">
+You can combine wildcards to form powerful patterns.<br>
+For example:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls <em>4</em>1</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This lists every file in the current directory that contains the number <b>4</b><br>
+and ends with <b>1</b>.<br>
+You’ll get something like:
+</p>
+<div style="
+background-color:#263238;
+color:#FFEB3B;
+padding:10px 14px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>0241 0341 0431 0481</p>
+</div>
+<hr>
+<h3 style="color:#1976D2;" class="anchored">
+🔍 What’s Happening Behind the Scenes?
+</h3>
+<p style="color:#424242; line-height:1.6;">
+When the shell sees a <code>*</code> inside a command, it performs <b>pattern expansion</b>:
+</p>
+<ol style="color:#424242; line-height:1.6;">
+<li>
+It scans the current directory for all filenames that match the pattern.
+</li>
+<li>
+It replaces the pattern with the matching filenames, separated by spaces.
+</li>
+</ol>
+<p style="color:#424242; line-height:1.6;">
+So the two commands below are actually <b>identical</b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls <em>4</em>1<br>
+$ ls 0241 0341 0431 0481</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The <code>ls</code> command doesn’t know whether the filenames came from you<br>
+or were auto-expanded by the shell — it simply receives the list of matching files.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Wildcards are your secret weapon for automation —<br>
+use them to find, move, or process entire groups of files with a single command!</i> ⚙️</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E8F5E9 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 22px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Practicing Wildcards</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Use your knowledge of wildcards (<code>*</code>, <code>?</code>, <code>[]</code>) to complete the following tasks.<br>
+Each question should be solved using a <b>single</b> <code>ls</code> command —<br>
+and remember, <b>do not change directories</b>! Stay where you are 🧭.
+</p>
+<hr>
+<ol style="color:#424242; line-height:1.6;">
+<li>
+📁 List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b>.
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls /bin/<em>a</em></p>
+</div>
+<hr>
+<ol start="2" style="color:#424242; line-height:1.6;">
+<li>
+🔤 List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b> <i>or</i> the letter <b>b</b>.
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls /bin/<em>[ab]</em></p>
+</div>
+<hr>
+<ol start="3" style="color:#424242; line-height:1.6;">
+<li>
+🧩 List <b>all files in</b> <code>/bin</code> that contain <b>both</b> the letters <b>a</b> and <b>b</b>.
+</li>
+</ol>
+<p style="color:#424242; line-height:1.6;">
+💡 Hint: You’ll need to combine two wildcard patterns separated by a space —<br>
+the shell will expand both and merge the results.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls /bin/<em>a</em>b* /bin/<em>b</em>a*</p>
+</div>
+<hr>
+<p style="color:#424242; line-height:1.6;">
+✅ <b>Goal:</b> Observe how pattern matching behaves when you use multiple wildcards and character sets.<br>
+Try modifying these patterns — what happens if you replace <code>[ab]</code> with <code>[abc]</code>?
+</p>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="editing-files-in-the-terminal-nano-vi-and-vim"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFF8E1 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📝 Editing Files in the Terminal — <code>nano</code>, <code>vi</code>, and <code>vim</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The Linux command line includes several built-in <b>text editors</b> that allow you to create and modify files directly from the terminal — no GUI required!<br>
+The two most common are <b><code>nano</code></b> and <b><code>vi</code> / <code>vim</code></b>.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🌿 <code>nano</code> — Friendly and Colorful
+</h3>
+<p style="color:#424242; line-height:1.6;">
+<code>nano</code> is a beginner-friendly terminal editor that supports <b>syntax highlighting</b> (coloring keywords) and recognizes most programming languages.<br>
+It displays helpful shortcuts at the bottom of the screen — perfect for quick edits or writing simple scripts.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ nano check.txt</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The command above creates (or opens) a file named <code>check.txt</code>.<br>
+When you finish editing:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+💾 Press <b><code>Ctrl + X</code></b> to exit
+</li>
+<li>
+🟢 Then press <b><code>Y</code></b> to save changes (or <b><code>N</code></b> to cancel)
+</li>
+</ul>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⚙️ <code>vi</code> / <code>vim</code> — Minimal and Powerful
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <code>vi</code> editor (and its improved version <code>vim</code>, “Vi IMproved”) is a lightweight but extremely powerful text editor.<br>
+It’s preferred by advanced users and system administrators because it’s available on <b>almost every Unix/Linux system</b>.
+</p>
+<p style="color:#424242; line-height:1.6;">
+<code>vi</code> has two main modes:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b>Command mode</b> — for navigation and issuing editing commands
+</li>
+<li>
+<b>Insert mode</b> — for typing or modifying text
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+To start editing, type <b><code>i</code></b> to enter <b>Insert Mode</b>.<br>
+When finished, press <b><code>Esc</code></b> to return to <b>Command Mode</b>, then type:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>:wq # Save and quit<br>
+:q! # Quit without saving</p>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Use <b><code>nano</code></b> if you’re new — it’s easy and forgiving.<br>
+When you feel comfortable, give <b><code>vim</code></b> a try for its speed and precision! ⚡</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFF8E1 0%, #E3F2FD 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Creating and Editing a Personal File</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Now it’s your turn to practice using text editors directly in the terminal!<br>
+You’ll create a simple text file and fill it with a short personal description.
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Instructions</b>
+</h4>
+<ol style="color:#424242; line-height:1.6;">
+<li>
+Open your terminal and use either <code>nano</code> or <code>vi</code> (choose whichever you prefer).
+</li>
+<li>
+Create a new file named <b><code>username.txt</code></b><br>
+(replace <i>username</i> with your actual username or your first name).
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ nano username.txt<br>
+# OR<br>
+$ vi username.txt</p>
+</div>
+<hr>
+<h4 style="color:#6A1B9A;" class="anchored">
+🧬 <b>What to Write Inside</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Inside your file, include a few lines about yourself:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+👤 Your full name
+</li>
+<li>
+🌍 Your country of origin
+</li>
+<li>
+🎓 Your scientific or academic background
+</li>
+<li>
+🚀 Where you see yourself in the next ten years
+</li>
+<li>
+💭 (Optional) Anything else you’d like to add — goals, hobbies, or a quote you live by!
+</li>
+</ul>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+💾 <b>When You’re Done</b>
+</h4>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+In <b><code>nano</code></b>: Press <b><code>Ctrl + X</code></b>, then <b><code>Y</code></b> to save, and <b><code>Enter</code></b> to confirm.
+</li>
+<li>
+In <b><code>vi</code> / <code>vim</code></b>: Press <b><code>Esc</code></b>, then type <b><code>:wq</code></b> to save and quit.
+</li>
+</ul>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> This exercise helps you get comfortable with text editing in Linux —<br>
+a skill every data scientist, developer, and researcher should master early! 💪</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="saving-time-with-tab-completion"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E8F5E9 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#2E7D32;" class="anchored">
+⚡ Saving Time with Tab Completion
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Typing long file or directory names can quickly become tedious.<br>
+Luckily, the Linux shell includes an incredibly useful feature:<br>
+<b><code>tab completion</code></b>.<br>
+It helps you type faster and avoid mistakes by automatically filling in names for you.
+</p>
+<hr>
+<h3 style="color:#1565C0;" class="anchored">
+🧭 Navigating with Tab Completion
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s practice! Start by moving to your <b>home directory</b>, then type the first few letters of a directory name and hit <b><code>Tab</code></b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd I&lt;Tab&gt;</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The shell automatically completes it as:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd InPy</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+💡 <b>Tip:</b> You only need to type enough letters to make the name unique.<br>
+If there are multiple matches, pressing <b><code>Tab</code></b> twice will show all possible options.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🎯 Multiple Matches
+</h3>
+<p style="color:#424242; line-height:1.6;">
+If more than one directory or file starts with the same letter(s),<br>
+the shell can’t decide which one you mean.<br>
+For instance:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls 3&lt;Tab&gt;&lt;Tab&gt;</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The first <code>Tab</code> does nothing because there are several directories starting with “3.”<br>
+When you press <b><code>Tab</code></b> again, the shell lists all possible matches so you can choose one.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+💻 Completing Program Names
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Tab completion doesn’t just work for directories — it also works for <b>commands</b>!<br>
+Try this example:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ e&lt;Tab&gt;&lt;Tab&gt;</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+You’ll see a list of every program that starts with the letter <b>e</b>.<br>
+One of them will be <code>echo</code>. If you type:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ec&lt;Tab&gt;</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+…it completes automatically to:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ echo</p>
+</div>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Tab completion saves time, avoids typos, and helps you discover new commands —<br>
+make it a habit to use it all the time! 🚀</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="command-history"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#2E7D32;" class="anchored">
+⏳ Command History
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The shell remembers all the commands you’ve recently executed — this is called your <b>command history</b>.<br>
+It’s one of the most useful features when working in the terminal because it saves you from retyping long commands.
+</p>
+<hr>
+<h3 style="color:#1565C0;" class="anchored">
+🧭 Navigating Through History
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Use your keyboard’s arrow keys to scroll through previous commands:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+⬆️ <b>Up Arrow</b> — Go backwards through your command history (previous commands)
+</li>
+<li>
+⬇️ <b>Down Arrow</b> — Move forward again through the command history
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+Try pressing the <b>Up Arrow</b> a few times — you’ll see your recent commands appear one by one.<br>
+This is especially handy when re-running or slightly modifying previous commands.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+💡 Canceling a Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Sometimes you start typing a command and realize it’s wrong, or you just want to stop before pressing Enter.<br>
+No problem — simply press:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>^C</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Here, <b><code>^C</code></b> means “Control + C”.<br>
+This <strong>cancels the current command</strong> and gives you a <strong>fresh, clean prompt</strong>.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Use your arrow keys and <b><code>Ctrl + C</code></b> often —<br>
+they’re your best friends for fast, frustration-free command-line work! ⚡</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="examining-files"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📄 Examining Files
+</h2>
+<p style="color:#424242; line-height:1.6;">
+One of the simplest ways to view the contents of a file in the terminal is by using the <b><code>cat</code></b> command — short for <b>concatenate</b>.<br>
+It reads one or more files and prints their contents directly to the screen.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+👀 Viewing a File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s start by displaying the contents of a single file named <b><code>appaloosa.txt</code></b>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat appaloosa.txt</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The command above will print every line of the file right into your terminal window.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🧩 Concatenating Multiple Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+You can also display multiple files one after another — <b>concatenating</b> their contents.<br>
+For example, this command prints the same file twice:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat appaloosa.txt appaloosa.txt</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This demonstrates how <code>cat</code> can handle several inputs in sequence.<br>
+It’s the same principle used when combining text files together — a handy feature for scripting and automation.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Use <b><code>cat</code></b> for small files.<br>
+For larger files, try <b><code>less</code></b> or <b><code>head</code></b> — they make navigation easier. 📘</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="viewing-large-files-with-less"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFF8E1 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📘 Viewing Large Files with <code>less</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+While <b><code>cat</code></b> is great for small files, it can quickly become overwhelming when a file has hundreds or thousands of lines.<br>
+That’s where <b><code>less</code></b> comes in — a powerful tool for <b>viewing and navigating large text files interactively</b>.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+👀 Opening a File with <code>less</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s open a file named <code>dictionary.txt</code> from our lesson folder:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ less shell-lesson/dictionary.txt</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+When you run this command, the file opens in an interactive viewer.<br>
+You can now scroll through it, search for text, and navigate freely.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🎮 Navigation Controls
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <code>less</code> program shares the same keyboard shortcuts as the <code>man</code> pages viewer.<br>
+Here are the most common ones:
+</p>
+<table style="border-collapse: collapse; width: 100%; font-size: 1em;">
+<tbody><tr style="background-color:#E8F5E9; color:#2E7D32; text-align:left;">
+<th style="padding:8px;">
+Key
+</th>
+<th style="padding:8px;">
+Action
+</th>
+</tr>
+<tr>
+<td style="padding:8px;">
+<b>Space</b>
+</td>
+<td style="padding:8px;">
+Move forward one screen
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+<b>b</b>
+</td>
+<td style="padding:8px;">
+Move backward one screen
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+<b>g</b>
+</td>
+<td style="padding:8px;">
+Go to the beginning of the file
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+<b>G</b>
+</td>
+<td style="padding:8px;">
+Go to the end of the file
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+<b>q</b>
+</td>
+<td style="padding:8px;">
+Quit <code>less</code>
+</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+🔍 Searching Inside a File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+<code>less</code> also allows you to <b>search for words or phrases</b> inside the file — perfect for finding specific information quickly.
+</p>
+<p style="color:#424242; line-height:1.6;">
+To search for a word:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/word_to_search</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+For example, to search for the word <code>cat</code> inside <code>dictionary.txt</code>, type:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/cat</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Press <b>Enter</b> and <code>less</code> will jump to the first match.<br>
+To repeat the search, simply press <b>/</b> followed by <b>Enter</b> again.
+</p>
+<hr>
+<h3 style="color:#F44336;" class="anchored">
+⚠️ Common Pitfall
+</h3>
+<p style="color:#424242; line-height:1.6;">
+<code>less</code> searches only <b>forward from your current position</b> in the file.<br>
+If you’re already near the end, it won’t find earlier matches.<br>
+👉 Simply press <b>g</b> to return to the top before searching again.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Think of <b><code>less</code></b> as your in-terminal “text viewer.”<br>
+It doesn’t edit files — it just helps you <b>explore them efficiently</b>. 🧭</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="redirection-sending-output-to-files"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🔁 Redirection — Sending Output to Files
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The shell allows you to <b>redirect the output</b> of commands into files instead of displaying them on the screen.<br>
+This is called <b>redirection</b> and it’s one of the most powerful features of Linux for data management and automation.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🎧 Revisiting Our Experimental Data
+</h3>
+<p style="color:#424242; line-height:1.6;">
+We’ll return to the hearing test dataset located in the <code>shell-lesson/data</code> directory.<br>
+Each subdirectory represents a participant. Let’s navigate to the <code>bert</code> folder:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd shell-lesson/data/bert<br>
+$ ls</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+You’ll find several text files containing the participant’s results.<br>
+We can print them all at once using a wildcard:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat au*</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+📤 Redirecting Output to a File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Instead of printing everything to the terminal, we can <b>redirect</b> the combined output into a new file:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat au* &gt; ../all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This tells the shell:
+</p>
+<blockquote style="color:#424242; line-height:1.6; border-left:4px solid #4CAF50; padding-left:10px;" class="blockquote">
+Take the output from <code>cat au*</code> and save it into a file called <code>../all_data</code>.
+</blockquote>
+<p style="color:#424242; line-height:1.6;">
+Now, verify that the file was created:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat ../all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+If <code>all_data</code> already existed, it would have been <b>overwritten</b>.<br>
+That’s because the redirection symbol <b><code>&gt;</code></b> always replaces the file’s contents.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+📥 Appending Instead of Overwriting
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Sometimes you may want to <b>add new output to the end</b> of an existing file rather than replacing it.<br>
+In that case, use a double redirection symbol:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat au* &gt;&gt; ../all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Now, the new data is <b>appended</b> to the file instead of overwriting it —<br>
+this is particularly useful when aggregating results from multiple experiments or scripts.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+Use <b><code>&gt;</code></b> to create or replace a file, and <b><code>&gt;&gt;</code></b> to append new data.<br>
+Redirection is key to automating workflows and combining experiment outputs efficiently. ⚙️</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 25px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Practicing Output Redirection</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+It’s time to put your redirection skills to the test!<br>
+You’ll now combine data from multiple experiment files into a single dataset using the append operator <b><code>&gt;&gt;</code></b>.
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Instructions</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Using the <b><code>&gt;&gt;</code></b> operator, append the contents of all files that contain the number <b>4</b> in their filename from the directory:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>/home/me/InPy/shell-lesson/data/gerdal</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+to the existing file <b><code>all_data</code></b> that you previously created in the <code>bert</code> directory.
+</p>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+💻 <b>Example Solution</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Use a wildcard (<code>*</code>) to match every file that contains “4” in its name:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat /home/me/InPy/shell-lesson/data/gerdal/<em>4</em> &gt;&gt; /home/me/InPy/shell-lesson/data/all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+✅ This command appends the contents of all <b>Gerdal files containing “4”</b> to the existing <b><code>all_data</code></b> file.<br>
+After running the command, the <code>all_data</code> file should now contain:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+📊 All of Bert’s experiment data
+</li>
+<li>
+➕ Any Gerdal experiment file whose name includes the number <b>4</b>
+</li>
+</ul>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Double-check your results with <b><code>cat all_data | wc -l</code></b><br>
+to count the total number of lines — a quick way to confirm that your file grew after appending! 📈</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="creating-moving-copying-and-removing-files"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E8F5E9 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#2E7D32;" class="anchored">
+📦 Creating, Moving, Copying, and Removing Files
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Now that we’ve created a file called <b><code>all_data</code></b> using redirection, let’s learn how to manage it.<br>
+You’ll discover how to <b>copy</b>, <b>move</b>, <b>rename</b>, and <b>remove</b> files directly from the terminal — essential commands for every Linux user.
+</p>
+<hr>
+<h3 style="color:#1565C0;" class="anchored">
+🧩 Step 1 — Copying Files with <code>cp</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+We can create a backup of our critical data file using the <b><code>cp</code></b> (copy) command.<br>
+Navigate to the <code>data</code> directory and enter:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cp all_data all_data_backup</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+✅ A new file named <code>all_data_backup</code> is now an exact copy of <code>all_data</code>.<br>
+Use <code>ls</code> to verify:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls all_data all_data_backup</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🚚 Step 2 — Moving Files with <code>mv</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+You can move files to another directory using the <b><code>mv</code></b> (move) command.<br>
+Let’s move our backup file to the temporary directory <code>/tmp</code>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ mv all_data_backup /tmp/</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+💡 The <code>/tmp</code> directory is a shared temporary storage area available to all users.<br>
+Files in <code>/tmp</code> are automatically deleted when the computer restarts — so it’s not a good place for permanent backups.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+✏️ Step 3 — Renaming Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>mv</code></b> command can also rename files.<br>
+Let’s rename our main data file to mark it as important:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ mv all_data all_data_IMPORTANT</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Now, if you run <code>ls</code>, you’ll see that the file name has changed:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls all_data_IMPORTANT</p>
+</div>
+<hr>
+<h3 style="color:#C62828;" class="anchored">
+🗑️ Step 4 — Removing Files with <code>rm</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+When you no longer need a file, delete it using the <b><code>rm</code></b> (remove) command.<br>
+Let’s delete the backup we placed in <code>/tmp</code>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ rm /tmp/all_data_backup</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+⚠️ Be careful! Once deleted with <code>rm</code>, files are gone — there is no recycle bin.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Always double-check filenames before using <b><code>mv</code></b> or <b><code>rm</code></b>.<br>
+If you’re unsure, try running <b><code>ls</code></b> first to confirm the file’s location! 🧭</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 25px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Practicing File and Directory Management</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s practice the essential file manipulation commands you’ve just learned:<br>
+<b><code>mv</code></b> (rename/move), <b><code>mkdir</code></b> (make directory), and <b><code>cp</code></b> (copy).<br>
+Follow the steps below carefully — each builds on the previous one!
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Tasks</b>
+</h4>
+<ol style="color:#424242; line-height:1.6;">
+<li>
+🏷️ <b>Rename</b> the file <b><code>all_data_IMPORTANT</code></b> back to <b><code>all_data</code></b>.
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ mv all_data_IMPORTANT all_data</p>
+</div>
+<hr>
+<ol start="2" style="color:#424242; line-height:1.6;">
+<li>
+📁 <b>Create</b> a new directory named <b><code>foo</code></b> inside your <b><code>data</code></b> folder.
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ mkdir foo</p>
+</div>
+<hr>
+<ol start="3" style="color:#424242; line-height:1.6;">
+<li>
+📤 <b>Copy</b> the <b><code>all_data</code></b> file into the new <b><code>foo</code></b> directory.
+</li>
+</ol>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cp all_data foo/</p>
+</div>
+<hr>
+<p style="color:#424242; line-height:1.6;">
+✅ Once you’re done, use <b><code>ls foo</code></b> to verify that <code>all_data</code> was successfully copied into the new directory.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i> Try adding the <b><code>-v</code></b> (verbose) option to your commands<br>
+(e.g., <code>cp -v</code> or <code>mv -v</code>) to see exactly what the shell is doing! 🧭</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="counting-words-lines-and-characters"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFF8E1 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🔢 Counting Words, Lines, and Characters
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>wc</code></b> command — short for <b>word count</b> — lets you quickly measure the size of your text data.<br>
+It reports the number of <b>lines</b>, <b>words</b>, and <b>characters</b> in one or more files — a simple yet powerful way to verify data integrity or check file sizes.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+📄 Step 1 — Count Words Across Multiple Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Make sure you are inside the <code>data</code> directory, then run the following command:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc bert/* gerdal/<em>4</em></p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+For each file listed, <code>wc</code> prints three numbers:
+</p>
+<table style="border-collapse: collapse; width: 100%; font-size: 1em;">
+<tbody><tr style="background-color:#E8F5E9; color:#2E7D32; text-align:left;">
+<th style="padding:8px;">
+Column
+</th>
+<th style="padding:8px;">
+Meaning
+</th>
+</tr>
+<tr>
+<td style="padding:8px;">
+1️⃣
+</td>
+<td style="padding:8px;">
+Number of <b>lines</b>
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+2️⃣
+</td>
+<td style="padding:8px;">
+Number of <b>words</b>
+</td>
+</tr>
+<tr>
+<td style="padding:8px;">
+3️⃣
+</td>
+<td style="padding:8px;">
+Number of <b>characters</b>
+</td>
+</tr>
+</tbody></table>
+<p style="color:#424242; line-height:1.6;">
+The final line of output is the <b>total sum</b> across all listed files.<br>
+In our case, it reports <b>10,445 characters</b> in total.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+📊 Step 2 — Compare With the Merged File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Remember, the <code>bert/<em></em></code><em> and <code>gerdal/</code></em><code>4*</code> files were previously merged into <code>all_data</code>.<br>
+Let’s verify that <code>all_data</code> contains the same number of characters:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+If your workflow was correct, the output should show identical totals — proving that your merged dataset is complete.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+💾 Step 3 — Checking File Size
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Each character in a text file typically takes up one byte of disk space.<br>
+We can confirm that the file size matches the character count using a detailed listing:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ ls -l all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The fifth column of this output shows the <b>file size in bytes</b>.<br>
+If it matches <b>10,445</b>, you’ve just validated the integrity of your merged dataset!
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+Combine <b><code>wc</code></b> with wildcards (<code>*</code>) to summarize multiple data files at once —<br>
+a quick way to verify experiment consistency or file completeness! ⚙️</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 10px;
+padding: 25px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Exploring <code>wc</code> Options</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>wc</code></b> command has several optional flags that reveal more details about text files.<br>
+Let’s take a moment to explore one of them through a small challenge 👇
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Task</b>
+</h4>
+<blockquote style="color:#424242; line-height:1.6; border-left:4px solid #4CAF50; padding-left:10px;" class="blockquote">
+Figure out how to make <b><code>wc</code></b> print the <b>length of the longest line</b> in the file<br>
+<b><code>all_data</code></b>.
+</blockquote>
+<hr>
+<h4 style="color:#6A1B9A;" class="anchored">
+💡 <b>Hint</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Check the manual for <code>wc</code> to see all available options:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ man wc<br>
+# or<br>
+$ wc –help</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Look for an option that measures the <b>“maximum display width”</b> or <b>“length of the longest line.”</b><br>
+You’ll find that <code>wc</code> has a flag specifically for that! 👀
+</p>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+✅ <b>Expected Command</b>
+</h4>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc -L all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This command prints a single number — the <b>length of the longest line</b> (in characters) in <code>all_data</code>.<br>
+It’s a quick way to inspect how wide your data lines are!
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+Use <b><code>wc -L</code></b> whenever you need to check for unusually long lines —<br>
+it’s especially useful when cleaning up messy text data or logs. 🧹</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="the-awesome-power-of-the-pipe"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🚀 The Awesome Power of the Pipe (<code>|</code>)
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b>pipe</b> (<code>|</code>) is one of the most powerful tools in the Unix/Linux shell.<br>
+It allows you to <b>chain commands together</b> — sending the output of one command directly into another without creating temporary files.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+📊 The Problem
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Suppose you want to see only the <b>total number of characters, words, and lines</b> across all files in <code>bert/<em></em></code><em> and <code>gerdal/</code></em><code>4*</code>.<br>
+You could simply run:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+…but this works only because you created <code>all_data</code> earlier by concatenating multiple files —<br>
+wasting disk space for a temporary file we don’t really need!
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+💡 Step 1 — Learning <code>head</code> and <code>tail</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Before solving the problem, let’s explore two useful commands for viewing file contents:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ head all_data<br>
+$ tail all_data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+These show the <b>first</b> and <b>last</b> few lines of a file, respectively.<br>
+You can specify how many lines to show using the <code>-n</code> flag:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ head -n 1 all_data<br>
+$ tail -n 1 all_data</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⚙️ Step 2 — Combining Commands with the Pipe
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Now, instead of creating <code>all_data</code>, let’s directly calculate totals by combining commands:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc bert/* gerdal/<em>4</em> | tail -n 1</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The <code>|</code> tells the shell to send the output of <code>wc</code> directly into <code>tail</code>.<br>
+The result? Only the <b>final total line</b> from <code>wc</code> is displayed — no temporary files, no wasted space!
+</p>
+<hr>
+<h3 style="color:#1565C0;" class="anchored">
+🧩 Step 3 — Understanding Standard Input and Output
+</h3>
+<p style="color:#424242; line-height:1.6;">
+When you run a command like <code>tail</code> without specifying a file, it waits for input — either from your keyboard or from another program via a pipe. Try this experiment:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ tail -n 2<br>
+French<br>
+fries<br>
+are<br>
+good<br>
+^D</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+After pressing <b>Ctrl+D</b> (⏎ End-of-File), the program prints:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>are<br>
+good</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Here, <b><code>^D</code></b> signals the end of input.<br>
+This mechanism — reading from <b>standard input</b> and writing to <b>standard output</b> —<br>
+is what makes the <code>|</code> (pipe) so powerful.
+</p>
+<hr>
+<h3 style="color:#4E342E;" class="anchored">
+🔗 Step 4 — Chaining Multiple Commands
+</h3>
+<p style="color:#424242; line-height:1.6;">
+You can connect several commands in a chain. For instance:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat all_data | grep “sound” | sort | uniq -c | wc -l</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This line:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+🔍 Searches for lines containing <code>sound</code> (<code>grep</code>)
+</li>
+<li>
+📋 Sorts them alphabetically (<code>sort</code>)
+</li>
+<li>
+🧮 Removes duplicates and counts occurrences (<code>uniq -c</code>)
+</li>
+<li>
+🧾 Finally counts total unique lines (<code>wc -l</code>)
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+Each command does one small thing — but together, they form a powerful data-processing pipeline ⚙️.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Lesson:</i><br>
+The magic of the shell isn’t in any single command — it’s in how you <b>combine</b> them.<br>
+Master <b><code>|</code></b>, <b><code>&gt;</code></b>, and <b><code>&gt;&gt;</code></b>, and you unlock the true power of Linux. 🧠💥</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="a-sorting-example-introducing-sort"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E3F2FD 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🔤 A Sorting Example — Introducing <code>sort</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>sort</code></b> command arranges text lines in a chosen order —<br>
+alphabetically, numerically, or even by specific fields.<br>
+Let’s see it in action by sorting a list of names!
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🧾 Step 1 — Create a Text File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+We’ll begin by creating a new file called <code>to-be-sorted</code> in the <code>/tmp</code> directory,<br>
+which is often used for temporary files.
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd /tmp<br>
+$ nano to-be-sorted</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Inside <code>nano</code>, type the following four names exactly as shown:
+</p>
+<div style="
+background-color:#F5F5F5;
+border-left:4px solid #4CAF50;
+padding:12px;
+font-family:'Courier New', monospace;
+color:#212121;">
+<p>Bob<br>
+Alice<br>
+Diane<br>
+Charles</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+When finished:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+Press <b>Ctrl + O</b> (write out)
+</li>
+<li>
+Press <b>Enter</b> to confirm the filename <code>to-be-sorted</code>
+</li>
+<li>
+Press <b>Ctrl + X</b> to exit <code>nano</code>
+</li>
+</ul>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⚙️ Step 2 — Sort the File
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Now that the file is saved, let’s sort its contents alphabetically:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ sort to-be-sorted</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+You should see the names printed in <b>alphabetical order</b>:
+</p>
+<div style="
+background-color:#F5F5F5;
+border-left:4px solid #2196F3;
+padding:12px;
+font-family:'Courier New', monospace;
+color:#212121;">
+<p>Alice<br>
+Bob<br>
+Charles<br>
+Diane</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+🎉 Congratulations! You’ve just sorted your first text file using the shell.<br>
+<code>sort</code> is incredibly versatile — you can sort by numbers, reverse order,<br>
+or even by specific columns in tabular data (we’ll see that later).
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+You can combine <b><code>sort</code></b> with <b><code>uniq</code></b>, <b><code>wc</code></b>, and pipes (<code>|</code>)<br>
+to create powerful data-processing chains — a cornerstone of scientific computing in Linux. 🧮</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E8F5E9 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Appending and Sorting Names</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+In this activity, you’ll practice using:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b><code>echo</code></b> — to print and append text
+</li>
+<li>
+<b><code>&gt;&gt;</code></b> — to append to an existing file
+</li>
+<li>
+<b><code>sort</code></b> — to organize data alphabetically
+</li>
+</ul>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Task</b>
+</h4>
+<blockquote style="color:#424242; line-height:1.6; border-left:4px solid #4CAF50; padding-left:10px;" class="blockquote">
+Use the <b><code>echo</code></b> command and the append operator (<b><code>&gt;&gt;</code></b>)<br>
+to add <b>your name</b> to the existing file <code>to-be-sorted</code>.<br>
+Then, sort all the names alphabetically and save the result into a new file called <b><code>Sorted</code></b>.
+</blockquote>
+<hr>
+<h4 style="color:#6A1B9A;" class="anchored">
+💡 <b>Hint</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+Use the following sequence of commands 👇
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ echo “YourName” &gt;&gt; to-be-sorted<br>
+$ sort to-be-sorted &gt; Sorted</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Replace <code>YourName</code> with your actual name (e.g., <code>echo “Yaé Gaba” &gt;&gt; to-be-sorted</code>).<br>
+The first command appends your name to the end of the file,<br>
+and the second command sorts the entire list into a new file called <code>Sorted</code>.
+</p>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+🔍 <b>Verify Your Work</b>
+</h4>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cat Sorted</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+You should now see an alphabetically sorted list that includes your name 🎉
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+You can view both files side by side using:<br>
+<b><code>diff to-be-sorted Sorted</code></b> —<br>
+a great way to check what changed after sorting! 🧩</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="sorting-by-columns-using-sort-k-and-n"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #F1F8E9 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+📊 Sorting by Columns — Using <code>sort -k</code> and <code>-n</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+Let’s now combine what we’ve learned about <b><code>wc</code></b> (word count),<br>
+<b><code>sort</code></b>, and <b>pipes</b> (<code>|</code>) to analyze our dataset in a more structured way.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🧭 Step 1 — Navigate to the Data Directory
+</h3>
+<p style="color:#424242; line-height:1.6;">
+First, make sure you are back in the <code>the-shell/data</code> directory:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd ~/InPy/the-shell/data</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⚙️ Step 2 — Count and Sort by Column
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Now, let’s count the number of lines, words, and characters in each file<br>
+within the <code>bert</code> directory and sort the output:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc bert/* | sort -k 3 -n</p>
+</div>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+🔍 Step 3 — Understanding the Command
+</h3>
+<p style="color:#424242; line-height:1.6;">
+We’ve seen <b><code>wc bert/*</code></b> before — it lists, for each file:
+</p>
+<ol style="color:#424242; line-height:1.6;">
+<li>
+The number of <b>lines</b>
+</li>
+<li>
+The number of <b>words</b>
+</li>
+<li>
+The number of <b>characters</b>
+</li>
+</ol>
+<p style="color:#424242; line-height:1.6;">
+This list is then piped (<code>|</code>) into <b><code>sort</code></b>,<br>
+which rearranges the rows according to specific criteria.<br>
+Here, we’re using two options:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b><code>-k 3</code></b> → Sort using the <b>third column</b> (the number of characters)
+</li>
+<li>
+<b><code>-n</code></b> → Sort in <b>numerical order</b> (instead of alphabetic order)
+</li>
+</ul>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+💡 Example Output
+</h4>
+<div style="
+background-color:#F5F5F5;
+border-left:4px solid #2196F3;
+padding:12px;
+font-family:'Courier New', monospace;
+color:#212121;">
+<p>5 12 60 bert/file1.txt<br>
+7 18 85 bert/file3.txt<br>
+6 15 120 bert/file2.txt<br>
+8 21 140 bert/file4.txt</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+As you can see, the files are now neatly sorted based on their<br>
+<b>character count</b> — from the smallest to the largest file.<br>
+This simple command is a powerful way to explore and compare data files.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+You can reverse the order using <b><code>-r</code></b>:<br>
+<code>wc bert/* | sort -k 3 -n -r</code> → sorts from largest to smallest file. 📈</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E8F5E9 0%, #FFFDE7 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+🧠 <b>Exercise — Finding the Largest File</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s combine several shell tools you’ve learned — <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> —<br>
+to locate the <b>largest file</b> in a directory based on its character count.
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Task</b>
+</h4>
+<blockquote style="color:#424242; line-height:1.6; border-left:4px solid #4CAF50; padding-left:10px;" class="blockquote">
+Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands<br>
+so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
+</blockquote>
+<hr>
+<h4 style="color:#6A1B9A;" class="anchored">
+💡 <b>Hint</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+To display the smallest file instead, you could use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc bert/* | sort -k 3 -n | head -n 1</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Now, think carefully — how would you modify this command so that it prints the <strong>largest</strong> file instead? 🤔<br>
+(Tip: the command that prints the <strong>last line</strong> instead of the first one will help.)
+</p>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+✅ <b>Expected Command</b>
+</h4>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ wc bert/* | sort -k 3 -n | tail -n 1</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This lists only the <b>wc output</b> for the <b>largest file</b> —<br>
+that is, the one with the most characters.<br>
+Simple, elegant, and powerful use of command chaining! ⚡
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+Try using <b><code>sort -k 3 -n -r | head -n 1</code></b> — it’s an alternate way to get the same result by sorting in reverse order first. 🔄</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="searching-files-with-grep"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #FFFDE7 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🔎 Searching Files with <code>grep</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>grep</code></b> command is one of the most powerful tools in Unix/Linux<br>
+for searching and filtering text.<br>
+Its name comes from the phrase <i>“Global Regular Expression Print”</i>.<br>
+You’ll use it constantly when exploring data, logs, or codebases.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🧭 Step 1 — Navigate to the <code>bert</code> Directory
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s move into the directory containing Bert’s hearing test data:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd ~/InPy/the-shell/data/bert</p>
+</div>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+🔍 Step 2 — Searching for a Keyword
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Each file in this directory includes a line mentioning the word <b>“Range”</b>.<br>
+This line records the smallest frequency range a participant could distinguish.<br>
+To extract all those lines at once, use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ grep Range *</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This command searches every file in the current directory for lines<br>
+that contain the word <b>“Range”</b> and prints each match along with the file name.<br>
+You’ll get a concise summary of all recorded ranges —<br>
+a quick way to extract relevant data without opening each file individually.
+</p>
+<hr>
+<h4 style="color:#6A1B9A;" class="anchored">
+💡 How It Works
+</h4>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b><code>grep</code></b> — searches for a pattern (in this case, <code>Range</code>)
+</li>
+<li>
+<b><code>*</code></b> — applies the search to all files in the current directory
+</li>
+<li>
+Each matching line is printed along with the file name prefix
+</li>
+</ul>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📈 Example Output
+</h4>
+<div style="
+background-color:#F5F5F5;
+border-left:4px solid #2196F3;
+padding:12px;
+font-family:'Courier New', monospace;
+color:#212121;">
+<p>Data0001: Range: 120 - 360 Hz<br>
+Data0002: Range: 140 - 400 Hz<br>
+Data0003: Range: 160 - 420 Hz</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Each line shows the test file name and its corresponding frequency range —<br>
+a quick, structured way to extract specific results from a collection of text files.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+You can combine <b><code>grep</code></b> with other commands using pipes —<br>
+for instance:<br>
+<b><code>cat *.txt | grep Range</code></b><br>
+to search through multiple files’ combined content. 🚀</p>
+</div>
+</div>
+<hr>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+<p><a id="finding-files-with-find-and-xargs"></a></p>
+<hr>
+<div style="
+background: linear-gradient(135deg, #E3F2FD 0%, #F1F8E9 100%);
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h2 style="color:#1565C0;" class="anchored">
+🗂️ Finding Files with <code>find</code> and <code>xargs</code>
+</h2>
+<p style="color:#424242; line-height:1.6;">
+The <b><code>find</code></b> command helps you search for files and directories based on a wide variety of conditions — such as name, type, size, or date.<br>
+It’s an indispensable tool for efficiently managing large datasets or codebases.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🧭 Step 1 — Basic Search
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Navigate to the <code>data</code> directory and enter:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd ~/InPy/the-shell/data<br>
+$ find . -print</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This prints the name of <b>every file and directory</b> under the current path (recursively).
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+📁 Step 2 — Filtering Only Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+To exclude directories and list only files, use:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ find . -type f -print</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+The option <b><code>-type f</code></b> ensures that only regular files are displayed.
+</p>
+<hr>
+<h3 style="color:#6A1B9A;" class="anchored">
+🔍 Step 3 — Search by Name Patterns
+</h3>
+<p style="color:#424242; line-height:1.6;">
+You can search for files using wildcards (<code>*</code>) in their names:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ find . -type f -name “<em>1</em>”<br>
+$ find . -type f -name “<em>1</em>” -or -name “<em>2</em>” -print<br>
+$ find . -type f -name “<em>1</em>” -and -name “<em>2</em>” -print</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+These commands locate files that contain the digits <b>1</b> or <b>2</b> in their names,<br>
+using logical conditions such as <code>-or</code> and <code>-and</code>.
+</p>
+<hr>
+<h3 style="color:#2E7D32;" class="anchored">
+🔬 Step 4 — Searching Within Files
+</h3>
+<p style="color:#424242; line-height:1.6;">
+<code>find</code> can execute another command on each file it discovers.<br>
+For example, to search for the word “Volume” inside every file:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ find . -type f -exec grep Volume {} ;</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+Here:
+</p>
+<ul style="color:#424242; line-height:1.6;">
+<li>
+<b><code>{}</code></b> represents each file returned by <code>find</code>
+</li>
+<li>
+<b><code>;</code></b> signals the end of the command
+</li>
+</ul>
+<p style="color:#424242; line-height:1.6;">
+⚠️ This version can be slow — it runs one <code>grep</code> process per file.
+</p>
+<hr>
+<h3 style="color:#F57C00;" class="anchored">
+⚡ Step 5 — Faster Search with <code>xargs</code>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+A faster method is to combine <code>find</code> with <code>xargs</code>.<br>
+<code>xargs</code> collects all file names from <code>find</code><br>
+and passes them as a single list of arguments to <code>grep</code>:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ find . -type f -print | xargs grep Volume</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+This is much faster because it typically launches only one instance of <code>grep</code> instead of many.<br>
+The output lists each match with the corresponding filename — perfect for quickly scanning large datasets.
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+You can combine <b><code>find</code></b> with any command, not just <code>grep</code> —<br>
+for example, deleting specific files, copying them, or counting them using <code>wc -l</code>.<br>
+Experiment carefully! 🧠</p>
+</div>
+</div>
+<hr>
+<hr>
+<div style="
+background: linear-gradient(135deg, #FFFDE7 0%, #E8F5E9 100%);
+border-left: 6px solid #4CAF50;
+border-radius: 12px;
+padding: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+font-family:'Segoe UI', sans-serif;
+">
+<h3 style="color:#2E7D32;" class="anchored">
+⚙️ <b>Short Exercise — Cleaning and Organizing Data Files</b>
+</h3>
+<p style="color:#424242; line-height:1.6;">
+Let’s apply what you’ve learned about <b><code>find</code></b>,<br>
+file operations, and directory management to clean up and reorganize your dataset.
+</p>
+<hr>
+<h4 style="color:#1565C0;" class="anchored">
+📋 <b>Task</b>
+</h4>
+<blockquote style="color:#424242; line-height:1.6; border-left:4px solid #4CAF50; padding-left:10px;" class="blockquote">
+Navigate to the <b><code>data</code></b> directory and perform the following operations.<br>
+Use <b>one command per step</b> (except step 2, which does not require <code>find</code>).
+</blockquote>
+<ol style="color:#424242; line-height:1.7;">
+<li>
+<b>Find and Delete:</b><br>
+Locate any file named <code>NOTES</code> within <code>data</code> and delete it.<br>
+<br><i>Hint:</i> <code>find . -name “NOTES” -exec rm {} ;</code>
+</li>
+<p><br></p>
+<li>
+<b>Create a Directory:</b><br>
+Make a new directory called <code>cleaneddata</code>.<br>
+<br><i>Hint:</i> <code>mkdir cleaneddata</code>
+</li>
+<p><br></p>
+<li>
+<b>Move Files:</b><br>
+Move all files within <code>data</code> into the <code>cleaneddata</code> directory.<br>
+<br><i>Hint:</i> <code>find . -type f -exec mv {} cleaneddata/ ;</code>
+</li>
+<p><br></p>
+<li>
+<b>Rename Files:</b><br>
+Rename all files to ensure that their names end with <code>.txt</code>.<br>
+(It’s okay if some end up with <code>.txt.txt</code>.)<br>
+<br><i>Hint:</i> Use <code>bash</code> expansion or <code>rename</code> utilities, for example:<br>
+<br><code>find cleaneddata -type f -exec bash -c ‘mv “$0” “$0.txt”’ {} ;</code>
+</li>
+</ol>
+<hr>
+<h4 style="color:#F57C00;" class="anchored">
+💡 <b>Hint for Resetting</b>
+</h4>
+<p style="color:#424242; line-height:1.6;">
+If something goes wrong and you’d like to restore the <code>data</code> directory<br>
+to its original state, do the following:
+</p>
+<div style="
+background-color:#212121;
+color:#C8E6C9;
+padding:15px;
+border-radius:8px;
+font-family:'Courier New', monospace;
+margin:10px 0;">
+<p>$ cd ~/InPy/the-shell<br>
+$ rm -r data<br>
+$ git checkout – data</p>
+</div>
+<p style="color:#424242; line-height:1.6;">
+After running these commands, your <code>data</code> directory will be fully restored. 🔁
+</p>
+<hr>
+<div data-align="center" style="
+background: linear-gradient(90deg, #FFFDE7 0%, #E8F5E9 100%);
+border-radius: 10px;
+padding: 15px;
+margin-top: 25px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+font-family:'Segoe UI', sans-serif;
+font-size:1.05em;
+">
+<p>✨ <i>Tip:</i><br>
+This workflow mirrors <strong>real-world data cleaning pipelines</strong>,<br>
+where automation, consistency, and reversibility are key. 🧹</p>
+</div>
+</div>
+<hr>
+<div style="background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border-left: 5px solid #4CAF50; border-radius: 0 12px 12px 0; padding: 20px 25px; margin: 25px 0 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'Segoe UI', sans-serif;">
+<h3 style="color: #2E7D32; margin-top: 0; font-size: 1.2em;" class="anchored">
+🎯 Key Takeaways
+</h3>
+<ul style="list-style-type: none; padding-left: 5px;">
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+The shell (terminal) is a text-based interface for interacting with your operating system efficiently.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Core navigation commands: <code>pwd</code>, <code>ls</code>, <code>cd</code> let you move through the file system.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+File management commands: <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> let you create, copy, move, and delete files.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Pipes (<code>|</code>) and redirection (<code>&gt;</code>, <code>&gt;&gt;</code>) allow you to chain commands and save output.
+</li>
+<li style="margin: 8px 0; color: #424242; font-size: 0.95em; line-height: 1.5;">
+Shell proficiency is foundational for programming, version control, and server management.
+</li>
+</ul>
+</div>
+<div style="text-align: right; margin-top: 12px; font-size: 0.85em;">
+<a href="#table-of-contents" style="color: #667eea; text-decoration: none;">↑ Back to TOC</a>
+</div>
+—
+<div data-align="center" style="  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  border-radius: 16px;  padding: 25px;  margin-top: 30px;  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);  font-family: 'Segoe UI', sans-serif;  position: relative;  overflow: hidden;">
+<div style="  position: absolute; top: 0; left: 0; right: 0; bottom: 0;  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);  pointer-events: none;">
+
+</div>
+<div style="position: relative; z-index: 1; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 15px 20px; margin: 0 auto; display: inline-block;">
+<h2 style="color: #000; margin: 0 0 5px; font-size: 1.4em; text-shadow: none;" class="anchored">
+🏁 End of Lecture 0 — The Shell
+</h2>
+<p style="color: rgba(0,0,0,0.6); font-size: 0.9em; margin: 5px 0 15px;">
+PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
+</p>
+<div style="background: rgba(255,255,255,0.2); border-radius: 10px; height: 12px; width: 80%; margin: 10px auto; overflow: hidden;">
+<div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; width: 6%; border-radius: 10px;">
+
+</div>
+</div>
+<p style="color: rgba(0,0,0,0.55); font-size: 0.75em; margin: 3px 0 15px;">
+Course progress: 6% complete (1 of 18 lectures)
+</p>
+<p style="color: rgba(0,0,0,0.5); font-size: 0.7em; margin: 10px 0 0;">
+© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color: rgba(0,0,0,0.6); text-decoration: underline;">CC BY-NC 4.0</a>
+</p>
+</div>
+</div>
+<div style="  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);  border-radius: 0 0 16px 16px;  padding: 15px 20px;  margin-top: -5px;  box-shadow: 0 4px 12px rgba(0,0,0,0.08);  font-family: 'Segoe UI', sans-serif;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody><tr>
+<td style="padding: 10px; width: 45%;">
+</td>
+<td style="text-align: center; width: 10%;">
+<a href="../index.html" style="text-decoration: none; font-size: 1.5em; color: #667eea;" title="Course Index">📚</a>
+</td>
+<td style="padding: 10px; text-align: right; width: 45%;">
+<a href="01-intro-python.html" style="text-decoration: none;"><span style="color: #888; font-size: 0.8em;">Next →</span><br><span style="color: #1565C0; font-weight: 600;">🐍 Lecture 1: Introduction to Python</span></a>
+</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+
+
+</div>
+</main></div>
+
+
+ <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="PyPro-SCiDaS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">PyPro-SCiDaS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lectures/01-intro-python.html" class="pagination-link" aria-label="Lecture 1 — Introduction to Python">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Lecture 1 — Introduction to Python</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+ <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
