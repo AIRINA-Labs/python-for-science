@@ -1,0 +1,56 @@
+/*-- scss:rules --*/
+/* banners — classes applied by scripts/sanitize_notebooks.py */
+
+.banner {
+  background: var(--bg-sub);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  margin: var(--sp-5) 0;
+  color: var(--ink-2);
+}
+.banner h1, .banner h2, .banner h3, .banner h4 {
+  color: var(--ink);
+  margin-top: 0;
+}
+.banner h3 {
+  font-size: var(--fs-h4);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--sp-2);
+}
+.banner p, .banner li { color: var(--ink-2); }
+.banner ul, .banner ol { margin: var(--sp-2) 0 var(--sp-1); padding-left: var(--sp-5); }
+.banner code { background: var(--bg-elev); color: var(--accent); }
+
+.banner-objective  { background: var(--tint-objective);  border-left-color: var(--edge-objective); }
+.banner-takeaway   { background: var(--tint-takeaway);   border-left-color: var(--edge-takeaway); }
+.banner-toc        { background: var(--tint-toc);        border-left-color: var(--edge-toc); }
+.banner-resources  { background: var(--tint-resources);  border-left-color: var(--edge-resources); }
+.banner-summary    { background: var(--tint-summary);    border-left-color: var(--edge-summary); }
+.banner-bridge     { background: var(--tint-bridge);     border-left-color: var(--edge-bridge); }
+.banner-concepts   { background: var(--tint-concepts);   border-left-color: var(--edge-concepts); }
+.banner-real       { background: var(--tint-real);       border-left-color: var(--edge-real); }
+.banner-practice   { background: var(--tint-practice);   border-left-color: var(--edge-practice); }
+.banner-exercise   { background: var(--tint-exercise);   border-left-color: var(--edge-exercise); }
+.banner-end        { background: var(--tint-end);        border-left-color: var(--edge-end); text-align: center; }
+
+/* lean learn block — Learning Objectives / Key Takeaways */
+.learn-block {
+  border-left: 2px solid var(--accent);
+  padding: var(--sp-1) 0 var(--sp-1) var(--sp-4);
+  margin: var(--sp-5) 0 var(--sp-6);
+  color: var(--ink-2);
+}
+.learn-block .learn-heading {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--sp-2);
+}
+.learn-block p { margin: var(--sp-1) 0; }
+.learn-block ul { margin: var(--sp-1) 0 2px; padding-left: var(--sp-2); list-style: none; }
+.learn-block li { padding: 3px 0; font-size: 0.96rem; }

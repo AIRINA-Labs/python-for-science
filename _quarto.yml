@@ -65,9 +65,19 @@ number-depth: 0
 format:
   html:
     theme:
-      dark: darkly
-      light: cosmo
-    css: styles.css
+      dark:
+        - darkly
+        - _sass/_tokens.scss
+        - _sass/_base.scss
+        - _sass/_banners.scss
+        - _sass/_landing.scss
+      light:
+        - cosmo
+        - _sass/_tokens.scss
+        - _sass/_base.scss
+        - _sass/_banners.scss
+        - _sass/_landing.scss
+    css: []
     toc: true
     toc-depth: 3
     toc-title: "On this page"
