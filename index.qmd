@@ -1,77 +1,116 @@
 ---
 title: "PyPro-SCiDaS"
-subtitle: "Python for Scientific Computing & Data Science"
+pagetitle: "PyPro-SCiDaS — Python for Scientific Computing & Data Science"
+description: "An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science. By Yaé Ulrich Gaba."
 author: "Yaé Ulrich Gaba"
+toc: false
+page-layout: full
+format:
+  html:
+    css: styles.css
+    include-in-header:
+      text: |
+        <meta property="og:title" content="PyPro-SCiDaS — Python for Scientific Computing & Data Science">
+        <meta property="og:description" content="An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science.">
+        <meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/hero.svg">
+        <meta property="og:url" content="https://airina-labs.github.io/python-for-science/">
+        <meta name="twitter:card" content="summary_large_image">
 ---
 
-An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science — from the shell to real data pipelines. All content lives in interactive Jupyter notebooks.
+::: {.hero}
 
-## What this course covers
+::: {.hero-copy}
+<span class="hero-eyebrow">PyPro-SCiDaS · 18 lectures</span>
 
-::: {.callout-tip appearance="simple"}
-**Foundations** — the shell, Python fundamentals, git, files.
-**Core language** — containers, control flow, functions, OOP, generators, decorators.
-**Scientific stack** — NumPy, matplotlib, pandas, APIs, data formats.
+# Python for Scientific Computing & Data Science
+
+::: {.lede}
+A hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines, all in interactive Jupyter notebooks.
+:::
+
+::: {.cta-row}
+[Start with Lecture 0 →](lectures/00-shell.ipynb){.cta .cta-primary}
+[Full curriculum](#curriculum){.cta .cta-ghost}
+:::
+:::
+
+::: {.hero-art}
+![](assets/hero.svg){fig-alt="Scatter plot and graph overlaid on a code snippet — stylized data-science illustration."}
+:::
+
 :::
 
 ## Where to start
 
-::: {.grid}
+::: {.start-cards}
+<a class="card" href="lectures/00-shell.html">
+<div class="card-eyebrow">01 · Lectures</div>
+<h3>18 lectures, runnable code</h3>
+<p>Self-contained chapters from the shell and Python basics through NumPy, matplotlib, pandas, and data APIs.</p>
+</a>
 
-::: {.g-col-12 .g-col-md-4}
-### 📚 Lectures
-Eighteen self-contained lectures with runnable code. Begin at [Lecture 0](lectures/00-shell.ipynb) and build up, or jump to a specific topic from the sidebar.
-:::
+<a class="card" href="supplements/challenge-1.html">
+<div class="card-eyebrow">02 · Challenges</div>
+<h3>Three graded challenges</h3>
+<p>Beginner, intermediate, advanced — short programming puzzles that put the concepts to work.</p>
+</a>
 
-::: {.g-col-12 .g-col-md-4}
-### 🏆 Challenges
-Three graded programming challenges — beginner, intermediate, advanced — to sharpen problem-solving. Start with [Challenge 1](supplements/challenge-1.ipynb).
-:::
-
-::: {.g-col-12 .g-col-md-4}
-### 🔧 Prerequisites
-Setting up Python and Jupyter locally? Follow the [Prerequisites lab](supplements/lab-prerequisites.ipynb) first.
-:::
-
+<a class="card" href="supplements/lab-prerequisites.html">
+<div class="card-eyebrow">03 · Setup</div>
+<h3>Local prerequisites</h3>
+<p>Install Python, launch Jupyter, clone the repo. Five minutes if everything behaves.</p>
+</a>
 :::
 
 ## How to use this book
 
 **Read online.** Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.
 
-**Run on Colab.** Click the ⚙️ icon at the top of any lecture to open it in Google Colab. No local Python needed.
+**Run on Colab.** Click the ⚙️ icon at the top of any lecture to open it in Google Colab — no local Python needed.
 
 **Run locally.** Clone the [repository](https://github.com/AIRINA-Labs/python-for-science), follow the Prerequisites lab, then launch Jupyter or JupyterLab.
 
-**Contribute.** Spot an issue or want to add something? Open an issue or PR on GitHub — see the "Edit this page" link on each lecture.
+**Contribute.** Spot an issue or want to add something? Open an issue or PR on GitHub — "Edit this page" is linked on every lecture.
 
-## Curriculum outline
+## Curriculum outline {#curriculum}
+
+::: {.curriculum}
 
 ### Part I — Foundations
-- [Lecture 0 — The Shell](lectures/00-shell.ipynb)
-- [Lecture 1 — Introduction to Python](lectures/01-intro-python.ipynb)
-- [Lecture 2 — Variables, Types, and Assignment](lectures/02-variables.ipynb)
-- [Lecture 3 — Strings and Files](lectures/03-strings-files.ipynb)
-- [Lecture 4 — Version Control with Git](lectures/04-git.ipynb)
+<ul>
+<li><span class="num">00</span>[The Shell](lectures/00-shell.ipynb)</li>
+<li><span class="num">01</span>[Introduction to Python](lectures/01-intro-python.ipynb)</li>
+<li><span class="num">02</span>[Variables, Types, and Assignment](lectures/02-variables.ipynb)</li>
+<li><span class="num">03</span>[Strings and Files](lectures/03-strings-files.ipynb)</li>
+<li><span class="num">04</span>[Version Control with Git](lectures/04-git.ipynb)</li>
+</ul>
 
 ### Part II — Core Language
-- [Lecture 5 — Iterable Objects and Containers](lectures/05-containers.ipynb)
-- [Lecture 6 — Flow Control and Loops](lectures/06-flow-control.ipynb)
-- [Lecture 7 — Functions, Modules, and Packages](lectures/07-functions.ipynb)
-- [Lecture 8 — Recursion and Lambda](lectures/08-recursion-lambda.ipynb)
-- [Lecture 9 — Errors and Debugging](lectures/09-errors-debugging.ipynb)
+<ul>
+<li><span class="num">05</span>[Iterable Objects and Containers](lectures/05-containers.ipynb)</li>
+<li><span class="num">06</span>[Flow Control and Loops](lectures/06-flow-control.ipynb)</li>
+<li><span class="num">07</span>[Functions, Modules, and Packages](lectures/07-functions.ipynb)</li>
+<li><span class="num">08</span>[Recursion and Lambda](lectures/08-recursion-lambda.ipynb)</li>
+<li><span class="num">09</span>[Errors and Debugging](lectures/09-errors-debugging.ipynb)</li>
+</ul>
 
 ### Part III — Scientific Stack
-- [Lecture 10 — NumPy, Part 1](lectures/10-numpy-1.ipynb)
-- [Lecture 11 — NumPy, Part 2](lectures/11-numpy-2.ipynb)
-- [Lecture 12 — Matplotlib](lectures/12-matplotlib.ipynb)
+<ul>
+<li><span class="num">10</span>[NumPy, Part 1](lectures/10-numpy-1.ipynb)</li>
+<li><span class="num">11</span>[NumPy, Part 2](lectures/11-numpy-2.ipynb)</li>
+<li><span class="num">12</span>[Matplotlib](lectures/12-matplotlib.ipynb)</li>
+</ul>
 
 ### Part IV — Advanced Python
-- [Lecture 13 — Object-Oriented Programming](lectures/13-oop.ipynb)
-- [Lecture 14 — List Comprehensions and Generators](lectures/14-comprehensions.ipynb)
-- [Lecture 15 — Pandas for Data Analysis](lectures/15-pandas.ipynb)
-- [Lecture 16 — Decorators and Context Managers](lectures/16-decorators.ipynb)
-- [Lecture 17 — Data Formats and APIs](lectures/17-data-apis.ipynb)
+<ul>
+<li><span class="num">13</span>[Object-Oriented Programming](lectures/13-oop.ipynb)</li>
+<li><span class="num">14</span>[List Comprehensions and Generators](lectures/14-comprehensions.ipynb)</li>
+<li><span class="num">15</span>[Pandas for Data Analysis](lectures/15-pandas.ipynb)</li>
+<li><span class="num">16</span>[Decorators and Context Managers](lectures/16-decorators.ipynb)</li>
+<li><span class="num">17</span>[Data Formats and APIs](lectures/17-data-apis.ipynb)</li>
+</ul>
+
+:::
 
 ## Note à l'attention des étudiants francophones
 
@@ -81,10 +120,7 @@ Pour les étudiants francophones, les ressources suivantes se révèlent particu
 - [Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/)
 - [Le tutoriel Python officiel](https://docs.python.org/fr/3/tutorial/)
 
-Ouvrages de référence :
-
-- [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482)
-- [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/)
+Ouvrages de référence : [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482), [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/).
 
 ## Useful resources
 

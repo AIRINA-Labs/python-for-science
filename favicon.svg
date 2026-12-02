@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PyPro-SCiDaS">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#667eea"/>
-      <stop offset="1" stop-color="#764ba2"/>
+      <stop offset="0" stop-color="#5661d9"/>
+      <stop offset="1" stop-color="#7b4dd8"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="44" text-anchor="middle"
-        font-family="'Segoe UI', system-ui, -apple-system, sans-serif"
-        font-size="34" font-weight="700" fill="#fff">Py</text>
+  <circle cx="48" cy="17" r="3.5" fill="#ffd864"/>
+  <text x="32" y="43" text-anchor="middle"
+        font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace"
+        font-size="28" font-weight="700" fill="#fff" letter-spacing="-0.5">Py</text>
 </svg>
