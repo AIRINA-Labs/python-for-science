@@ -1,6 +1,8 @@
 /_book/
 /.quarto/
 /site_libs/
+# nbconvert figure outputs (figures are already embedded in notebook cells)
+**/*_files/
 # per-page HTML dropped at project root by some preview modes
 /*.html
 lectures/*.html
