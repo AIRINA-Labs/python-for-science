@@ -1,0 +1,159 @@
+/*-- scss:defaults --*/
+
+// Bootstrap variable overrides must happen BEFORE the parent theme is loaded.
+// Keep this file to pure defaults overrides + CSS custom-property declarations
+// scoped in :root blocks.
+
+/*-- scss:rules --*/
+
+:root {
+  /* ===== spacing — 4pt base ===== */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ===== type scale — fluid ===== */
+  --fs-caption: 0.78rem;
+  --fs-sm:      0.88rem;
+  --fs-body:    1rem;
+  --fs-lead:    clamp(1.08rem, 0.95rem + 0.3vw, 1.22rem);
+  --fs-h4:      1.08rem;
+  --fs-h3:      clamp(1.22rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-h2:      clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-h1:      clamp(2.2rem, 1.6rem + 2vw, 3.25rem);
+  --fs-display: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+
+  --measure: 68ch;
+  --lh-tight: 1.15;
+  --lh-body:  1.65;
+  --lh-ui:    1.4;
+
+  /* ===== radii ===== */
+  --radius-sm:  8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* ===== shadows ===== */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.06);
+  --shadow-md: 0 12px 36px -12px rgba(2, 6, 23, 0.30);
+  --shadow-lg: 0 24px 48px -16px rgba(2, 6, 23, 0.40);
+
+  /* ===== motion ===== */
+  --dur-fast: 150ms;
+  --dur-med:  240ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ===== z-index ===== */
+  --z-sticky-nav: 40;
+  --z-sidebar-overlay: 50;
+  --z-modal: 60;
+
+  /* ===== light-mode colors ===== */
+  --bg:         #fefdf8;
+  --bg-elev:    #ffffff;
+  --bg-sub:     #f6f3e8;
+  --bg-code:    #0f172a;
+
+  --ink:        #0f172a;
+  --ink-2:      #334155;
+  --ink-mute:   #64748b;
+  --ink-code:   #e2e8f0;
+
+  --rule:          #e4e1d3;
+  --rule-strong:   #c9c4b0;
+
+  --accent:        #b45309;
+  --accent-2:      #d97706;
+  --accent-3:      #1e3a8a;
+  --accent-soft:   rgba(234, 179, 8, 0.10);
+  --accent-glow:   rgba(234, 179, 8, 0.22);
+  --accent-fg:     #ffffff;
+
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 55%, transparent);
+
+  /* banner tints — light */
+  --tint-objective: rgba(180, 83, 9, 0.08);
+  --tint-takeaway:  rgba(217, 119, 6, 0.08);
+  --tint-toc:       rgba(14, 116, 144, 0.08);
+  --tint-resources: rgba(109, 40, 217, 0.08);
+  --tint-summary:   rgba(16, 185, 129, 0.08);
+  --tint-bridge:    rgba(100, 116, 139, 0.08);
+  --tint-concepts:  rgba(30, 64, 175, 0.08);
+  --tint-real:      rgba(234, 88, 12, 0.08);
+  --tint-practice:  rgba(190, 18, 60, 0.08);
+  --tint-exercise:  rgba(124, 58, 237, 0.08);
+  --tint-end:       rgba(30, 58, 138, 0.08);
+
+  --edge-objective: #b45309;
+  --edge-takeaway:  #d97706;
+  --edge-toc:       #0e7490;
+  --edge-resources: #6d28d9;
+  --edge-summary:   #059669;
+  --edge-bridge:    #64748b;
+  --edge-concepts:  #1e40af;
+  --edge-real:      #ea580c;
+  --edge-practice:  #be123c;
+  --edge-exercise:  #7c3aed;
+  --edge-end:       #1e3a8a;
+
+  color-scheme: light;
+}
+
+:root[data-bs-theme="dark"], [data-bs-theme="dark"] {
+  --bg:         #050816;
+  --bg-elev:    #0b1120;
+  --bg-sub:     #141a2c;
+  --bg-code:    #030712;
+
+  --ink:        #eef1f8;
+  --ink-2:      #b6bed1;
+  --ink-mute:   #8794ad;
+  --ink-code:   #e2e8f0;
+
+  --rule:          #1e2436;
+  --rule-strong:   #334155;
+
+  --accent:        #fbbf24;
+  --accent-2:      #fde047;
+  --accent-3:      #93c5fd;
+  --accent-soft:   rgba(251, 191, 36, 0.14);
+  --accent-glow:   rgba(251, 191, 36, 0.28);
+  --accent-fg:     #0f172a;
+
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 50%, transparent);
+
+  /* banner tints — dark */
+  --tint-objective: rgba(251, 191, 36, 0.12);
+  --tint-takeaway:  rgba(252, 211, 77, 0.12);
+  --tint-toc:       rgba(103, 232, 249, 0.12);
+  --tint-resources: rgba(192, 132, 252, 0.12);
+  --tint-summary:   rgba(52, 211, 153, 0.12);
+  --tint-bridge:    rgba(148, 163, 184, 0.10);
+  --tint-concepts:  rgba(147, 197, 253, 0.12);
+  --tint-real:      rgba(251, 146, 60, 0.12);
+  --tint-practice:  rgba(251, 113, 133, 0.12);
+  --tint-exercise:  rgba(196, 181, 253, 0.12);
+  --tint-end:       rgba(147, 197, 253, 0.12);
+
+  --edge-objective: #fbbf24;
+  --edge-takeaway:  #fcd34d;
+  --edge-toc:       #67e8f9;
+  --edge-resources: #c084fc;
+  --edge-summary:   #34d399;
+  --edge-bridge:    #94a3b8;
+  --edge-concepts:  #93c5fd;
+  --edge-real:      #fb923c;
+  --edge-practice:  #fb7185;
+  --edge-exercise:  #c4b5fd;
+  --edge-end:       #93c5fd;
+
+  color-scheme: dark;
+}

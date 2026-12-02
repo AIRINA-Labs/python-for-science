@@ -12,7 +12,14 @@ book:
 
   repo-url: https://github.com/AIRINA-Labs/python-for-science
   repo-branch: main
-  repo-actions: [edit, issue]
+  repo-actions: [edit, issue, source]
+  google-analytics: ""
+
+  open-graph: true
+  twitter-card: true
+
+  # Open in Colab + launch buttons shown on each notebook page
+  back-to-top-navigation: true
 
   sidebar:
     style: docked
@@ -65,9 +72,29 @@ number-depth: 0
 format:
   html:
     theme:
-      dark: darkly
-      light: cosmo
-    css: styles.css
+      dark:
+        - darkly
+        - _sass/_tokens.scss
+        - _sass/_base.scss
+        - _sass/_topbar.scss
+        - _sass/_toc.scss
+        - _sass/_code.scss
+        - _sass/_banners.scss
+        - _sass/_landing.scss
+        - _sass/_mobile.scss
+      light:
+        - cosmo
+        - _sass/_tokens.scss
+        - _sass/_base.scss
+        - _sass/_topbar.scss
+        - _sass/_toc.scss
+        - _sass/_code.scss
+        - _sass/_banners.scss
+        - _sass/_landing.scss
+        - _sass/_mobile.scss
+    css: []
+    include-after-body:
+      - assets/site-include.html
     toc: true
     toc-depth: 3
     toc-title: "On this page"
@@ -80,6 +107,9 @@ format:
     from: markdown+emoji-native_divs-native_spans
     include-in-header:
       text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
         <script>
           (function () {
             const saved = localStorage.getItem('quarto-color-scheme');

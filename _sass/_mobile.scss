@@ -1,0 +1,113 @@
+/*-- scss:rules --*/
+/* Mobile-specific overrides and global accessibility floor.
+   Quarto's default offcanvas sidebar is replaced with a bottom-sheet
+   drawer on narrow viewports. */
+
+/* ---------- accessibility floor: minimum 44px touch targets ---------- */
+a.cta,
+a.howto-card,
+a.lecture-row,
+a.resources > *,
+.resources a,
+button,
+.btn,
+.navbar .nav-link,
+.navbar-toggler,
+.sidebar .sidebar-link,
+.quarto-color-scheme-toggle,
+nav#TOC a {
+  min-height: 44px;
+}
+/* small inline items get a padding floor instead */
+.breadcrumb-trail a { padding: 4px 0; }
+
+/* ---------- mobile sheet sidebar ---------- */
+/* On narrow viewports Quarto renders the sidebar as an offcanvas.
+   We skin it to behave more like a bottom sheet: slide up from the
+   bottom, large rounded top corners, generous padding, grab handle. */
+@media (max-width: 991.98px) {
+  .offcanvas-start {
+    /* slide from bottom instead of left */
+    top: auto !important;
+    bottom: 0;
+    left: 0; right: 0;
+    width: 100% !important;
+    height: 85dvh !important;
+    max-height: 85dvh;
+    transform: translateY(100%);
+    transition: transform var(--dur-med) var(--ease);
+    border: 0 !important;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--bg-elev);
+    box-shadow: 0 -24px 48px -16px rgba(0, 0, 0, 0.35);
+    padding: var(--sp-3) var(--sp-5) var(--sp-7);
+  }
+  .offcanvas-start.show {
+    transform: translateY(0);
+  }
+  .offcanvas-start::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--rule-strong);
+    margin: var(--sp-2) auto var(--sp-5);
+  }
+  .offcanvas-backdrop.show { opacity: 0.55; }
+  .offcanvas-header {
+    padding: 0 0 var(--sp-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .offcanvas-title { font-weight: 600; letter-spacing: -0.015em; }
+
+  /* sidebar list inside the sheet */
+  .offcanvas-start .sidebar-item .sidebar-link {
+    padding: 12px 14px;
+    font-size: 1rem;
+    min-height: 48px;
+  }
+
+  /* hamburger button — larger hit target */
+  .navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+  }
+  .navbar-toggler:focus { box-shadow: var(--focus-ring); }
+}
+
+/* ---------- landing mobile tweaks ---------- */
+@media (max-width: 560px) {
+  .hero .cta-row { flex-direction: column; align-items: stretch; }
+  .hero .cta { justify-content: center; }
+  .curriculum .part > header { flex-wrap: wrap; }
+  .curriculum .part .part-meta { width: 100%; margin-top: var(--sp-1); }
+}
+
+/* ---------- global reduced-motion safety net ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+  .hero::before { animation: none; }
+  .hero .hero-eyebrow .dot { animation: none; }
+  /* keep the reading progress bar snapping — no transition */
+  .reading-progress-fill { transition: none !important; }
+  /* keep focus ring sharp */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    transition: none;
+  }
+}
+
+/* ---------- forced colors (Windows high contrast) ---------- */
+@media (forced-colors: active) {
+  .hero, .howto-card, .lecture-row, .cell-output, .banner {
+    border-color: CanvasText;
+  }
+  .reading-progress-fill { background: Highlight; }
+}

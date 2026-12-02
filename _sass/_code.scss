@@ -1,0 +1,203 @@
+/*-- scss:rules --*/
+/* Code cells, notebook outputs, DataFrame tables, matplotlib figures.
+   Content isn't touched — all these rules target markup Quarto emits. */
+
+/* ---------- code blocks ---------- */
+div.sourceCode, .sourceCode {
+  position: relative;
+  margin: var(--sp-4) 0;
+}
+
+pre.sourceCode {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+  color: var(--ink-code);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.6;
+}
+
+/* language badge — top-right corner, mono eyebrow */
+div.sourceCode::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-4);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Quarto copy button — restyle rather than hide */
+.code-copy-button {
+  color: var(--ink-mute) !important;
+  opacity: 0.6;
+  transition: opacity var(--dur-fast) var(--ease),
+              color   var(--dur-fast) var(--ease);
+}
+.code-copy-button:hover {
+  opacity: 1;
+  color: var(--accent) !important;
+}
+.code-copy-button.code-copy-button-checked {
+  color: var(--edge-summary) !important;
+  opacity: 1;
+}
+
+/* ---------- Jupyter cell groups ---------- */
+/* Pair input cells with their outputs via shared outer container */
+.cell {
+  margin: var(--sp-5) 0;
+}
+.cell > div.sourceCode {
+  margin-bottom: 0;
+}
+.cell > div.sourceCode pre.sourceCode {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.cell > .cell-output,
+.cell > .cell-output-stdout,
+.cell > .cell-output-display,
+.cell > .cell-output-stderr {
+  background: var(--bg-sub);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
+  margin: 0;
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-size: 0.85em;
+  line-height: 1.55;
+}
+
+/* tie the LAST output to the bottom of the cell with a stronger radius */
+.cell > *:last-child {
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.cell-output pre {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+}
+
+/* stderr distinguishes itself with a warm tint */
+.cell-output-stderr {
+  background: var(--tint-real) !important;
+  color: var(--edge-real);
+}
+
+/* ---------- DataFrame tables ---------- */
+.cell-output table.dataframe,
+.cell-output-display table,
+main.content > table,
+.cell table {
+  width: auto;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  margin: var(--sp-3) 0;
+}
+
+.cell-output table th,
+.cell-output table td,
+.cell table th,
+.cell table td {
+  padding: 8px 12px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cell-output table thead th,
+.cell table thead th {
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--rule-strong);
+  position: sticky;
+  top: 0;
+}
+.cell-output table tbody tr:hover,
+.cell table tbody tr:hover {
+  background: var(--accent-soft);
+}
+.cell-output table tbody tr:nth-child(even),
+.cell table tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--bg-elev) 60%, var(--bg-sub));
+}
+
+/* horizontal scroll wrapper for wide tables */
+.cell-output-display {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.cell-output-display::-webkit-scrollbar { height: 8px; }
+.cell-output-display::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
+/* subtle shadow hint when scrollable */
+.cell-output-display {
+  background:
+    linear-gradient(to right, var(--bg-sub) 30%, rgba(0,0,0,0)) 0 0 / 20px 100% no-repeat,
+    linear-gradient(to left,  var(--bg-sub) 30%, rgba(0,0,0,0)) 100% 0 / 20px 100% no-repeat,
+    linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0)) 0 0 / 10px 100% no-repeat,
+    linear-gradient(to left,  rgba(0,0,0,0.08), rgba(0,0,0,0)) 100% 0 / 10px 100% no-repeat,
+    var(--bg-sub);
+  background-attachment: local, local, scroll, scroll, local;
+}
+
+/* ---------- Matplotlib figures ---------- */
+/* Figures ship with white bg + black foreground. In dark mode we filter them
+   softly to keep them readable without destroying authored color. */
+.cell-output-display img,
+.cell-output img,
+figure.figure img {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2);
+}
+
+[data-bs-theme="dark"] .cell-output-display img,
+[data-bs-theme="dark"] .cell-output img,
+[data-bs-theme="dark"] figure.figure img {
+  filter: invert(0.88) hue-rotate(180deg);
+  background: #eef1f8;
+}
+
+/* notebooks sometimes emit <img> with data URIs — same treatment */
+[data-bs-theme="dark"] .cell img[src^="data:"] {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* SVG icons used in the design should NOT be inverted */
+[data-bs-theme="dark"] .howto-card .icon svg,
+[data-bs-theme="dark"] .breadcrumb-trail svg,
+[data-bs-theme="dark"] .skip-link svg,
+[data-bs-theme="dark"] nav svg {
+  filter: none;
+}
