@@ -1,0 +1,103 @@
+/*-- scss:rules --*/
+/* right-rail "On this page" TOC + reading progress bar.
+   Progress bar is a top-sticky 2px gold stripe driven by site-include.html.
+   TOC gets our own active highlighting via the same JS. */
+
+/* ---------- reading progress ---------- */
+.reading-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: var(--z-sticky-nav);
+  pointer-events: none;
+}
+.reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width var(--dur-fast) linear;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-fill { transition: none; }
+}
+
+/* ---------- right-rail TOC ---------- */
+nav#TOC {
+  position: sticky;
+  top: calc(44px + var(--sp-4));
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+nav#TOC::-webkit-scrollbar { width: 6px; }
+nav#TOC::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 3px;
+}
+
+/* Quarto's TOC title */
+nav#TOC .toc-title,
+nav#TOC .quarto-toc-title,
+nav#TOC > h2,
+nav#TOC > div > h2,
+.quarto-margin-sidebar-right .toc-title {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 var(--sp-3);
+}
+
+nav#TOC ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+nav#TOC ul ul { padding-left: var(--sp-3); }
+
+nav#TOC li { margin: 1px 0; }
+
+nav#TOC a {
+  display: block;
+  padding: 5px var(--sp-3);
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  color: var(--ink-mute);
+  font-weight: 400;
+  text-decoration: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease);
+}
+nav#TOC a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+nav#TOC a.toc-active,
+nav#TOC a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* hide on narrow — we show the on-page TOC as a details block below H1 */
+@media (max-width: 1024px) {
+  nav#TOC { display: none; }
+}
+
+/* fallback for pages without a right-rail: Quarto puts TOC inside .margin-sidebar */
+.quarto-margin-sidebar-right nav {
+  position: sticky;
+  top: calc(44px + var(--sp-4));
+}
