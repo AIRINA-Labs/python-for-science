@@ -12,7 +12,14 @@ book:
 
   repo-url: https://github.com/AIRINA-Labs/python-for-science
   repo-branch: main
-  repo-actions: [edit, issue]
+  repo-actions: [edit, issue, source]
+  google-analytics: ""
+
+  open-graph: true
+  twitter-card: true
+
+  # Open in Colab + launch buttons shown on each notebook page
+  back-to-top-navigation: true
 
   sidebar:
     style: docked
@@ -100,6 +107,9 @@ format:
     from: markdown+emoji-native_divs-native_spans
     include-in-header:
       text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
         <script>
           (function () {
             const saved = localStorage.getItem('quarto-color-scheme');
