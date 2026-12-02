@@ -1,6 +1,12 @@
 /_book/
 /.quarto/
 render.log
+run_notebooks.log
+
+# nbconvert / student-run execution artifacts from notebooks
+lectures/data.txt
+lectures/students.csv
+lectures/sine_cosine.pdf
 *.ipynb_checkpoints/
 __pycache__/
 *.py[cod]

@@ -15,54 +15,80 @@ format:
         <meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/hero.svg">
         <meta property="og:url" content="https://airina-labs.github.io/python-for-science/">
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="color-scheme" content="dark light">
 ---
 
-::: {.hero}
-
+:::: {.hero}
+::: {.hero-inner}
 ::: {.hero-copy}
-<span class="hero-eyebrow">PyPro-SCiDaS · 18 lectures</span>
+<span class="hero-eyebrow"><span class="dot"></span>PyPro-SCiDaS · v2026.12</span>
 
-# Python for Scientific Computing & Data Science
+# Python for [scientific computing]{.accent} & data science
 
 ::: {.lede}
-A hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines, all in interactive Jupyter notebooks.
+An 18-lecture, hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines, in interactive Jupyter notebooks.
 :::
 
 ::: {.cta-row}
-[Start with Lecture 0 →](lectures/00-shell.ipynb){.cta .cta-primary}
-[Full curriculum](#curriculum){.cta .cta-ghost}
+[<span>Start Lecture 0</span><span>→</span>](lectures/00-shell.html){.cta .cta-primary}
+[View the curriculum](#curriculum){.cta .cta-ghost}
 :::
 :::
 
 ::: {.hero-art}
-![](assets/hero.svg){fig-alt="Scatter plot and graph overlaid on a code snippet — stylized data-science illustration."}
+![](assets/hero.svg){fig-alt="Aurora gradient background with a scatter plot, regression curve, graph constellation, and a glass code-card showing a NumPy snippet."}
+:::
+::::
+::::
+
+::: {.stat-strip}
+::: {.stat}
+<div class="num">18</div>
+<div class="label">Lectures</div>
+:::
+::: {.stat}
+<div class="num">3</div>
+<div class="label">Challenges</div>
+:::
+::: {.stat}
+<div class="num">∞</div>
+<div class="label">Runnable Cells</div>
+:::
+::: {.stat}
+<div class="num">OSS</div>
+<div class="label">Open Source</div>
+:::
 :::
 
-:::
-
-## Where to start
+## Where to start {.landing-section}
 
 ::: {.start-cards}
 <a class="card" href="lectures/00-shell.html">
-<div class="card-eyebrow">01 · Lectures</div>
+<span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+<span class="card-eyebrow">01 · Lectures</span>
 <h3>18 lectures, runnable code</h3>
-<p>Self-contained chapters from the shell and Python basics through NumPy, matplotlib, pandas, and data APIs.</p>
+<p>From the shell and Python basics through NumPy, matplotlib, pandas, and data APIs. Self-contained chapters with embedded code cells.</p>
+<span class="arrow">Begin →</span>
 </a>
 
 <a class="card" href="supplements/challenge-1.html">
-<div class="card-eyebrow">02 · Challenges</div>
+<span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+<span class="card-eyebrow">02 · Challenges</span>
 <h3>Three graded challenges</h3>
-<p>Beginner, intermediate, advanced — short programming puzzles that put the concepts to work.</p>
+<p>Beginner, intermediate, advanced — short programming puzzles that put concepts to work beyond the lecture notes.</p>
+<span class="arrow">Take the first →</span>
 </a>
 
 <a class="card" href="supplements/lab-prerequisites.html">
-<div class="card-eyebrow">03 · Setup</div>
+<span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+<span class="card-eyebrow">03 · Setup</span>
 <h3>Local prerequisites</h3>
-<p>Install Python, launch Jupyter, clone the repo. Five minutes if everything behaves.</p>
+<p>Install Python, launch Jupyter, clone the repo. Five minutes if the stars align; a tutorial if they don't.</p>
+<span class="arrow">Get set up →</span>
 </a>
 :::
 
-## How to use this book
+## How to use this book {.landing-section}
 
 **Read online.** Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.
 
@@ -72,69 +98,83 @@ A hands-on initiation for students in mathematics, physics, engineering, and the
 
 **Contribute.** Spot an issue or want to add something? Open an issue or PR on GitHub — "Edit this page" is linked on every lecture.
 
-## Curriculum outline {#curriculum}
+## Curriculum {#curriculum .landing-section}
 
 ::: {.curriculum}
-
-### Part I — Foundations
+::: {.part}
+<header><span class="roman">I</span><span class="title">Foundations</span></header>
 <ul>
-<li><span class="num">00</span>[The Shell](lectures/00-shell.ipynb)</li>
-<li><span class="num">01</span>[Introduction to Python](lectures/01-intro-python.ipynb)</li>
-<li><span class="num">02</span>[Variables, Types, and Assignment](lectures/02-variables.ipynb)</li>
-<li><span class="num">03</span>[Strings and Files](lectures/03-strings-files.ipynb)</li>
-<li><span class="num">04</span>[Version Control with Git](lectures/04-git.ipynb)</li>
+<li><span class="num">00</span>[The Shell](lectures/00-shell.html)</li>
+<li><span class="num">01</span>[Introduction to Python](lectures/01-intro-python.html)</li>
+<li><span class="num">02</span>[Variables, Types, and Assignment](lectures/02-variables.html)</li>
+<li><span class="num">03</span>[Strings and Files](lectures/03-strings-files.html)</li>
+<li><span class="num">04</span>[Version Control with Git](lectures/04-git.html)</li>
 </ul>
-
-### Part II — Core Language
-<ul>
-<li><span class="num">05</span>[Iterable Objects and Containers](lectures/05-containers.ipynb)</li>
-<li><span class="num">06</span>[Flow Control and Loops](lectures/06-flow-control.ipynb)</li>
-<li><span class="num">07</span>[Functions, Modules, and Packages](lectures/07-functions.ipynb)</li>
-<li><span class="num">08</span>[Recursion and Lambda](lectures/08-recursion-lambda.ipynb)</li>
-<li><span class="num">09</span>[Errors and Debugging](lectures/09-errors-debugging.ipynb)</li>
-</ul>
-
-### Part III — Scientific Stack
-<ul>
-<li><span class="num">10</span>[NumPy, Part 1](lectures/10-numpy-1.ipynb)</li>
-<li><span class="num">11</span>[NumPy, Part 2](lectures/11-numpy-2.ipynb)</li>
-<li><span class="num">12</span>[Matplotlib](lectures/12-matplotlib.ipynb)</li>
-</ul>
-
-### Part IV — Advanced Python
-<ul>
-<li><span class="num">13</span>[Object-Oriented Programming](lectures/13-oop.ipynb)</li>
-<li><span class="num">14</span>[List Comprehensions and Generators](lectures/14-comprehensions.ipynb)</li>
-<li><span class="num">15</span>[Pandas for Data Analysis](lectures/15-pandas.ipynb)</li>
-<li><span class="num">16</span>[Decorators and Context Managers](lectures/16-decorators.ipynb)</li>
-<li><span class="num">17</span>[Data Formats and APIs](lectures/17-data-apis.ipynb)</li>
-</ul>
-
 :::
 
-## Note à l'attention des étudiants francophones
-
-Pour les étudiants francophones, les ressources suivantes se révèlent particulièrement utiles :
-
-- [In2Py](https://gabayae.github.io/bases_de_programmation_python/) accompagné de ses [cahiers virtuels](https://github.com/gabayae/bases_de_programmation_python-cahiers-virtuels-de-cours)
-- [Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/)
-- [Le tutoriel Python officiel](https://docs.python.org/fr/3/tutorial/)
-
-Ouvrages de référence : [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482), [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/).
-
-## Useful resources
-
-- [Software Carpentry — Python lessons](https://software-carpentry.org/lessons/)
-- [How to Think Like a Computer Scientist](https://greenteapress.com/wp/think-python-2e/)
-- [The Python Tutorial (docs.python.org)](https://docs.python.org/3/tutorial/)
-- [Dive Into Python 3](https://diveintopython3.problemsolving.io/)
-
-## Credits
-
-::: {.callout-note appearance="simple"}
-**Author.** Yaé Ulrich Gaba — [LinkedIn](https://www.linkedin.com/in/gabayae/) · [Website](https://gabayae.github.io/)
+::: {.part}
+<header><span class="roman">II</span><span class="title">Core Language</span></header>
+<ul>
+<li><span class="num">05</span>[Iterable Objects and Containers](lectures/05-containers.html)</li>
+<li><span class="num">06</span>[Flow Control and Loops](lectures/06-flow-control.html)</li>
+<li><span class="num">07</span>[Functions, Modules, and Packages](lectures/07-functions.html)</li>
+<li><span class="num">08</span>[Recursion and Lambda](lectures/08-recursion-lambda.html)</li>
+<li><span class="num">09</span>[Errors and Debugging](lectures/09-errors-debugging.html)</li>
+</ul>
 :::
 
-::: {.callout-note appearance="simple"}
-**Technical support.** Built with help from the technical team at [ai.technipreneurs](https://www.linkedin.com/in/techni-preneurs-cotonou-5522b5215/): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) and [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
+::: {.part}
+<header><span class="roman">III</span><span class="title">Scientific Stack</span></header>
+<ul>
+<li><span class="num">10</span>[NumPy, Part 1](lectures/10-numpy-1.html)</li>
+<li><span class="num">11</span>[NumPy, Part 2](lectures/11-numpy-2.html)</li>
+<li><span class="num">12</span>[Matplotlib](lectures/12-matplotlib.html)</li>
+</ul>
+:::
+
+::: {.part}
+<header><span class="roman">IV</span><span class="title">Advanced Python</span></header>
+<ul>
+<li><span class="num">13</span>[Object-Oriented Programming](lectures/13-oop.html)</li>
+<li><span class="num">14</span>[List Comprehensions and Generators](lectures/14-comprehensions.html)</li>
+<li><span class="num">15</span>[Pandas for Data Analysis](lectures/15-pandas.html)</li>
+<li><span class="num">16</span>[Decorators and Context Managers](lectures/16-decorators.html)</li>
+<li><span class="num">17</span>[Data Formats and APIs](lectures/17-data-apis.html)</li>
+</ul>
+:::
+:::
+
+## Pour les étudiants francophones {.landing-section}
+
+Ressources particulièrement utiles :
+
+::: {.resources}
+[In2Py — bases de programmation Python](https://gabayae.github.io/bases_de_programmation_python/)
+[Cahiers virtuels du cours In2Py](https://github.com/gabayae/bases_de_programmation_python-cahiers-virtuels-de-cours)
+[Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/)
+[Le tutoriel Python officiel (fr)](https://docs.python.org/fr/3/tutorial/)
+:::
+
+**Ouvrages de référence.** [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482) · [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/).
+
+## Useful resources {.landing-section}
+
+::: {.resources}
+[Software Carpentry — Python lessons](https://software-carpentry.org/lessons/)
+[How to Think Like a Computer Scientist](https://greenteapress.com/wp/think-python-2e/)
+[The Python Tutorial (docs.python.org)](https://docs.python.org/3/tutorial/)
+[Dive Into Python 3](https://diveintopython3.problemsolving.io/)
+:::
+
+## Credits {.landing-section}
+
+::: {.credits}
+::: {.cred-card}
+<div class="label">Author</div>
+**Yaé Ulrich Gaba** — [LinkedIn](https://www.linkedin.com/in/gabayae/) · [Website](https://gabayae.github.io/)
+:::
+::: {.cred-card}
+<div class="label">Technical support</div>
+Built with help from the team at [ai.technipreneurs](https://www.linkedin.com/in/techni-preneurs-cotonou-5522b5215/): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) · [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
+:::
 :::

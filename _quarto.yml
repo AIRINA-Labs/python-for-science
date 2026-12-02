@@ -63,16 +63,29 @@ citeproc: false
 format:
   html:
     theme:
-      light: cosmo
       dark: darkly
+      light: cosmo
     css: styles.css
     toc: true
     toc-depth: 3
+    toc-title: "On this page"
     code-copy: true
     code-overflow: wrap
+    code-link: true
+    highlight-style: github-dark
     link-external-newwindow: true
     smooth-scroll: true
     from: markdown+emoji-native_divs-native_spans
+    include-in-header:
+      text: |
+        <script>
+          (function () {
+            const saved = localStorage.getItem('quarto-color-scheme');
+            if (!saved) {
+              document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+          })();
+        </script>
 
 execute:
   enabled: false
