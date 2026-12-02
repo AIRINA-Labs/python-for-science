@@ -1,0 +1,104 @@
+---
+title: "PyPro-SCiDaS"
+subtitle: "Python for Scientific Computing & Data Science"
+author: "Yaé Ulrich Gaba"
+---
+
+An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science — from the shell to real data pipelines. All content lives in interactive Jupyter notebooks.
+
+## What this course covers
+
+::: {.callout-tip appearance="simple"}
+**Foundations** — the shell, Python fundamentals, git, files.
+**Core language** — containers, control flow, functions, OOP, generators, decorators.
+**Scientific stack** — NumPy, matplotlib, pandas, APIs, data formats.
+:::
+
+## Where to start
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### 📚 Lectures
+Eighteen self-contained lectures with runnable code. Begin at [Lecture 0](lectures/00-shell.ipynb) and build up, or jump to a specific topic from the sidebar.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### 🏆 Challenges
+Three graded programming challenges — beginner, intermediate, advanced — to sharpen problem-solving. Start with [Challenge 1](supplements/challenge-1.ipynb).
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### 🔧 Prerequisites
+Setting up Python and Jupyter locally? Follow the [Prerequisites lab](supplements/lab-prerequisites.ipynb) first.
+:::
+
+:::
+
+## How to use this book
+
+**Read online.** Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.
+
+**Run on Colab.** Click the ⚙️ icon at the top of any lecture to open it in Google Colab. No local Python needed.
+
+**Run locally.** Clone the [repository](https://github.com/AIRINA-Labs/python-for-science), follow the Prerequisites lab, then launch Jupyter or JupyterLab.
+
+**Contribute.** Spot an issue or want to add something? Open an issue or PR on GitHub — see the "Edit this page" link on each lecture.
+
+## Curriculum outline
+
+### Part I — Foundations
+- [Lecture 0 — The Shell](lectures/00-shell.ipynb)
+- [Lecture 1 — Introduction to Python](lectures/01-intro-python.ipynb)
+- [Lecture 2 — Variables, Types, and Assignment](lectures/02-variables.ipynb)
+- [Lecture 3 — Strings and Files](lectures/03-strings-files.ipynb)
+- [Lecture 4 — Version Control with Git](lectures/04-git.ipynb)
+
+### Part II — Core Language
+- [Lecture 5 — Iterable Objects and Containers](lectures/05-containers.ipynb)
+- [Lecture 6 — Flow Control and Loops](lectures/06-flow-control.ipynb)
+- [Lecture 7 — Functions, Modules, and Packages](lectures/07-functions.ipynb)
+- [Lecture 8 — Recursion and Lambda](lectures/08-recursion-lambda.ipynb)
+- [Lecture 9 — Errors and Debugging](lectures/09-errors-debugging.ipynb)
+
+### Part III — Scientific Stack
+- [Lecture 10 — NumPy, Part 1](lectures/10-numpy-1.ipynb)
+- [Lecture 11 — NumPy, Part 2](lectures/11-numpy-2.ipynb)
+- [Lecture 12 — Matplotlib](lectures/12-matplotlib.ipynb)
+
+### Part IV — Advanced Python
+- [Lecture 13 — Object-Oriented Programming](lectures/13-oop.ipynb)
+- [Lecture 14 — List Comprehensions and Generators](lectures/14-comprehensions.ipynb)
+- [Lecture 15 — Pandas for Data Analysis](lectures/15-pandas.ipynb)
+- [Lecture 16 — Decorators and Context Managers](lectures/16-decorators.ipynb)
+- [Lecture 17 — Data Formats and APIs](lectures/17-data-apis.ipynb)
+
+## Note à l'attention des étudiants francophones
+
+Pour les étudiants francophones, les ressources suivantes se révèlent particulièrement utiles :
+
+- [In2Py](https://gabayae.github.io/bases_de_programmation_python/) accompagné de ses [cahiers virtuels](https://github.com/gabayae/bases_de_programmation_python-cahiers-virtuels-de-cours)
+- [Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/)
+- [Le tutoriel Python officiel](https://docs.python.org/fr/3/tutorial/)
+
+Ouvrages de référence :
+
+- [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482)
+- [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/)
+
+## Useful resources
+
+- [Software Carpentry — Python lessons](https://software-carpentry.org/lessons/)
+- [How to Think Like a Computer Scientist](https://greenteapress.com/wp/think-python-2e/)
+- [The Python Tutorial (docs.python.org)](https://docs.python.org/3/tutorial/)
+- [Dive Into Python 3](https://diveintopython3.problemsolving.io/)
+
+## Credits
+
+::: {.callout-note appearance="simple"}
+**Author.** Yaé Ulrich Gaba — [LinkedIn](https://www.linkedin.com/in/gabayae/) · [Website](https://gabayae.github.io/)
+:::
+
+::: {.callout-note appearance="simple"}
+**Technical support.** Built with help from the technical team at [ai.technipreneurs](https://www.linkedin.com/in/techni-preneurs-cotonou-5522b5215/): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) and [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
+:::
