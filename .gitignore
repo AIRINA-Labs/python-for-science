@@ -1,5 +1,6 @@
 /_book/
 /.quarto/
+render.log
 *.ipynb_checkpoints/
 __pycache__/
 *.py[cod]

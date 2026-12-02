@@ -58,6 +58,7 @@ book:
         - supplements/challenge-3.ipynb
 
 bibliography: references.bib
+citeproc: false
 
 format:
   html:
@@ -71,6 +72,7 @@ format:
     code-overflow: wrap
     link-external-newwindow: true
     smooth-scroll: true
+    from: markdown+emoji-native_divs-native_spans
 
 execute:
   enabled: false
