@@ -1,5 +1,10 @@
 /_book/
 /.quarto/
+/site_libs/
+# per-page HTML dropped at project root by some preview modes
+/*.html
+lectures/*.html
+supplements/*.html
 render.log
 run_notebooks.log
 
