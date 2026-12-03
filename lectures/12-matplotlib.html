@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-260fff2768a96531987de24ed3dd3cc1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c6a2e040464ec899505384e0e768c8fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-de1c0c1e90281e24df7aa305a17bcacb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-abd4fb06a09fbde26924976e7f772ce1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -378,6 +378,11 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro-SCiDaS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curriculum.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Full curriculum</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1832,10 +1837,27 @@ Course progress: 72% complete (13 of 18 lectures)
     document.body.appendChild(hint);
   }
 
+  // 5. Auto-open the matching .path-tile <details> when the URL hash
+  //    points to one. Supports the command-palette deep-link + the hero
+  //    CTA when it points at a specific path.
+  function openPathFromHash() {
+    const h = window.location.hash;
+    if (!h || h === '#') return;
+    try {
+      const el = document.querySelector(h);
+      if (el && el.tagName === 'DETAILS' && el.classList.contains('path-tile')) {
+        el.open = true;
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      }
+    } catch (e) {}
+  }
+
   function init() {
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
+    try { openPathFromHash(); } catch (e) {}
+    window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
