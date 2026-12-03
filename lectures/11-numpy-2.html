@@ -547,18 +547,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#accessing-and-modifying-array-elements-in-numpy" id="toc-accessing-and-modifying-array-elements-in-numpy" class="nav-link active" data-scroll-target="#accessing-and-modifying-array-elements-in-numpy">🧩 Accessing and modifying array elements in NumPy</a></li>
-  <li><a href="#fancy-indexing" id="toc-fancy-indexing" class="nav-link" data-scroll-target="#fancy-indexing">Fancy indexing</a></li>
-  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise">Exercise:</a></li>
-  <li><a href="#array-math" id="toc-array-math" class="nav-link" data-scroll-target="#array-math">Array math</a></li>
+  <li><a href="#assumed-from-lecture-10" id="toc-assumed-from-lecture-10" class="nav-link active" data-scroll-target="#assumed-from-lecture-10">Assumed from Lecture 10</a></li>
   <li><a href="#numpy-arrays-vs.-python-lists-which-one-is-faster" id="toc-numpy-arrays-vs.-python-lists-which-one-is-faster" class="nav-link" data-scroll-target="#numpy-arrays-vs.-python-lists-which-one-is-faster">NumPy arrays vs.&nbsp;Python lists, which one is faster ?</a>
   <ul class="collapse">
   <li><a href="#what-just-happened-vectorization" id="toc-what-just-happened-vectorization" class="nav-link" data-scroll-target="#what-just-happened-vectorization">⚡ What just happened? — <strong>Vectorization</strong></a></li>
   <li><a href="#what-does-the-magic-command-timeit-do" id="toc-what-does-the-magic-command-timeit-do" class="nav-link" data-scroll-target="#what-does-the-magic-command-timeit-do">🧠 What does the magic command <code>%timeit</code> do?</a></li>
-  <li><a href="#data-types-for-numpy-arrays-ndarray" id="toc-data-types-for-numpy-arrays-ndarray" class="nav-link" data-scroll-target="#data-types-for-numpy-arrays-ndarray">🧩 Data types for NumPy arrays (<code>ndarray</code>)</a></li>
   </ul></li>
-  <li><a href="#vectorizing-functions" id="toc-vectorizing-functions" class="nav-link" data-scroll-target="#vectorizing-functions">Vectorizing functions</a></li>
-  <li><a href="#broadcasting" id="toc-broadcasting" class="nav-link" data-scroll-target="#broadcasting">Broadcasting</a></li>
+  <li><a href="#vectorizing-functions" id="toc-vectorizing-functions" class="nav-link" data-scroll-target="#vectorizing-functions">Vectorizing functions</a>
+  <ul class="collapse">
+  <li><a href="#broadcasting-in-action" id="toc-broadcasting-in-action" class="nav-link" data-scroll-target="#broadcasting-in-action">Broadcasting in action</a></li>
+  </ul></li>
   <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-11-numpy-2-v1 --></a></li>
   <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
   <ul class="collapse">
@@ -642,11 +640,11 @@ In this lecture
 </li><li>
 <a href="10-numpy-1.html#reshaping-of-arrays">Reshaping of arrays</a>
 </li><li>
-<a href="#fancy-indexing">Fancy indexing</a>
+<a href="10-numpy-1.html#fancy-indexing">Fancy indexing</a>
 </li><li>
-<a href="#exercise">Exercise:</a>
+<a href="04-git.html#exercise">Exercise:</a>
 </li><li>
-<a href="#array-math">Array math</a>
+<a href="10-numpy-1.html#array-math">Array math</a>
 </li><li>
 <a href="#numpy-arrays-vs-python-lists-which-one-is-faster">NumPy arrays vs.&nbsp;Python lists, which one is faster ?</a>
 </li><li>
@@ -658,7 +656,7 @@ In this lecture
 </li><li>
 <a href="#vectorizing-functions">Vectorizing functions</a>
 </li><li>
-<a href="#broadcasting">Broadcasting</a>
+<a href="10-numpy-1.html#broadcasting">Broadcasting</a>
 </li><li>
 <a href="#key-takeaways">🎯 Key takeaways</a>
 </li>
@@ -690,6 +688,19 @@ Part 2 goes further on four fronts:
 </li>
 </ol>
 </div>
+<!-- batch2:l11-building-on-l10-v1 -->
+<section id="assumed-from-lecture-10" class="level3">
+<h3 class="anchored" data-anchor-id="assumed-from-lecture-10">Assumed from Lecture 10</h3>
+<p>To keep Part 2 focused on what is new, we assume the following from Part 1 and do not re-teach them:</p>
+<ul>
+<li><strong>Array creation</strong> (<code>np.array</code>, <code>np.zeros</code>, <code>np.ones</code>, <code>np.arange</code>, <code>np.linspace</code>), <strong>dtype</strong>, <strong>shape</strong>, and <code>reshape</code>.</li>
+<li><strong>Element access and slicing</strong>: <code>a[i, j]</code>, <code>a[:, 0]</code>, negative indices, <code>a[0, 0] = 77</code> and the view-vs-copy consequence.</li>
+<li><strong>Fancy indexing</strong>: integer-array indices and boolean masks.</li>
+<li><strong>Element-wise arithmetic</strong> (<code>+</code>, <code>*</code>, <code>**</code>) and the matrix-product operator <code>@</code> / <code>np.dot</code>.</li>
+<li>The <strong>broadcasting rules</strong> (the 5-rule statement) — we will apply them here, not re-derive them.</li>
+</ul>
+<p>If any of these feel shaky, skim the matching section of Lecture 10 before continuing.</p>
+<p>Part 2 adds the operations you actually reach for in research code: file I/O, performance measurement, vectorization of scalar code, broadcasting <em>applications</em>, linear algebra (<code>numpy.linalg</code>), and axis-aware aggregations.</p>
 <section id="create-a-text-file-with-data" class="level4">
 <h4 class="anchored" data-anchor-id="create-a-text-file-with-data">🔹 1. create a Text file with data</h4>
 <p>You can use NumPy’s <code>savetxt()</code> function to write arrays to a text file.</p>
@@ -793,83 +804,15 @@ Part 2 goes further on four fronts:
 </tr>
 </tbody>
 </table>
-<p><a id="accessing-and-modifying-array-elements-in-numpy"></a></p>
-</section>
-<section id="accessing-and-modifying-array-elements-in-numpy" class="level3">
-<h3 class="anchored" data-anchor-id="accessing-and-modifying-array-elements-in-numpy">🧩 Accessing and modifying array elements in NumPy</h3>
-<p>Once you’ve created a NumPy array, you can <strong>access</strong>, <strong>modify</strong>, or <strong>slice</strong> its elements using <strong>indexing</strong>.<br>
-Indexing in NumPy works similarly to Python lists but is far more powerful when working with large datasets.</p>
-<hr>
-<section id="example-accessing-elements-by-index" class="level4">
-<h4 class="anchored" data-anchor-id="example-accessing-elements-by-index">🔹 Example: Accessing elements by index</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])    <span class="co"># Create a 1D NumPy array</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Access individual elements</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a[<span class="dv">0</span>], a[<span class="dv">1</span>], a[<span class="dv">2</span>])    <span class="co"># Output: 1 2 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🧠 <strong>Explanation:</strong></p>
-<ul>
-<li>Indexing in NumPy starts at <strong>0</strong> (just like in Python lists).</li>
-<li><code>a[0]</code> refers to the <strong>first</strong> element, <code>a[1]</code> to the <strong>second</strong>, and so on.</li>
-</ul>
-<hr>
-</section>
-<section id="example-modifying-array-elements" class="level4">
-<h4 class="anchored" data-anchor-id="example-modifying-array-elements">🔹 Example: Modifying array elements</h4>
-<p>You can change the value of an element by assigning a new value to its index.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>a[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">5</span>                   <span class="co"># Change the first element</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)                   <span class="co"># Output: [5 2 3]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🧩 <strong>Explanation:</strong></p>
-<ul>
-<li>NumPy arrays are <strong>mutable</strong>, so you can update elements directly.</li>
-<li>The change is applied in place — no need to recreate the array.</li>
-</ul>
-<hr>
-</section>
-<section id="example-accessing-with-negative-indexing" class="level4">
-<h4 class="anchored" data-anchor-id="example-accessing-with-negative-indexing">🔹 Example: Accessing with negative indexing</h4>
-<p>Just like Python lists, you can use <strong>negative indices</strong> to access elements from the end.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a[<span class="op">-</span><span class="dv">1</span>])               <span class="co"># Output: 3  (last element)</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a[<span class="op">-</span><span class="dv">2</span>])               <span class="co"># Output: 2  (second-to-last element)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-</section>
-<section id="example-multi-dimensional-indexing" class="level4">
-<h4 class="anchored" data-anchor-id="example-multi-dimensional-indexing">🔹 Example: Multi-Dimensional indexing</h4>
-<p>For 2D arrays (matrices), you use <strong>two indices</strong>: one for the row and one for the column.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]])</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b[<span class="dv">0</span>, <span class="dv">0</span>])   <span class="co"># Output: 1  (row 0, column 0)</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b[<span class="dv">1</span>, <span class="dv">2</span>])   <span class="co"># Output: 6  (row 1, column 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You can also modify elements the same way:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>b[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">=</span> <span class="dv">9</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Output:</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># [[1 9 3]</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#  [4 5 6]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-<pre><code>
-
-&lt;a id="reshaping-of-arrays"&gt;&lt;/a&gt;
-
-### Reshaping of arrays
-
-Another useful type of operation is reshaping of arrays. The most flexible way of doing this is with the ``reshape`` method. For example, if you want to put the numbers $1$ through $9$ in a $3 \times 3$ grid, you can do the following:
-
-::: {#e6c46f52-ecdc-41a4-a3b7-32fca7f68e66 .cell quarto-private-1='{"key":"execution","value":{"iopub.execute_input":"2026-12-02T21:08:25.353353Z","iopub.status.busy":"2026-12-02T21:08:25.352387Z","iopub.status.idle":"2026-12-02T21:08:25.361592Z","shell.execute_reply":"2026-12-02T21:08:25.359756Z"}}' execution_count=12}
-``` {.python .cell-code}
-grid = np.arange(1, 10).reshape((3, 3))
-print(grid)</code></pre>
+<div id="e6c46f52-ecdc-41a4-a3b7-32fca7f68e66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.353353Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.352387Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.361592Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.359756Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">10</span>).reshape((<span class="dv">3</span>, <span class="dv">3</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1 2 3]
  [4 5 6]
  [7 8 9]]</code></pre>
 </div>
-<p>:::</p>
-<blockquote class="blockquote">
-<p><strong>Try</strong>: Note that for this to work, the size of the initial array must match the size of the reshaped array. Try a few examples that you will create.</p>
-</blockquote>
+</div>
 <!-- part2-indexing-bridge-v1 -->
 <div class="banner banner-bridge">
 <p class="banner-heading">
@@ -879,15 +822,9 @@ print(grid)</code></pre>
 Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now shows two patterns that make NumPy worth using over plain Python lists: <strong>fancy indexing</strong> with arrays of indices, and <strong>boolean masks</strong> for conditional selection.
 </p>
 </div>
-<p><a id="fancy-indexing"></a></p>
-</section>
-</section>
-<section id="fancy-indexing" class="level3">
-<h3 class="anchored" data-anchor-id="fancy-indexing">Fancy indexing</h3>
-<p>Fancy indexing is the name for when an array or a list is used in-place of an index:</p>
 <div id="5033a815-f3ef-4d96-baad-97e182dd66e7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.369883Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.368972Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.387136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.385838Z&quot;}}" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>twenty <span class="op">=</span> (np.arange(<span class="dv">4</span> <span class="op">*</span> <span class="dv">5</span>)).reshape(<span class="dv">4</span>, <span class="dv">5</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>twenty</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>twenty <span class="op">=</span> (np.arange(<span class="dv">4</span> <span class="op">*</span> <span class="dv">5</span>)).reshape(<span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>twenty</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>array([[ 0,  1,  2,  3,  4],
        [ 5,  6,  7,  8,  9],
@@ -896,8 +833,8 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
 </div>
 </div>
 <div id="e2302a22-5f7e-4d2e-a9de-c4feab317083" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.393654Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.392780Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.402804Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.401552Z&quot;}}" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>row_indices <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>twenty[row_indices]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>row_indices <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>twenty[row_indices]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>array([[ 5,  6,  7,  8,  9],
        [10, 11, 12, 13, 14],
@@ -905,48 +842,45 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
 </div>
 </div>
 <div id="bbbb5187-e3fb-4fbc-bdb2-89c9f8fca7ff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.409258Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.408523Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.419393Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.417921Z&quot;}}" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>col_indices <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>] <span class="co"># remember, index -1 means the last element</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>twenty[row_indices, col_indices]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>col_indices <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>] <span class="co"># remember, index -1 means the last element</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>twenty[row_indices, col_indices]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
 <pre><code>array([ 6, 12, 19])</code></pre>
 </div>
 </div>
-<p>We can also use index <strong>masks</strong>:</p>
-<p>If the index mask is a NumPy array of data type bool, then an element is selected (True) or not (False) depending on the value of the index mask at the position of each element</p>
 <div id="732c0094-32b9-49aa-96a8-cd9ce1f62fb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.426415Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.425478Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.497586Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.496301Z&quot;}}" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1D array of random integers</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># get 10 integers from 0 to 23</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>num_samples <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>integers <span class="op">=</span> np.random.randint(<span class="dv">23</span>, size<span class="op">=</span>num_samples)</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>integers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1D array of random integers</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># get 10 integers from 0 to 23</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>num_samples <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>integers <span class="op">=</span> np.random.randint(<span class="dv">23</span>, size<span class="op">=</span>num_samples)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>integers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>array([ 1, 15, 14, 21, 11, 15, 10,  7, 14, 18], dtype=int32)</code></pre>
 </div>
 </div>
 <div id="95a4cadd-7f06-4600-87fe-88f88a8c53f0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.504211Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.503236Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.514916Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.513197Z&quot;}}" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mask has to be of the same shape as the array to be indexed; else IndexError would be thrown</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># mask for indexing alternate elements in the array</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>row_mask <span class="op">=</span> np.array([<span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>])</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>integers[row_mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mask has to be of the same shape as the array to be indexed; else IndexError would be thrown</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># mask for indexing alternate elements in the array</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>row_mask <span class="op">=</span> np.array([<span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>])</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>integers[row_mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
 <pre><code>array([ 1, 14, 11, 10, 14], dtype=int32)</code></pre>
 </div>
 </div>
-<p>This feature is very useful to conditionally select elements from an array, using for example comparison operators:</p>
 <div id="1512bbe9-5bbf-42a4-a2de-d8d35926c828" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.522145Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.521191Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.532939Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.531543Z&quot;}}" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>range_arr <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="fl">0.5</span>)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>range_arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>range_arr <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="fl">0.5</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>range_arr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <pre><code>array([0. , 0.5, 1. , 1.5, 2. , 2.5, 3. , 3.5, 4. , 4.5, 5. , 5.5, 6. ,
        6.5, 7. , 7.5, 8. , 8.5, 9. , 9.5])</code></pre>
 </div>
 </div>
 <div id="19b1916c-bcb3-4b27-8eb6-adb6af95950f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.541215Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.539942Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.550996Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.549765Z&quot;}}" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> (range_arr <span class="op">&gt;</span> <span class="dv">5</span>) <span class="op">&amp;</span> (range_arr <span class="op">&lt;</span> <span class="fl">7.5</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>mask</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co"># What is happenning here?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> (range_arr <span class="op">&gt;</span> <span class="dv">5</span>) <span class="op">&amp;</span> (range_arr <span class="op">&lt;</span> <span class="fl">7.5</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>mask</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># What is happenning here?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="19">
 <pre><code>array([False, False, False, False, False, False, False, False, False,
        False, False,  True,  True,  True,  True, False, False, False,
@@ -954,41 +888,24 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
 </div>
 </div>
 <div id="8175d237-b75a-472e-811e-920db64e220d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.558060Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.557153Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.567061Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.565467Z&quot;}}" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>range_arr[mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>range_arr[mask]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
 <pre><code>array([5.5, 6. , 6.5, 7. ])</code></pre>
 </div>
 </div>
-<p><a id="exercise"></a></p>
-<hr>
-</section>
-<section id="exercise" class="level3">
-<h3 class="anchored" data-anchor-id="exercise">Exercise:</h3>
-<blockquote class="blockquote">
-<p>Investigate the <strong>Concatenation, Splitting, Copies,repeat, tile, vstack, hstack</strong> functions for numpy arrays.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p>Investigate <a href="https://scipy-cookbook.readthedocs.io/items/ViewsVsCopies.html">Views versus copies in NumPy</a></p>
-</blockquote>
-<hr>
-<p><a id="array-math"></a></p>
-</section>
-<section id="array-math" class="level2">
-<h2 class="anchored" data-anchor-id="array-math">Array math</h2>
-<p>Basic mathematical functions operate elementwise on arrays, and are available both as operator overloads and as functions in the numpy module:</p>
 <div id="0b5f5284-7d1b-48a0-a675-11ef44135ecc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.574096Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.572915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.583709Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.582414Z&quot;}}" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]], dtype<span class="op">=</span>np.float64)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]], dtype<span class="op">=</span>np.float64)</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise sum; both produce the array</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 6.0  8.0]</span></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  [10.0 12.0]]</span></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.add(x, y))</span>
-<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]], dtype<span class="op">=</span>np.float64)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]], dtype<span class="op">=</span>np.float64)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise sum; both produce the array</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 6.0  8.0]</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  [10.0 12.0]]</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.add(x, y))</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[ 6.  8.]
  [10. 12.]]
@@ -1001,50 +918,50 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
 </div>
 </div>
 <div id="ae6a3eb6-a901-4ed8-a50d-f2c7c492e033" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.589655Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.588798Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.607173Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.605449Z&quot;}}" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]], dtype<span class="op">=</span>np.float64)</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]], dtype<span class="op">=</span>np.float64)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise sum; both produce the array</span></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 6.0  8.0]</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  [10.0 12.0]]</span></span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.add(x, y))</span>
-<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise difference; both produce the array</span></span>
-<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a><span class="co"># [[-4.0 -4.0]</span></span>
-<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  [-4.0 -4.0]]</span></span>
-<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">-</span> y)</span>
-<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.subtract(x, y))</span>
-<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise product; both produce the array</span></span>
-<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 5.0 12.0]</span></span>
-<span id="cb37-25"><a href="#cb37-25" aria-hidden="true" tabindex="-1"></a><span class="co">#  [21.0 32.0]]</span></span>
-<span id="cb37-26"><a href="#cb37-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> y)</span>
-<span id="cb37-27"><a href="#cb37-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb37-28"><a href="#cb37-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.multiply(x, y))</span>
-<span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-30"><a href="#cb37-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-31"><a href="#cb37-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-32"><a href="#cb37-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise division; both produce the array</span></span>
-<span id="cb37-33"><a href="#cb37-33" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 0.2         0.33333333]</span></span>
-<span id="cb37-34"><a href="#cb37-34" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 0.42857143  0.5       ]]</span></span>
-<span id="cb37-35"><a href="#cb37-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">/</span> y)</span>
-<span id="cb37-36"><a href="#cb37-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb37-37"><a href="#cb37-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.divide(x, y))</span>
-<span id="cb37-38"><a href="#cb37-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb37-39"><a href="#cb37-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-40"><a href="#cb37-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-41"><a href="#cb37-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise square root; produces the array</span></span>
-<span id="cb37-42"><a href="#cb37-42" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 1.          1.41421356]</span></span>
-<span id="cb37-43"><a href="#cb37-43" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 1.73205081  2.        ]]</span></span>
-<span id="cb37-44"><a href="#cb37-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.sqrt(x))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]], dtype<span class="op">=</span>np.float64)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]], dtype<span class="op">=</span>np.float64)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise sum; both produce the array</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 6.0  8.0]</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  [10.0 12.0]]</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.add(x, y))</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise difference; both produce the array</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a><span class="co"># [[-4.0 -4.0]</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  [-4.0 -4.0]]</span></span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">-</span> y)</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.subtract(x, y))</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise product; both produce the array</span></span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 5.0 12.0]</span></span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a><span class="co">#  [21.0 32.0]]</span></span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> y)</span>
+<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.multiply(x, y))</span>
+<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise division; both produce the array</span></span>
+<span id="cb32-33"><a href="#cb32-33" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 0.2         0.33333333]</span></span>
+<span id="cb32-34"><a href="#cb32-34" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 0.42857143  0.5       ]]</span></span>
+<span id="cb32-35"><a href="#cb32-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">/</span> y)</span>
+<span id="cb32-36"><a href="#cb32-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb32-37"><a href="#cb32-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.divide(x, y))</span>
+<span id="cb32-38"><a href="#cb32-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb32-39"><a href="#cb32-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-40"><a href="#cb32-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-41"><a href="#cb32-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Elementwise square root; produces the array</span></span>
+<span id="cb32-42"><a href="#cb32-42" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 1.          1.41421356]</span></span>
+<span id="cb32-43"><a href="#cb32-43" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 1.73205081  2.        ]]</span></span>
+<span id="cb32-44"><a href="#cb32-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.sqrt(x))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[ 6.  8.]
  [10. 12.]]
@@ -1082,36 +999,35 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
  [1.73205081 2.        ]]</code></pre>
 </div>
 </div>
-<p>We instead use the <code>dot</code> function to compute inner products of vectors, to multiply a vector by a matrix, and to multiply matrices. <code>dot</code> is available both as a function in the numpy module and as an instance method of array objects:</p>
 <div id="b8b6fe77-5e61-4b0a-bd83-a6c46f29de13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.613796Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.613021Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.626284Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.625098Z&quot;}}" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]])</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]])</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">9</span>,<span class="dv">10</span>])</span>
-<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">11</span>, <span class="dv">12</span>])</span>
-<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Inner product of vectors; both produce 219</span></span>
-<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v.dot(w))</span>
-<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(v, w))</span>
-<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / vector product; both produce the rank 1 array [29 67]</span></span>
-<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(v))</span>
-<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, v))</span>
-<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / matrix product; both produce the rank 2 array</span></span>
-<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a><span class="co"># [[19 22]</span></span>
-<span id="cb39-25"><a href="#cb39-25" aria-hidden="true" tabindex="-1"></a><span class="co">#  [43 50]]</span></span>
-<span id="cb39-26"><a href="#cb39-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(y))</span>
-<span id="cb39-27"><a href="#cb39-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
-<span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]])</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([[<span class="dv">5</span>,<span class="dv">6</span>],[<span class="dv">7</span>,<span class="dv">8</span>]])</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">9</span>,<span class="dv">10</span>])</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">11</span>, <span class="dv">12</span>])</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Inner product of vectors; both produce 219</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v.dot(w))</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(v, w))</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / vector product; both produce the rank 1 array [29 67]</span></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(v))</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, v))</span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st"> </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / matrix product; both produce the rank 2 array</span></span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a><span class="co"># [[19 22]</span></span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a><span class="co">#  [43 50]]</span></span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(y))</span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---------------------------"</span>)</span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>219
 ---------------------------
@@ -1132,34 +1048,33 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
  [43 50]]</code></pre>
 </div>
 </div>
-<p>You can explore the complete collection of NumPy’s <strong>mathematical functions</strong> in its <a href="https://docs.scipy.org/doc/numpy/reference/routines.math.html">official documentation</a>.<br>
-For more specialized topics, the <strong>linear algebra</strong> functions are listed <a href="https://numpy.org/doc/stable/reference/routines.linalg.html">here</a>, and the <strong>statistical routines</strong> can be found <a href="https://numpy.org/doc/stable/reference/routines.statistics.html">on this page</a>.</p>
 <p><a id="numpy-arrays-vs-python-lists-which-one-is-faster"></a></p>
+</section>
 </section>
 <section id="numpy-arrays-vs.-python-lists-which-one-is-faster" class="level2">
 <h2 class="anchored" data-anchor-id="numpy-arrays-vs.-python-lists-which-one-is-faster">NumPy arrays vs.&nbsp;Python lists, which one is faster ?</h2>
 <p>We’ll create a large array of one million numbers and multiply each element by <span class="math inline">\(2\)</span>.</p>
 <div id="4641867c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.633090Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.632195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.638754Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.637549Z&quot;}}" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="dcc3e1b4-9c79-4d0d-97e9-9339b27e0af6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.645239Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.644407Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:25.730732Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:25.729205Z&quot;}}" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating numpy array </span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>numpy_array <span class="op">=</span> np.arange(<span class="dv">1_000_000</span>)</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating python list</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>python_list <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1_000_000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating numpy array </span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>numpy_array <span class="op">=</span> np.arange(<span class="dv">1_000_000</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating python list</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>python_list <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1_000_000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now, let’s compute the time of execution of both using the <code>%timeit</code> magic command</p>
 <div id="ef5a5dc3-151b-48a4-8af4-940cfcc1ebe9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:25.737121Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:25.736274Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:35.468115Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:35.466541Z&quot;}}" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the execution time of the numpy array</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit array <span class="op">=</span> numpy_array <span class="op">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the execution time of the numpy array</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit array <span class="op">=</span> numpy_array <span class="op">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>12.1 ms ± 2.44 ms per loop (mean ± std. dev. of 7 runs, 100 loops each)</code></pre>
 </div>
 </div>
 <div id="a1268fac" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:35.474794Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:35.473974Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:38.443821Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:38.441610Z&quot;}}" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the execution time of the python list</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit lst <span class="op">=</span> [num <span class="op">*</span> <span class="dv">2</span> <span class="cf">for</span> num <span class="kw">in</span> python_list]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the execution time of the python list</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit lst <span class="op">=</span> [num <span class="op">*</span> <span class="dv">2</span> <span class="cf">for</span> num <span class="kw">in</span> python_list]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>318 ms ± 46 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)</code></pre>
 </div>
@@ -1182,12 +1097,12 @@ It executes the code <strong>multiple times</strong> to compute an <strong>accur
 <ul>
 <li><p><strong>Single Line Timing</strong><br>
 Use <code>%timeit</code> for short, one-line commands:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit [x<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit [x<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Multiple Line Timing</strong> Use <code>%%timeit</code> (note the double <code>%</code>) at the top of a cell to time multiple lines of code:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>timeit</span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> i<span class="op">**</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>timeit</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> i<span class="op">**</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ul>
 <hr>
 <p>✅ <strong>Take away</strong></p>
@@ -1195,104 +1110,6 @@ Use <code>%timeit</code> for short, one-line commands:</p>
 <li><strong>Vectorization</strong> makes NumPy fast by performing operations on entire arrays in compiled code.</li>
 <li><strong><code>%timeit</code></strong> helps you measure and compare the speed of your code precisely.</li>
 </ul>
-<p>## Data Types</p>
-<p><a id="data-types-for-numpy-arrays-ndarray"></a></p>
-</section>
-</section>
-<section id="data-types-for-numpy-arrays-ndarray" class="level3">
-<h3 class="anchored" data-anchor-id="data-types-for-numpy-arrays-ndarray">🧩 Data types for NumPy arrays (<code>ndarray</code>)</h3>
-<p>Every NumPy array (<code>ndarray</code>) has a <strong>data type</strong>, known as its <strong><code>dtype</code></strong> (data-type object),<br>
-which defines the kind of elements stored in the array — such as integers, floats, strings, or complex numbers.</p>
-<p>Understanding data types is important because they determine: - <strong>How much memory</strong> each element uses, - <strong>What operations</strong> can be performed, - And <strong>how data is interpreted</strong> internally.</p>
-<hr>
-<section id="checking-the-data-type" class="level4">
-<h4 class="anchored" data-anchor-id="checking-the-data-type">🔹 1. checking the data type</h4>
-<p>You can use the <code>.dtype</code> attribute to check the type of elements in an array:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a.dtype)   <span class="co"># Output: int64 (or int32 depending on your system)</span></span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b.dtype)   <span class="co"># Output: float64</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🧠 <strong>Explanation:</strong></p>
-<ul>
-<li><code>a</code> contains integers → NumPy automatically assigns <code>int64</code> (or <code>int32</code>).</li>
-<li><code>b</code> contains decimals → assigned as <code>float64</code>.</li>
-</ul>
-<hr>
-</section>
-<section id="specifying-the-data-type" class="level4">
-<h4 class="anchored" data-anchor-id="specifying-the-data-type">🔹 2. specifying the data type</h4>
-<p>You can manually specify a data type using the <code>dtype</code> parameter:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(c)         <span class="co"># Output: [1. 2. 3.]</span></span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(c.dtype)   <span class="co"># Output: float64</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or explicitly define the precision:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], dtype<span class="op">=</span>np.int8)</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.dtype)   <span class="co"># Output: int8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>💡 <strong>Tip:</strong> Choosing smaller data types like <code>int8</code> or <code>float32</code> can save memory in large datasets.</p>
-<hr>
-</section>
-<section id="common-numpy-data-types" class="level4">
-<h4 class="anchored" data-anchor-id="common-numpy-data-types">🔹 3. common NumPy data types</h4>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 29%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Data Type</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Example</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code></td>
-<td>Signed integers (various sizes)</td>
-<td><code>np.array([1, 2, 3], dtype=np.int16)</code></td>
-</tr>
-<tr class="even">
-<td><code>uint8</code>, <code>uint16</code>, <code>uint32</code>, <code>uint64</code></td>
-<td>Unsigned integers (no negatives)</td>
-<td><code>np.array([1, 2, 3], dtype=np.uint8)</code></td>
-</tr>
-<tr class="odd">
-<td><code>float16</code>, <code>float32</code>, <code>float64</code></td>
-<td>Floating-point numbers</td>
-<td><code>np.array([1.2, 3.4], dtype=np.float32)</code></td>
-</tr>
-<tr class="even">
-<td><code>complex64</code>, <code>complex128</code></td>
-<td>Complex numbers</td>
-<td><code>np.array([1+2j, 3+4j])</code></td>
-</tr>
-<tr class="odd">
-<td><code>bool_</code></td>
-<td>Boolean (True/False)</td>
-<td><code>np.array([True, False])</code></td>
-</tr>
-<tr class="even">
-<td><code>str_</code>, <code>unicode_</code></td>
-<td>Strings</td>
-<td><code>np.array(["AI", "ML"])</code></td>
-</tr>
-</tbody>
-</table>
-<hr>
-</section>
-<section id="type-conversion-casting" class="level4">
-<h4 class="anchored" data-anchor-id="type-conversion-casting">🔹 4. type conversion (Casting)</h4>
-<p>You can convert an existing array to a different data type using <code>.astype()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.array([<span class="fl">1.7</span>, <span class="fl">2.3</span>, <span class="fl">3.9</span>])</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> e.astype(<span class="bu">int</span>)</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(f)         <span class="co"># Output: [1 2 3]</span></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(f.dtype)   <span class="co"># Output: int64</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🧮 <strong>Explanation:</strong> <code>astype()</code> creates a <strong>new array</strong> with the converted data type (it does not modify the original array).</p>
-<hr>
 <p><a id="vectorizing-functions"></a></p>
 </section>
 </section>
@@ -1301,20 +1118,20 @@ which defines the kind of elements stored in the array — such as integers, flo
 <h2 class="anchored" data-anchor-id="vectorizing-functions">Vectorizing functions</h2>
 <p>As mentioned several times by now, to get good performance we should always try to avoid looping over elements in our vectors and matrices, and instead use vectorized algorithms. The first step in converting a scalar algorithm to a vectorized algorithm is to make sure that the functions we write work with vector inputs.</p>
 <div id="4025d63a-b40b-4541-be29-833e0cef9c87" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:38.453381Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:38.452189Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:38.461137Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:38.459678Z&quot;}}" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Theta(x):</span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="co">    scalar implementation of the Heaviside step function.</span></span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">0</span>:</span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Theta(x):</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co">    scalar implementation of the Heaviside step function.</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">0</span>:</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="94ce8a72-9fdc-4598-a16c-c35b8db955c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:38.467883Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:38.467081Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.837122Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.835533Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>,<span class="op">-</span><span class="dv">2</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>])</span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>Theta(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>,<span class="op">-</span><span class="dv">2</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>])</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>Theta(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
@@ -1338,173 +1155,85 @@ Cell <span class="ansi-green-fg ansi-bold">In[28], line 5</span>, in <span class
 </div>
 <p>That didn’t work because we didn’t write the function Theta so that it can handle a vector input. To get a vectorized version of Theta we can use the Numpy function vectorize. In many cases it can automatically vectorize a function:</p>
 <div id="77ea5e06-db55-4497-a6f6-603c7fe2afd0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.845106Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.844114Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.859208Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.857437Z&quot;}}" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>Theta_vec <span class="op">=</span> np.vectorize(Theta)</span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>Theta_vec(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>Theta_vec <span class="op">=</span> np.vectorize(Theta)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>Theta_vec(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="30">
 <pre><code>array([0, 0, 0, 1, 1, 1, 1])</code></pre>
 </div>
 </div>
 <p>On the Other Hand (OTHO), we can also implement the function to accept a vector input from the beginning (requires more effort but might give better performance):</p>
 <div id="98ba3685-3146-4d40-8ccd-b250e492c64a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.866198Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.865382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.872743Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.871435Z&quot;}}" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Theta(x):</span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Vector-aware implementation of the Heaviside step function.</span></span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">*</span> (x <span class="op">&gt;=</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Theta(x):</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Vector-aware implementation of the Heaviside step function.</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">*</span> (x <span class="op">&gt;=</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="a4a44cc6-a908-48d7-91b0-1e9a5b76a7b6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.879914Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.879016Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.889440Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.887771Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="32">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>Theta(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>Theta(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="32">
 <pre><code>array([0, 0, 0, 1, 1, 1, 1])</code></pre>
 </div>
 </div>
 <div id="ceff2a28-3e5a-47d8-80b1-38465e4225ce" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.896132Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.895114Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.907659Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.905732Z&quot;}}" data-execution_count="33">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># it even works with scalar input</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>Theta(<span class="op">-</span><span class="fl">1.2</span>), Theta(<span class="fl">2.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># it even works with scalar input</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>Theta(<span class="op">-</span><span class="fl">1.2</span>), Theta(<span class="fl">2.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="33">
 <pre><code>(0, 1)</code></pre>
 </div>
 </div>
 <p>Numpy provides many more functions for manipulating arrays; you can see the full list <a href="https://docs.scipy.org/doc/numpy/reference/routines.array-manipulation.html">in the documentation</a>.</p>
-<p><a id="broadcasting"></a></p>
-</section>
-<section id="broadcasting" class="level2">
-<h2 class="anchored" data-anchor-id="broadcasting">Broadcasting</h2>
-<p>Broadcasting is a powerful mechanism that allows numpy to work with arrays of different shapes when performing arithmetic operations. Frequently we have a smaller array and a larger array, and we want to use the smaller array multiple times to perform some operation on the larger array.</p>
-<p>For example, suppose that we want to add a constant vector to each row of a matrix. We could do it like this:</p>
-<div id="d918c81c-37fa-4026-b4e0-972ce90b96e4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.915576Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.914751Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.926693Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.925377Z&quot;}}" data-execution_count="34">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We will add the vector v to each row of the matrix x,</span></span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="co"># storing the result in the matrix y</span></span>
-<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>], [<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>], [<span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>]])</span>
-<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
-<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.empty_like(x)   <span class="co"># Create an empty matrix with the same shape as x</span></span>
-<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the vector v to each row of the matrix x with an explicit loop</span></span>
-<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
-<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>    y[i, :] <span class="op">=</span> x[i, :] <span class="op">+</span> v</span>
-<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Now y is the following</span></span>
-<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 2  2  4]</span></span>
-<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 5  5  7]</span></span>
-<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 8  8 10]</span></span>
-<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a><span class="co">#  [11 11 13]]</span></span>
-<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[ 2  2  4]
- [ 5  5  7]
- [ 8  8 10]
- [11 11 13]]</code></pre>
-</div>
-</div>
-<p>This works; however when the matrix <code>x</code> is very large, computing an explicit loop in Python could be slow. Note that adding the vector <code>v</code>to each row of the matrix <code>x</code> is equivalent to forming a matrix <code>vv</code> by stacking multiple copies of <code>v</code> vertically, then performing elementwise summation of <code>x</code> and <code>vv</code>. We could implement this approach like this:</p>
-<div id="b7b6582f-f52f-4a4d-af67-7b99fba802ca" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.933927Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.932484Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.946888Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.945225Z&quot;}}" data-execution_count="35">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We will add the vector v to each row of the matrix x,</span></span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a><span class="co"># storing the result in the matrix y</span></span>
-<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>], [<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>], [<span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>]])</span>
-<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
-<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>vv <span class="op">=</span> np.tile(v, (<span class="dv">4</span>, <span class="dv">1</span>))   <span class="co"># Stack 4 copies of v on top of each other</span></span>
-<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(vv)                 <span class="co"># Prints "[[1 0 1]</span></span>
-<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>                          <span class="co">#          [1 0 1]</span></span>
-<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>                          <span class="co">#          [1 0 1]</span></span>
-<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a>                          <span class="co">#          [1 0 1]]"</span></span>
-<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">+</span> vv  <span class="co"># Add x and vv elementwise</span></span>
-<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)  <span class="co"># Prints "[[ 2  2  4</span></span>
-<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [ 5  5  7]</span></span>
-<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [ 8  8 10]</span></span>
-<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [11 11 13]]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[1 0 1]
- [1 0 1]
- [1 0 1]
- [1 0 1]]
-[[ 2  2  4]
- [ 5  5  7]
- [ 8  8 10]
- [11 11 13]]</code></pre>
-</div>
-</div>
-<p>Numpy broadcasting allows us to perform this computation without actually creating multiple copies of <code>v</code>. Consider this version, using broadcasting:</p>
-<div id="49b53dcb-ecfb-44e3-b056-31cbd4325255" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.954520Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.953540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.963975Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.962451Z&quot;}}" data-execution_count="36">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We will add the vector v to each row of the matrix x,</span></span>
-<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a><span class="co"># storing the result in the matrix y</span></span>
-<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>], [<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span>], [<span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>]])</span>
-<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
-<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">+</span> v  <span class="co"># Add v to each row of x using broadcasting</span></span>
-<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)  <span class="co"># Prints "[[ 2  2  4]</span></span>
-<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [ 5  5  7]</span></span>
-<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [ 8  8 10]</span></span>
-<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a>          <span class="co">#          [11 11 13]]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[ 2  2  4]
- [ 5  5  7]
- [ 8  8 10]
- [11 11 13]]</code></pre>
-</div>
-</div>
-<p>The line <code>y = x + v</code> works even though <code>x</code> has shape <strong>(4, 3)</strong> and <code>v</code> has shape <strong>(3,)</strong> due to broadcasting; this line works as if <code>v</code> actually had shape <strong>(4, 3)</strong>, where each row was a copy of <code>v</code>, and the sum was performed elementwise.</p>
-<hr>
-<p>Broadcasting two arrays together follows these rules:</p>
-<ol type="1">
-<li><p>If the arrays do not have the same rank, prepend the shape of the lower rank array with 1s until both shapes have the same length.</p></li>
-<li><p>The two arrays are said to be compatible in a dimension if they have the same size in the dimension, or if one of the arrays has size 1 in that dimension.</p></li>
-<li><p>The arrays can be broadcast together if they are compatible in all dimensions.</p></li>
-<li><p>After broadcasting, each array behaves as if it had shape equal to the elementwise maximum of shapes of the two input arrays.</p></li>
-<li><p>In any dimension where one array had size 1 and the other array had size greater than 1, the first array behaves as if it were copied along that dimension</p></li>
-</ol>
-<p>If this explanation does not make sense, try reading the explanation from the <a href="https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html">documentation</a> Functions that support broadcasting are known as universal functions. You can find the list of all universal functions <a href="https://docs.scipy.org/doc/numpy/reference/ufuncs.html#available-ufuncs">in the documentation</a>.</p>
 <p>Here are some applications of broadcasting:</p>
+<!-- batch2:bcast-applications-v1 -->
+<section id="broadcasting-in-action" class="level3">
+<h3 class="anchored" data-anchor-id="broadcasting-in-action">Broadcasting in action</h3>
+<p>The 5-rule mechanics live in Lecture 10. Here is the single pattern you will reuse most: using broadcasting plus <code>None</code> (or <code>np.newaxis</code>) to compute an outer product without writing a loop.</p>
 <div id="156d7c8a-3e77-4008-98fa-e2dc03600cae" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:08:40.971349Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:08:40.970459Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:08:40.989346Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:08:40.987673Z&quot;}}" data-execution_count="37">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute outer product of vectors</span></span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>])  <span class="co"># v has shape (3,)</span></span>
-<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">5</span>])    <span class="co"># w has shape (2,)</span></span>
-<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a><span class="co"># To compute an outer product, we first reshape v to be a column</span></span>
-<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a><span class="co"># vector of shape (3, 1); we can then broadcast it against w to yield</span></span>
-<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="co"># an output of shape (3, 2), which is the outer product of v and w:</span></span>
-<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 4  5]</span></span>
-<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 8 10]</span></span>
-<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a><span class="co">#  [12 15]]</span></span>
-<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.reshape(v, (<span class="dv">3</span>, <span class="dv">1</span>)) <span class="op">*</span> w)</span>
-<span id="cb68-13"><a href="#cb68-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-14"><a href="#cb68-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a vector to each row of a matrix</span></span>
-<span id="cb68-15"><a href="#cb68-15" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>]])</span>
-<span id="cb68-16"><a href="#cb68-16" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3) and v has shape (3,) so they broadcast to (2, 3),</span></span>
-<span id="cb68-17"><a href="#cb68-17" aria-hidden="true" tabindex="-1"></a><span class="co"># giving the following matrix:</span></span>
-<span id="cb68-18"><a href="#cb68-18" aria-hidden="true" tabindex="-1"></a><span class="co"># [[2 4 6]</span></span>
-<span id="cb68-19"><a href="#cb68-19" aria-hidden="true" tabindex="-1"></a><span class="co">#  [5 7 9]]</span></span>
-<span id="cb68-20"><a href="#cb68-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> v)</span>
-<span id="cb68-21"><a href="#cb68-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
-<span id="cb68-22"><a href="#cb68-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-23"><a href="#cb68-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a vector to each column of a matrix</span></span>
-<span id="cb68-24"><a href="#cb68-24" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3) and w has shape (2,).</span></span>
-<span id="cb68-25"><a href="#cb68-25" aria-hidden="true" tabindex="-1"></a><span class="co"># If we transpose x then it has shape (3, 2) and can be broadcast</span></span>
-<span id="cb68-26"><a href="#cb68-26" aria-hidden="true" tabindex="-1"></a><span class="co"># against w to yield a result of shape (3, 2); transposing this result</span></span>
-<span id="cb68-27"><a href="#cb68-27" aria-hidden="true" tabindex="-1"></a><span class="co"># yields the final result of shape (2, 3) which is the matrix x with</span></span>
-<span id="cb68-28"><a href="#cb68-28" aria-hidden="true" tabindex="-1"></a><span class="co"># the vector w added to each column. Gives the following matrix:</span></span>
-<span id="cb68-29"><a href="#cb68-29" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 5  6  7]</span></span>
-<span id="cb68-30"><a href="#cb68-30" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 9 10 11]]</span></span>
-<span id="cb68-31"><a href="#cb68-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((x.T <span class="op">+</span> w).T)</span>
-<span id="cb68-32"><a href="#cb68-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
-<span id="cb68-33"><a href="#cb68-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Another solution is to reshape w to be a column vector of shape (2, 1);</span></span>
-<span id="cb68-34"><a href="#cb68-34" aria-hidden="true" tabindex="-1"></a><span class="co"># we can then broadcast it directly against x to produce the same</span></span>
-<span id="cb68-35"><a href="#cb68-35" aria-hidden="true" tabindex="-1"></a><span class="co"># output.</span></span>
-<span id="cb68-36"><a href="#cb68-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> np.reshape(w, (<span class="dv">2</span>, <span class="dv">1</span>)))</span>
-<span id="cb68-37"><a href="#cb68-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
-<span id="cb68-38"><a href="#cb68-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-39"><a href="#cb68-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiply a matrix by a constant:</span></span>
-<span id="cb68-40"><a href="#cb68-40" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3). Numpy treats scalars as arrays of shape ();</span></span>
-<span id="cb68-41"><a href="#cb68-41" aria-hidden="true" tabindex="-1"></a><span class="co"># these can be broadcast together to shape (2, 3), producing the</span></span>
-<span id="cb68-42"><a href="#cb68-42" aria-hidden="true" tabindex="-1"></a><span class="co"># following array:</span></span>
-<span id="cb68-43"><a href="#cb68-43" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 2  4  6]</span></span>
-<span id="cb68-44"><a href="#cb68-44" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 8 10 12]]</span></span>
-<span id="cb68-45"><a href="#cb68-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute outer product of vectors</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>])  <span class="co"># v has shape (3,)</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">5</span>])    <span class="co"># w has shape (2,)</span></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="co"># To compute an outer product, we first reshape v to be a column</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="co"># vector of shape (3, 1); we can then broadcast it against w to yield</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="co"># an output of shape (3, 2), which is the outer product of v and w:</span></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 4  5]</span></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 8 10]</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="co">#  [12 15]]</span></span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.reshape(v, (<span class="dv">3</span>, <span class="dv">1</span>)) <span class="op">*</span> w)</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a vector to each row of a matrix</span></span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>]])</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3) and v has shape (3,) so they broadcast to (2, 3),</span></span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a><span class="co"># giving the following matrix:</span></span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a><span class="co"># [[2 4 6]</span></span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a><span class="co">#  [5 7 9]]</span></span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> v)</span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a vector to each column of a matrix</span></span>
+<span id="cb53-24"><a href="#cb53-24" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3) and w has shape (2,).</span></span>
+<span id="cb53-25"><a href="#cb53-25" aria-hidden="true" tabindex="-1"></a><span class="co"># If we transpose x then it has shape (3, 2) and can be broadcast</span></span>
+<span id="cb53-26"><a href="#cb53-26" aria-hidden="true" tabindex="-1"></a><span class="co"># against w to yield a result of shape (3, 2); transposing this result</span></span>
+<span id="cb53-27"><a href="#cb53-27" aria-hidden="true" tabindex="-1"></a><span class="co"># yields the final result of shape (2, 3) which is the matrix x with</span></span>
+<span id="cb53-28"><a href="#cb53-28" aria-hidden="true" tabindex="-1"></a><span class="co"># the vector w added to each column. Gives the following matrix:</span></span>
+<span id="cb53-29"><a href="#cb53-29" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 5  6  7]</span></span>
+<span id="cb53-30"><a href="#cb53-30" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 9 10 11]]</span></span>
+<span id="cb53-31"><a href="#cb53-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((x.T <span class="op">+</span> w).T)</span>
+<span id="cb53-32"><a href="#cb53-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
+<span id="cb53-33"><a href="#cb53-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Another solution is to reshape w to be a column vector of shape (2, 1);</span></span>
+<span id="cb53-34"><a href="#cb53-34" aria-hidden="true" tabindex="-1"></a><span class="co"># we can then broadcast it directly against x to produce the same</span></span>
+<span id="cb53-35"><a href="#cb53-35" aria-hidden="true" tabindex="-1"></a><span class="co"># output.</span></span>
+<span id="cb53-36"><a href="#cb53-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> np.reshape(w, (<span class="dv">2</span>, <span class="dv">1</span>)))</span>
+<span id="cb53-37"><a href="#cb53-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'----------------------------'</span>)</span>
+<span id="cb53-38"><a href="#cb53-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-39"><a href="#cb53-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiply a matrix by a constant:</span></span>
+<span id="cb53-40"><a href="#cb53-40" aria-hidden="true" tabindex="-1"></a><span class="co"># x has shape (2, 3). Numpy treats scalars as arrays of shape ();</span></span>
+<span id="cb53-41"><a href="#cb53-41" aria-hidden="true" tabindex="-1"></a><span class="co"># these can be broadcast together to shape (2, 3), producing the</span></span>
+<span id="cb53-42"><a href="#cb53-42" aria-hidden="true" tabindex="-1"></a><span class="co"># following array:</span></span>
+<span id="cb53-43"><a href="#cb53-43" aria-hidden="true" tabindex="-1"></a><span class="co"># [[ 2  4  6]</span></span>
+<span id="cb53-44"><a href="#cb53-44" aria-hidden="true" tabindex="-1"></a><span class="co">#  [ 8 10 12]]</span></span>
+<span id="cb53-45"><a href="#cb53-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[ 4  5]
  [ 8 10]
@@ -1550,6 +1279,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
 </section>
+</section>
 <section id="section" class="level2">
 <h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-11-numpy-2-v1 --></h2>
 </section>
@@ -1559,28 +1289,28 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <section id="numpy.linalg-the-four-operations-you-actually-use" class="level3">
 <h3 class="anchored" data-anchor-id="numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</h3>
 <p><code>numpy.linalg</code> covers the four operations you reach for daily. Use <code>solve(A, b)</code> to solve <span class="math inline">\(Ax=b\)</span> — it’s faster and more numerically stable than forming <code>inv(A) @ b</code>, which should be avoided unless you genuinely need the inverse matrix itself. <code>eig</code> returns eigenvalues and eigenvectors as columns; <code>norm</code> defaults to the L2 (Euclidean) norm.</p>
-<div id="cell-68" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)              <span class="co"># preferred over inv(A) @ b</span></span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eig(A)                <span class="co"># w: eigenvalues, V[:, i]: eigenvector i</span></span>
-<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, <span class="st">"residual:"</span>, np.linalg.norm(A <span class="op">@</span> x <span class="op">-</span> b))</span>
-<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigvals:"</span>, w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-50" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)              <span class="co"># preferred over inv(A) @ b</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eig(A)                <span class="co"># w: eigenvalues, V[:, i]: eigenvector i</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, <span class="st">"residual:"</span>, np.linalg.norm(A <span class="op">@</span> x <span class="op">-</span> b))</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigvals:"</span>, w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:fix-11-numpy-2-aggregations-v1 -->
 </section>
 <section id="aggregations-along-an-axis" class="level3">
 <h3 class="anchored">Aggregations along an axis</h3>
 <p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
-<div id="cell-70" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
-<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean())            <span class="co"># scalar: 3.5</span></span>
-<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">0</span>))      <span class="co"># per column: [2.5, 3.5, 4.5], shape (3,)</span></span>
-<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">1</span>))      <span class="co"># per row:    [2., 5.],       shape (2,)</span></span>
-<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.std(axis<span class="op">=</span><span class="dv">0</span>), X.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>), X.<span class="bu">max</span>(), X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-52" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean())            <span class="co"># scalar: 3.5</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">0</span>))      <span class="co"># per column: [2.5, 3.5, 4.5], shape (3,)</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">1</span>))      <span class="co"># per row:    [2., 5.],       shape (2,)</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.std(axis<span class="op">=</span><span class="dv">0</span>), X.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>), X.<span class="bu">max</span>(), X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:bridge-11-numpy-2-v1 -->
 <div class="banner banner-bridge">
