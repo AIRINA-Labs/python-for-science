@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1cfc49089658d443e9ae9a2cd613ca20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-57cdc7804918ab603f8aac4e6a45b841.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4019435158921e085f88c5eb23b578fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8ebab34920936502b230b248058bc08b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1652,60 +1652,7 @@ Course progress: 33% complete (6 of 18 lectures)
     onScroll();
   }
 
-  // 2. Breadcrumb injection on lecture pages
-  function injectBreadcrumb() {
-    const main = document.querySelector('main.content');
-    if (!main) return;
-    const h1 = main.querySelector('h1');
-    if (!h1) return;
-    // skip if the page is the index (no sidebar context)
-    if (document.body.classList.contains('quarto-home')) return;
-
-    const activeLink =
-      document.querySelector('.sidebar .sidebar-link.active') ||
-      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
-    if (!activeLink) return;
-
-    const partContainer = activeLink.closest('.sidebar-item-section') ||
-                          activeLink.closest('li.sidebar-item-section');
-    let partLabel = null;
-    if (partContainer) {
-      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
-      if (t) partLabel = t.textContent.trim();
-    }
-
-    const trail = document.createElement('nav');
-    trail.className = 'breadcrumb-trail';
-    trail.setAttribute('aria-label', 'Breadcrumb');
-
-    const home = document.createElement('a');
-    home.href = new URL('../', window.location.href).href;
-    home.textContent = 'PyPro-SCiDaS';
-    trail.appendChild(home);
-
-    if (partLabel) {
-      const sep1 = document.createElement('span');
-      sep1.className = 'sep';
-      sep1.textContent = '/';
-      trail.appendChild(sep1);
-      const part = document.createElement('span');
-      part.textContent = partLabel;
-      trail.appendChild(part);
-    }
-
-    const sep2 = document.createElement('span');
-    sep2.className = 'sep';
-    sep2.textContent = '/';
-    trail.appendChild(sep2);
-    const current = document.createElement('span');
-    current.className = 'current';
-    current.textContent = h1.textContent.trim();
-    trail.appendChild(current);
-
-    h1.parentNode.insertBefore(trail, h1);
-  }
-
-  // 3. Reading progress bar
+  // 2. Reading progress bar
   function initProgress() {
     const main = document.querySelector('main.content');
     if (!main) return;
@@ -1728,7 +1675,7 @@ Course progress: 33% complete (6 of 18 lectures)
     update();
   }
 
-  // 4. Right-rail TOC active highlighting
+  // 3. Right-rail TOC active highlighting
   function initTocHighlight() {
     const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
     if (!toc) return;
@@ -1758,7 +1705,7 @@ Course progress: 33% complete (6 of 18 lectures)
     headings.forEach(h => io.observe(h));
   }
 
-  // 5. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
+  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
   const COURSE_INDEX = [
     { num:'00', part:'Foundations',      title:'The Shell',                           slug:'00-shell',             kw:'bash terminal unix cd ls grep pipes shell command line', time:60 },
     { num:'01', part:'Foundations',      title:'Introduction to Python',              slug:'01-intro-python',      kw:'python jupyter repl interpreter overview', time:60 },
@@ -2005,7 +1952,6 @@ Course progress: 33% complete (6 of 18 lectures)
   }
 
   function init() {
-    try { injectBreadcrumb(); } catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
