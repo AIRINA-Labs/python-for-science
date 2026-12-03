@@ -533,4 +533,26 @@ body:has(.hero) header.quarto-title-block { display: none; }
   height: 16px;
   display: block;
 }
+/* Technical support — vertical list of team members with social chip. */
+.credits .cred-card .cred-team {
+  list-style: none;
+  padding: 0;
+  margin: var(--sp-1) 0 0;
+  display: grid;
+  gap: 4px;
+}
+.credits .cred-card .cred-team > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+}
+.credits .cred-card .cred-team > li:first-child { border-top: 0; }
+.credits .cred-card .cred-member-name {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.96rem;
+}
 @media (max-width: 760px) { .credits { grid-template-columns: 1fr; } }
