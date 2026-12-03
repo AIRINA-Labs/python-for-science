@@ -84,6 +84,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_command-palette.scss
         - _sass/_mobile.scss
       light:
         - cosmo
@@ -94,6 +95,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_command-palette.scss
         - _sass/_mobile.scss
     css: []
     include-after-body:
