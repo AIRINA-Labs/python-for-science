@@ -1457,117 +1457,14 @@ def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&
 </p>
 </div>
 </div>
-<hr>
-<div>
-<h4 class="anchored">
-🎯 Recursive Functions (Why They Matter)
-</h4>
-<ul>
-<li>
-<strong>Natural fit for self-similar problems</strong>: trees/graphs, nested folders, divide-and-conquer (binary search, mergesort, quicksort).
-</li>
-<li>
-<strong>Clear, math-like reasoning</strong>: mirrors inductive definitions; base case + recursive step make correctness easier to argue.
-</li>
-<li>
-<strong>Compact code</strong> for backtracking/combinatorics (paths, permutations, subsets).
-</li>
-<li>
-<strong>Trade-offs</strong>: extra call overhead, possible stack overflows; Python has <strong>no tail-call optimization</strong>, so prefer iterative versions for deep recursions or performance-critical paths.
-</li>
-</ul>
-</div>
-<hr>
-<div>
-<h4 class="anchored">
-λ 0.4. Lambda Functions
-</h4>
-<p>
-A lambda function is an anonymous function, meaning it is a function that consists of a block of instructions that can be called and reused like a regular function but without a name. Lambda functions are typically used for very short functions with few instructions, which do not require a full function definition using the <code>def</code> keyword.
+<!-- recursion-lambda-moved-to-l8-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+🔗 Looking ahead
 </p>
 <p>
-The general syntax for defining a lambda function is as follows:
+Python also lets you write <strong>recursive functions</strong> (a function that calls itself) and <strong>lambda expressions</strong> (short, one-expression anonymous functions). Those two topics get their own lecture — see <a href="08-recursion-lambda.html">Lecture 8 — Recursion and Lambda</a>.
 </p>
-<div>
-lambda arg1, arg2, …, argN : instruction_block (or formula)
-</div>
-<p>
-The example below illustrates the definition of a lambda function:
-</p>
-<div>
-lambda x, y : x * y
-</div>
-</div>
-<hr>
-<div>
-<p>
-Note that even though a lambda function is not defined with a name, to retrieve the returned value when calling the function, you must assign it to a variable. The example below illustrates calling the previous lambda function with x=2 and y=3.
-</p>
-<div>
-x = lambda x, y : x * y<br> x(2,3)
-</div>
-</div>
-<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.602548Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.601618Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.620765Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.614921Z&quot;}}" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="kw">lambda</span> x, y : x <span class="op">*</span> y</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>x(<span class="dv">2</span>,<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="17">
-<pre><code>6</code></pre>
-</div>
-</div>
-<div id="cell-46" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.628911Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.627832Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.643519Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.637410Z&quot;}}" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># An advanced used of lambda function</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> power(n):</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">lambda</span> x: x <span class="op">**</span> n   <span class="co"># returns a function</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>square <span class="op">=</span> power(<span class="dv">2</span>)</span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>cube   <span class="op">=</span> power(<span class="dv">3</span>)</span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(square(<span class="dv">4</span>))  <span class="co"># 16</span></span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cube(<span class="dv">2</span>))    <span class="co"># 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>16
-8</code></pre>
-</div>
-</div>
-<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.654233Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.653337Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.664868Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.663438Z&quot;}}" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pick the student with the highest average quiz score</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"quiz"</span>: [<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">9</span>]},</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Bob"</span>,   <span class="st">"quiz"</span>: [<span class="dv">7</span>, <span class="dv">6</span>, <span class="dv">9</span>]},</span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Cara"</span>,  <span class="st">"quiz"</span>: [<span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">10</span>]},</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>top_student <span class="op">=</span> <span class="bu">max</span>(students, key<span class="op">=</span><span class="kw">lambda</span> d: <span class="bu">sum</span>(d[<span class="st">"quiz"</span>]) <span class="op">/</span> <span class="bu">len</span>(d[<span class="st">"quiz"</span>]))</span>
-<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(top_student[<span class="st">"name"</span>])  <span class="co"># Cara</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Cara</code></pre>
-</div>
-</div>
-<hr>
-<div>
-<h4 class="anchored">
-λ Lambda Functions (Why They Matter)
-</h4>
-<ul>
-<li>
-<strong>Pass behavior as data</strong>: tiny anonymous functions make higher-order patterns ergonomic (<code>sorted(key=…)</code>, <code>min/max(key=…)</code>, <code>map</code>, <code>filter</code>, callbacks).
-</li>
-<li>
-<strong>Concise, one-off logic</strong> without polluting the namespace with throwaway function names.
-</li>
-<li>
-<strong>Closures</strong>: can capture surrounding variables to parameterize behavior on the fly.
-</li>
-<li>
-<strong>Trade-offs</strong>: single-expression only; overuse can hurt readability—use <code>def</code> when logic grows or needs documentation/tests.
-</li>
-</ul>
-<div>
-<p>
-<strong>📏 Rule of thumb:</strong> use recursion when the problem is naturally recursive and depth is bounded; use <code>lambda</code> for short, local transformations—otherwise write a named <code>def</code> for clarity.
-</p>
-</div>
 </div>
 <hr>
 <div>
@@ -1583,17 +1480,17 @@ x = lambda x, y : x * y<br> x(2,3)
 def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38
 </div>
 </div>
-<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.673129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.672377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.683580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.682253Z&quot;}}" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">15</span></span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.673129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.672377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.683580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.682253Z&quot;}}" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>15 38
 20 38
@@ -1672,18 +1569,18 @@ Inside <code>myFunction()</code>, the <code>global</code> keyword is used to ind
 </li>
 </ol>
 </div>
-<div id="cell-53" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.693700Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.692885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.706363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.702925Z&quot;}}" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">15</span></span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 20 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.693700Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.692885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.706363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.702925Z&quot;}}" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 20 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>15 38
 20 38
@@ -1708,17 +1605,17 @@ Use <code>*args</code> to pass a variable number of positional arguments as a tu
 def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> # Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78
 </div>
 </div>
-<div id="cell-55" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.715521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.714577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.728621Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.722881Z&quot;}}" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(<span class="op">*</span>args):</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Returns the sum of the &lt;tuple&gt;."""</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> number <span class="kw">in</span> args:</span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>        result <span class="op">+=</span> number</span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
-<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Example calls:</span></span>
-<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="dv">23</span>)) <span class="co"># 23</span></span>
-<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="dv">23</span>, <span class="dv">42</span>, <span class="dv">13</span>)) <span class="co"># 78</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.715521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.714577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.728621Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.722881Z&quot;}}" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(<span class="op">*</span>args):</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Returns the sum of the &lt;tuple&gt;."""</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> number <span class="kw">in</span> args:</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>        result <span class="op">+=</span> number</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Example calls:</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="dv">23</span>)) <span class="co"># 23</span></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="dv">23</span>, <span class="dv">42</span>, <span class="dv">13</span>)) <span class="co"># 78</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>23
 78</code></pre>
@@ -1733,13 +1630,13 @@ If the function has multiple arguments, the <i>tuple</i> is in the last position
 def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12
 </div>
 </div>
-<div id="cell-57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.736414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.735498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.751993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.750463Z&quot;}}" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(a, b, c):</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b <span class="op">+</span> c</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example call:</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="op">*</span>elements)) <span class="co"># 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.736414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.735498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.751993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.750463Z&quot;}}" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(a, b, c):</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b <span class="op">+</span> c</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example call:</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total(<span class="op">*</span>elements)) <span class="co"># 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>12</code></pre>
 </div>
@@ -1758,17 +1655,17 @@ Use <code>**kargs</code> to pass a variable number of keyword arguments as a dic
 def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
 </div>
 </div>
-<div id="cell-59" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unDict(<span class="op">**</span>kargs):</span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kargs</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Examples of calls</span></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="co">## Using named parameters:</span></span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(a<span class="op">=</span><span class="dv">23</span>, b<span class="op">=</span><span class="dv">42</span>)) <span class="co"># {'a': 23, 'b': 42}</span></span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="co">## Providing a dictionary:</span></span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>mots <span class="op">=</span> {<span class="st">'d'</span>: <span class="dv">85</span>, <span class="st">'e'</span>: <span class="dv">14</span>, <span class="st">'f'</span>: <span class="dv">9</span>}</span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(<span class="op">**</span>mots)) <span class="co"># {'d': 85, 'e': 14, 'f': 9}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-53" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unDict(<span class="op">**</span>kargs):</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kargs</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Examples of calls</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="co">## Using named parameters:</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(a<span class="op">=</span><span class="dv">23</span>, b<span class="op">=</span><span class="dv">42</span>)) <span class="co"># {'a': 23, 'b': 42}</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co">## Providing a dictionary:</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>mots <span class="op">=</span> {<span class="st">'d'</span>: <span class="dv">85</span>, <span class="st">'e'</span>: <span class="dv">14</span>, <span class="st">'f'</span>: <span class="dv">9</span>}</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(<span class="op">**</span>mots)) <span class="co"># {'d': 85, 'e': 14, 'f': 9}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'a': 23, 'b': 42}
 {'d': 85, 'e': 14, 'f': 9}</code></pre>
@@ -1783,15 +1680,15 @@ def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Ex
 After creating a function (especially a relatively long and complex one), it is highly recommended to document it to allow other users to understand it quickly. Function documentation is typically a string that provides an overview of the function and useful details. This description is generally specified right after the function’s name declaration and before the definition of other instruction blocks. The example below illustrates how to document a function and how to access this documentation when needed.
 </p>
 </div>
-<div id="cell-61" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> volumeSphere():</span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" This program calculates the volume of a sphere.</span></span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="co">    The function is defined with a single required argument r</span></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co">    which represents the radius of the sphere.</span></span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="co">    It can take any positive value."""</span></span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter the radius of the sphere: "</span>))</span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">4</span> <span class="op">*</span> PI <span class="op">*</span> r<span class="op">**</span><span class="dv">3</span>) <span class="op">/</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-55" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> volumeSphere():</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" This program calculates the volume of a sphere.</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co">    The function is defined with a single required argument r</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co">    which represents the radius of the sphere.</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="co">    It can take any positive value."""</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter the radius of the sphere: "</span>))</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">4</span> <span class="op">*</span> PI <span class="op">*</span> r<span class="op">**</span><span class="dv">3</span>) <span class="op">/</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <div>
@@ -1802,8 +1699,8 @@ In the definition of the <code>volumeSphere</code> function, the string does not
 print(volumeSphere.__doc__)
 </div>
 </div>
-<div id="cell-63" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.781920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.781080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.910221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.907632Z&quot;}}" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volumeSphere.__doc__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.781920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.781080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.910221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.907632Z&quot;}}" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volumeSphere.__doc__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
@@ -1894,9 +1791,9 @@ Personal modules
 It is often said that Python comes “batteries included” due to its standard library, which is rich with over 200 packages and modules designed to address a wide range of common problems. See <a href="https://docs.python.org/3/library/index.html" target="_blank">The Python Standard Library</a>.
 </p>
 </div>
-<div id="cell-65" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.919568Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.918653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.938547Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.936415Z&quot;}}" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dir</span>(math)  <span class="co"># To see the list of functions and attributes in the module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-59" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.919568Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.918653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.938547Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.936415Z&quot;}}" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dir</span>(math)  <span class="co"># To see the list of functions and attributes in the module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="26">
 <pre><code>['__doc__',
  '__loader__',
@@ -1967,8 +1864,8 @@ It is often said that Python comes “batteries included” due to its standard 
  'ulp']</code></pre>
 </div>
 </div>
-<div id="cell-66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.947803Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.946837Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.958260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.956821Z&quot;}}" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(math.gamma)  <span class="co"># Displays the documentation for the gamma function in the math module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.947803Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.946837Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.958260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.956821Z&quot;}}" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(math.gamma)  <span class="co"># Displays the documentation for the gamma function in the math module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Help on built-in function gamma in module math:
 
@@ -1977,13 +1874,13 @@ gamma(x, /)
 </code></pre>
 </div>
 </div>
-<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.965395Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.964462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.976589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.973413Z&quot;}}" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin  <span class="co"># Imports the sine function</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, sin, tan, pi  <span class="co"># Imports the cosine, sine, tangent functions, and the value of pi (3.14)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.965395Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.964462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.976589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.973413Z&quot;}}" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin  <span class="co"># Imports the sine function</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, sin, tan, pi  <span class="co"># Imports the cosine, sine, tangent functions, and the value of pi (3.14)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.986329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.983565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.995419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.994042Z&quot;}}" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span>  <span class="co"># Imports all functions and constants from the math module (equivalent to import math)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.986329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.983565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.995419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.994042Z&quot;}}" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span>  <span class="co"># Imports all functions and constants from the math module (equivalent to import math)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
 <div>
@@ -1996,13 +1893,13 @@ gamma(x, /)
 from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Returns the square root of v<br> y = exp(v) # Returns the exponential of v<br> z = log(v) # Returns the natural logarithm of v
 </div>
 </div>
-<div id="cell-70" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.003447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.002615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.015308Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.013758Z&quot;}}" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="dv">16</span>  <span class="co"># defines a variable v</span></span>
-<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> sqrt(v)  <span class="co"># Returns the square root of v</span></span>
-<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> exp(v)   <span class="co"># Returns the exponential of v</span></span>
-<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> log(v)   <span class="co"># Returns the natural logarithm of v</span></span>
-<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v, x, y, z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-64" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.003447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.002615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.015308Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.013758Z&quot;}}" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="dv">16</span>  <span class="co"># defines a variable v</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> sqrt(v)  <span class="co"># Returns the square root of v</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> exp(v)   <span class="co"># Returns the exponential of v</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> log(v)   <span class="co"># Returns the natural logarithm of v</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v, x, y, z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>16 4.0 8886110.520507872 2.772588722239781</code></pre>
 </div>
@@ -2018,29 +1915,29 @@ from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Retur
 from random import random, randint, seed, uniform, randrange, sample, shuffle # Imports some useful functions from random
 </div>
 </div>
-<div id="cell-72" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.025277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.024419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.034799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.033068Z&quot;}}" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.random()  <span class="co"># Returns a random number between 0.0 and 1.0</span></span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.025277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.024419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.034799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.033068Z&quot;}}" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.random()  <span class="co"># Returns a random number between 0.0 and 1.0</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0.5225958298766338</code></pre>
 </div>
 </div>
-<div id="cell-73" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.041774Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.040812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.053481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.049703Z&quot;}}" data-execution_count="32">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.randint(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random integer between 5 and 17 (inclusive)</span></span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.041774Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.040812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.053481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.049703Z&quot;}}" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.randint(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random integer between 5 and 17 (inclusive)</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>9</code></pre>
 </div>
 </div>
-<div id="cell-74" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.060480Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.059481Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.075465Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.073839Z&quot;}}" data-execution_count="33">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.uniform(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random floating-point number between 5 and 17</span></span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.060480Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.059481Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.075465Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.073839Z&quot;}}" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.uniform(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random floating-point number between 5 and 17</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>5.790633650120283</code></pre>
 </div>
@@ -2215,8 +2112,8 @@ Here, the constant <code>x</code> is imported from the <code>mesattributs</code>
 </p>
 </div>
 </div>
-<div id="cell-81" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.085382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.084549Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.169418Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.167814Z&quot;}}" data-execution_count="34">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesfonctions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-75" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.085382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.084549Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.169418Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.167814Z&quot;}}" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesfonctions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
@@ -2228,8 +2125,8 @@ Cell <span class="ansi-green-fg ansi-bold">In[34], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-82" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.177567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.176726Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.245969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.243054Z&quot;}}" data-execution_count="35">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>mesfonctions.additionner(<span class="dv">23</span>,<span class="dv">89</span>) <span class="op">==</span> <span class="dv">112</span>  <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-76" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.177567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.176726Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.245969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.243054Z&quot;}}" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>mesfonctions.additionner(<span class="dv">23</span>,<span class="dv">89</span>) <span class="op">==</span> <span class="dv">112</span>  <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
@@ -2241,8 +2138,8 @@ Cell <span class="ansi-green-fg ansi-bold">In[35], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-83" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.255419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.254575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.341322Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.339921Z&quot;}}" data-execution_count="36">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesattributs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-77" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.255419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.254575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.341322Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.339921Z&quot;}}" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesattributs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
@@ -2254,8 +2151,8 @@ Cell <span class="ansi-green-fg ansi-bold">In[36], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-84" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.351136Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.349620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.426123Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.423774Z&quot;}}" data-execution_count="37">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>mesattributs.x <span class="op">==</span> <span class="dv">100</span> <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-78" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.351136Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.349620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.426123Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.423774Z&quot;}}" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>mesattributs.x <span class="op">==</span> <span class="dv">100</span> <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>

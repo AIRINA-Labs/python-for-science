@@ -880,6 +880,60 @@ You’ve been writing Python code and saving files. But what happens when you ma
 <ol type="1">
 <li><a href="http://git-scm.com/book">git book</a> - Free and Open</li>
 </ol>
+<!-- gitignore-section-v1 -->
+<p class="banner-heading">
+📝 <code>.gitignore</code> — telling Git what to skip
+</p>
+<p>
+Every real repository has files Git should never track: temporary build output, virtual environments, secrets, large data dumps. You list those in a plain-text file named <code>.gitignore</code> at the repo root. Git reads it automatically and skips anything that matches.
+</p>
+<p>
+For a scientific-Python project, a minimum sane start looks like:
+</p>
+<pre class="gitignore"><code># Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints and auto-generated figure directories
+.ipynb_checkpoints/
+*.quarto_ipynb
+*_files/
+
+# Editor and OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit these
+.env
+*.key
+*.pem
+
+# Large data — track metadata, not the dump
+data/raw/
+*.parquet
+*.hdf5</code></pre>
+<p>
+Three habits that save you later:
+</p>
+<ul>
+<li>
+Create <code>.gitignore</code> <strong>before</strong> you run <code>git add .</code>. Ignoring a file after it’s been tracked requires an extra <code>git rm –cached &lt;file&gt;</code> step.
+</li>
+<li>
+Commit the <code>.gitignore</code> itself — teammates need the same rules.
+</li>
+<li>
+For language-specific templates, GitHub maintains a canonical collection at <a href="https://github.com/github/gitignore" target="_blank">github.com/github/gitignore</a>. The <code>Python.gitignore</code> file there is a solid starting point.
+</li>
+</ul>
 <div class="learn-block">
 <p class="learn-heading">
 Key takeaways
