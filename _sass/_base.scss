@@ -121,6 +121,12 @@ pre, code, .sourceCode {
   font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   font-size: 0.86em;
 }
+/* Bare <code> (not inside <pre>, not inside prose) — Bootstrap ships a
+   white default that collides with the light cream bg. Force inherited ink. */
+code:not(pre code) {
+  color: var(--ink);
+  background: transparent;
+}
 pre.sourceCode {
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);

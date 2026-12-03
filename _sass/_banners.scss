@@ -14,10 +14,14 @@
   color: var(--ink);
   margin-top: 0;
 }
-.banner h3 {
+.banner h3,
+.banner .banner-heading {
+  display: block;
+  color: var(--ink);
   font-size: var(--fs-h4);
+  font-weight: 600;
   letter-spacing: -0.01em;
-  margin-bottom: var(--sp-2);
+  margin: 0 0 var(--sp-2);
 }
 .banner p, .banner li { color: var(--ink-2); }
 .banner ul, .banner ol { margin: var(--sp-2) 0 var(--sp-1); padding-left: var(--sp-5); }
