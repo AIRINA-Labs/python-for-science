@@ -29,9 +29,8 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 :::
 
 ::: {.cta-row}
-[Start Lecture 0 →](lectures/00-shell.html){.cta .cta-primary}
-[Choose your path →](#paths){.cta .cta-ghost}
-[Full curriculum](#curriculum){.cta .cta-ghost}
+[Start learning →](lectures/00-shell.html){.cta .cta-primary}
+[Pick your path](#paths){.cta .cta-ghost}
 :::
 :::
 
@@ -41,305 +40,249 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 ::::
 ::::
 
-## How to use this book {.landing-section}
+## Start here {.landing-section}
 
 ```{=html}
-<div class="howto-grid">
-  <a class="howto-card" href="lectures/00-shell.html" aria-label="Read online — every lecture renders as an HTML page with a searchable sidebar">
+<div class="start-grid">
+  <a class="start-card" href="lectures/00-shell.html">
     <span class="icon icon-book" aria-hidden="true"></span>
-    <strong class="howto-title">Read online</strong>
+    <strong class="start-title">Read online</strong>
     <p>Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.</p>
   </a>
-  <a class="howto-card" href="https://colab.research.google.com/github/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" target="_blank" rel="noopener" aria-label="Run on Google Colab — no local Python needed">
+  <a class="start-card" href="https://colab.research.google.com/github/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" target="_blank" rel="noopener">
     <span class="icon icon-cloud-up" aria-hidden="true"></span>
-    <strong class="howto-title">Run on Colab</strong>
-    <p>Click the top-of-lecture icon to open in Google Colab. No local Python needed.</p>
+    <strong class="start-title">Run on Colab</strong>
+    <p>Open any lecture in Google Colab with one click. No local Python needed.</p>
   </a>
-  <a class="howto-card" href="supplements/lab-prerequisites.html" aria-label="Run locally — follow the prerequisites lab to launch Jupyter from your machine">
+  <a class="start-card" href="supplements/lab-prerequisites.html">
     <span class="icon icon-monitor" aria-hidden="true"></span>
-    <strong class="howto-title">Run locally</strong>
-    <p>Clone the repo, follow the Prerequisites lab, then launch Jupyter or JupyterLab.</p>
-  </a>
-  <a class="howto-card" href="https://github.com/AIRINA-Labs/python-for-science" target="_blank" rel="noopener" aria-label="Contribute on GitHub — open an issue or pull request">
-    <span class="icon icon-github" aria-hidden="true"></span>
-    <strong class="howto-title">Contribute</strong>
-    <p>Spot an issue or want to add something? Open an issue or PR — "Edit this page" is on every lecture.</p>
+    <strong class="start-title">Run locally</strong>
+    <p>Clone the repo, follow the Prerequisites lab, then launch Jupyter from your machine.</p>
   </a>
 </div>
 ```
 
 ## Learning paths {#paths .landing-section}
 
-::: {.paths-intro}
-Eighteen lectures, four ways through them. Each path reuses the same material in a different order and pairs it with a read-next pointer to the literature you'll want after this course ends.
+Four ways through the 18 lectures. Pick your lens — the lectures stay the same; the order and the read-next pointer are what changes.
+
+```{=html}
+<div class="path-tiles">
+
+  <details class="path-tile" id="path-sci">
+    <summary>
+      <span class="path-icon icon-flask" aria-hidden="true"></span>
+      <span class="path-meta">Default · 18 lectures</span>
+      <strong class="path-title">Scientific computing</strong>
+      <p class="path-framing-short">The canonical curriculum. For physicists, engineers, and anyone who ends up driving a numerical pipeline.</p>
+      <span class="path-arrow">See path</span>
+    </summary>
+    <div class="path-body">
+      <p class="path-framing-full">The canonical curriculum. Shell, Git, the Python core, NumPy, Matplotlib, Pandas. The version you'd teach a first-year graduate student in physics, materials science, or engineering who has never touched Python.</p>
+      <ol class="path-list path-list-default">
+        <li><a href="lectures/00-shell.html"><span class="num">00</span><span class="title">The shell</span></a></li>
+        <li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
+        <li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
+        <li><a href="lectures/03-strings-files.html"><span class="num">03</span><span class="title">Strings and files</span></a></li>
+        <li><a href="lectures/04-git.html"><span class="num">04</span><span class="title">Version control with Git</span></a></li>
+        <li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
+        <li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
+        <li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
+        <li><a href="lectures/08-recursion-lambda.html"><span class="num">08</span><span class="title">Recursion and lambda</span></a></li>
+        <li><a href="lectures/09-errors-debugging.html"><span class="num">09</span><span class="title">Errors and debugging</span></a></li>
+        <li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
+        <li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
+        <li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
+        <li><a href="lectures/13-oop.html"><span class="num">13</span><span class="title">Object-oriented programming</span></a></li>
+        <li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
+        <li><a href="lectures/15-pandas.html"><span class="num">15</span><span class="title">Pandas for data analysis</span></a></li>
+        <li><a href="lectures/16-decorators.html"><span class="num">16</span><span class="title">Decorators and context managers</span></a></li>
+        <li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
+      </ol>
+      <a class="path-cta" href="lectures/00-shell.html">Start with Lecture 00 →</a>
+      <p class="path-next"><span class="label">Read next</span> <em>Python Data Science Handbook</em> (VanderPlas); SciPy lecture notes; <em>Effective Python</em> (Slatkin).</p>
+    </div>
+  </details>
+
+  <details class="path-tile" id="path-cs">
+    <summary>
+      <span class="path-icon icon-code" aria-hidden="true"></span>
+      <span class="path-meta">Fast-track · 10 lectures</span>
+      <strong class="path-title">For computer scientists</strong>
+      <p class="path-framing-short">Skip the scientific stack. Lean hard into Pythonic patterns, OOP, decorators, and data formats.</p>
+      <span class="path-arrow">See path</span>
+    </summary>
+    <div class="path-body">
+      <p class="path-framing-full">You already know a systems language and want Python idioms fast. Skip the scientific stack entirely; lean hard into Pythonic patterns, OOP, decorators, and the data-formats layer that'll show up in any production service you touch.</p>
+      <ol class="path-list">
+        <li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
+        <li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
+        <li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
+        <li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
+        <li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
+        <li><a href="lectures/08-recursion-lambda.html"><span class="num">08</span><span class="title">Recursion and lambda</span></a></li>
+        <li><a href="lectures/13-oop.html"><span class="num">13</span><span class="title">Object-oriented programming</span></a></li>
+        <li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
+        <li><a href="lectures/16-decorators.html"><span class="num">16</span><span class="title">Decorators and context managers</span></a></li>
+        <li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
+      </ol>
+      <a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
+      <p class="path-next"><span class="label">Read next</span> <em>Fluent Python</em> (Ramalho); the CPython internals series; PEP 8 / PEP 20 / PEP 257.</p>
+    </div>
+  </details>
+
+  <details class="path-tile" id="path-ml">
+    <summary>
+      <span class="path-icon icon-cpu" aria-hidden="true"></span>
+      <span class="path-meta">Data-first · 10 lectures</span>
+      <strong class="path-title">Toward data and ML</strong>
+      <p class="path-framing-short">Headed for pandas pipelines, scikit-learn, or PyTorch. Minimize shell and Git; maximize NumPy and Pandas.</p>
+      <span class="path-arrow">See path</span>
+    </summary>
+    <div class="path-body">
+      <p class="path-framing-full">You're headed for pandas pipelines, scikit-learn, or PyTorch. Minimize shell and Git; move fast through containers and functions; spend time on NumPy, Matplotlib, Pandas, and the data-formats that'll feed your models.</p>
+      <ol class="path-list">
+        <li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
+        <li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
+        <li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
+        <li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
+        <li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
+        <li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
+        <li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
+        <li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
+        <li><a href="lectures/15-pandas.html"><span class="num">15</span><span class="title">Pandas for data analysis</span></a></li>
+        <li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
+      </ol>
+      <a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
+      <p class="path-next"><span class="label">Read next</span> scikit-learn user guide; <em>Python Data Science Handbook</em> (VanderPlas); <em>Hands-On Machine Learning</em> (Géron); the PyTorch or JAX tutorials.</p>
+    </div>
+  </details>
+
+  <details class="path-tile" id="path-math">
+    <summary>
+      <span class="path-icon icon-sigma" aria-hidden="true"></span>
+      <span class="path-meta">Applied math · 9 lectures</span>
+      <strong class="path-title">Toward numerics and math</strong>
+      <p class="path-framing-short">Headed for SciPy, SymPy, or JAX. Python as a vehicle for algorithms and symbolic computation.</p>
+      <span class="path-arrow">See path</span>
+    </summary>
+    <div class="path-body">
+      <p class="path-framing-full">You'll end up in SciPy, SymPy, or JAX. Python here is a vehicle for numerical algorithms, discretizations, and symbolic computation. The course gets you to the NumPy ceiling; the read-next list takes you the rest of the way.</p>
+      <ol class="path-list">
+        <li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
+        <li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
+        <li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
+        <li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
+        <li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
+        <li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
+        <li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
+        <li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
+        <li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
+      </ol>
+      <a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
+      <p class="path-next"><span class="label">Read next</span> SciPy lecture notes; <em>Numerical Recipes</em> (3rd ed.); SymPy tutorial; <em>Deep Learning with JAX</em>; the QuantEcon lectures.</p>
+    </div>
+  </details>
+
+</div>
+```
+
+## The 18 lectures {#curriculum .landing-section}
+
+Grouped into four parts. Click a chip for the lecture; hover for the title.
+
+```{=html}
+<div class="chip-curriculum">
+
+  <div class="chip-part">
+    <div class="chip-part-header">
+      <span class="roman">I</span>
+      <span class="part-title">Foundations</span>
+      <span class="part-meta">5 lectures</span>
+    </div>
+    <div class="chip-row">
+      <a class="lx-chip" href="lectures/00-shell.html" data-title="The shell">00</a>
+      <a class="lx-chip" href="lectures/01-intro-python.html" data-title="Introduction to Python">01</a>
+      <a class="lx-chip" href="lectures/02-variables.html" data-title="Variables, types, and assignment">02</a>
+      <a class="lx-chip" href="lectures/03-strings-files.html" data-title="Strings and files">03</a>
+      <a class="lx-chip" href="lectures/04-git.html" data-title="Version control with Git">04</a>
+    </div>
+  </div>
+
+  <div class="chip-part">
+    <div class="chip-part-header">
+      <span class="roman">II</span>
+      <span class="part-title">Core language</span>
+      <span class="part-meta">5 lectures</span>
+    </div>
+    <div class="chip-row">
+      <a class="lx-chip" href="lectures/05-containers.html" data-title="Iterable objects and containers">05</a>
+      <a class="lx-chip" href="lectures/06-flow-control.html" data-title="Flow control and loops">06</a>
+      <a class="lx-chip" href="lectures/07-functions.html" data-title="Functions, modules, and packages">07</a>
+      <a class="lx-chip" href="lectures/08-recursion-lambda.html" data-title="Recursion and lambda">08</a>
+      <a class="lx-chip" href="lectures/09-errors-debugging.html" data-title="Errors and debugging">09</a>
+    </div>
+  </div>
+
+  <div class="chip-part">
+    <div class="chip-part-header">
+      <span class="roman">III</span>
+      <span class="part-title">Scientific stack</span>
+      <span class="part-meta">3 lectures</span>
+    </div>
+    <div class="chip-row">
+      <a class="lx-chip" href="lectures/10-numpy-1.html" data-title="NumPy, part 1">10</a>
+      <a class="lx-chip" href="lectures/11-numpy-2.html" data-title="NumPy, part 2">11</a>
+      <a class="lx-chip" href="lectures/12-matplotlib.html" data-title="Matplotlib">12</a>
+    </div>
+  </div>
+
+  <div class="chip-part">
+    <div class="chip-part-header">
+      <span class="roman">IV</span>
+      <span class="part-title">Advanced Python</span>
+      <span class="part-meta">5 lectures</span>
+    </div>
+    <div class="chip-row">
+      <a class="lx-chip" href="lectures/13-oop.html" data-title="Object-oriented programming">13</a>
+      <a class="lx-chip" href="lectures/14-comprehensions.html" data-title="List comprehensions and generators">14</a>
+      <a class="lx-chip" href="lectures/15-pandas.html" data-title="Pandas for data analysis">15</a>
+      <a class="lx-chip" href="lectures/16-decorators.html" data-title="Decorators and context managers">16</a>
+      <a class="lx-chip" href="lectures/17-data-apis.html" data-title="Data formats and APIs">17</a>
+    </div>
+  </div>
+
+  <div class="chip-part">
+    <div class="chip-part-header">
+      <span class="roman">S</span>
+      <span class="part-title">Supplements</span>
+      <span class="part-meta">5 items</span>
+    </div>
+    <div class="chip-row">
+      <a class="lx-chip" href="supplements/lab-prerequisites.html" data-title="Prerequisites lab">LP</a>
+      <a class="lx-chip" href="supplements/lab-0.html" data-title="Lab 0 — Markdown + notebooks">L0</a>
+      <a class="lx-chip" href="supplements/challenge-1.html" data-title="Challenge 1 — beginner">C1</a>
+      <a class="lx-chip" href="supplements/challenge-2.html" data-title="Challenge 2 — intermediate">C2</a>
+      <a class="lx-chip" href="supplements/challenge-3.html" data-title="Challenge 3 — advanced">C3</a>
+    </div>
+  </div>
+
+</div>
+
+<a class="view-full-link" href="curriculum.html">View full curriculum with descriptions →</a>
+```
+
+## Resources {.landing-section}
+
+::: {.resources-grid}
+::: {.resources-col}
+<div class="resources-label">Francophone</div>
+[In2Py — bases de programmation Python](https://gabayae.github.io/bases_de_programmation_python/) · [Cahiers virtuels In2Py](https://github.com/gabayae/bases_de_programmation_python-cahiers-virtuels-de-cours) · [Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/) · [Le tutoriel Python officiel (fr)](https://docs.python.org/fr/3/tutorial/) · *Au cœur de Python* · *Programmation Python*
 :::
-
-::: {.paths-grid}
-
-::: {.path-card #path-sci}
-<span class="path-icon icon-flask" aria-hidden="true"></span>
-<div class="path-eyebrow">Default · 18 lectures</div>
-<h3 class="path-title">Scientific computing</h3>
-<p class="path-framing">The canonical curriculum. Shell, Git, the Python core, NumPy, Matplotlib, Pandas. The version you'd teach a first-year graduate student in physics, materials science, or engineering who has never touched Python.</p>
-
-<ol class="path-list">
-<li><a href="lectures/00-shell.html"><span class="num">00</span><span class="title">The shell</span></a></li>
-<li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
-<li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
-<li><a href="lectures/03-strings-files.html"><span class="num">03</span><span class="title">Strings and files</span></a></li>
-<li><a href="lectures/04-git.html"><span class="num">04</span><span class="title">Version control with Git</span></a></li>
-<li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
-<li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
-<li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
-<li><a href="lectures/08-recursion-lambda.html"><span class="num">08</span><span class="title">Recursion and lambda</span></a></li>
-<li><a href="lectures/09-errors-debugging.html"><span class="num">09</span><span class="title">Errors and debugging</span></a></li>
-<li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
-<li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
-<li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
-<li><a href="lectures/13-oop.html"><span class="num">13</span><span class="title">Object-oriented programming</span></a></li>
-<li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
-<li><a href="lectures/15-pandas.html"><span class="num">15</span><span class="title">Pandas for data analysis</span></a></li>
-<li><a href="lectures/16-decorators.html"><span class="num">16</span><span class="title">Decorators and context managers</span></a></li>
-<li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
-</ol>
-
-<a class="path-cta" href="lectures/00-shell.html">Start with Lecture 00 →</a>
-<p class="path-next"><span class="label">Read next</span> *Python Data Science Handbook* (VanderPlas); SciPy lecture notes; *Effective Python* (Slatkin).</p>
+::: {.resources-col}
+<div class="resources-label">Anglophone</div>
+[Software Carpentry — Python lessons](https://software-carpentry.org/lessons/) · [How to Think Like a Computer Scientist](https://greenteapress.com/wp/think-python-2e/) · [The Python Tutorial (docs.python.org)](https://docs.python.org/3/tutorial/) · [Dive Into Python 3](https://diveintopython3.problemsolving.io/) · [AIMS Python course](https://python.aims.ac.za/)
 :::
-
-::: {.path-card #path-cs}
-<span class="path-icon icon-code" aria-hidden="true"></span>
-<div class="path-eyebrow">Fast-track · 10 lectures</div>
-<h3 class="path-title">For computer scientists</h3>
-<p class="path-framing">You already know a systems language and want Python idioms fast. Skip the scientific stack entirely; lean hard into Pythonic patterns, OOP, decorators, and the data-formats layer that'll show up in any production service you touch.</p>
-
-<ol class="path-list">
-<li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
-<li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
-<li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
-<li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
-<li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
-<li><a href="lectures/08-recursion-lambda.html"><span class="num">08</span><span class="title">Recursion and lambda</span></a></li>
-<li><a href="lectures/13-oop.html"><span class="num">13</span><span class="title">Object-oriented programming</span></a></li>
-<li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
-<li><a href="lectures/16-decorators.html"><span class="num">16</span><span class="title">Decorators and context managers</span></a></li>
-<li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
-</ol>
-
-<a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
-<p class="path-next"><span class="label">Read next</span> *Fluent Python* (Ramalho); the CPython internals series; PEP 8 / PEP 20 / PEP 257.</p>
-:::
-
-::: {.path-card #path-ml}
-<span class="path-icon icon-cpu" aria-hidden="true"></span>
-<div class="path-eyebrow">Data-first · 10 lectures</div>
-<h3 class="path-title">Toward data and ML</h3>
-<p class="path-framing">You're headed for pandas pipelines, scikit-learn, or PyTorch. Minimize shell and Git; move fast through containers and functions; spend time on NumPy, Matplotlib, Pandas, and the data-formats that'll feed your models.</p>
-
-<ol class="path-list">
-<li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
-<li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
-<li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
-<li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
-<li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
-<li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
-<li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
-<li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
-<li><a href="lectures/15-pandas.html"><span class="num">15</span><span class="title">Pandas for data analysis</span></a></li>
-<li><a href="lectures/17-data-apis.html"><span class="num">17</span><span class="title">Data formats and APIs</span></a></li>
-</ol>
-
-<a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
-<p class="path-next"><span class="label">Read next</span> scikit-learn user guide; *Python Data Science Handbook* (VanderPlas); *Hands-On Machine Learning* (Géron); the PyTorch or JAX tutorials.</p>
-:::
-
-::: {.path-card #path-math}
-<span class="path-icon icon-sigma" aria-hidden="true"></span>
-<div class="path-eyebrow">Applied math · 9 lectures</div>
-<h3 class="path-title">Toward numerics and applied math</h3>
-<p class="path-framing">You'll end up in SciPy, SymPy, or JAX. Python here is a vehicle for numerical algorithms, discretizations, and symbolic computation. The course gets you to the NumPy ceiling; the read-next list takes you the rest of the way.</p>
-
-<ol class="path-list">
-<li><a href="lectures/01-intro-python.html"><span class="num">01</span><span class="title">Introduction to Python</span></a></li>
-<li><a href="lectures/02-variables.html"><span class="num">02</span><span class="title">Variables, types, and assignment</span></a></li>
-<li><a href="lectures/05-containers.html"><span class="num">05</span><span class="title">Iterable objects and containers</span></a></li>
-<li><a href="lectures/06-flow-control.html"><span class="num">06</span><span class="title">Flow control and loops</span></a></li>
-<li><a href="lectures/07-functions.html"><span class="num">07</span><span class="title">Functions, modules, and packages</span></a></li>
-<li><a href="lectures/10-numpy-1.html"><span class="num">10</span><span class="title">NumPy, part 1</span></a></li>
-<li><a href="lectures/11-numpy-2.html"><span class="num">11</span><span class="title">NumPy, part 2</span></a></li>
-<li><a href="lectures/12-matplotlib.html"><span class="num">12</span><span class="title">Matplotlib</span></a></li>
-<li><a href="lectures/14-comprehensions.html"><span class="num">14</span><span class="title">List comprehensions and generators</span></a></li>
-</ol>
-
-<a class="path-cta" href="lectures/01-intro-python.html">Start with Lecture 01 →</a>
-<p class="path-next"><span class="label">Read next</span> SciPy lecture notes; *Numerical Recipes* (3rd ed.); SymPy tutorial; *Deep Learning with JAX*; the QuantEcon lectures.</p>
-:::
-
-:::
-
-::: {.paths-footer}
-Not sure which? Start with **Scientific computing** — it's the broadest and the most Africa-anchored. You can switch lenses whenever you want; the lectures are the same no matter which path you take.
-:::
-
-## Curriculum {#curriculum .landing-section}
-
-::: {.curriculum}
-
-::: {.part}
-<header><span class="roman">I</span><span class="part-title">Foundations</span><span class="part-meta">5 lectures</span></header>
-::: {.lectures}
-<a class="lecture-row" href="lectures/00-shell.html">
-<span class="num">00</span>
-<span class="title">The Shell<br><span class="summary">Navigate the Unix/Linux filesystem with <code>cd</code>, <code>ls</code>, <code>grep</code>, pipes.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip beginner">beginner</span>
-</a>
-<a class="lecture-row" href="lectures/01-intro-python.html">
-<span class="num">01</span>
-<span class="title">Introduction to Python<br><span class="summary">Interpreters, Jupyter, first scripts, the REPL mindset.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip intro">intro</span>
-</a>
-<a class="lecture-row" href="lectures/02-variables.html">
-<span class="num">02</span>
-<span class="title">Variables, types, and assignment<br><span class="summary">Dynamic typing, <code>int</code>/<code>float</code>/<code>bool</code>/<code>str</code>, casting, multiple assignment.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip beginner">beginner</span>
-</a>
-<a class="lecture-row" href="lectures/03-strings-files.html">
-<span class="num">03</span>
-<span class="title">Strings and files<br><span class="summary">Slicing, formatting, f-strings, <code>open()</code>, reading and writing files.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip beginner">beginner</span>
-</a>
-<a class="lecture-row" href="lectures/04-git.html">
-<span class="num">04</span>
-<span class="title">Version control with Git<br><span class="summary">init, add, commit, branches, remotes — the minimum you need.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip intro">intro</span>
-</a>
-:::
-:::
-
-::: {.part}
-<header><span class="roman">II</span><span class="part-title">Core language</span><span class="part-meta">5 lectures</span></header>
-::: {.lectures}
-<a class="lecture-row" href="lectures/05-containers.html">
-<span class="num">05</span>
-<span class="title">Iterable objects and containers<br><span class="summary">Lists, tuples, dicts, sets — when to reach for which.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip beginner">beginner</span>
-</a>
-<a class="lecture-row" href="lectures/06-flow-control.html">
-<span class="num">06</span>
-<span class="title">Flow control and loops<br><span class="summary"><code>if</code>, <code>for</code>, <code>while</code>, <code>break</code>/<code>continue</code>, the <code>else</code> on loops.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip beginner">beginner</span>
-</a>
-<a class="lecture-row" href="lectures/07-functions.html">
-<span class="num">07</span>
-<span class="title">Functions, modules, and packages<br><span class="summary">Parameters, defaults, <code>*args</code>/<code>**kwargs</code>, imports, packages.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-<a class="lecture-row" href="lectures/08-recursion-lambda.html">
-<span class="num">08</span>
-<span class="title">Recursion and lambda<br><span class="summary">The call stack, base cases, <code>lambda</code>, <code>map</code>, <code>filter</code>.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-<a class="lecture-row" href="lectures/09-errors-debugging.html">
-<span class="num">09</span>
-<span class="title">Errors and debugging<br><span class="summary">Exceptions, <code>try</code>/<code>except</code>, the stack trace, a debugger walk-through.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-:::
-:::
-
-::: {.part}
-<header><span class="roman">III</span><span class="part-title">Scientific stack</span><span class="part-meta">3 lectures</span></header>
-::: {.lectures}
-<a class="lecture-row" href="lectures/10-numpy-1.html">
-<span class="num">10</span>
-<span class="title">NumPy, Part 1<br><span class="summary"><code>ndarray</code> basics, shapes, dtypes, element-wise ops, indexing.</span></span>
-<span class="meta">~75 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-<a class="lecture-row" href="lectures/11-numpy-2.html">
-<span class="num">11</span>
-<span class="title">NumPy, Part 2<br><span class="summary">Broadcasting, fancy indexing, vectorization patterns, linear algebra.</span></span>
-<span class="meta">~75 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-<a class="lecture-row" href="lectures/12-matplotlib.html">
-<span class="num">12</span>
-<span class="title">Matplotlib<br><span class="summary">The pyplot interface, figures/axes, subplots, styling, saving.</span></span>
-<span class="meta">~75 min</span>
-<span class="chip intermediate">intermediate</span>
-</a>
-:::
-:::
-
-::: {.part}
-<header><span class="roman">IV</span><span class="part-title">Advanced Python</span><span class="part-meta">5 lectures</span></header>
-::: {.lectures}
-<a class="lecture-row" href="lectures/13-oop.html">
-<span class="num">13</span>
-<span class="title">Object-Oriented programming<br><span class="summary">Classes, <code>__init__</code>, methods, inheritance, <code>@property</code>, <code>__repr__</code>.</span></span>
-<span class="meta">~75 min</span>
-<span class="chip advanced">advanced</span>
-</a>
-<a class="lecture-row" href="lectures/14-comprehensions.html">
-<span class="num">14</span>
-<span class="title">List comprehensions and generators<br><span class="summary">Comp syntax, generator expressions, <code>yield</code>, lazy evaluation.</span></span>
-<span class="meta">~60 min</span>
-<span class="chip advanced">advanced</span>
-</a>
-<a class="lecture-row" href="lectures/15-pandas.html">
-<span class="num">15</span>
-<span class="title">Pandas for data analysis<br><span class="summary"><code>Series</code>, <code>DataFrame</code>, <code>groupby</code>, joins, I/O, time series.</span></span>
-<span class="meta">~90 min</span>
-<span class="chip advanced">advanced</span>
-</a>
-<a class="lecture-row" href="lectures/16-decorators.html">
-<span class="num">16</span>
-<span class="title">Decorators and context managers<br><span class="summary"><code>@decorator</code> syntax, <code>functools.wraps</code>, the <code>with</code> statement, <code>contextlib</code>.</span></span>
-<span class="meta">~75 min</span>
-<span class="chip advanced">advanced</span>
-</a>
-<a class="lecture-row" href="lectures/17-data-apis.html">
-<span class="num">17</span>
-<span class="title">Data formats and APIs<br><span class="summary">CSV, JSON, Parquet; <code>requests</code>, REST APIs, rate limits, auth.</span></span>
-<span class="meta">~90 min</span>
-<span class="chip advanced">advanced</span>
-</a>
-:::
-:::
-
-:::
-
-## Pour les étudiants francophones {.landing-section}
-
-Ressources particulièrement utiles :
-
-::: {.resources}
-[In2Py — bases de programmation Python](https://gabayae.github.io/bases_de_programmation_python/)
-[Cahiers virtuels In2Py](https://github.com/gabayae/bases_de_programmation_python-cahiers-virtuels-de-cours)
-[Atelier-3P](https://ai-technipreneurs.github.io/site-officiel-atelier-3-P/)
-[Le tutoriel Python officiel (fr)](https://docs.python.org/fr/3/tutorial/)
-:::
-
-**Ouvrages de référence.** [Au cœur de Python](https://www.amazon.com/Au-coeur-Python-Notions-fondamentales/dp/2744021482) · [Programmation Python](https://www.eyrolles.com/Informatique/Livre/programmation-python-9782212124835/).
-
-## Useful resources {.landing-section}
-
-::: {.resources}
-[Software Carpentry — Python lessons](https://software-carpentry.org/lessons/)
-[How to Think Like a Computer Scientist](https://greenteapress.com/wp/think-python-2e/)
-[The Python Tutorial (docs.python.org)](https://docs.python.org/3/tutorial/)
-[Dive Into Python 3](https://diveintopython3.problemsolving.io/)
-[AIMS Python course](https://python.aims.ac.za/)
 :::
 
 ## Credits {.landing-section}
@@ -357,4 +300,8 @@ Ressources particulièrement utiles :
 <div class="label">Technical support</div>
 Built with help from the team at [ai.technipreneurs](https://github.com/ai-technipreneurs/ai-technipreneurs): [Awadi Katanga](https://www.linkedin.com/in/abalo-katanga/) · [Domini Leko](https://www.linkedin.com/in/domini-jocema-leko-moutouo-644b5799/).
 :::
+:::
+
+::: {.contribute-footer}
+Spot a bug or want to add a lecture? [Open an issue or PR on GitHub →](https://github.com/AIRINA-Labs/python-for-science)
 :::

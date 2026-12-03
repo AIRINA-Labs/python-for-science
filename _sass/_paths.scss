@@ -1,12 +1,13 @@
 /*-- scss:rules --*/
-/* /paths.html — Learning paths overlay.
-   4 cards in a 2x2 grid on wide screens, 1-col on mobile.
-   Default-path card spans both columns on wide screens since it carries
-   all 18 lectures. */
+/* Learning paths — compact tiles + inline <details> expansion.
+   Default state: four tiles side-by-side, each ~250px tall, icon +
+   meta + title + 1-line + "See path →". Click a tile's summary and
+   the <details> opens; the open tile spans the full row with the
+   lecture list, CTA, and read-next pointer. */
 
 .paths-intro {
   max-width: 68ch;
-  margin: 0 0 var(--sp-5);
+  margin: 0 0 var(--sp-4);
 }
 .paths-intro > p {
   font-size: var(--fs-lead);
@@ -14,45 +15,63 @@
   margin: 0;
 }
 
-.paths-grid {
+.path-tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5);
-  margin: 0 0 var(--sp-7);
-}
-.paths-grid .path-card:first-child {
-  grid-column: 1 / -1;  /* default path spans the full row */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 var(--sp-6);
+  align-items: start;
 }
 @media (max-width: 1100px) {
-  .paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .paths-grid .path-card:nth-child(4) { grid-column: 1 / -1; }
+  .path-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
-  .paths-grid { grid-template-columns: 1fr; }
-  .paths-grid .path-card:first-child,
-  .paths-grid .path-card:nth-child(4) { grid-column: auto; }
+@media (max-width: 640px) {
+  .path-tiles { grid-template-columns: 1fr; }
 }
 
-.path-card {
+/* ------- the tile (collapsed) ------- */
+.path-tile {
   background: var(--bg-elev);
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
-  padding: var(--sp-5) var(--sp-6) var(--sp-6);
-  display: flex;
-  flex-direction: column;
-  transition: border-color var(--dur-med) var(--ease),
-              box-shadow var(--dur-med) var(--ease),
+  padding: 0;
+  transition: border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease),
               transform var(--dur-fast) var(--ease);
+  overflow: hidden;
 }
-.path-card:hover {
-  border-color: var(--rule-strong);
+.path-tile:not([open]):hover {
+  border-color: var(--accent);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.path-tile[open] {
+  grid-column: 1 / -1;
+  border-color: var(--accent);
+  box-shadow: 0 16px 48px -20px var(--accent-glow);
 }
 
-.path-icon {
+/* summary = the always-visible tile header */
+.path-tile > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-5);
+  min-height: 220px;
+  outline: none;
+}
+.path-tile > summary::-webkit-details-marker { display: none; }
+.path-tile > summary::marker { display: none; }
+.path-tile > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.path-tile .path-icon {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   margin-bottom: var(--sp-3);
   background-color: var(--accent);
   mask-size: contain;
@@ -62,57 +81,93 @@
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: left center;
 }
-.path-icon.icon-flask {
+.path-tile .path-icon.icon-flask {
   mask-image: url(assets/icons/flask.svg);
   -webkit-mask-image: url(assets/icons/flask.svg);
 }
-.path-icon.icon-code {
+.path-tile .path-icon.icon-code {
   mask-image: url(assets/icons/code.svg);
   -webkit-mask-image: url(assets/icons/code.svg);
 }
-.path-icon.icon-cpu {
+.path-tile .path-icon.icon-cpu {
   mask-image: url(assets/icons/cpu.svg);
   -webkit-mask-image: url(assets/icons/cpu.svg);
 }
-.path-icon.icon-sigma {
+.path-tile .path-icon.icon-sigma {
   mask-image: url(assets/icons/sigma.svg);
   -webkit-mask-image: url(assets/icons/sigma.svg);
 }
 
-.path-eyebrow {
+.path-tile .path-meta {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: var(--fs-caption);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: var(--sp-3);
+  display: block;
+  margin-bottom: var(--sp-2);
 }
-.path-card .path-title {
+.path-tile .path-title {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.15rem);
+  font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.8rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: none;
+  display: block;
   margin: 0 0 var(--sp-3);
+  max-width: none;
 }
-.path-card .path-framing {
+.path-tile .path-framing-short {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  margin: 0 0 var(--sp-4);
+}
+.path-tile .path-arrow {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: -0.005em;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap var(--dur-fast) var(--ease);
+}
+.path-tile .path-arrow::after {
+  content: "→";
+  transition: transform var(--dur-fast) var(--ease);
+}
+.path-tile:not([open]):hover .path-arrow::after {
+  transform: translateX(3px);
+}
+.path-tile[open] .path-arrow::after {
+  content: "↓";
+}
+
+/* ------- the expanded body (shown when open) ------- */
+.path-tile .path-body {
+  padding: 0 var(--sp-5) var(--sp-5);
+  border-top: 1px solid var(--rule);
+  margin-top: 0;
+}
+.path-tile .path-body > p.path-framing-full {
   color: var(--ink-2);
   font-size: 0.97rem;
   line-height: 1.6;
-  margin: 0 0 var(--sp-4);
-  max-width: 54ch;
+  margin: var(--sp-5) 0 var(--sp-4);
+  max-width: 68ch;
 }
 
+/* lecture list — default path gets 2 cols because it has 18 items */
 .path-list {
   list-style: none;
   padding: 0;
   margin: 0 0 var(--sp-4);
 }
-/* default path (18 items) gets a 2-col grid; others stay 1-col */
-.path-card:first-child .path-list {
+.path-list.path-list-default {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: var(--sp-6);
@@ -123,7 +178,7 @@
   border-top: 1px solid var(--rule);
 }
 .path-list > li:first-child { border-top: 0; }
-.path-card:first-child .path-list > li:nth-child(2) { border-top: 0; }
+.path-list.path-list-default > li:nth-child(2) { border-top: 0; }
 .path-list > li > a {
   display: grid;
   grid-template-columns: 2.4ch 1fr;
@@ -158,7 +213,6 @@
 .path-cta {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
   min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
@@ -180,7 +234,7 @@
 }
 
 .path-next {
-  margin: auto 0 0;
+  margin: var(--sp-2) 0 0;
   padding-top: var(--sp-3);
   border-top: 1px dashed var(--rule);
   font-size: var(--fs-sm);
@@ -198,13 +252,138 @@
 }
 .path-next em { color: var(--ink-2); font-style: italic; }
 
-.paths-footer {
-  padding: var(--sp-5) var(--sp-6);
-  border: 1px dashed var(--rule);
-  border-radius: var(--radius-md);
-  color: var(--ink-2);
-  font-size: 0.98rem;
-  line-height: 1.6;
-  max-width: 68ch;
+/* ==== Chip-curriculum — compressed landing TOC ==== */
+.chip-curriculum {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0 var(--sp-3);
 }
-.paths-footer strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) {
+  .chip-curriculum { grid-template-columns: 1fr; }
+}
+.chip-part {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+}
+.chip-part-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--rule);
+}
+.chip-part-header .roman {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  min-width: 1.5ch;
+}
+.chip-part-header .part-title {
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+.chip-part-header .part-meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  color: var(--ink-mute);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.lx-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sub);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  position: relative;
+  transition: border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease);
+}
+.lx-chip:hover,
+.lx-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.lx-chip:hover::after,
+.lx-chip:focus-visible::after {
+  content: attr(data-title);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: var(--fs-caption);
+  letter-spacing: normal;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.view-full-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  padding: var(--sp-2) 0;
+  text-decoration: none !important;
+  margin-top: var(--sp-1);
+}
+.view-full-link:hover { color: var(--accent-2); }
+
+/* ==== curriculum sub-page intro ==== */
+.curriculum-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--sp-6);
+}
+.curriculum-intro h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: var(--fs-hero);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: none;
+  margin: 0 0 var(--sp-3);
+}
+.curriculum-intro > p {
+  font-size: var(--fs-lead);
+  color: var(--ink-2);
+  margin: 0;
+}
+.supplements-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin: var(--sp-4) 0 var(--sp-7);
+}

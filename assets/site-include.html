@@ -330,10 +330,27 @@
     document.body.appendChild(hint);
   }
 
+  // 5. Auto-open the matching .path-tile <details> when the URL hash
+  //    points to one. Supports the command-palette deep-link + the hero
+  //    CTA when it points at a specific path.
+  function openPathFromHash() {
+    const h = window.location.hash;
+    if (!h || h === '#') return;
+    try {
+      const el = document.querySelector(h);
+      if (el && el.tagName === 'DETAILS' && el.classList.contains('path-tile')) {
+        el.open = true;
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      }
+    } catch (e) {}
+  }
+
   function init() {
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
+    try { openPathFromHash(); } catch (e) {}
+    window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

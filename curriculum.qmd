@@ -1,0 +1,191 @@
+---
+title: "Full curriculum"
+pagetitle: "Full curriculum — PyPro-SCiDaS"
+description: "The 18-lecture + 5-supplement curriculum, grouped into four parts with per-lecture summaries."
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta property="og:title" content="PyPro-SCiDaS — Full curriculum">
+        <meta property="og:description" content="18 lectures + 5 supplements. Foundations → Core language → Scientific stack → Advanced Python.">
+        <meta property="og:url" content="https://airina-labs.github.io/python-for-science/curriculum.html">
+---
+
+::: {.curriculum-intro}
+# The 18 lectures
+
+Grouped into four parts. Each lecture is a Jupyter notebook you can read online, run on Google Colab, or clone and run locally. Difficulty chip on the right; estimated time in minutes.
+:::
+
+::: {.curriculum}
+
+::: {.part}
+<header><span class="roman">I</span><span class="part-title">Foundations</span><span class="part-meta">5 lectures</span></header>
+::: {.lectures}
+<a class="lecture-row" href="lectures/00-shell.html">
+<span class="num">00</span>
+<span class="title">The shell<br><span class="summary">Navigate the Unix/Linux filesystem with <code>cd</code>, <code>ls</code>, <code>grep</code>, pipes.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="lectures/01-intro-python.html">
+<span class="num">01</span>
+<span class="title">Introduction to Python<br><span class="summary">Interpreters, Jupyter, first scripts, the REPL mindset.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intro">intro</span>
+</a>
+<a class="lecture-row" href="lectures/02-variables.html">
+<span class="num">02</span>
+<span class="title">Variables, types, and assignment<br><span class="summary">Dynamic typing, <code>int</code>/<code>float</code>/<code>bool</code>/<code>str</code>, casting, multiple assignment.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="lectures/03-strings-files.html">
+<span class="num">03</span>
+<span class="title">Strings and files<br><span class="summary">Slicing, formatting, f-strings, <code>open()</code>, reading and writing files.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="lectures/04-git.html">
+<span class="num">04</span>
+<span class="title">Version control with Git<br><span class="summary">init, add, commit, branches, remotes — the minimum you need.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intro">intro</span>
+</a>
+:::
+:::
+
+::: {.part}
+<header><span class="roman">II</span><span class="part-title">Core language</span><span class="part-meta">5 lectures</span></header>
+::: {.lectures}
+<a class="lecture-row" href="lectures/05-containers.html">
+<span class="num">05</span>
+<span class="title">Iterable objects and containers<br><span class="summary">Lists, tuples, dicts, sets — when to reach for which.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="lectures/06-flow-control.html">
+<span class="num">06</span>
+<span class="title">Flow control and loops<br><span class="summary"><code>if</code>, <code>for</code>, <code>while</code>, <code>break</code>/<code>continue</code>, the <code>else</code> on loops.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="lectures/07-functions.html">
+<span class="num">07</span>
+<span class="title">Functions, modules, and packages<br><span class="summary">Parameters, defaults, <code>*args</code>/<code>**kwargs</code>, imports, packages.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+<a class="lecture-row" href="lectures/08-recursion-lambda.html">
+<span class="num">08</span>
+<span class="title">Recursion and lambda<br><span class="summary">The call stack, base cases, <code>lambda</code>, <code>map</code>, <code>filter</code>.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+<a class="lecture-row" href="lectures/09-errors-debugging.html">
+<span class="num">09</span>
+<span class="title">Errors and debugging<br><span class="summary">Exceptions, <code>try</code>/<code>except</code>, the stack trace, a debugger walk-through.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+:::
+:::
+
+::: {.part}
+<header><span class="roman">III</span><span class="part-title">Scientific stack</span><span class="part-meta">3 lectures</span></header>
+::: {.lectures}
+<a class="lecture-row" href="lectures/10-numpy-1.html">
+<span class="num">10</span>
+<span class="title">NumPy, part 1<br><span class="summary"><code>ndarray</code> basics, shapes, dtypes, element-wise ops, indexing.</span></span>
+<span class="meta">~75 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+<a class="lecture-row" href="lectures/11-numpy-2.html">
+<span class="num">11</span>
+<span class="title">NumPy, part 2<br><span class="summary">Broadcasting, fancy indexing, vectorization patterns, linear algebra.</span></span>
+<span class="meta">~75 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+<a class="lecture-row" href="lectures/12-matplotlib.html">
+<span class="num">12</span>
+<span class="title">Matplotlib<br><span class="summary">The pyplot interface, figures/axes, subplots, styling, saving.</span></span>
+<span class="meta">~75 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+:::
+:::
+
+::: {.part}
+<header><span class="roman">IV</span><span class="part-title">Advanced Python</span><span class="part-meta">5 lectures</span></header>
+::: {.lectures}
+<a class="lecture-row" href="lectures/13-oop.html">
+<span class="num">13</span>
+<span class="title">Object-oriented programming<br><span class="summary">Classes, <code>__init__</code>, methods, inheritance, <code>@property</code>, <code>__repr__</code>.</span></span>
+<span class="meta">~75 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+<a class="lecture-row" href="lectures/14-comprehensions.html">
+<span class="num">14</span>
+<span class="title">List comprehensions and generators<br><span class="summary">Comp syntax, generator expressions, <code>yield</code>, lazy evaluation.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+<a class="lecture-row" href="lectures/15-pandas.html">
+<span class="num">15</span>
+<span class="title">Pandas for data analysis<br><span class="summary"><code>Series</code>, <code>DataFrame</code>, <code>groupby</code>, joins, I/O, time series.</span></span>
+<span class="meta">~90 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+<a class="lecture-row" href="lectures/16-decorators.html">
+<span class="num">16</span>
+<span class="title">Decorators and context managers<br><span class="summary"><code>@decorator</code> syntax, <code>functools.wraps</code>, the <code>with</code> statement, <code>contextlib</code>.</span></span>
+<span class="meta">~75 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+<a class="lecture-row" href="lectures/17-data-apis.html">
+<span class="num">17</span>
+<span class="title">Data formats and APIs<br><span class="summary">CSV, JSON, Parquet; <code>requests</code>, REST APIs, rate limits, auth.</span></span>
+<span class="meta">~90 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+:::
+:::
+
+:::
+
+## Supplements
+
+::: {.supplements-grid}
+<a class="lecture-row" href="supplements/lab-prerequisites.html">
+<span class="num">LP</span>
+<span class="title">Prerequisites lab<br><span class="summary">Install Python, set up Jupyter or JupyterLab, verify your environment.</span></span>
+<span class="meta">~20 min</span>
+<span class="chip intro">setup</span>
+</a>
+<a class="lecture-row" href="supplements/lab-0.html">
+<span class="num">L0</span>
+<span class="title">Lab 0 — Markdown + notebook basics<br><span class="summary">A cheat sheet for Markdown, LaTeX in notebooks, and cell types.</span></span>
+<span class="meta">~30 min</span>
+<span class="chip intro">setup</span>
+</a>
+<a class="lecture-row" href="supplements/challenge-1.html">
+<span class="num">C1</span>
+<span class="title">Challenge 1 — Beginner<br><span class="summary">Small exercises covering variables, strings, loops, and basic I/O.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip beginner">beginner</span>
+</a>
+<a class="lecture-row" href="supplements/challenge-2.html">
+<span class="num">C2</span>
+<span class="title">Challenge 2 — Intermediate<br><span class="summary">Containers, functions, recursion, errors, and small design decisions.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip intermediate">intermediate</span>
+</a>
+<a class="lecture-row" href="supplements/challenge-3.html">
+<span class="num">C3</span>
+<span class="title">Challenge 3 — Advanced<br><span class="summary">OOP, comprehensions, generators, decorators, context managers.</span></span>
+<span class="meta">~60 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+:::

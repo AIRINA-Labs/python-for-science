@@ -164,13 +164,15 @@ body:has(.hero) header.quarto-title-block { display: none; }
   .hero .hero-art { order: 1; }
 }
 
-/* ---------- "how to use" — 4-up grid, mode cards ---------- */
+/* ---------- "Start here" — 3-up grid, mode cards ---------- */
+.start-grid,
 .howto-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--sp-3);
   margin: var(--sp-5) 0 var(--sp-7);
 }
+.start-grid .start-card,
 .howto-grid .howto-card {
   background: var(--bg-elev);
   border: 1px solid var(--rule);
@@ -183,6 +185,7 @@ body:has(.hero) header.quarto-title-block { display: none; }
               transform var(--dur-fast) var(--ease),
               box-shadow var(--dur-med) var(--ease);
 }
+.start-grid .start-card:hover,
 .howto-grid .howto-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);
@@ -222,21 +225,49 @@ body:has(.hero) header.quarto-title-block { display: none; }
   -webkit-mask-image: url(assets/icons/github.svg);
 }
 .howto-grid .howto-card h3,
-.howto-grid .howto-card .howto-title {
+.howto-grid .howto-card .howto-title,
+.start-grid .start-card .start-title {
   display: block;
   font-size: var(--fs-h4);
   font-weight: 600;
   margin: var(--sp-1) 0 var(--sp-2);
   color: var(--ink);
 }
-.howto-grid .howto-card p {
+.howto-grid .howto-card p,
+.start-grid .start-card p {
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--ink-2);
   line-height: var(--lh-ui);
 }
-@media (max-width: 1000px) { .howto-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px)  { .howto-grid { grid-template-columns: 1fr; } }
+/* start-card icons reuse the mask pipeline from howto-card */
+.start-grid .start-card .icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin-bottom: var(--sp-3);
+  background-color: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+.start-grid .start-card .icon-book {
+  mask-image: url(assets/icons/book.svg);
+  -webkit-mask-image: url(assets/icons/book.svg);
+}
+.start-grid .start-card .icon-cloud-up {
+  mask-image: url(assets/icons/cloud-up.svg);
+  -webkit-mask-image: url(assets/icons/cloud-up.svg);
+}
+.start-grid .start-card .icon-monitor {
+  mask-image: url(assets/icons/monitor.svg);
+  -webkit-mask-image: url(assets/icons/monitor.svg);
+}
+@media (max-width: 1000px) { .howto-grid, .start-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .howto-grid, .start-grid { grid-template-columns: 1fr; } }
 
 /* ---------- curriculum: 4 wide part-blocks with lecture rows ---------- */
 .curriculum {
@@ -367,7 +398,7 @@ body:has(.hero) header.quarto-title-block { display: none; }
 }
 .landing-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
 
-/* resources + credits unchanged from pre-redesign */
+/* legacy resources grid — still used on sub-pages */
 .resources {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -384,6 +415,60 @@ body:has(.hero) header.quarto-title-block { display: none; }
 }
 .resources a:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 760px) { .resources { grid-template-columns: 1fr; } }
+
+/* compressed resources — two inline rows (FR + EN) */
+.resources-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4) var(--sp-6);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+.resources-grid .resources-col {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.resources-grid .resources-col a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.resources-grid .resources-col a:hover { color: var(--accent); }
+.resources-grid .resources-col em {
+  color: var(--ink-mute);
+  font-style: italic;
+}
+.resources-grid .resources-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--sp-2);
+}
+@media (max-width: 760px) { .resources-grid { grid-template-columns: 1fr; } }
+
+/* contribute footer — single line under credits */
+.contribute-footer {
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--ink-mute);
+  font-size: var(--fs-sm);
+  text-align: center;
+  border-top: 1px solid var(--rule);
+}
+.contribute-footer a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.contribute-footer a:hover { color: var(--accent); }
 
 .credits {
   display: grid;

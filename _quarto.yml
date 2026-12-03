@@ -30,6 +30,7 @@ book:
 
   chapters:
     - index.qmd
+    - curriculum.qmd
     - part: "Foundations"
       chapters:
         - lectures/00-shell.ipynb
