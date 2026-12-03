@@ -3,7 +3,23 @@
    Modeled on Linear / Vercel / Raycast. Vanilla CSS; the JS lives in
    assets/site-include.html. */
 
-/* ---------- small ⌘K hint badge in the top-right of the navbar ---------- */
+/* ---------- floating ⌘K hint badge in the bottom-right corner ---------- */
+.cmdk-hint-floating {
+  position: fixed;
+  right: var(--sp-5);
+  bottom: var(--sp-5);
+  z-index: calc(var(--z-sticky-nav) - 1);
+  box-shadow: var(--shadow-md);
+  padding: 8px 14px !important;
+  min-height: 44px;
+  font-size: 0.78rem !important;
+  background: var(--bg-elev) !important;
+}
+@media (max-width: 640px) {
+  .cmdk-hint-floating { display: none; } /* mobile uses '/' key */
+}
+
+/* ---------- base hint badge styling ---------- */
 .cmdk-hint {
   display: inline-flex;
   align-items: center;

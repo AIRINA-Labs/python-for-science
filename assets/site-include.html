@@ -359,22 +359,15 @@
       }
     });
 
-    // click hint badge — target the navbar container Quarto actually ships
-    const toggleEl = document.querySelector('.quarto-color-scheme-toggle, .navbar .nav-item:last-child');
-    const navbarEl = document.querySelector('.navbar-container, nav.navbar > .container, nav.navbar > .container-fluid, nav.navbar');
-    if (navbarEl) {
-      const hint = document.createElement('button');
-      hint.type = 'button';
-      hint.className = 'cmdk-hint';
-      hint.setAttribute('aria-label', 'Open command palette');
-      hint.innerHTML = 'Jump to&hellip; <kbd>&#8984;K</kbd>';
-      hint.addEventListener('click', open);
-      if (toggleEl && toggleEl.parentElement) {
-        toggleEl.parentElement.insertBefore(hint, toggleEl);
-      } else {
-        navbarEl.appendChild(hint);
-      }
-    }
+    // Floating hint — sits on every page, bottom-right. Quarto's book layout
+    // doesn't ship a top navbar so there's no "natural" slot.
+    const hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'cmdk-hint cmdk-hint-floating';
+    hint.setAttribute('aria-label', 'Open command palette');
+    hint.innerHTML = 'Jump to&hellip; <kbd>&#8984;K</kbd>';
+    hint.addEventListener('click', open);
+    document.body.appendChild(hint);
   }
 
   function init() {
