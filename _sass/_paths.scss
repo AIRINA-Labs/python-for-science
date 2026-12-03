@@ -6,18 +6,8 @@
 
 .paths-intro {
   max-width: 68ch;
-  margin: 0 0 var(--sp-7);
+  margin: 0 0 var(--sp-5);
 }
-.paths-intro h1 {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: var(--fs-hero);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  max-width: none;
-  margin: 0 0 var(--sp-4);
-}
-.paths-intro h1 + p,
 .paths-intro > p {
   font-size: var(--fs-lead);
   color: var(--ink-2);
@@ -57,6 +47,36 @@
 .path-card:hover {
   border-color: var(--rule-strong);
   box-shadow: var(--shadow-md);
+}
+
+.path-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--sp-3);
+  background-color: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+}
+.path-icon.icon-flask {
+  mask-image: url(assets/icons/flask.svg);
+  -webkit-mask-image: url(assets/icons/flask.svg);
+}
+.path-icon.icon-code {
+  mask-image: url(assets/icons/code.svg);
+  -webkit-mask-image: url(assets/icons/code.svg);
+}
+.path-icon.icon-cpu {
+  mask-image: url(assets/icons/cpu.svg);
+  -webkit-mask-image: url(assets/icons/cpu.svg);
+}
+.path-icon.icon-sigma {
+  mask-image: url(assets/icons/sigma.svg);
+  -webkit-mask-image: url(assets/icons/sigma.svg);
 }
 
 .path-eyebrow {
