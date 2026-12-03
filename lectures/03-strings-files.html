@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c44beec275e7d67fb6402c543409ae75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e11a5c04289f811c741aed8aebd80708.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -507,18 +507,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#opening-a-file-in-read-mode" id="toc-opening-a-file-in-read-mode" class="nav-link active" data-scroll-target="#opening-a-file-in-read-mode">Opening a file in read mode<br></a></li>
-  <li><a href="#read-entire-file" id="toc-read-entire-file" class="nav-link" data-scroll-target="#read-entire-file">Read entire file<br></a></li>
-  <li><a href="#write-a-string-to-a-file" id="toc-write-a-string-to-a-file" class="nav-link" data-scroll-target="#write-a-string-to-a-file">Write a string to a file<br></a></li>
-  <li><a href="#reading-a-file-using-with-statement" id="toc-reading-a-file-using-with-statement" class="nav-link" data-scroll-target="#reading-a-file-using-with-statement">Reading a file using with statement<br></a></li>
-  <li><a href="#binary-mode-example" id="toc-binary-mode-example" class="nav-link" data-scroll-target="#binary-mode-example">Binary mode example<br></a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -1214,355 +1204,104 @@ For more details on string processing, refer to the <a href="https://docs.python
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
-<p><a id="2-file-i-o"></a></p>
-<hr>
-<div>
+<!-- fileio-split-pathlib-v1 -->
 <p class="banner-heading">
-📁 2. File I/O
+📄 File I/O in modern Python
 </p>
-<p>
-File I/O (Input/Output) in Python involves reading from and writing to files. Python provides several built-in functions and methods to handle files. The primary function for file manipulation is <code>open()</code>, which allows you to open a file and returns a file object. This file object provides methods for reading and writing data. Here’s a detailed overview with various examples:
+<p>File I/O means moving text (or bytes) between your program and the filesystem. The modern idiom combines two things: <code>pathlib.Path</code> for the path itself, and the <code>with</code> statement for the open handle. Both guarantee the file is closed cleanly, even if your code crashes mid-read.</p>
+<div id="cell-33" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up a working directory next to this notebook</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>workdir <span class="op">=</span> Path(<span class="st">"io_demo"</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>workdir.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Working in:"</span>, workdir.resolve())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+✍️ Writing with <code>with</code>
 </p>
-<h4>
-Basic File Operations
-</h4>
-<p>
-<strong>1. Opening and Closing a File</strong><br> To open a file, use the <code>open()</code> function. The basic syntax is <code>open(filename, mode)</code>, where <code>filename</code> is the name of the file and <code>mode</code> is the mode of operation (<code>‘r’</code> for read, <code>‘w’</code> for write, <code>‘a’</code> for append, etc.). To close a file, use the <code>close()</code> method of the file object.
+<p>Open a file with <code>Path.open(mode)</code> inside a <code>with</code> block. The <code>“w”</code> mode creates the file (or overwrites it). The handle closes automatically when the block exits — even if an exception is raised inside.</p>
+<div id="cell-35" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>testfile <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"testfile.txt"</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>content <span class="op">=</span> <span class="st">"fghij</span><span class="ch">\n</span><span class="st">aims class</span><span class="ch">\n</span><span class="st">Rwanda 2025</span><span class="ch">\n</span><span class="st">this is really cool</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> testfile.<span class="bu">open</span>(<span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    f.write(content)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Wrote"</span>, testfile.stat().st_size, <span class="st">"bytes to"</span>, testfile)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+📖 Reading a whole file as one string
 </p>
-<div>
-<section id="opening-a-file-in-read-mode" class="level1">
-<h1>Opening a file in read mode<br></h1>
-file = open(‘example.txt’, ‘r’)<br> # Perform operations on the file<br> file.close()
-</section></div>
-<p>
-<strong>2. Reading from a File</strong><br> <code>read()</code> method reads the entire content of the file. <code>readline()</code> method reads a single line from the file, and <code>readlines()</code> method reads all lines into a list.
+<p>For small files, <code>Path.read_text()</code> is the shortest form: no handle, no <code>with</code>, just the content. Use it when you want everything at once.</p>
+<div id="cell-37" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> testfile.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">repr</span>(text))        <span class="co"># keep the \n visible</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---"</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text)              <span class="co"># rendered with real newlines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+🪄 Reading line by line (the right way)
 </p>
-<div>
-
-<section id="read-entire-file" class="level1">
-<h1>Read entire file<br></h1>
-file = open(‘example.txt’, ‘r’)<br> content = file.read()<br> print(content)<br> file.close()<br><br> # Read line by line<br> file = open(‘example.txt’, ‘r’)<br> line = file.readline()<br> while line:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(line, end=’‘)<br> &nbsp;&nbsp;&nbsp;&nbsp;line = file.readline()<br> file.close()<br><br> # Read all lines into a list<br> file = open(’example.txt’, ‘r’)<br> lines = file.readlines()<br> print(lines)<br> file.close()
-</section></div>
-<p>
-<strong>3. Writing to a File</strong><br> <code>write()</code> method writes a string to the file. <code>writelines()</code> method writes a list of strings to the file.
+<p>For files that might be large, iterate the handle directly: Python yields one line at a time without loading the whole file into memory. Each line keeps its trailing <code></code> — use <code>.rstrip()</code> to drop it.</p>
+<div id="cell-39" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> testfile.<span class="bu">open</span>(<span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> [line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> line <span class="kw">in</span> f]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+➕ Appending vs overwriting
 </p>
-<div>
-
-<section id="write-a-string-to-a-file" class="level1">
-<h1>Write a string to a file<br></h1>
-file = open(‘example.txt’, ‘w’)<br> file.write(‘Hello, World!’)<br> file.close()<br><br> # Write multiple lines to a file<br> lines = [‘First line’, ‘Second line’, ‘Third line’]<br> file = open(‘example.txt’, ‘w’)<br> file.writelines(lines)<br> file.close()
-</section></div>
-<p>
-<strong>4. Appending to a File</strong><br> To append data to an existing file, open the file in append mode (<code>‘a’</code>).
+<p>Mode <code>“w”</code> truncates the file to zero bytes before writing. Mode <code>“a”</code> appends to the end without touching what’s already there. Pick deliberately — <code>“w”</code> on the wrong file destroys data.</p>
+<div id="cell-41" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> testfile.<span class="bu">open</span>(<span class="st">"a"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">"appended line</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(testfile.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+🔢 Binary mode for non-text data
 </p>
-<div>
-file = open(‘example.txt’, ‘a’)<br> file.write(‘This is an appended line.’)<br> file.close()
+<p>Text mode decodes bytes into <code>str</code> using an encoding (default UTF-8 on most systems). For images, PDFs, archives, or any non-text data, use <code>“rb”</code> / <code>“wb”</code> — Python then gives you raw <code>bytes</code>.</p>
+<div id="cell-43" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write some bytes — the first eight bytes of a PNG file</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>blob <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"blob.bin"</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>blob.write_bytes(<span class="st">b"</span><span class="ch">\x89</span><span class="st">PNG</span><span class="ch">\r\n\x1a\n</span><span class="st">"</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Read them back</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>header <span class="op">=</span> blob.read_bytes()</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(header, <span class="st">"— type:"</span>, <span class="bu">type</span>(header).<span class="va">__name__</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>
-<strong>5. Using <code>with</code> Statement</strong><br> The <code>with</code> statement is used for resource management. It ensures that the file is properly closed after its suite finishes, even if an exception is raised.
+<p class="banner-heading">
+🧭 Path operations with <code>pathlib</code>
 </p>
-<div>
-
-<section id="reading-a-file-using-with-statement" class="level1">
-<h1>Reading a file using with statement<br></h1>
-with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)<br><br> # Writing to a file using with statement<br> with open(‘example.txt’, ‘w’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.write(‘This is a new content.’)
-</section></div>
-<p>
-<strong>6. File Modes</strong><br> <code>‘r’</code>: Read (default mode, opens the file for reading)<br> <code>‘w’</code>: Write (creates a new file or truncates an existing file)<br> <code>‘a’</code>: Append (opens the file for appending)<br> <code>‘b’</code>: Binary (reads or writes in binary mode, e.g., <code>‘rb’</code> or <code>‘wb’</code>)<br> <code>‘t’</code>: Text (default mode, opens the file in text mode, e.g., <code>‘rt’</code> or <code>‘wt’</code>)
+<p><code>Path</code> objects compose with <code>/</code>, carry methods like <code>.exists()</code>, <code>.stat()</code>, <code>.suffix</code>, <code>.stem</code>, <code>.parent</code>, and iterate directories via <code>.iterdir()</code> or <code>.glob(pattern)</code>. No <code>os.path.join</code> needed.</p>
+<div id="cell-45" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Exists:    "</span>, testfile.exists())</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:      "</span>, testfile.name)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Stem:      "</span>, testfile.stem)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Suffix:    "</span>, testfile.suffix)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Parent:    "</span>, testfile.parent)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Size (B):  "</span>, testfile.stat().st_size)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Files in workdir:"</span>)</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> workdir.iterdir():</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">" -"</span>, p.name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p class="banner-heading">
+⚠️ Handling missing files
 </p>
-<div>
-
-<section id="binary-mode-example" class="level1">
-<h1>Binary mode example<br></h1>
-with open(‘example.jpg’, ‘rb’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;# Process binary data
-</section></div>
-<p>
-<strong>7. File Positioning</strong><br> <code>seek(offset, whence)</code>: Moves the file pointer to a specific position.<br> <code>tell()</code>: Returns the current file pointer position.
-</p>
-<div>
-with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.seek(10) # Move to the 10th byte<br> &nbsp;&nbsp;&nbsp;&nbsp;print(file.tell()) # Print the current file pointer position<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read(20) # Read 20 bytes from the current position<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)
-</div>
-<p>
-<strong>8. Working with File Paths</strong><br> Use the <code>os</code> and <code>pathlib</code> modules to handle file paths.
-</p>
-<div>
-import os<br> from pathlib import Path<br><br> # Get current working directory<br> print(os.getcwd())<br><br> # Join paths<br> file_path = os.path.join(‘folder’, ‘example.txt’)<br><br> # Using pathlib<br> path = Path(‘folder’) / ‘example.txt’
-</div>
-<p>
-<strong>9. Handling File Exceptions</strong><br> Use <code>try</code> and <code>except</code> blocks to handle file-related exceptions.
-</p>
-<div>
-try:<br> &nbsp;&nbsp;&nbsp;&nbsp;with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> except FileNotFoundError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘File not found.’)<br> except IOError:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(‘An IOError occurred.’)
-</div>
-<p>
-These examples cover a wide range of file operations in Python. Whether you are reading from, writing to, or managing files, Python’s file I/O capabilities provide a flexible and powerful way to handle file data.
-</p>
-</div>
-<div>
-<h4>
-ℹ️ Help Information for open()
-</h4>
-<p>
-The help information for open is below:
-</p>
-</div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.246809Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.245902Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.275223Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.273513Z&quot;}}" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(<span class="bu">open</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Help on function open in module _io:
-
-open(
-    file,
-    mode='r',
-    buffering=-1,
-    encoding=None,
-    errors=None,
-    newline=None,
-    closefd=True,
-    opener=None
-)
-    Open file and return a stream.  Raise OSError upon failure.
-
-    file is either a text or byte string giving the name (and the path
-    if the file isn't in the current working directory) of the file to
-    be opened or an integer file descriptor of the file to be
-    wrapped. (If a file descriptor is given, it is closed when the
-    returned I/O object is closed, unless closefd is set to False.)
-
-    mode is an optional string that specifies the mode in which the file
-    is opened. It defaults to 'r' which means open for reading in text
-    mode.  Other common values are 'w' for writing (truncating the file if
-    it already exists), 'x' for creating and writing to a new file, and
-    'a' for appending (which on some Unix systems, means that all writes
-    append to the end of the file regardless of the current seek position).
-    In text mode, if encoding is not specified the encoding used is platform
-    dependent: locale.getencoding() is called to get the current locale encoding.
-    (For reading and writing raw bytes use binary mode and leave encoding
-    unspecified.) The available modes are:
-
-    ========= ===============================================================
-    Character Meaning
-    --------- ---------------------------------------------------------------
-    'r'       open for reading (default)
-    'w'       open for writing, truncating the file first
-    'x'       create a new file and open it for writing
-    'a'       open for writing, appending to the end of the file if it exists
-    'b'       binary mode
-    't'       text mode (default)
-    '+'       open a disk file for updating (reading and writing)
-    ========= ===============================================================
-
-    The default mode is 'rt' (open for reading text). For binary random
-    access, the mode 'w+b' opens and truncates the file to 0 bytes, while
-    'r+b' opens the file without truncation. The 'x' mode implies 'w' and
-    raises an `FileExistsError` if the file already exists.
-
-    Python distinguishes between files opened in binary and text modes,
-    even when the underlying operating system doesn't. Files opened in
-    binary mode (appending 'b' to the mode argument) return contents as
-    bytes objects without any decoding. In text mode (the default, or when
-    't' is appended to the mode argument), the contents of the file are
-    returned as strings, the bytes having been first decoded using a
-    platform-dependent encoding or using the specified encoding if given.
-
-    buffering is an optional integer used to set the buffering policy.
-    Pass 0 to switch buffering off (only allowed in binary mode), 1 to select
-    line buffering (only usable in text mode), and an integer &gt; 1 to indicate
-    the size of a fixed-size chunk buffer.  When no buffering argument is
-    given, the default buffering policy works as follows:
-
-    * Binary files are buffered in fixed-size chunks; the size of the buffer
-      is chosen using a heuristic trying to determine the underlying device's
-      "block size" and falling back on `io.DEFAULT_BUFFER_SIZE`.
-      On many systems, the buffer will typically be 4096 or 8192 bytes long.
-
-    * "Interactive" text files (files for which isatty() returns True)
-      use line buffering.  Other text files use the policy described above
-      for binary files.
-
-    encoding is the name of the encoding used to decode or encode the
-    file. This should only be used in text mode. The default encoding is
-    platform dependent, but any encoding supported by Python can be
-    passed.  See the codecs module for the list of supported encodings.
-
-    errors is an optional string that specifies how encoding errors are to
-    be handled---this argument should not be used in binary mode. Pass
-    'strict' to raise a ValueError exception if there is an encoding error
-    (the default of None has the same effect), or pass 'ignore' to ignore
-    errors. (Note that ignoring encoding errors can lead to data loss.)
-    See the documentation for codecs.register or run 'help(codecs.Codec)'
-    for a list of the permitted encoding error strings.
-
-    newline controls how universal newlines works (it only applies to text
-    mode). It can be None, '', '\n', '\r', and '\r\n'.  It works as
-    follows:
-
-    * On input, if newline is None, universal newlines mode is
-      enabled. Lines in the input can end in '\n', '\r', or '\r\n', and
-      these are translated into '\n' before being returned to the
-      caller. If it is '', universal newline mode is enabled, but line
-      endings are returned to the caller untranslated. If it has any of
-      the other legal values, input lines are only terminated by the given
-      string, and the line ending is returned to the caller untranslated.
-
-    * On output, if newline is None, any '\n' characters written are
-      translated to the system default line separator, os.linesep. If
-      newline is '' or '\n', no translation takes place. If newline is any
-      of the other legal values, any '\n' characters written are translated
-      to the given string.
-
-    If closefd is False, the underlying file descriptor will be kept open
-    when the file is closed. This does not work when a file name is given
-    and must be True in that case.
-
-    A custom opener can be used by passing a callable as *opener*. The
-    underlying file descriptor for the file object is then obtained by
-    calling *opener* with (*file*, *flags*). *opener* must return an open
-    file descriptor (passing os.open as *opener* results in functionality
-    similar to passing None).
-
-    open() returns a file object whose type depends on the mode, and
-    through which the standard file operations such as reading and writing
-    are performed. When open() is used to open a file in a text mode ('w',
-    'r', 'wt', 'rt', etc.), it returns a TextIOWrapper. When used to open
-    a file in a binary mode, the returned class varies: in read binary
-    mode, it returns a BufferedReader; in write binary and append binary
-    modes, it returns a BufferedWriter, and in read/write mode, it returns
-    a BufferedRandom.
-
-    It is also possible to use a string or bytearray as a file for both
-    reading and writing. For strings StringIO can be used like a file
-    opened in a text mode, and for bytes a BytesIO can be used like a file
-    opened in a binary mode.
-</code></pre>
-</div>
-</div>
-<p>On your machine, in the folder <code>notebooks_lecture_notes</code>, create a file name <code>testfile.txt</code> and populate it withthis info:</p>
-<pre><code>fghij
-aims class
-Rwanda 2025
-this is really cool</code></pre>
-<p>In the code below, I’ve opened that file:</p>
-<pre><code>$ cat testfile.txt
-fghij
-aims class
-Rwanda 2025
-this is really cool</code></pre>
-<p>Now let’s open this file in Python:</p>
-<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.288240Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.287508Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.420421Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.410907Z&quot;}}" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.428195Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.427049Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.447851Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.446381Z&quot;}}" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> f.read(<span class="dv">3</span>)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>tes</code></pre>
-</div>
-</div>
-<hr>
-<div>
-<p>
-We read the first three characters, where each character is a byte long.<br> We can see that the file handle points to the 4th byte (index number 3) in the file:
-</p>
-</div>
-<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.471495Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.470620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.489543Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.484582Z&quot;}}" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>f.tell()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="14">
-<pre><code>3</code></pre>
-</div>
-</div>
-<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.500606Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.499562Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.524620Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.523153Z&quot;}}" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>f.read(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="15">
-<pre><code>'t'</code></pre>
-</div>
-</div>
-<div id="cell-42" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.532812Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.532139Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.541421Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.539454Z&quot;}}" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>f.close() <span class="co"># close the old handle</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="cell-43" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.555721Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.554788Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:22.948696Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:22.946561Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>f.read()  <span class="co"># can't read anymore because the file is closed.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg ansi-bold">ValueError</span>                                Traceback (most recent call last)
-Cell <span class="ansi-green-fg ansi-bold">In[17], line 1</span>
-<span class="ansi-green-fg ansi-bold">----&gt; 1</span> f<span style="color:rgb(98,98,98)">.</span>read()
-
-<span class="ansi-red-fg ansi-bold">ValueError</span>: I/O operation on closed file.</pre>
-</div>
-</div>
-</div>
-<hr>
-<div>
-<p>
-The file we are using is a long series of characters, but two of the characters are new line characters. If we looked at the file in sequence, it would look like “abcdenfghijn”. Separating a file into lines is popular enough that there are two ways to read whole lines in a file. The first is to use the <code>readlines()</code> method:
-</p>
-</div>
-<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:22.956981Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:22.956119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:22.981123Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:22.972081Z&quot;}}" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> f.readlines()</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>f.close()  <span class="co"># Always close the file when you are done with it</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>['test data']</code></pre>
-</div>
-</div>
-<p>A very important point about the readline method is that it <em>keeps</em> the newline character at the end of each line. You can use the strip() method to get rid of the string.</p>
-<p>File handles are also iterable, which means we can use them in for loops or list extensions:</p>
-<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:22.990940Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:22.989881Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:23.009304Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:23.007291Z&quot;}}" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [line.strip() <span class="cf">for</span> line <span class="kw">in</span> f]</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>f.close()</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>['test data']</code></pre>
-</div>
-</div>
-<div id="cell-48" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:23.019432Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:23.018364Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:23.033017Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:23.031161Z&quot;}}" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> []</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="bu">open</span>(<span class="st">'testfile.txt'</span>,<span class="st">'r'</span>)</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> f:</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    lines.append(line.strip())</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>f.close()</span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>['test data']</code></pre>
-</div>
-</div>
-<hr>
-<div>
-<p>
-These are equivalent operations. It’s often best to handle a file one line at a time, particularly when the file is so large it might not fit in memory.
-</p>
-<p>
-The other half of the story is writing output to files. We’ll talk about two techniques: writing to the shell and writing to files directly.
-</p>
-<p>
-If your program only creates one stream of output, it’s often a good idea to write to the shell using the print function. There are several advantages to this strategy, including the fact that it allows the user to select where they want to store the output without worrying about any command line flags. You can use <code>&gt;</code> to direct the output of your program to a file or use <code>|</code> to pipe it to another program.
-</p>
-<p>
-Sometimes, you need to direct your output directly to a file handle. For instance, if your program produces two output streams, you may want to assign two open file handles. Opening a file for reading simply requires changing the second option from <code>r</code> to <code>w</code> or <code>a</code>.
-</p>
-<div>
-<p>
-<strong>⚠️ Caution!</strong> Opening a file with the ‘w’ option means start writing <i>at the beginning</i>, which may overwrite old material. If you want to append to the file without losing what is already there, open it with ‘a’.
-</p>
-</div>
-<p>
-Writing to a file uses the <code>write()</code> command, which accepts a string.
-</p>
-</div>
-<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:23.040924Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:23.039954Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:23.057584Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:23.055092Z&quot;}}" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>outfile <span class="op">=</span> <span class="bu">open</span>(<span class="st">'outfile.txt'</span>,<span class="st">'w'</span>)</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>outfile.write(<span class="st">'This is the first line!'</span>)</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>outfile.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<hr>
-
-<div>
-<a href="#table-of-contents">↑ Back to TOC</a>
+<p>Reading a file that doesn’t exist raises <code>FileNotFoundError</code>. Wrap I/O in <code>try/except</code> when the path comes from user input or an external source — never for control flow when you already know the file is there.</p>
+<div id="cell-47" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>ghost <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"does_not_exist.txt"</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> ghost.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">FileNotFoundError</span>:</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Missing: </span><span class="sc">{</span>ghost<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">PermissionError</span>:</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"No read permission: </span><span class="sc">{</span>ghost<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
@@ -1629,7 +1368,6 @@ Course progress: 22% complete (4 of 18 lectures)
 </tbody></table>
 </div>
 <hr>
-
 
 
 
@@ -2590,7 +2328,7 @@ Course progress: 22% complete (4 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
