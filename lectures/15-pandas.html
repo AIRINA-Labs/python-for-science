@@ -1318,7 +1318,7 @@ Click to show solution
 <div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>span<span class="op">&gt;&lt;/</span>span<span class="op">&gt;</span><span class="co"># Create a sample students.csv for demonstration</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a sample students.csv for demonstration</span></span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Name"</span>: [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>, <span class="st">"Diana"</span>, <span class="st">"Eve"</span>, <span class="st">"Frank"</span>],</span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"City"</span>: [<span class="st">"Paris"</span>, <span class="st">"London"</span>, <span class="st">"Paris"</span>, <span class="st">"London"</span>, <span class="st">"Paris"</span>, <span class="st">"London"</span>],</span>
@@ -1326,7 +1326,7 @@ Click to show solution
 <span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>sample.to_csv(<span class="st">"students.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>span<span class="op">&gt;&lt;/</span>span<span class="op">&gt;</span><span class="co"># Load and process</span></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Load and process</span></span>
 <span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"students.csv"</span>)</span>
 <span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Pass/Fail"</span>] <span class="op">=</span> df[<span class="st">"Score"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> x: <span class="st">"Pass"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">75</span> <span class="cf">else</span> <span class="st">"Fail"</span>)</span>
 <span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a></span>

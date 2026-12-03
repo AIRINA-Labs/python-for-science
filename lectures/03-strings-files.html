@@ -507,8 +507,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#opening-a-file-in-read-mode" id="toc-opening-a-file-in-read-mode" class="nav-link active" data-scroll-target="#opening-a-file-in-read-mode">Opening a file in read mode<br></a></li>
+  <li><a href="#read-entire-file" id="toc-read-entire-file" class="nav-link" data-scroll-target="#read-entire-file">Read entire file<br></a></li>
+  <li><a href="#write-a-string-to-a-file" id="toc-write-a-string-to-a-file" class="nav-link" data-scroll-target="#write-a-string-to-a-file">Write a string to a file<br></a></li>
+  <li><a href="#reading-a-file-using-with-statement" id="toc-reading-a-file-using-with-statement" class="nav-link" data-scroll-target="#reading-a-file-using-with-statement">Reading a file using with statement<br></a></li>
+  <li><a href="#binary-mode-example" id="toc-binary-mode-example" class="nav-link" data-scroll-target="#binary-mode-example">Binary mode example<br></a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -1220,20 +1230,28 @@ Basic File Operations
 <strong>1. Opening and Closing a File</strong><br> To open a file, use the <code>open()</code> function. The basic syntax is <code>open(filename, mode)</code>, where <code>filename</code> is the name of the file and <code>mode</code> is the mode of operation (<code>‘r’</code> for read, <code>‘w’</code> for write, <code>‘a’</code> for append, etc.). To close a file, use the <code>close()</code> method of the file object.
 </p>
 <div>
-<span></span># Opening a file in read mode<br> file = open(‘example.txt’, ‘r’)<br> <span></span># Perform operations on the file<br> file.close()
-</div>
+<section id="opening-a-file-in-read-mode" class="level1">
+<h1>Opening a file in read mode<br></h1>
+file = open(‘example.txt’, ‘r’)<br> # Perform operations on the file<br> file.close()
+</section></div>
 <p>
 <strong>2. Reading from a File</strong><br> <code>read()</code> method reads the entire content of the file. <code>readline()</code> method reads a single line from the file, and <code>readlines()</code> method reads all lines into a list.
 </p>
 <div>
-<span></span># Read entire file<br> file = open(‘example.txt’, ‘r’)<br> content = file.read()<br> print(content)<br> file.close()<br><br> <span></span># Read line by line<br> file = open(‘example.txt’, ‘r’)<br> line = file.readline()<br> while line:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(line, end=’‘)<br> &nbsp;&nbsp;&nbsp;&nbsp;line = file.readline()<br> file.close()<br><br> <span></span># Read all lines into a list<br> file = open(’example.txt’, ‘r’)<br> lines = file.readlines()<br> print(lines)<br> file.close()
-</div>
+
+<section id="read-entire-file" class="level1">
+<h1>Read entire file<br></h1>
+file = open(‘example.txt’, ‘r’)<br> content = file.read()<br> print(content)<br> file.close()<br><br> # Read line by line<br> file = open(‘example.txt’, ‘r’)<br> line = file.readline()<br> while line:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(line, end=’‘)<br> &nbsp;&nbsp;&nbsp;&nbsp;line = file.readline()<br> file.close()<br><br> # Read all lines into a list<br> file = open(’example.txt’, ‘r’)<br> lines = file.readlines()<br> print(lines)<br> file.close()
+</section></div>
 <p>
 <strong>3. Writing to a File</strong><br> <code>write()</code> method writes a string to the file. <code>writelines()</code> method writes a list of strings to the file.
 </p>
 <div>
-<span></span># Write a string to a file<br> file = open(‘example.txt’, ‘w’)<br> file.write(‘Hello, World!’)<br> file.close()<br><br> <span></span># Write multiple lines to a file<br> lines = [‘First line’, ‘Second line’, ‘Third line’]<br> file = open(‘example.txt’, ‘w’)<br> file.writelines(lines)<br> file.close()
-</div>
+
+<section id="write-a-string-to-a-file" class="level1">
+<h1>Write a string to a file<br></h1>
+file = open(‘example.txt’, ‘w’)<br> file.write(‘Hello, World!’)<br> file.close()<br><br> # Write multiple lines to a file<br> lines = [‘First line’, ‘Second line’, ‘Third line’]<br> file = open(‘example.txt’, ‘w’)<br> file.writelines(lines)<br> file.close()
+</section></div>
 <p>
 <strong>4. Appending to a File</strong><br> To append data to an existing file, open the file in append mode (<code>‘a’</code>).
 </p>
@@ -1244,14 +1262,20 @@ file = open(‘example.txt’, ‘a’)<br> file.write(‘This is an appended li
 <strong>5. Using <code>with</code> Statement</strong><br> The <code>with</code> statement is used for resource management. It ensures that the file is properly closed after its suite finishes, even if an exception is raised.
 </p>
 <div>
-<span></span># Reading a file using with statement<br> with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)<br><br> <span></span># Writing to a file using with statement<br> with open(‘example.txt’, ‘w’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.write(‘This is a new content.’)
-</div>
+
+<section id="reading-a-file-using-with-statement" class="level1">
+<h1>Reading a file using with statement<br></h1>
+with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;print(content)<br><br> # Writing to a file using with statement<br> with open(‘example.txt’, ‘w’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.write(‘This is a new content.’)
+</section></div>
 <p>
 <strong>6. File Modes</strong><br> <code>‘r’</code>: Read (default mode, opens the file for reading)<br> <code>‘w’</code>: Write (creates a new file or truncates an existing file)<br> <code>‘a’</code>: Append (opens the file for appending)<br> <code>‘b’</code>: Binary (reads or writes in binary mode, e.g., <code>‘rb’</code> or <code>‘wb’</code>)<br> <code>‘t’</code>: Text (default mode, opens the file in text mode, e.g., <code>‘rt’</code> or <code>‘wt’</code>)
 </p>
 <div>
-<span></span># Binary mode example<br> with open(‘example.jpg’, ‘rb’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;# Process binary data
-</div>
+
+<section id="binary-mode-example" class="level1">
+<h1>Binary mode example<br></h1>
+with open(‘example.jpg’, ‘rb’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;content = file.read()<br> &nbsp;&nbsp;&nbsp;&nbsp;# Process binary data
+</section></div>
 <p>
 <strong>7. File Positioning</strong><br> <code>seek(offset, whence)</code>: Moves the file pointer to a specific position.<br> <code>tell()</code>: Returns the current file pointer position.
 </p>
@@ -1262,7 +1286,7 @@ with open(‘example.txt’, ‘r’) as file:<br> &nbsp;&nbsp;&nbsp;&nbsp;file.
 <strong>8. Working with File Paths</strong><br> Use the <code>os</code> and <code>pathlib</code> modules to handle file paths.
 </p>
 <div>
-import os<br> from pathlib import Path<br><br> <span></span># Get current working directory<br> print(os.getcwd())<br><br> <span></span># Join paths<br> file_path = os.path.join(‘folder’, ‘example.txt’)<br><br> <span></span># Using pathlib<br> path = Path(‘folder’) / ‘example.txt’
+import os<br> from pathlib import Path<br><br> # Get current working directory<br> print(os.getcwd())<br><br> # Join paths<br> file_path = os.path.join(‘folder’, ‘example.txt’)<br><br> # Using pathlib<br> path = Path(‘folder’) / ‘example.txt’
 </div>
 <p>
 <strong>9. Handling File Exceptions</strong><br> Use <code>try</code> and <code>except</code> blocks to handle file-related exceptions.
@@ -1605,6 +1629,7 @@ Course progress: 22% complete (4 of 18 lectures)
 </tbody></table>
 </div>
 <hr>
+
 
 
 
@@ -2565,7 +2590,7 @@ Course progress: 22% complete (4 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/03-strings-files.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -562,9 +562,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="transition-bridge">
-Now that we know what kinds of errors Python can throw, how do we <strong>find and fix</strong> them? Let’s talk about debugging strategies.
-</div>
 <div class="learn-block">
 <p class="learn-heading">
 What you’ll learn
@@ -919,7 +916,7 @@ This block is always executed, whether or not an exception occurred.</p></li>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You can't divide by zero!"</span>)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#else:</span></span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a> <span class="co">#   print("Division successful!")</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#finally:</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a> <span class="co">#   print("Always executed!")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Division successful!
@@ -937,7 +934,7 @@ Always executed!</code></pre>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You can't divide by zero!"</span>)</span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">#else:</span></span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a> <span class="co">#   print("Division successful!")</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co">#finally:</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a> <span class="co">#   print("Always executed!")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You can't divide by zero!</code></pre>
@@ -1517,6 +1514,9 @@ Debugging strategies: read tracebacks carefully, use <code>print()</code>, use d
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
+</div>
+<div class="transition-bridge">
+Now that we know what kinds of errors Python can throw, how do we <strong>find and fix</strong> them? Let’s talk about debugging strategies.
 </div>
 —
 <div class="banner banner-end">

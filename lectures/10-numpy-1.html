@@ -923,7 +923,7 @@ print(a)                  # Prints "[5, 2, 3]"</code></pre>
 <span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>                      <span class="co">#          [ 0.  1.]]"</span></span>
 <span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.random.random((<span class="dv">2</span>,<span class="dv">2</span>))  <span class="co"># Create an array filled with random values</span></span>
+<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>).random((<span class="dv">2</span>, <span class="dv">2</span>))  <span class="co"># modern RNG API, reproducible  # Create an array filled with random values</span></span>
 <span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"E="</span>,e)                     <span class="co"># Might print "[[ 0.91940167  0.08143941]</span></span>
 <span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a>                             <span class="co">#               [ 0.68744134  0.87236687]]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">

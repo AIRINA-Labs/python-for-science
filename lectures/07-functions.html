@@ -505,8 +505,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#example-call" id="toc-example-call" class="nav-link active" data-scroll-target="#example-call">Example call:<br></a></li>
+  <li><a href="#main-program" id="toc-main-program" class="nav-link" data-scroll-target="#main-program">Main program<br></a></li>
+  <li><a href="#myprogram.py" id="toc-myprogram.py" class="nav-link" data-scroll-target="#myprogram.py">myprogram.py<br></a></li>
+  <li><a href="#main.py" id="toc-main.py" class="nav-link" data-scroll-target="#main.py">main.py<br></a></li>
+  <li><a href="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" id="toc-using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="nav-link" data-scroll-target="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py">Using this module. We import the function cube() from the file cube_m.py:<br></a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -728,7 +738,7 @@ In the function definition, the first string of characters (called a docstring) 
 The example below illustrates the definition of a simple function without arguments. The purpose of this function is to print the first 20 values of the multiplication table for 8.
 </p>
 <div>
-def print_multiples_of_eight():<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Prints the first 20 multiples of 8.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, 21):<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f”8 x {i} = {8 * i}“)<br><br> <span></span># Calling the function<br> print_multiples_of_eight()
+def print_multiples_of_eight():<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Prints the first 20 multiples of 8.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, 21):<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f”8 x {i} = {8 * i}“)<br><br> # Calling the function<br> print_multiples_of_eight()
 </div>
 </div>
 <div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.088889Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.088029Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.101215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.099775Z&quot;}}" data-execution_count="1">
@@ -963,8 +973,10 @@ Example without the <code>return</code> statement, often referred to as a <b>pro
 def table(base, start, end):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Displays the multiplication table of &lt;base&gt; from &lt;start&gt; to &lt;end&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;n = start<br> &nbsp;&nbsp;&nbsp;&nbsp;while n &lt;= end:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(n, ‘x’, base, ‘=’, n * base, end=” “)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n += 1
 </div>
 <div>
-<span></span># Example call:<br> table(7, 2, 11)<br> <span></span># 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br> <span></span># 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77
-</div>
+<section id="example-call" class="level1">
+<h1>Example call:<br></h1>
+table(7, 2, 11)<br> # 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br> # 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77
+</section></div>
 </div>
 <div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.355056Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.354159Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.369366Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.363636Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> table(base, start, end):</span>
@@ -1016,7 +1028,7 @@ Number    Result
 Example with a single <code>return</code> statement:
 </p>
 <div>
-def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def squareArea(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> <span></span># Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, squareArea(side))
+def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def squareArea(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> # Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, squareArea(side))
 </div>
 <p>
 <small>The <code>return</code> statement sends a value back to the caller and exits the function.</small>
@@ -1066,8 +1078,11 @@ Example with multiple returns:
 from math import pi # 3.141592653589793…<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
 </div>
 <div>
-<span></span># Main program<br> radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
-</div>
+
+<section id="main-program" class="level1">
+<h1>Main program<br></h1>
+radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
+</section></div>
 <p>
 <small>Multiple values can be returned as a tuple and unpacked by the caller.</small>
 </p>
@@ -1111,7 +1126,7 @@ def tabulate(function, lowerBound, upperBound, numSteps):<br> &nbsp;&nbsp;&nbsp;
 def myFunction(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5
 </div>
 <div>
-tabulate(myFunction, -5, 5, 10)<br> <span></span># f(-5.00) = -260.00<br> <span></span># f(-4.00) = -137.00<br> <span></span># …<br> <span></span># f(5.00) = 250.00
+tabulate(myFunction, -5, 5, 10)<br> # f(-5.00) = -260.00<br> # f(-4.00) = -137.00<br> # …<br> # f(5.00) = 250.00
 </div>
 <p>
 <small>Functions can be passed as arguments to other functions, enabling higher-order programming.</small>
@@ -1155,7 +1170,7 @@ f(5.00) = 250.00</code></pre>
 Here’s the improved version of the code with a more structured and readable output:
 </p>
 <div>
-def tabulate(function, lower_bound, upper_bound, num_steps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays the values of &lt;function&gt; within the range from &lt;lower_bound&gt; to &lt;upper_bound&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;The function is evaluated at evenly spaced points determined by &lt;num_steps&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;function (callable): The function to be tabulated.<br> &nbsp;&nbsp;&nbsp;&nbsp;lower_bound (float): The starting point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;upper_bound (float): The ending point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;num_steps (int): The number of intervals in the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Conditions:<br> &nbsp;&nbsp;&nbsp;&nbsp;- lower_bound &lt; upper_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;- num_steps &gt; 0<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;step_size = (upper_bound - lower_bound) / float(num_steps)<br> &nbsp;&nbsp;&nbsp;&nbsp;x = lower_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Tabulation of the function from {:.2f} to {:.2f} with {} steps:“.format(lower_bound, upper_bound, num_steps))<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”———————————————————-“)<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upper_bound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:+.2f}) = {:+.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += step_size<br><br> def my_function(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““A sample function: f(x) = 2x^3 + x - 5”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5<br><br> <span></span># Tabulate the function my_function from -5 to 5 with 10 steps<br> tabulate(my_function, -5, 5, 10)
+def tabulate(function, lower_bound, upper_bound, num_steps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Displays the values of &lt;function&gt; within the range from &lt;lower_bound&gt; to &lt;upper_bound&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;The function is evaluated at evenly spaced points determined by &lt;num_steps&gt;.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Parameters:<br> &nbsp;&nbsp;&nbsp;&nbsp;function (callable): The function to be tabulated.<br> &nbsp;&nbsp;&nbsp;&nbsp;lower_bound (float): The starting point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;upper_bound (float): The ending point of the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;num_steps (int): The number of intervals in the range.<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;Conditions:<br> &nbsp;&nbsp;&nbsp;&nbsp;- lower_bound &lt; upper_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;- num_steps &gt; 0<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;step_size = (upper_bound - lower_bound) / float(num_steps)<br> &nbsp;&nbsp;&nbsp;&nbsp;x = lower_bound<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”Tabulation of the function from {:.2f} to {:.2f} with {} steps:“.format(lower_bound, upper_bound, num_steps))<br> &nbsp;&nbsp;&nbsp;&nbsp;print(”———————————————————-“)<br> &nbsp;&nbsp;&nbsp;&nbsp;<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upper_bound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:+.2f}) = {:+.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += step_size<br><br> def my_function(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““A sample function: f(x) = 2x^3 + x - 5”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5<br><br> # Tabulate the function my_function from -5 to 5 with 10 steps<br> tabulate(my_function, -5, 5, 10)
 </div>
 <div>
 Tabulation of the function from -5.00 to 5.00 with 10 steps:<br> ———————————————————-<br> f(-5.00) = -260.00<br> f(-4.00) = -137.00<br> f(-3.00) = -68.00<br> f(-2.00) = -27.00<br> f(-1.00) = -8.00<br> f(+0.00) = -5.00<br> f(+1.00) = -2.00<br> f(+2.00) = +19.00<br> f(+3.00) = +82.00<br> f(+4.00) = +203.00<br> f(+5.00) = +395.00
@@ -1314,7 +1329,7 @@ def greeting(name, title=‘Mr.’):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &
 <strong>Example Usage:</strong>
 </p>
 <div>
-greeting(‘Smith’)<br> <span></span># Output: Hello Mr.&nbsp;Smith
+greeting(‘Smith’)<br> # Output: Hello Mr.&nbsp;Smith
 </div>
 </div>
 <div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.464408Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.463533Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.472425Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.470753Z&quot;}}" data-execution_count="12">
@@ -1338,7 +1353,7 @@ greeting(‘Smith’)<br> <span></span># Output: Hello Mr.&nbsp;Smith
 <strong>Example:</strong>
 </p>
 <div>
-greeting(‘Smith’, ‘Ms.’)<br> <span></span># Output: Hello Ms.&nbsp;Smith
+greeting(‘Smith’, ‘Ms.’)<br> # Output: Hello Ms.&nbsp;Smith
 </div>
 </div>
 <div id="cell-35" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.479908Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.479262Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.494624Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.487633Z&quot;}}" data-execution_count="13">
@@ -1419,7 +1434,7 @@ def fact(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1: # base case<br> &nbsp;&nb
 Defined by (F(0)=0,; F(1)=1,; F(n)=F(n-1)+F(n-2)) for (n ).
 </p>
 <div>
-from functools import lru_cache<br><br> <span class="citation" data-cites="lru_cache">@lru_cache</span>(None)<br> def fib(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return n<br> &nbsp;&nbsp;&nbsp;&nbsp;return fib(n-1) + fib(n-2)<br><br> <span></span># first 10 terms<br> print([fib(i) for i in range(10)]) # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+from functools import lru_cache<br><br> <span class="citation" data-cites="lru_cache">@lru_cache</span>(None)<br> def fib(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return n<br> &nbsp;&nbsp;&nbsp;&nbsp;return fib(n-1) + fib(n-2)<br><br> # first 10 terms<br> print([fib(i) for i in range(10)]) # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 </div>
 </div>
 <hr>
@@ -1431,7 +1446,7 @@ from functools import lru_cache<br><br> <span class="citation" data-cites="lru_c
 Defined by (a_0 = a0,; a_n = r a_{n-1}).
 </p>
 <div>
-def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a0<br> &nbsp;&nbsp;&nbsp;&nbsp;return r * geom(n-1, a0, r)<br><br> <span></span># first 6 terms with a0=3, r=2: 3, 6, 12, 24, 48, 96<br> print([geom(i, a0=3, r=2) for i in range(6)])
+def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a0<br> &nbsp;&nbsp;&nbsp;&nbsp;return r * geom(n-1, a0, r)<br><br> # first 6 terms with a0=3, r=2: 3, 6, 12, 24, 48, 96<br> print([geom(i, a0=3, r=2) for i in range(6)])
 </div>
 </div>
 <hr>
@@ -1690,7 +1705,7 @@ Inside <code>myFunction()</code>, the <code>global</code> keyword is used to ind
 Use <code>*args</code> to pass a variable number of positional arguments as a tuple.
 </p>
 <div>
-def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> <span></span># Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78
+def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> # Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78
 </div>
 </div>
 <div id="cell-55" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.715521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.714577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.728621Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.722881Z&quot;}}" data-execution_count="22">
@@ -1715,7 +1730,7 @@ def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &l
 If the function has multiple arguments, the <i>tuple</i> is in the last position. It is also possible to pass a tuple (or actually a sequence) to the call, which will be unpacked into a list of parameters for a “classic” function:
 </p>
 <div>
-def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> <span></span># Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12
+def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12
 </div>
 </div>
 <div id="cell-57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.736414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.735498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.751993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.750463Z&quot;}}" data-execution_count="23">
@@ -1740,7 +1755,7 @@ def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> <span><
 Use <code>**kargs</code> to pass a variable number of keyword arguments as a dictionary.
 </p>
 <div>
-def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> <span></span># Examples of calls<br> <span></span>## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> <span></span>## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
+def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
 </div>
 </div>
 <div id="cell-59" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
@@ -2100,11 +2115,17 @@ Once the script is saved in the current directory, you can import the module lik
 import myprogram
 </div>
 <div>
-<span></span># myprogram.py<br> def greet(name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns a greeting message.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return f”Hello, {name}!“<br><br> def add(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““Returns the sum of two numbers.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b
-</div>
+
+<section id="myprogram.py" class="level1">
+<h1>myprogram.py<br></h1>
+def greet(name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns a greeting message.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return f”Hello, {name}!“<br><br> def add(a, b):<br> &nbsp;&nbsp;&nbsp;&nbsp;”““Returns the sum of two numbers.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b
+</section></div>
 <div>
-<span></span># main.py<br> import myprogram<br><br> print(myprogram.greet(“Alice”)) # Output: Hello, Alice!<br> print(myprogram.add(5, 7)) # Output: 12
-</div>
+
+<section id="main.py" class="level1">
+<h1>main.py<br></h1>
+import myprogram<br><br> print(myprogram.greet(“Alice”)) # Output: Hello, Alice!<br> print(myprogram.add(5, 7)) # Output: 12
+</section></div>
 </div>
 <hr>
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div>
@@ -2116,8 +2137,11 @@ import myprogram
 Create another file and import the function <code>cube()</code> from <code>cube_m.py</code>:
 </p>
 <div>
-<span></span># Using this module. We import the function cube() from the file cube_m.py:<br> from cube_m import cube<br><br> for i in range(1, 4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of”, i, “=”, cube(i), end=” “)<br> <span></span># cube of 1 = 1 cube of 2 = 8 cube of 3 = 27
-</div>
+
+<section id="using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="level1">
+<h1>Using this module. We import the function cube() from the file cube_m.py:<br></h1>
+from cube_m import cube<br><br> for i in range(1, 4):<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“cube of”, i, “=”, cube(i), end=” “)<br> # cube of 1 = 1 cube of 2 = 8 cube of 3 = 27
+</section></div>
 </div>
 
 <div>
@@ -2308,6 +2332,7 @@ Course progress: 44% complete (8 of 18 lectures)
 </tbody></table>
 </div>
 <hr>
+
 
 
 
@@ -3268,7 +3293,7 @@ Course progress: 44% complete (8 of 18 lectures)
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
