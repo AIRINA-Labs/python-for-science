@@ -521,6 +521,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#defining-a-class" id="toc-defining-a-class" class="nav-link active" data-scroll-target="#defining-a-class">2.1 defining a class</a></li>
   <li><a href="#the-self-parameter" id="toc-the-self-parameter" class="nav-link" data-scroll-target="#the-self-parameter">2.2 the <code>self</code> parameter</a></li>
   <li><a href="#method-overriding" id="toc-method-overriding" class="nav-link" data-scroll-target="#method-overriding">5.1 method overriding</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-13-oop-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#previewing-l14-the-iterator-protocol" id="toc-previewing-l14-the-iterator-protocol" class="nav-link" data-scroll-target="#previewing-l14-the-iterator-protocol">Previewing L14: the iterator protocol</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/13-oop.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/13-oop.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -917,7 +922,7 @@ Rex fetches the ball!</code></pre>
 <p><a id="5-1-method-overriding"></a></p>
 </section>
 <section id="method-overriding" class="level3">
-<h3 class="anchored">5.1 method overriding</h3>
+<h3 class="anchored" data-anchor-id="method-overriding">5.1 method overriding</h3>
 <p>A child class can <strong>override</strong> (replace) a parent’s method to provide specialized behavior. The parent can even define “abstract” methods that <em>require</em> children to implement them:</p>
 <div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:12:40.343273Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:12:40.342322Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:12:40.358874Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:12:40.357461Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Shape:</span>
@@ -1350,12 +1355,41 @@ Special methods (<code><strong>str</strong></code>, <code><strong>repr</strong><
 <p>That single declaration generates <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code> automatically. Use regular classes when you need custom behaviour in those methods; reach for <code>@dataclass</code> when you just want a container.</p>
 </div>
 </div>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-13-oop-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:lesser-13-oop-iter-protocol-v1 -->
+<section id="previewing-l14-the-iterator-protocol" class="level3">
+<h3 class="anchored">Previewing L14: the iterator protocol</h3>
+<p>Before we close this lecture: the <code>for</code> loop is syntactic sugar over the <strong>iterator protocol</strong>, two dunder methods any class can implement. <code>__iter__</code> returns an iterator object (often <code>self</code>); <code>__next__</code> returns the next value or raises <code>StopIteration</code> to signal the end. Once a class defines both, it works with <code>for</code>, <code>list(...)</code>, comprehensions, and unpacking — the same machinery <code>range</code> and <code>dict.items()</code> use. Writing iterators as classes is verbose, though: you manage state by hand and remember to raise <code>StopIteration</code>. In L14 we’ll see <code>yield</code> and generators as a drop-in, far cleaner way to express exactly the same protocol.</p>
+<div id="cell-51" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Fib:</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, n): <span class="va">self</span>.n, <span class="va">self</span>.a, <span class="va">self</span>.b, <span class="va">self</span>.i <span class="op">=</span> n, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__iter__</span>(<span class="va">self</span>): <span class="cf">return</span> <span class="va">self</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__next__</span>(<span class="va">self</span>):</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.i <span class="op">&gt;=</span> <span class="va">self</span>.n: <span class="cf">raise</span> <span class="pp">StopIteration</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.i <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.a, <span class="va">self</span>.b <span class="op">=</span> <span class="va">self</span>.b, <span class="va">self</span>.a <span class="op">+</span> <span class="va">self</span>.b</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.a</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(Fib(<span class="dv">8</span>)))   <span class="co"># [1, 1, 2, 3, 5, 8, 13, 21]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-13-oop-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>Classes give state and behavior a shared name, which is how libraries like <code>numpy</code> and <code>matplotlib</code> are built internally. L14 returns to iteration with a sharper edge: comprehensions as a compact syntax for building containers, and generators as a way to produce values lazily without holding them all in memory. Both patterns show up constantly in data pipelines.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2 class="anchored" data-anchor-id="method-overriding">
+<h2 class="anchored" data-anchor-id="previewing-l14-the-iterator-protocol">
 🏁 End of Lecture 13 — Object-Oriented Programming
 </h2>
 <p>
@@ -1391,6 +1425,7 @@ Course progress: 78% complete (14 of 18 lectures)
 <hr>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

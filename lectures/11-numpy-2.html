@@ -559,6 +559,12 @@ window.Quarto = {
   </ul></li>
   <li><a href="#vectorizing-functions" id="toc-vectorizing-functions" class="nav-link" data-scroll-target="#vectorizing-functions">Vectorizing functions</a></li>
   <li><a href="#broadcasting" id="toc-broadcasting" class="nav-link" data-scroll-target="#broadcasting">Broadcasting</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-11-numpy-2-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#numpy.linalg-the-four-operations-you-actually-use" id="toc-numpy.linalg-the-four-operations-you-actually-use" class="nav-link" data-scroll-target="#numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</a></li>
+  <li><a href="#aggregations-along-an-axis" id="toc-aggregations-along-an-axis" class="nav-link" data-scroll-target="#aggregations-along-an-axis">Aggregations along an axis</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/11-numpy-2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/11-numpy-2.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1543,12 +1549,52 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-11-numpy-2-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:fix-11-numpy-2-linalg-v1 -->
+<section id="numpy.linalg-the-four-operations-you-actually-use" class="level3">
+<h3 class="anchored" data-anchor-id="numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</h3>
+<p><code>numpy.linalg</code> covers the four operations you reach for daily. Use <code>solve(A, b)</code> to solve <span class="math inline">\(Ax=b\)</span> — it’s faster and more numerically stable than forming <code>inv(A) @ b</code>, which should be avoided unless you genuinely need the inverse matrix itself. <code>eig</code> returns eigenvalues and eigenvectors as columns; <code>norm</code> defaults to the L2 (Euclidean) norm.</p>
+<div id="cell-68" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)              <span class="co"># preferred over inv(A) @ b</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eig(A)                <span class="co"># w: eigenvalues, V[:, i]: eigenvector i</span></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, <span class="st">"residual:"</span>, np.linalg.norm(A <span class="op">@</span> x <span class="op">-</span> b))</span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigvals:"</span>, w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:fix-11-numpy-2-aggregations-v1 -->
+</section>
+<section id="aggregations-along-an-axis" class="level3">
+<h3 class="anchored">Aggregations along an axis</h3>
+<p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
+<div id="cell-70" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean())            <span class="co"># scalar: 3.5</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">0</span>))      <span class="co"># per column: [2.5, 3.5, 4.5], shape (3,)</span></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">1</span>))      <span class="co"># per row:    [2., 5.],       shape (2,)</span></span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.std(axis<span class="op">=</span><span class="dv">0</span>), X.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>), X.<span class="bu">max</span>(), X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-11-numpy-2-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>You can now express most numerical computations without writing an explicit loop, which means the bottleneck shifts from <em>computing</em> a result to <em>seeing</em> it. L12 is <code>matplotlib</code>: the figure/axes model, the plotting commands that matter, and the conventions that make a plot publishable rather than merely visible.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2 class="anchored">
+<h2 class="anchored" data-anchor-id="aggregations-along-an-axis">
 🏁 End of Lecture 11 — NumPy — Part 2
 </h2>
 <p>
@@ -1584,6 +1630,7 @@ Course progress: 67% complete (12 of 18 lectures)
 <hr>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

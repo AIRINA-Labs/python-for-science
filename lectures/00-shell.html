@@ -557,6 +557,12 @@ window.Quarto = {
   <li><a href="#wildcards-and-globbing" id="toc-wildcards-and-globbing" class="nav-link" data-scroll-target="#wildcards-and-globbing">Wildcards and globbing</a></li>
   <li><a href="#file-operations" id="toc-file-operations" class="nav-link" data-scroll-target="#file-operations">File operations</a></li>
   <li><a href="#searching-grep-find" id="toc-searching-grep-find" class="nav-link" data-scroll-target="#searching-grep-find">Searching: Grep and find</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-00-shell-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#windows-users-get-a-real-shell-via-wsl" id="toc-windows-users-get-a-real-shell-via-wsl" class="nav-link" data-scroll-target="#windows-users-get-a-real-shell-via-wsl">Windows users: get a real shell via WSL</a></li>
+  <li><a href="#path-environment-variables-and-.bashrc" id="toc-path-environment-variables-and-.bashrc" class="nav-link" data-scroll-target="#path-environment-variables-and-.bashrc"><code>$PATH</code>, environment variables, and <code>.bashrc</code></a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -2876,12 +2882,51 @@ Shell proficiency is foundational for programming, version control, and server m
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+<section id="section" class="level2">
+<h2 data-anchor-id="section"><!-- batch1:appendix-header-00-shell-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:lesser-00-shell-wsl-v1 -->
+<section id="windows-users-get-a-real-shell-via-wsl" class="level3">
+<h3 data-anchor-id="windows-users-get-a-real-shell-via-wsl">Windows users: get a real shell via WSL</h3>
+<p>Mac and Linux readers already have a Unix shell — skip ahead. Windows readers: the rest of this course assumes <code>bash</code>, standard POSIX tools, and a package manager that doesn’t fight you. The cleanest way to get that on Windows is WSL2 (Windows Subsystem for Linux), which runs a real Ubuntu kernel under Windows. Open PowerShell as administrator and run the one-liner below. Reboot when prompted, then launch “Ubuntu” from the Start menu and set a username/password. From that terminal, every subsequent command in this course works unchanged.</p>
+<div id="cell-46" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In an elevated PowerShell (run as admin), then reboot:</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>wsl <span class="op">--</span>install</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="co"># After reboot, launch Ubuntu from Start menu; set user/pass.</span></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify you're in Linux now:</span></span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>uname <span class="op">-</span>a   <span class="co"># should print "Linux ... x86_64 GNU/Linux"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:lesser-00-shell-path-env-v1 -->
+</section>
+<section id="path-environment-variables-and-.bashrc" class="level3">
+<h3><code>$PATH</code>, environment variables, and <code>.bashrc</code></h3>
+<p>Environment variables are key-value pairs the shell passes to every process it spawns. <code>$PATH</code> is the one you’ll touch most: a colon-separated list of directories the shell searches, left-to-right, when you type a command. If two Pythons are installed, the one earlier in <code>$PATH</code> wins — which is exactly how a cluster node ends up running the wrong interpreter. <code>env</code> lists everything currently exported; <code>export</code> sets a variable for the current session; edits to <code>~/.bashrc</code> (or <code>~/.zshrc</code> on macOS) make them persist across logins. Prepending a directory to <code>$PATH</code> is the standard way to pin a specific Python for a job.</p>
+<div id="cell-48" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo $PATH                                   <span class="co"># see the search order</span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>env <span class="op">|</span> head                                   <span class="co"># all exported variables</span></span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>export FOO<span class="op">=</span>bar                               <span class="co"># session-only</span></span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo $FOO                                    <span class="co"># -&gt; bar</span></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>which python                                 <span class="co"># which binary wins today</span></span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo <span class="st">'export PATH="$HOME/miniconda3/bin:$PATH"'</span> <span class="op">&gt;&gt;</span> <span class="op">~/</span>.bashrc</span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>source <span class="op">~/</span>.bashrc                             <span class="co"># reload without re-login</span></span>
+<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>which python                                 <span class="co"># should now resolve to miniconda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-00-shell-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>The shell is now a place you can navigate, inspect, and automate rather than a prompt that intimidates. That foundation matters because Python itself lives inside the shell: <code>python</code>, <code>pip</code>, <code>jupyter</code>, and every script you will write are invoked the same way, with the same path and environment rules you just learned. L01 picks up there, introducing Python as an interactive language and showing what the interpreter actually does when you type an expression.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2>
+<h2 data-anchor-id="path-environment-variables-and-.bashrc">
 🏁 End of Lecture 0 — The shell
 </h2>
 <p>
@@ -2916,6 +2961,7 @@ Course progress: 6% complete (1 of 18 lectures)
 <hr>
 
 
+</section>
 </section>
 
  <!-- /main -->

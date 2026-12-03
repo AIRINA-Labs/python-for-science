@@ -547,6 +547,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise">Exercise :</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-04-git-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#branches-and-merging" id="toc-branches-and-merging" class="nav-link" data-scroll-target="#branches-and-merging">Branches and merging</a></li>
+  <li><a href="#remotes-clone-push-pull" id="toc-remotes-clone-push-pull" class="nav-link" data-scroll-target="#remotes-clone-push-pull">Remotes: clone, push, pull</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/04-git.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/04-git.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -966,12 +972,51 @@ Good commit messages describe <em>what</em> changed and <em>why</em> — they ar
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-04-git-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:fix-04-git-branches-v1 -->
+<section id="branches-and-merging" class="level3">
+<h3 class="anchored" data-anchor-id="branches-and-merging">Branches and merging</h3>
+<p>Branches let you develop a feature without touching <code>main</code>. Create one, switch to it, commit your changes there, then merge back. If both branches edited the same lines, Git marks the conflict with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> in the file — open it, keep the version you want, remove the markers, then <code>git add</code> and <code>git commit</code>.</p>
+<div id="cell-43" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git branch feature<span class="op">/</span>new<span class="op">-</span>solver          <span class="co"># create branch</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git checkout feature<span class="op">/</span>new<span class="op">-</span>solver        <span class="co"># switch to it</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ... edit files ...</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git add . <span class="op">&amp;&amp;</span> git commit <span class="op">-</span>m <span class="st">"add solver"</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git checkout main                      <span class="co"># back to main</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git merge feature<span class="op">/</span>new<span class="op">-</span>solver           <span class="co"># fast-forward or 3-way merge</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># on conflict: edit files, then: git add &lt;file&gt; &amp;&amp; git commit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:fix-04-git-remotes-v1 -->
+</section>
+<section id="remotes-clone-push-pull" class="level3">
+<h3 class="anchored">Remotes: clone, push, pull</h3>
+<p>A remote is a copy of your repo on another machine (usually GitHub). <code>clone</code> downloads an existing one; <code>remote add origin</code> attaches a new remote to a local repo you already started. The <code>-u</code> flag on the first push sets the upstream so later <code>git push</code> and <code>git pull</code> work with no arguments.</p>
+<div id="cell-45" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git clone https:<span class="op">//</span>github.com<span class="op">/</span>user<span class="op">/</span>repo.git       <span class="co"># download existing repo</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># OR, for a repo you created locally:</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git remote add origin https:<span class="op">//</span>github.com<span class="op">/</span>user<span class="op">/</span>repo.git</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git push <span class="op">-</span>u origin main                           <span class="co"># first push, sets upstream</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git pull                                          <span class="co"># fetch + merge remote changes</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>git push                                          <span class="co"># upload new commits</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-04-git-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>Your work is now recoverable, inspectable, and shareable — Git turns a directory into a history. With that in place, we can return to Python and tackle the containers that structure almost every real computation: lists, tuples, sets, dicts, and the iteration protocol that unifies them. L05 is that tour, and it is the prerequisite for everything in L06.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2 class="anchored">
+<h2 class="anchored" data-anchor-id="remotes-clone-push-pull">
 🏁 End of Lecture 4 — Version Control with Git
 </h2>
 <p>
@@ -1007,6 +1052,7 @@ Course progress: 28% complete (5 of 18 lectures)
 <hr>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

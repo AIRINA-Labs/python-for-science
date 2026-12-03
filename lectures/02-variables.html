@@ -532,6 +532,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#user-input-the-input-function" id="toc-user-input-the-input-function" class="nav-link" data-scroll-target="#user-input-the-input-function">User input ( the <code>input()</code> function)</a></li>
   <li><a href="#practice-problem" id="toc-practice-problem" class="nav-link" data-scroll-target="#practice-problem">Practice problem</a></li>
   </ul></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-02-variables-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#mutability-identity-and-aliasing" id="toc-mutability-identity-and-aliasing" class="nav-link" data-scroll-target="#mutability-identity-and-aliasing">Mutability, identity, and aliasing</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/02-variables.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/02-variables.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -2758,7 +2763,7 @@ So far we’ve hardcoded values. In real programs, you often need to get data fr
 </section>
 </section>
 <section id="practice-problem" class="level3">
-<h3>Practice problem</h3>
+<h3 data-anchor-id="practice-problem">Practice problem</h3>
 <div id="cell-114" class="cell" data-tags="[&quot;skip-execution&quot;]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Accept one integer and one float number from the user and calculate the addition of both the numbers.</span></span>
 <span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>num1 <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter first number: "</span>))</span>
@@ -2985,12 +2990,44 @@ Follow PEP 8 naming conventions: <code>snake_case</code> for variables and funct
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+</section>
+<section id="section" class="level2">
+<h2 data-anchor-id="section"><!-- batch1:appendix-header-02-variables-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:lesser-02-variables-mutability-v1 -->
+<section id="mutability-identity-and-aliasing" class="level3">
+<h3>Mutability, identity, and aliasing</h3>
+<p>Python variables are names bound to objects, not boxes holding values. Two names can point to the same object — this is called aliasing, and it bites hard with mutable types (<code>list</code>, <code>dict</code>, <code>set</code>). <code>id(x)</code> returns the object’s memory address; <code>a is b</code> tests whether two names point to the <em>same</em> object; <code>a == b</code> tests whether their contents are equal. Immutable types (<code>int</code>, <code>str</code>, <code>tuple</code>, <code>None</code>) sidestep the issue because you can’t mutate them in place — any “change” rebinds the name to a new object. One consequence: compare against <code>None</code> with <code>is</code>, never <code>==</code>, because <code>None</code> is a singleton and identity is both faster and immune to overridden <code>__eq__</code>.</p>
+<div id="cell-125" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a                 <span class="co"># b is NOT a copy; it's the same list</span></span>
+<span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a>b.append(<span class="dv">3</span>)</span>
+<span id="cb136-4"><a href="#cb136-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)              <span class="co"># [1, 2, 3]  -- a changed too</span></span>
+<span id="cb136-5"><a href="#cb136-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="kw">is</span> b, <span class="bu">id</span>(a) <span class="op">==</span> <span class="bu">id</span>(b))   <span class="co"># True True</span></span>
+<span id="cb136-6"><a href="#cb136-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb136-7"><a href="#cb136-7" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> a[:]              <span class="co"># shallow copy; now a different object</span></span>
+<span id="cb136-8"><a href="#cb136-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="kw">is</span> c, a <span class="op">==</span> c) <span class="co"># False True</span></span>
+<span id="cb136-9"><a href="#cb136-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb136-10"><a href="#cb136-10" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb136-11"><a href="#cb136-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="kw">is</span> <span class="va">None</span>:         <span class="co"># idiomatic; do NOT write x == None</span></span>
+<span id="cb136-12"><a href="#cb136-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-02-variables-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>Values have types, names are bindings, and the two are not the same object — that distinction is what makes Python’s data model coherent once you start mutating things. The next natural object to study is the string, because it is simultaneously a primitive type, an iterable, and the interface Python uses to talk to the filesystem. L03 covers both: string methods and formatting, then reading and writing files through the same text layer.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2 data-anchor-id="practice-problem">
+<h2 data-anchor-id="mutability-identity-and-aliasing">
 🏁 End of Lecture 2 — Variables, Types, and Assignment
 </h2>
 <p>

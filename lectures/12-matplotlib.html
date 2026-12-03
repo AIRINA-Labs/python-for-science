@@ -567,6 +567,12 @@ window.Quarto = {
   <li><a href="#logarithmic-scale" id="toc-logarithmic-scale" class="nav-link" data-scroll-target="#logarithmic-scale"><strong>Logarithmic Scale</strong></a></li>
   <li><a href="#histogram-plot" id="toc-histogram-plot" class="nav-link" data-scroll-target="#histogram-plot"><strong>Histogram Plot</strong></a></li>
   <li><a href="#common-types-of-plots" id="toc-common-types-of-plots" class="nav-link" data-scroll-target="#common-types-of-plots"><strong>Common Types of plots</strong></a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-12-matplotlib-v1 --></a></li>
+  <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
+  <ul class="collapse">
+  <li><a href="#grouped-bar-chart-with-error-bars" id="toc-grouped-bar-chart-with-error-bars" class="nav-link" data-scroll-target="#grouped-bar-chart-with-error-bars">Grouped bar chart with error bars</a></li>
+  <li><a href="#pyplot-state-machine-vs-object-oriented-api" id="toc-pyplot-state-machine-vs-object-oriented-api" class="nav-link" data-scroll-target="#pyplot-state-machine-vs-object-oriented-api">pyplot state machine vs object-oriented API</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/12-matplotlib.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/12-matplotlib.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1462,12 +1468,65 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-12-matplotlib-v1 --></h2>
+</section>
+<section id="appendix-material-added-in-editorial-pass" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
+<!-- batch1:fix-12-matplotlib-barchart-v1 -->
+<section id="grouped-bar-chart-with-error-bars" class="level3">
+<h3 class="anchored" data-anchor-id="grouped-bar-chart-with-error-bars">Grouped bar chart with error bars</h3>
+<p>Grouped bar charts compare several conditions across several trials. The trick is to offset each group by a fraction of the bar width. Pass <code>yerr</code> to show measurement uncertainty (standard deviation or standard error, labeled in the caption), and always label axes with units.</p>
+<div id="cell-63" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> {<span class="st">"Trial 1"</span>: [<span class="fl">2.1</span>, <span class="fl">3.4</span>, <span class="fl">2.8</span>, <span class="fl">4.0</span>],</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 2"</span>: [<span class="fl">2.3</span>, <span class="fl">3.1</span>, <span class="fl">3.0</span>, <span class="fl">4.2</span>],</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 3"</span>: [<span class="fl">2.0</span>, <span class="fl">3.5</span>, <span class="fl">2.9</span>, <span class="fl">4.1</span>]}</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> [<span class="fl">0.1</span>, <span class="fl">0.15</span>, <span class="fl">0.12</span>, <span class="fl">0.18</span>]</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="bu">len</span>(conditions))<span class="op">;</span> w <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (label, vals) <span class="kw">in</span> <span class="bu">enumerate</span>(trials.items()):</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    ax.bar(x <span class="op">+</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> w, vals, w, yerr<span class="op">=</span>err, capsize<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span>label)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(x, conditions)<span class="op">;</span> ax.set_xlabel(<span class="st">"Condition"</span>)</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal (mV)"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:lesser-12-matplotlib-pyplot-vs-oo-v1 -->
+</section>
+<section id="pyplot-state-machine-vs-object-oriented-api" class="level3">
+<h3 class="anchored">pyplot state machine vs object-oriented API</h3>
+<p><code>matplotlib</code> ships two interfaces and most tutorials mix them without saying so. The <strong>state-machine API</strong> (<code>plt.plot</code>, <code>plt.xlabel</code>, <code>plt.title</code>) tracks a “current figure” and “current axes” in global state, mirroring MATLAB. The <strong>object-oriented API</strong> returns <code>Figure</code> and <code>Axes</code> objects explicitly: <code>fig, ax = plt.subplots()</code>, then <code>ax.plot(...)</code>, <code>ax.set_xlabel(...)</code>. For a throwaway one-panel plot the state machine is fine. For anything with subplots, shared axes, custom layouts, or code you’ll reread in six months, use the OO API — it scales, composes, and makes the figure’s structure visible in the code. We’ll default to OO from here on.</p>
+<div id="cell-65" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.pi, <span class="dv">200</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># State-machine style</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x))</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)<span class="op">;</span> plt.title(<span class="st">"sin(x)"</span>)</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-oriented style (preferred)</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.sin(x))</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)<span class="op">;</span> ax.set_title(<span class="st">"sin(x)"</span>)</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- batch1:bridge-12-matplotlib-v1 -->
+<div class="banner banner-bridge">
+<p class="banner-heading">
+→ Looking ahead
+</p>
+<p>Numbers go in, figures come out, and you control every element of what gets drawn. The code producing those figures is starting to accumulate state — data, parameters, styling — and procedural functions are no longer the cleanest container for it. L13 introduces classes and the object-oriented model as the right tool for that complexity.</p>
+</div>
 —
 <div class="banner banner-end">
 <div>
 </div>
 <div>
-<h2 class="anchored">
+<h2 class="anchored" data-anchor-id="pyplot-state-machine-vs-object-oriented-api">
 🏁 End of Lecture 12 — Matplotlib
 </h2>
 <p>
@@ -1503,6 +1562,7 @@ Course progress: 72% complete (13 of 18 lectures)
 <hr>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
