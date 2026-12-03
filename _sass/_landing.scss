@@ -1,7 +1,11 @@
 /*-- scss:rules --*/
 /* landing — hero + cards + curriculum */
 
-main.quarto-title-block { display: none; }
+/* Hide Quarto's default title block on the landing. The aurora hero
+   is the landing's title. Quarto emits <header id="title-block-header">
+   not a <main> wrapper, so target by id and scope via :has(.hero). */
+body:has(.hero) #title-block-header,
+body:has(.hero) header.quarto-title-block { display: none; }
 
 .hero {
   position: relative;
@@ -83,8 +87,8 @@ main.quarto-title-block { display: none; }
 .hero h1 {
   color: #ffffff;
   margin-top: 0;
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
+  font-size: var(--fs-hero);
+  line-height: 1.08;
   text-shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
   max-width: 14ch;
 }

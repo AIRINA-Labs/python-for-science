@@ -207,7 +207,6 @@ figure.figure img {
 
 /* SVG icons used in the design should NOT be inverted */
 [data-bs-theme="dark"] .howto-card .icon svg,
-[data-bs-theme="dark"] .breadcrumb-trail svg,
 [data-bs-theme="dark"] .skip-link svg,
 [data-bs-theme="dark"] nav svg {
   filter: none;

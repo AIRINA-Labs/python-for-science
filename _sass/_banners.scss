@@ -94,8 +94,16 @@
 
 /* toc-block — the refined 'In this lecture' nested table of contents.
    CSS counters auto-number entries 1, 1.1, 1.2, 2, 2.1... so the heading
-   text itself can stay clean (no manual "1." prefix). */
-nav.toc-block {
+   text itself can stay clean (no manual "1." prefix).
+
+   NOTE: hidden by default on every page because Quarto's right-rail TOC
+   is sticky and sufficient. One TOC per page is the right call.
+   The markup is preserved so .toc-block styling remains available if
+   we decide to surface it on a specific page later. */
+nav.toc-block { display: none; }
+
+nav.toc-block.toc-block-visible {
+  display: block;
   background: var(--bg-elev);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);

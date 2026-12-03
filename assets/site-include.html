@@ -21,60 +21,7 @@
     onScroll();
   }
 
-  // 2. Breadcrumb injection on lecture pages
-  function injectBreadcrumb() {
-    const main = document.querySelector('main.content');
-    if (!main) return;
-    const h1 = main.querySelector('h1');
-    if (!h1) return;
-    // skip if the page is the index (no sidebar context)
-    if (document.body.classList.contains('quarto-home')) return;
-
-    const activeLink =
-      document.querySelector('.sidebar .sidebar-link.active') ||
-      document.querySelector('.sidebar .sidebar-item.active > .sidebar-link');
-    if (!activeLink) return;
-
-    const partContainer = activeLink.closest('.sidebar-item-section') ||
-                          activeLink.closest('li.sidebar-item-section');
-    let partLabel = null;
-    if (partContainer) {
-      const t = partContainer.querySelector('.sidebar-item-text, .sidebar-item-section-title');
-      if (t) partLabel = t.textContent.trim();
-    }
-
-    const trail = document.createElement('nav');
-    trail.className = 'breadcrumb-trail';
-    trail.setAttribute('aria-label', 'Breadcrumb');
-
-    const home = document.createElement('a');
-    home.href = new URL('../', window.location.href).href;
-    home.textContent = 'PyPro-SCiDaS';
-    trail.appendChild(home);
-
-    if (partLabel) {
-      const sep1 = document.createElement('span');
-      sep1.className = 'sep';
-      sep1.textContent = '/';
-      trail.appendChild(sep1);
-      const part = document.createElement('span');
-      part.textContent = partLabel;
-      trail.appendChild(part);
-    }
-
-    const sep2 = document.createElement('span');
-    sep2.className = 'sep';
-    sep2.textContent = '/';
-    trail.appendChild(sep2);
-    const current = document.createElement('span');
-    current.className = 'current';
-    current.textContent = h1.textContent.trim();
-    trail.appendChild(current);
-
-    h1.parentNode.insertBefore(trail, h1);
-  }
-
-  // 3. Reading progress bar
+  // 2. Reading progress bar
   function initProgress() {
     const main = document.querySelector('main.content');
     if (!main) return;
@@ -97,7 +44,7 @@
     update();
   }
 
-  // 4. Right-rail TOC active highlighting
+  // 3. Right-rail TOC active highlighting
   function initTocHighlight() {
     const toc = document.querySelector('nav#TOC, .quarto-margin-sidebar-right');
     if (!toc) return;
@@ -127,7 +74,7 @@
     headings.forEach(h => io.observe(h));
   }
 
-  // 5. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
+  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
   const COURSE_INDEX = [
     { num:'00', part:'Foundations',      title:'The Shell',                           slug:'00-shell',             kw:'bash terminal unix cd ls grep pipes shell command line', time:60 },
     { num:'01', part:'Foundations',      title:'Introduction to Python',              slug:'01-intro-python',      kw:'python jupyter repl interpreter overview', time:60 },
@@ -374,7 +321,6 @@
   }
 
   function init() {
-    try { injectBreadcrumb(); } catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}

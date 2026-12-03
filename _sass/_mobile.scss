@@ -18,9 +18,6 @@ button,
 nav#TOC a {
   min-height: 44px;
 }
-/* small inline items get a padding floor instead */
-.breadcrumb-trail a { padding: 4px 0; }
-
 /* ---------- mobile sheet sidebar ---------- */
 /* On narrow viewports Quarto renders the sidebar as an offcanvas.
    We skin it to behave more like a bottom sheet: slide up from the

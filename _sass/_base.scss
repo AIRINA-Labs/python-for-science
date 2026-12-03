@@ -25,10 +25,14 @@ h1 {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
   font-size: var(--fs-display);
-  line-height: var(--lh-tight);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   margin: var(--sp-1) 0 var(--sp-5);
+  max-width: 26ch;
+  text-wrap: balance;
 }
+/* hero and section headings get their own size — don't inherit 22ch cap */
+.hero h1, h1.quarto-title { max-width: none; }
 
 h2 { font-size: var(--fs-h2); margin: var(--sp-7) 0 var(--sp-4); letter-spacing: -0.025em; }
 h3 { font-size: var(--fs-h3); margin-top: var(--sp-5); }
@@ -67,7 +71,6 @@ blockquote a,
 .cta-ghost,
 .chip,
 .sidebar-link,
-.breadcrumb-trail a,
 .banner-index-link a,
 .banner-back-to-toc a {
   text-decoration: none !important;

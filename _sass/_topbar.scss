@@ -35,18 +35,56 @@
 }
 .skip-link:focus { top: var(--sp-2); color: var(--accent-fg); }
 
+/* Quarto's secondary-nav / toolbar — hamburger + breadcrumb row.
+   Default Bootstrap-light is jarring on dark pages. Token-drive it so
+   it tracks the theme. */
+.quarto-secondary-nav {
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.quarto-secondary-nav .quarto-btn-toggle {
+  color: var(--ink-2);
+  border: 0;
+  background: transparent;
+}
+.quarto-secondary-nav .quarto-btn-toggle:hover,
+.quarto-secondary-nav .quarto-btn-toggle:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* Quarto's own prev/next breadcrumb — bump target size to 44px (WCAG 2.5.8). */
 nav.quarto-page-breadcrumbs ol.breadcrumb {
   min-height: 44px;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-2);
+  background: transparent;
+  margin: 0;
+}
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item {
+  color: var(--ink-mute);
 }
 nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 4px 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item a:hover {
+  color: var(--accent);
+}
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item.active,
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item:last-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* Bootstrap's "/" separator — ink-mute, not Bootstrap default muted */
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--ink-mute);
 }
 
 /* Quarto's prev/next pagination at the bottom of lecture pages — Bootstrap
@@ -71,32 +109,6 @@ nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item a {
   min-height: 44px;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-}
-
-/* breadcrumb on lecture pages — injected by site.js */
-.breadcrumb-trail {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: var(--fs-caption);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  margin: var(--sp-5) 0 var(--sp-3);
-}
-.breadcrumb-trail a {
-  color: var(--ink-mute);
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease);
-}
-.breadcrumb-trail a:hover { color: var(--accent); }
-.breadcrumb-trail .sep {
-  color: var(--rule-strong);
-}
-.breadcrumb-trail .current {
-  color: var(--ink);
-  font-weight: 600;
 }
 
 /* sidebar polish — active row uses the gold accent + a soft glow left-bar */
