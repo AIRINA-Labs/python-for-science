@@ -110,7 +110,6 @@
   list-style: none;
   padding: 0;
   margin: 0 0 var(--sp-4);
-  counter-reset: pathstep;
 }
 /* default path (18 items) gets a 2-col grid; others stay 1-col */
 .path-card:first-child .path-list {
@@ -119,18 +118,18 @@
   column-gap: var(--sp-6);
 }
 .path-list > li {
-  counter-increment: pathstep;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
 .path-list > li:first-child { border-top: 0; }
+.path-card:first-child .path-list > li:nth-child(2) { border-top: 0; }
 .path-list > li > a {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 2.4ch 1fr;
   gap: var(--sp-3);
   align-items: baseline;
-  padding: 8px 0;
+  padding: 10px 6px;
   min-height: 36px;
   color: var(--ink-2);
   text-decoration: none !important;
@@ -143,23 +142,12 @@
   color: var(--ink);
   transform: translateX(3px);
   background: var(--accent-soft);
-  padding-left: var(--sp-2);
-  padding-right: var(--sp-2);
-}
-.path-list > li > a::before {
-  content: counter(pathstep, decimal-leading-zero);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: var(--ink-mute);
-  letter-spacing: 0.06em;
-  min-width: 2.2ch;
 }
 .path-list .num {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   color: var(--ink-mute);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  min-width: 2.4ch;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
 }
 .path-list .title {
   color: inherit;
