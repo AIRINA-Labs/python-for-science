@@ -710,7 +710,7 @@ NumPy is the foundation of scientific Python. It replaces slow Python loops with
 <p>It is an open source module of Python which provides fast mathematical computation on arrays and matrices. Since, arrays and matrices are an essential part of the Machine Learning ecosystem.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><code>Machine learning</code> uses vectors, and in that regard, Numpy can be used in all common classes of problem in Machine Learning. Example: <strong>Classification, Regressoin, Clustering</strong> etc.</p>
+<p><code>Machine learning</code> uses vectors, and in that regard, Numpy can be used in all common classes of problem in Machine Learning. Example: <strong>Classification, Regression, Clustering</strong> etc.</p>
 </blockquote>
 <p><a id="numpy-arrays"></a></p>
 </section>
@@ -1111,7 +1111,7 @@ Now that we can create arrays, we need to <strong>access specific elements</stro
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">10</span>).reshape((<span class="dv">3</span>, <span class="dv">3</span>))</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Note that for this to work, the size of the initial array must match the size of the reshaped array. Tyr a few examples that you will create.</p>
+<p>Note that for this to work, the size of the initial array must match the size of the reshaped array. Try a few examples that you will create.</p>
 <p><a id="fancy-indexing"></a></p>
 </section>
 <section id="fancy-indexing" class="level3">
@@ -1302,12 +1302,12 @@ What if you have a custom Python function and want it to run on every element of
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>Theta(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>That didn’t work because we didn’t write the function Theta so that it can handle a vector input…</p>
-<p>To get a vectorized version of Theta we can use the Numpy function vectorize. In many cases it can automatically vectorize a function:</p>
+<p>To get an array-friendly version of Theta we can wrap it with <code>np.vectorize</code>. One honest caveat: <code>np.vectorize</code> is a convenience, <b>not</b> a performance boost — it’s a Python-level for-loop under the hood. For speed, rewrite the function in terms of array operations (next cell). In many cases it can automatically vectorize a function:</p>
 <div id="cell-67" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>Theta_vec <span class="op">=</span> np.vectorize(Theta)</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>Theta_vec(v1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>On the Other Hand (OTHO), we can also implement the function to accept a vector input from the beginning (requires more effort but might give better performance):</p>
+<p>On the Other Hand (OTOH), we can also implement the function to accept a vector input from the beginning (requires more effort but might give better performance):</p>
 <div id="cell-69" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the Theta() function</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Theta(x):</span>

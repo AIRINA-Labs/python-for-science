@@ -2311,7 +2311,7 @@ If your workflow was correct, the output should show identical totals — provin
 💾 Step 3 — Checking File Size
 </h3>
 <p>
-Each character in a text file typically takes up one byte of disk space.<br>
+For ASCII text each character is one byte; UTF-8 encodes non-ASCII characters in 2–4 bytes, so <code>wc -c</code> (bytes) and <code>wc -m</code> (characters) can differ.<br>
 We can confirm that the file size matches the character count using a detailed listing:
 </p>
 <div>
@@ -2964,19 +2964,16 @@ Use <b>one command per step</b> (except step 2, which does not require <code>fin
 Locate any file named <code>NOTES</code> within <code>data</code> and delete it.<br>
 <br><i>Hint:</i> <code>find . -name “NOTES” -exec rm {} ;</code>
 </li>
-<p><br></p>
 <li>
 <b>Create a Directory:</b><br>
 Make a new directory called <code>cleaneddata</code>.<br>
 <br><i>Hint:</i> <code>mkdir cleaneddata</code>
 </li>
-<p><br></p>
 <li>
 <b>Move Files:</b><br>
 Move all files within <code>data</code> into the <code>cleaneddata</code> directory.<br>
 <br><i>Hint:</i> <code>find . -type f -exec mv {} cleaneddata/ ;</code>
 </li>
-<p><br></p>
 <li>
 <b>Rename Files:</b><br>
 Rename all files to ensure that their names end with <code>.txt</code>.<br>

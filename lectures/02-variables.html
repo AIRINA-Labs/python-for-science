@@ -1254,7 +1254,7 @@ Choosing appropriate variable names is crucial for writing readable and maintain
 🚫 <b>Reserved keywords</b> like <code>if</code>, <code>else</code> cannot be used as variable names
 </li>
 <li>
-✅ Can start with <code>_</code>, letter, or <code>$</code>
+✅ Can start with <code>_</code> or a letter (any Unicode letter, since PEP 3131). <code>$</code> is <b>not</b> a valid identifier character in Python
 </li>
 <li>
 ✅ Can use lowercase or uppercase letters
@@ -1274,7 +1274,7 @@ Choosing appropriate variable names is crucial for writing readable and maintain
 </div>
 <div>
 <h4>
-🔑 <b>Python’s 33 Reserved Keywords</b>
+🔑 <b>Python’s 35 Reserved Keywords (as of 3.13 — run <code>len(keyword.kwlist)</code> to check)</b>
 </h4>
 <div>
 <code>and</code> <code>as</code> <code>assert</code> <code>break</code> <code>class</code> <code>continue</code> <code>def</code> <code>del</code> <code>elif</code> <code>else</code> <code>except</code> <code>False</code> <code>finally</code> <code>for</code> <code>from</code> <code>global</code> <code>if</code> <code>import</code> <code>in</code> <code>is</code> <code>lambda</code> <code>None</code> <code>nonlocal</code> <code>not</code> <code>or</code> <code>pass</code> <code>raise</code> <code>return</code> <code>True</code> <code>try</code> <code>while</code> <code>with</code> <code>yield</code>
@@ -1517,7 +1517,7 @@ To delete a variable in Python, you can use the <code>del</code> statement. This
 </div>
 <div>
 <p>
-<span>⚠️</span> <span>After executing <code>del x</code>, the variable <code>x</code> will no longer exist in the current scope. Attempting to access it will result in a <code>NameError</code>.</span>
+<span>⚠️</span> <span><code>del x</code> removes the <b>name binding</b> <code>x</code> from the current scope — the object it referred to is garbage-collected only if no other name still refers to it. Attempting to access it will result in a <code>NameError</code>.</span>
 </p>
 </div>
 <!-- Version ultra simple -->
@@ -2195,7 +2195,7 @@ Since Python determines types at runtime, what happens when you mix types in an 
 <li><p><strong>Integer/Float to String</strong>: When you need to concatenate a number with a string.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">25</span></span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">"I am "</span> <span class="op">+</span> <span class="bu">str</span>(age) <span class="op">+</span> <span class="st">" years old."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Boolean to Integer</strong>: <code>True</code> is coerced to <code>1</code> and <code>False</code> to <code>0</code> in numeric operations.</p>
+<li><p><strong>Boolean to Integer</strong>: <code>bool</code> is a subclass of <code>int</code> in Python, so <code>True</code> <em>is</em> <code>1</code> and <code>False</code> <em>is</em> <code>0</code> wherever an int is expected — no coercion needed (<code>isinstance(True, int)</code> returns <code>True</code>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> <span class="va">True</span> <span class="op">+</span> <span class="dv">2</span>   <span class="co"># Output: 3 (1 + 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ul>
 </section>
@@ -2598,7 +2598,7 @@ None</code></pre>
 <td style="text-align: center;"><code>not True</code> yields <code>False</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Logical XOR (Exclusive OR)</td>
+<td style="text-align: center;">Bitwise XOR (coincides with logical XOR for booleans) (Exclusive OR)</td>
 <td style="text-align: center;"><code>^</code></td>
 <td style="text-align: center;">Returns <code>True</code> if operands are different</td>
 <td style="text-align: center;"><code>True ^ False</code> yields <code>True</code></td>
