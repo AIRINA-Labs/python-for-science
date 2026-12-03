@@ -35,6 +35,17 @@
 }
 .skip-link:focus { top: var(--sp-2); color: var(--accent-fg); }
 
+/* Quarto's navigation-tool icons (GitHub source, repo actions, etc.)
+   ship below the 24×24 target-size floor. Pad them. */
+.quarto-navigation-tool {
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
 /* Quarto's secondary-nav / toolbar — hamburger + breadcrumb row.
    Default cosmo ships a hard-coded #f8f9fa + #dee2e6 on `nav.quarto-
    secondary-nav` (and again inside `.quarto-banner`). Match specificity
