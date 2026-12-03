@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a9f16de679f647cfdb80b688292aa59f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b69c2ac36efa725ac6ef08b7e2c30d21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c8db566a498a13e4661e0cf7397d7e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6f4a65b04fb2697c33ce1e6e0b38a1ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -374,6 +374,11 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro-SCiDaS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paths.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Learning paths</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1065,8 +1070,12 @@ Course progress: 50% complete (9 of 18 lectures)
     headings.forEach(h => io.observe(h));
   }
 
-  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
+  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture + path
   const COURSE_INDEX = [
+    { num:'P1', part:'Learning paths',   title:'Scientific computing (default)',       slug:'paths', hash:'path-sci',  kw:'path scientific physics materials engineering default', time:0, group:'root' },
+    { num:'P2', part:'Learning paths',   title:'For computer scientists',              slug:'paths', hash:'path-cs',   kw:'path cs computer science fast-track idioms oop', time:0, group:'root' },
+    { num:'P3', part:'Learning paths',   title:'Toward data and ML',                   slug:'paths', hash:'path-ml',   kw:'path ai ml data pandas sklearn pytorch', time:0, group:'root' },
+    { num:'P4', part:'Learning paths',   title:'Toward numerics and applied math',     slug:'paths', hash:'path-math', kw:'path math numerical scipy sympy jax', time:0, group:'root' },
     { num:'00', part:'Foundations',      title:'The Shell',                           slug:'00-shell',             kw:'bash terminal unix cd ls grep pipes shell command line', time:60 },
     { num:'01', part:'Foundations',      title:'Introduction to Python',              slug:'01-intro-python',      kw:'python jupyter repl interpreter overview', time:60 },
     { num:'02', part:'Foundations',      title:'Variables, Types, and Assignment',    slug:'02-variables',         kw:'variables types int float bool str casting assignment dynamic typing', time:60 },
@@ -1137,8 +1146,14 @@ Course progress: 50% complete (9 of 18 lectures)
     const path = window.location.pathname;
     const inLecturesOrSupp = /\/(lectures|supplements)\//.test(path);
     const prefix = inLecturesOrSupp ? '../' : '';
-    const folder = item.group === 'supplements' ? 'supplements' : 'lectures';
-    return prefix + folder + '/' + item.slug + '.html';
+    let href;
+    if (item.group === 'root') {
+      href = prefix + item.slug + '.html';
+    } else {
+      const folder = item.group === 'supplements' ? 'supplements' : 'lectures';
+      href = prefix + folder + '/' + item.slug + '.html';
+    }
+    return item.hash ? href + '#' + item.hash : href;
   }
 
   function initCommandPalette() {
@@ -1216,7 +1231,7 @@ Course progress: 50% complete (9 of 18 lectures)
                 <span class="cmdk-title">${highlight(it.title, q)}</span>
                 <span class="cmdk-sub">${it.part}</span>
               </span>
-              <span class="cmdk-meta">~${it.time} min</span>
+              <span class="cmdk-meta">${it.time ? '~' + it.time + ' min' : 'overview'}</span>
             </a>
           `;
         }
