@@ -50,8 +50,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5fd0634b0da6a5911ca243c6f0c9181b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c4de17a49381cf0ffe94cf3d7e753f34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3194b7007a15d009670ebe2c76e65d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4bba26ccfa22835aff0966766e0610cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -939,10 +939,255 @@ Define a class with both a class attribute and an instance attribute of the same
     headings.forEach(h => io.observe(h));
   }
 
+  // 5. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
+  const COURSE_INDEX = [
+    { num:'00', part:'Foundations',      title:'The Shell',                           slug:'00-shell',             kw:'bash terminal unix cd ls grep pipes shell command line', time:60 },
+    { num:'01', part:'Foundations',      title:'Introduction to Python',              slug:'01-intro-python',      kw:'python jupyter repl interpreter overview', time:60 },
+    { num:'02', part:'Foundations',      title:'Variables, Types, and Assignment',    slug:'02-variables',         kw:'variables types int float bool str casting assignment dynamic typing', time:60 },
+    { num:'03', part:'Foundations',      title:'Strings and Files',                   slug:'03-strings-files',     kw:'strings f-string slicing files open read write with context manager', time:60 },
+    { num:'04', part:'Foundations',      title:'Version Control with Git',            slug:'04-git',               kw:'git version control commit branch merge remote init', time:60 },
+    { num:'05', part:'Core Language',    title:'Iterable Objects and Containers',     slug:'05-containers',        kw:'list tuple dict set collection iterable container', time:60 },
+    { num:'06', part:'Core Language',    title:'Flow Control and Loops',              slug:'06-flow-control',      kw:'if elif else for while break continue else-loop', time:60 },
+    { num:'07', part:'Core Language',    title:'Functions, Modules, and Packages',    slug:'07-functions',         kw:'function def args kwargs default module package import', time:60 },
+    { num:'08', part:'Core Language',    title:'Recursion and Lambda',                slug:'08-recursion-lambda',  kw:'recursion lambda map filter functional base case', time:60 },
+    { num:'09', part:'Core Language',    title:'Errors and Debugging',                slug:'09-errors-debugging',  kw:'exception try except traceback pdb debug error', time:60 },
+    { num:'10', part:'Scientific Stack', title:'NumPy, Part 1',                       slug:'10-numpy-1',           kw:'numpy array ndarray shape dtype element-wise indexing', time:75 },
+    { num:'11', part:'Scientific Stack', title:'NumPy, Part 2',                       slug:'11-numpy-2',           kw:'numpy broadcasting fancy indexing vectorization linear algebra', time:75 },
+    { num:'12', part:'Scientific Stack', title:'Matplotlib',                          slug:'12-matplotlib',        kw:'matplotlib pyplot figure axes subplots plot chart', time:75 },
+    { num:'13', part:'Advanced Python',  title:'Object-Oriented Programming',         slug:'13-oop',               kw:'class oop inheritance property repr init method dataclass', time:75 },
+    { num:'14', part:'Advanced Python',  title:'List Comprehensions and Generators',  slug:'14-comprehensions',    kw:'comprehension generator yield lazy evaluation functional', time:60 },
+    { num:'15', part:'Advanced Python',  title:'Pandas for Data Analysis',            slug:'15-pandas',            kw:'pandas dataframe series groupby join merge read csv parquet', time:90 },
+    { num:'16', part:'Advanced Python',  title:'Decorators and Context Managers',     slug:'16-decorators',        kw:'decorator functools wraps context manager with contextlib', time:75 },
+    { num:'17', part:'Advanced Python',  title:'Data Formats and APIs',               slug:'17-data-apis',         kw:'json csv parquet requests api rest http yaml toml', time:90 },
+    { num:'L0', part:'Supplements',      title:'Lab 0',                               slug:'lab-0',                kw:'lab markdown cheat sheet notebook basics', time:30, group:'supplements' },
+    { num:'Lp', part:'Supplements',      title:'Prerequisites',                       slug:'lab-prerequisites',    kw:'install anaconda conda uv jupyter setup prerequisites prereq', time:20, group:'supplements' },
+    { num:'C1', part:'Supplements',      title:'Challenge 1 — Beginner',              slug:'challenge-1',          kw:'challenge exercise beginner', time:60, group:'supplements' },
+    { num:'C2', part:'Supplements',      title:'Challenge 2 — Intermediate',          slug:'challenge-2',          kw:'challenge exercise intermediate', time:60, group:'supplements' },
+    { num:'C3', part:'Supplements',      title:'Challenge 3 — Advanced',              slug:'challenge-3',          kw:'challenge exercise advanced', time:60, group:'supplements' },
+  ];
+
+  function scoreItem(item, q) {
+    if (!q) return 1;
+    q = q.toLowerCase().trim();
+    const title = item.title.toLowerCase();
+    const kw = item.kw.toLowerCase();
+    const num = (item.num + '').toLowerCase();
+    let score = 0;
+    if (num === q)                 score += 200;
+    else if (num.startsWith(q))    score += 120;
+    if (title.startsWith(q))       score += 80;
+    if (title.includes(q))         score += 40;
+    // word-by-word match
+    for (const word of q.split(/\s+/)) {
+      if (!word) continue;
+      if (title.includes(word)) score += 30;
+      if (kw.includes(word))    score += 20;
+    }
+    return score;
+  }
+
+  function highlight(text, q) {
+    if (!q) return text;
+    const ql = q.toLowerCase().trim();
+    if (!ql) return text;
+    const lower = text.toLowerCase();
+    let out = '';
+    let i = 0;
+    for (const word of ql.split(/\s+/).filter(Boolean)) {
+      while (i < text.length) {
+        const idx = lower.indexOf(word, i);
+        if (idx === -1) break;
+        out += text.slice(i, idx) + '<mark>' + text.slice(idx, idx + word.length) + '</mark>';
+        i = idx + word.length;
+        break;
+      }
+    }
+    out += text.slice(i);
+    return out || text;
+  }
+
+  // compute path prefix: on lecture pages we're in /lectures/, index page is '../'
+  function baseFor(item) {
+    const path = window.location.pathname;
+    const inLecturesOrSupp = /\/(lectures|supplements)\//.test(path);
+    const prefix = inLecturesOrSupp ? '../' : '';
+    const folder = item.group === 'supplements' ? 'supplements' : 'lectures';
+    return prefix + folder + '/' + item.slug + '.html';
+  }
+
+  function initCommandPalette() {
+    // backdrop
+    const backdrop = document.createElement('div');
+    backdrop.className = 'cmdk-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+
+    const dialog = document.createElement('div');
+    dialog.className = 'cmdk-dialog';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'cmdk-label');
+
+    dialog.innerHTML = `
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+        <input id="cmdk-label" class="cmdk-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Jump to a lecture — type a topic, a number, or <span class='literal'>numpy</span>" />
+        <span class="cmdk-esc" aria-hidden="true">Esc</span>
+      </div>
+      <div class="cmdk-list" role="listbox" aria-label="Lecture results"></div>
+      <div class="cmdk-footer">
+        <div class="cmdk-shortcuts">
+          <span><kbd>↑↓</kbd>navigate</span>
+          <span><kbd>↵</kbd>open</span>
+          <span><kbd>Esc</kbd>close</span>
+        </div>
+        <div class="cmdk-brand"><strong>PyPro-SCiDaS</strong></div>
+      </div>
+    `;
+
+    const input = dialog.querySelector('.cmdk-input');
+    // placeholder cannot contain HTML — strip the fake span
+    input.setAttribute('placeholder', 'Jump to a lecture — type a topic, a number, or "numpy"');
+    const list = dialog.querySelector('.cmdk-list');
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(dialog);
+
+    let active = 0;
+    let lastFocus = null;
+
+    function render(q) {
+      const scored = COURSE_INDEX
+        .map(it => ({ ...it, _s: scoreItem(it, q) }))
+        .filter(it => !q || it._s > 0)
+        .sort((a, b) => b._s - a._s || a.num.localeCompare(b.num));
+
+      if (scored.length === 0) {
+        list.innerHTML = `
+          <div class="cmdk-empty">
+            <span class="cmdk-prompt-line">&gt;&gt;&gt; NameError</span>
+            <em>No lecture matches "${q.replace(/[<>&]/g,'')}".</em><br>
+            try: <em>numpy</em> · <em>loops</em> · <em>classes</em> · <em>pandas</em> · <em>07</em>
+          </div>
+        `;
+        return;
+      }
+
+      // group by part
+      const groups = {};
+      for (const it of scored) {
+        (groups[it.part] ||= []).push(it);
+      }
+
+      let html = '';
+      for (const [part, items] of Object.entries(groups)) {
+        html += `<div class="cmdk-group-label">${part}</div>`;
+        for (const it of items) {
+          html += `
+            <a class="cmdk-item" href="${baseFor(it)}" role="option">
+              <span class="cmdk-num">${it.num}</span>
+              <span class="cmdk-body">
+                <span class="cmdk-title">${highlight(it.title, q)}</span>
+                <span class="cmdk-sub">${it.part}</span>
+              </span>
+              <span class="cmdk-meta">~${it.time} min</span>
+            </a>
+          `;
+        }
+      }
+      list.innerHTML = html;
+      active = 0;
+      updateActive();
+    }
+
+    function updateActive() {
+      const items = list.querySelectorAll('.cmdk-item');
+      items.forEach((el, i) => el.classList.toggle('cmdk-active', i === active));
+      if (items[active]) {
+        items[active].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function open() {
+      lastFocus = document.activeElement;
+      backdrop.classList.add('cmdk-open');
+      dialog.classList.add('cmdk-open');
+      input.value = '';
+      render('');
+      setTimeout(() => input.focus(), 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      backdrop.classList.remove('cmdk-open');
+      dialog.classList.remove('cmdk-open');
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    input.addEventListener('input', () => render(input.value));
+    backdrop.addEventListener('click', close);
+
+    dialog.addEventListener('keydown', e => {
+      const items = list.querySelectorAll('.cmdk-item');
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length) { active = (active + 1) % items.length; updateActive(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length) { active = (active - 1 + items.length) % items.length; updateActive(); }
+      } else if (e.key === 'Enter') {
+        if (items[active]) {
+          e.preventDefault();
+          window.location.href = items[active].getAttribute('href');
+        }
+      }
+    });
+
+    list.addEventListener('mousemove', e => {
+      const item = e.target.closest('.cmdk-item');
+      if (!item) return;
+      const items = Array.from(list.querySelectorAll('.cmdk-item'));
+      const idx = items.indexOf(item);
+      if (idx !== -1 && idx !== active) { active = idx; updateActive(); }
+    });
+
+    // global trigger: ⌘K / Ctrl+K + '/' (focus on an input? skip if so)
+    document.addEventListener('keydown', e => {
+      const isK = (e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K');
+      const isSlash = e.key === '/' && !/^(input|textarea)$/i.test(e.target.tagName || '');
+      if (isK || isSlash) {
+        e.preventDefault();
+        if (dialog.classList.contains('cmdk-open')) close();
+        else open();
+      }
+    });
+
+    // click hint badge in navbar
+    const navbarRight = document.querySelector('.navbar .quarto-navbar-tools, .navbar .navbar-nav:last-child, .navbar');
+    if (navbarRight) {
+      const hint = document.createElement('button');
+      hint.type = 'button';
+      hint.className = 'cmdk-hint';
+      hint.setAttribute('aria-label', 'Open command palette');
+      hint.innerHTML = 'Jump to… <kbd>⌘K</kbd>';
+      hint.addEventListener('click', open);
+      // insert before the theme toggle if we can find it
+      const toggle = navbarRight.querySelector('.quarto-color-scheme-toggle, [data-bs-toggle]');
+      if (toggle && toggle.parentElement) {
+        toggle.parentElement.insertBefore(hint, toggle);
+      } else {
+        navbarRight.appendChild(hint);
+      }
+    }
+  }
+
   function init() {
     try { injectBreadcrumb(); } catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
+    try { initCommandPalette(); } catch (e) {}
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
