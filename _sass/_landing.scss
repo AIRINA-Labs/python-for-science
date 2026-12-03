@@ -381,4 +381,45 @@ body:has(.hero) header.quarto-title-block { display: none; }
   color: var(--ink-mute);
   margin-bottom: var(--sp-2);
 }
+.credits .cred-card .cred-name {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.credits .cred-card .cred-links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: var(--sp-3);
+  vertical-align: middle;
+}
+.credits .cred-card .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  text-decoration: none !important;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.credits .cred-card .social-icon:hover,
+.credits .cred-card .social-icon:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.credits .cred-card .social-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
 @media (max-width: 760px) { .credits { grid-template-columns: 1fr; } }
