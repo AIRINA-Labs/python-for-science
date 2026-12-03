@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Advanced Python exercises: OOP, comprehensions, generators, decorators. A self-check for the Advanced Python lectures.">
+<meta name="description" content="Advanced Python exercises — @property, decorators, context managers, generators, dataclasses, functools, dunder protocol, slots. 15 exercises mapped to L13 / L14 / L16.">
 
-<title>PyPro: Challenge 3 – PyPro-SCiDaS</title>
+<title>Challenge 3 — Advanced Python – PyPro-SCiDaS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,6 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../supplements/algorithms-bonus.html" rel="next">
 <link href="../supplements/challenge-2.html" rel="prev">
 <link href="../favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -128,11 +129,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 
 
-<meta property="og:title" content="PyPro: Challenge 3 – PyPro-SCiDaS">
-<meta property="og:description" content="Advanced Python exercises: OOP, comprehensions, generators, decorators. A self-check for the Advanced Python lectures.">
+<meta property="og:title" content="Challenge 3 — Advanced Python – PyPro-SCiDaS">
+<meta property="og:description" content="Advanced Python exercises — @property, decorators, context managers, generators, dataclasses, functools, dunder protocol, slots. 15 exercises mapped to L13 / L14 / L16.">
 <meta property="og:site_name" content="PyPro-SCiDaS">
-<meta name="twitter:title" content="PyPro: Challenge 3 – PyPro-SCiDaS">
-<meta name="twitter:description" content="Advanced Python exercises: OOP, comprehensions, generators, decorators. A self-check for the Advanced Python lectures.">
+<meta name="twitter:title" content="Challenge 3 — Advanced Python – PyPro-SCiDaS">
+<meta name="twitter:description" content="Advanced Python exercises — @property, decorators, context managers, generators, dataclasses, functools, dunder protocol, slots. 15 exercises mapped to L13 / L14 / L16.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -313,7 +314,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-3.html"><span class="chapter-title">PyPro: Challenge 3</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-3.html"><span class="chapter-title">Challenge 3 — Advanced Python</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -502,7 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-3.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">PyPro: Challenge 3</span></a>
+  <a href="../supplements/challenge-3.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Challenge 3 — Advanced Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplements/algorithms-bonus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Algorithms bonus — optional drills</span></a>
   </div>
 </li>
       </ul>
@@ -517,7 +523,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#pypro-challenges" id="toc-pypro-challenges" class="nav-link active" data-scroll-target="#pypro-challenges">PyPro challenges</a></li>
+  <li><a href="#property-for-a-temperature-class" id="toc-property-for-a-temperature-class" class="nav-link active" data-scroll-target="#property-for-a-temperature-class">1. <code>@property</code> for a <code>Temperature</code> class ★</a></li>
+  <li><a href="#timing-decorator" id="toc-timing-decorator" class="nav-link" data-scroll-target="#timing-decorator">2. Timing decorator ★</a></li>
+  <li><a href="#retry-decorator-with-arguments" id="toc-retry-decorator-with-arguments" class="nav-link" data-scroll-target="#retry-decorator-with-arguments">3. Retry decorator with arguments ★★</a></li>
+  <li><a href="#classmethod-alternative-constructor" id="toc-classmethod-alternative-constructor" class="nav-link" data-scroll-target="#classmethod-alternative-constructor">4. <code>@classmethod</code> alternative constructor ★</a></li>
+  <li><a href="#staticmethod-validator" id="toc-staticmethod-validator" class="nav-link" data-scroll-target="#staticmethod-validator">5. <code>@staticmethod</code> validator ★</a></li>
+  <li><a href="#contextmanager-for-timing-a-block" id="toc-contextmanager-for-timing-a-block" class="nav-link" data-scroll-target="#contextmanager-for-timing-a-block">6. <code>@contextmanager</code> for timing a block ★★</a></li>
+  <li><a href="#enter__-__exit__-file-like-manager" id="toc-enter__-__exit__-file-like-manager" class="nav-link" data-scroll-target="#enter__-__exit__-file-like-manager">7. <code>__enter__</code> / <code>__exit__</code> file-like manager ★★</a></li>
+  <li><a href="#yield-fibonacci-generator" id="toc-yield-fibonacci-generator" class="nav-link" data-scroll-target="#yield-fibonacci-generator">8. <code>yield</code> — Fibonacci generator ★</a></li>
+  <li><a href="#yield-from-tree-flattener" id="toc-yield-from-tree-flattener" class="nav-link" data-scroll-target="#yield-from-tree-flattener">9. <code>yield from</code> — tree flattener ★★</a></li>
+  <li><a href="#generator-expression-vs-list-comprehension" id="toc-generator-expression-vs-list-comprehension" class="nav-link" data-scroll-target="#generator-expression-vs-list-comprehension">10. Generator expression vs list comprehension ★</a></li>
+  <li><a href="#iter__-__next__-custom-iterable" id="toc-iter__-__next__-custom-iterable" class="nav-link" data-scroll-target="#iter__-__next__-custom-iterable">11. <code>__iter__</code> / <code>__next__</code> custom iterable ★★★</a></li>
+  <li><a href="#dataclass-with-fielddefault_factorylist" id="toc-dataclass-with-fielddefault_factorylist" class="nav-link" data-scroll-target="#dataclass-with-fielddefault_factorylist">12. <code>@dataclass</code> with <code>field(default_factory=list)</code> ★</a></li>
+  <li><a href="#functools.wraps-lru_cache" id="toc-functools.wraps-lru_cache" class="nav-link" data-scroll-target="#functools.wraps-lru_cache">13. <code>functools.wraps</code> + <code>lru_cache</code> ★★</a></li>
+  <li><a href="#functools.reduce-args-unpacking" id="toc-functools.reduce-args-unpacking" class="nav-link" data-scroll-target="#functools.reduce-args-unpacking">14. <code>functools.reduce</code> + <code>*args</code> unpacking ★★</a></li>
+  <li><a href="#dunder-complete-vector-with-__slots__" id="toc-dunder-complete-vector-with-__slots__" class="nav-link" data-scroll-target="#dunder-complete-vector-with-__slots__">15. Dunder-complete <code>Vector</code> with <code>__slots__</code> ★★★</a></li>
+  <li><a href="#how-to-work-these" id="toc-how-to-work-these" class="nav-link" data-scroll-target="#how-to-work-these">How to work these</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-3.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-3.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -525,9 +546,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-3.html"><span class="chapter-title">PyPro: Challenge 3</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-3.html"><span class="chapter-title">Challenge 3 — Advanced Python</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">PyPro: Challenge 3</span></h1>
+<h1 class="title"><span class="chapter-title">Challenge 3 — Advanced Python</span></h1>
 </div>
 
 
@@ -544,266 +565,142 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><em>These exercises assess your grasp of fundamental Python concepts — loops, data types, string manipulations, list comprehensions, and higher-order functions.</em></p>
-<section id="pypro-challenges" class="level1">
-<h1>PyPro challenges</h1>
-<ol type="1">
-<li><p><strong>Perfect Numbers Calculation</strong><br>
-By definition, a natural number is called a perfect number if its value is equal to the sum of its divisors. For example, 6 and 28 are perfect numbers:</p>
-<pre><code>1 + 2 + 3 = 6
-1 + 2 + 4 + 7 + 14 = 28</code></pre>
-<p>Write a function <code>calc_perfect_numbers(max_exclusive)</code> that calculates all perfect numbers up to a maximum value, such as 10,000.</p></li>
-<li><p><strong>Prime Numbers Calculation</strong><br>
-Write a function <code>calc_primes_up_to(max_value)</code> to compute all prime numbers up to a given value. A prime number is a natural number greater than 1 that is only divisible by 1 and itself. The Sieve of Eratosthenes is a useful algorithm for this task.<br>
-Test your algorithm with the following values:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>15</td>
-<td>[2, 3, 5, 7, 11, 13]</td>
-</tr>
-<tr class="even">
-<td>25</td>
-<td>[2, 3, 5, 7, 11, 13, 17, 19, 23]</td>
-</tr>
-<tr class="odd">
-<td>50</td>
-<td>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31…]</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Twin, Cousin, and Sexy Prime Numbers</strong><br>
-Compute all pairs of prime numbers with a distance of 2 (twin), 4 (cousin), and 6 (sexy) up to an upper bound <code>n</code>.<br>
-For example, for <code>limit=50</code>, the expected results are:</p>
+<!-- batch4:c3-python-features-v1 -->
+<p>These exercises drill the Advanced Python lecture topics (L13 object-oriented programming, L14 list comprehensions and generators, L16 decorators and context managers). Difficulty tiers reflect conceptual depth, not line count:</p>
 <ul>
-<li><strong>Twins</strong>: <code>{3: 5, 5: 7, 11: 13, 17: 19, 29: 31, 41: 43}</code></li>
-<li><strong>Cousins</strong>: <code>{3: 7, 7: 11, 13: 17, 19: 23, 37: 41, 43: 47}</code></li>
-<li><strong>Sexy</strong>: <code>{5: 11, 7: 13, 11: 17, 13: 19, 17: 23, 23: 29, 31: 37, 37: 43, 41: 47, 47: 53}</code></li>
-</ul></li>
-<li><p><strong>Sum of Digits (Recursive)</strong><br>
-Write a recursive function <code>calc_sum_of_digits(value)</code> that calculates the sum of the digits of a given number.<br>
-Examples:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Number of Digits</th>
-<th>Cross Sum</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1234</td>
-<td>4</td>
-<td>1 + 2 + 3 + 4 = 10</td>
-</tr>
-<tr class="even">
-<td>1234567</td>
-<td>7</td>
-<td>1 + 2 + 3 + … 7 = 28</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Convert to Binary (Recursive)</strong><br>
-Write a function <code>to_binary(n)</code> that recursively converts the given positive integer into its binary string representation (without using <code>int(x, base)</code>).<br>
-Examples:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>5</td>
-<td>“101”</td>
-</tr>
-<tr class="even">
-<td>7</td>
-<td>“111”</td>
-</tr>
-<tr class="odd">
-<td>22</td>
-<td>“10110”</td>
-</tr>
-<tr class="even">
-<td>42</td>
-<td>“101010”</td>
-</tr>
-<tr class="odd">
-<td>256</td>
-<td>“100000000”</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Letter Permutations</strong><br>
-Write a function <code>calc_permutations(text)</code> that calculates all possible permutations of the characters in the given string. Handle duplicate letters but avoid using Python’s <code>itertools.permutations()</code>.<br>
-Examples:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>“a”</td>
-<td>“a”</td>
-</tr>
-<tr class="even">
-<td>“aa”</td>
-<td>“aa”</td>
-</tr>
-<tr class="odd">
-<td>“aB”</td>
-<td>“aB”, “Ba”</td>
-</tr>
-<tr class="even">
-<td>“aBC”</td>
-<td>“aBC”, “BaC”, “aCB”, “CaB”, “CBa”, “BCa”</td>
-</tr>
-<tr class="odd">
-<td>“aaC”</td>
-<td>“aaC”, “aCa”, “Caa”</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Join Strings with Delimiter</strong><br>
-Write a function <code>join(values, delimiter)</code> that joins a list of strings with the given delimiter and returns it as a single string. Implement this without using Python’s built-in <code>join()</code> function.<br>
-Example:</p>
-<ul>
-<li>Input: <code>["hello", "world", "message"]</code>, <code>" +++ "</code></li>
-<li>Result: <code>"hello +++ world +++ message"</code></li>
-</ul></li>
-<li><p><strong>Pascal’s Triangle</strong><br>
-Write a function <code>pascal(n)</code> that computes Pascal’s triangle as nested lists. Each line is generated from the previous one, with sums of adjacent numbers and a 1 at the beginning and end.<br>
-Example for <code>n=5</code>:</p>
-<pre><code>[1]
-[1, 1]
-[1, 2, 1]
-[1, 3, 3, 1]
-[1, 4, 6, 4, 1]</code></pre></li>
-<li><p><strong>Contains All Values</strong><br>
-Write a function <code>contains_all(values, search_values)</code> that checks if all search values are present in the given list. Do not use Python’s <code>all()</code> function.<br>
-Examples:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Search Values</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></td>
-<td><code>[7, 2]</code></td>
-<td>True</td>
-</tr>
-<tr class="even">
-<td><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></td>
-<td><code>[5, 11]</code></td>
-<td>False</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Optimized Insertion Sort</strong><br>
-Rewrite the insertion sort algorithm to perform the sorting in one pass by finding the correct insertion point and swapping elements. Write an optimized version of <code>insertion_sort(values)</code>.<br>
-Example:</p>
-<ul>
-<li>Input: <code>[7, 2, 5, 1, 6, 8, 9, 4, 3]</code></li>
-<li>Result: <code>[1, 2, 3, 4, 5, 6, 7, 8, 9]</code></li>
-</ul></li>
-</ol>
+<li>★ — single feature in isolation</li>
+<li>★★ — feature + a wrinkle (composition, state, exception safety)</li>
+<li>★★★ — feature plus the surrounding protocol (dunders, iterator state machines)</li>
+</ul>
+<blockquote class="blockquote">
+<p>💡 <strong>Looking for the old C3 problems?</strong> The algorithm-focused problems (perfect numbers, primes, Sudoku, N-Queens, Knapsack, TSP, Word Break) now live in <a href="algorithms-bonus.html"><code>algorithms-bonus.ipynb</code></a> as optional algorithmic drills.</p>
+</blockquote>
 <hr>
-<ol start="11" type="1">
-<li><p><strong>Sudoku Solver</strong><br>
-Write a function <code>solve_sudoku(board)</code> that solves a given 9x9 Sudoku puzzle using backtracking. The puzzle is represented as a 2D list with ‘0’ indicating empty cells. The function should modify the board in-place and return <code>True</code> if the puzzle is solved, otherwise <code>False</code>.<br>
-<a href="https://en.wikipedia.org/wiki/Sudoku">Sudoku - Wikipedia</a><br>
-Example Input:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>board <span class="op">=</span> [</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">9</span>, <span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">0</span>],</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>],</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>],</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">7</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">6</span>],</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">0</span>],</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>],</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">9</span>]</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>board <span class="op">=</span> [</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">8</span>],</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>],</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">1</span>],</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">7</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">6</span>],</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">4</span>],</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">5</span>],</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">7</span>, <span class="dv">9</span>]</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>N-Queens Problem</strong><br>
-Write a function <code>solve_n_queens(n)</code> to find all possible solutions for the n-queens problem. The function should return all distinct solutions as a list of lists, where each list represents the position of queens on the board. The board should be represented as a list of strings, where ‘Q’ and ‘.’ indicate a queen and an empty space, respectively.<br>
-<a href="https://en.wikipedia.org/wiki/Eight_queens_puzzle">N-Queens - Wikipedia</a><br>
-Example Input:<br>
-<code>n = 4</code><br>
-Example Output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>[</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">".Q.."</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>     <span class="st">"...Q"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     <span class="st">"Q..."</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>     <span class="st">"..Q."</span>],</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"..Q."</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>     <span class="st">"Q..."</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>     <span class="st">"...Q"</span>,</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>     <span class="st">".Q.."</span>]</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Knapsack Problem (Dynamic Programming)</strong><br>
-Implement a function <code>knapsack(weights, values, capacity)</code> that solves the 0/1 Knapsack problem using dynamic programming. Given a list of weights and corresponding values of <code>n</code> items, determine the maximum value that can be obtained by selecting items with a total weight not exceeding a given capacity.<br>
-<a href="https://en.wikipedia.org/wiki/Knapsack_problem">Knapsack Problem - Wikipedia</a><br>
-Example Input:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>capacity <span class="op">=</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Output:<br>
-<code>7</code> (items with weights 2 and 3 are selected, values are 3 and 4)</p></li>
-<li><p><strong>Travelling Salesman Problem (TSP)</strong><br>
-Write a function <code>tsp(graph)</code> to solve the Travelling Salesman Problem (TSP) using dynamic programming with bit masking. Given a graph represented as an adjacency matrix, find the shortest possible route that visits each city exactly once and returns to the origin city.<br>
-<a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem">Travelling Salesman Problem - Wikipedia</a><br>
-Example Input:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>graph <span class="op">=</span> [</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>],</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">35</span>, <span class="dv">25</span>],</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">15</span>, <span class="dv">35</span>, <span class="dv">0</span>, <span class="dv">30</span>],</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">0</span>]</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Output:<br>
-<code>80</code> (minimum cost path: 0 → 1 → 3 → 2 → 0)</p></li>
-<li><p><strong>Word Break Problem (Dynamic Programming)</strong><br>
-Given a string <code>s</code> and a dictionary of words <code>dict</code>, write a function <code>word_break(s, dict)</code> to determine if <code>s</code> can be segmented into a space-separated sequence of one or more dictionary words. Return all such possible sentences.<br>
-<a href="https://en.wikipedia.org/wiki/Word_break_problem">Word Break Problem - Wikipedia</a><br>
-Example Input:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"catsanddog"</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dict</span> <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"cats"</span>, <span class="st">"and"</span>, <span class="st">"sand"</span>, <span class="st">"dog"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>[<span class="st">"cats and dog"</span>, <span class="st">"cat sand dog"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Input:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"pineapplepenapple"</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dict</span> <span class="op">=</span> [<span class="st">"apple"</span>, <span class="st">"pen"</span>, <span class="st">"applepen"</span>, <span class="st">"pine"</span>, <span class="st">"pineapple"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example Output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>[<span class="st">"pine apple pen apple"</span>, <span class="st">"pineapple pen apple"</span>, <span class="st">"pine applepen apple"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<section id="property-for-a-temperature-class" class="level2">
+<h2 class="anchored" data-anchor-id="property-for-a-temperature-class">1. <code>@property</code> for a <code>Temperature</code> class ★</h2>
+<p>Write a <code>Temperature</code> class storing Celsius internally. Expose <code>celsius</code> and <code>fahrenheit</code> as properties with both getter and setter; the setter must reject values below <code>-273.15</code> (absolute zero) with a <code>ValueError</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> Temperature()</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>t.fahrenheit <span class="op">=</span> <span class="dv">32</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t.celsius)          <span class="co"># expected: 0.0</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>t.celsius <span class="op">=</span> <span class="op">-</span><span class="dv">300</span>          <span class="co"># expected: raises ValueError</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="timing-decorator" class="level2">
+<h2 class="anchored" data-anchor-id="timing-decorator">2. Timing decorator ★</h2>
+<p>Write <code>@timer</code> that prints <code>"&lt;func_name&gt; took &lt;elapsed&gt;s"</code> after the wrapped function returns, and returns the original return value unchanged.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@timer</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> slow():</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    time.sleep(<span class="fl">0.1</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">42</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>slow()</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># prints: slow took 0.10s   (approx)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># returns: 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="retry-decorator-with-arguments" class="level2">
+<h2 class="anchored" data-anchor-id="retry-decorator-with-arguments">3. Retry decorator with arguments ★★</h2>
+<p>Write <code>@retry(times=3, exceptions=(ValueError,))</code> that re-invokes the wrapped function up to <code>times</code> attempts on the listed exceptions, and re-raises the last exception if all attempts fail.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@retry</span>(times<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> flaky():</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"x"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>flaky()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: raises ValueError("x") after two attempts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="classmethod-alternative-constructor" class="level2">
+<h2 class="anchored" data-anchor-id="classmethod-alternative-constructor">4. <code>@classmethod</code> alternative constructor ★</h2>
+<p>Write a <code>Date</code> class with <code>__init__(self, year, month, day)</code> and a <code>@classmethod from_string(cls, s)</code> that parses <code>"YYYY-MM-DD"</code> and returns a <code>Date</code> instance.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Date.from_string(<span class="st">"2026-12-03"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: Date(2026, 12, 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="staticmethod-validator" class="level2">
+<h2 class="anchored" data-anchor-id="staticmethod-validator">5. <code>@staticmethod</code> validator ★</h2>
+<p>Add <code>@staticmethod is_valid_date(s)</code> to the <code>Date</code> class from #4; it returns <code>True</code> iff <code>s</code> matches <code>"YYYY-MM-DD"</code> <strong>and</strong> is a real calendar date.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Date.is_valid_date(<span class="st">"2026-02-30"</span>)   <span class="co"># expected: False</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Date.is_valid_date(<span class="st">"2026-03-01"</span>)   <span class="co"># expected: True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="contextmanager-for-timing-a-block" class="level2">
+<h2 class="anchored" data-anchor-id="contextmanager-for-timing-a-block">6. <code>@contextmanager</code> for timing a block ★★</h2>
+<p>Write a context manager <code>timed_block(label)</code> using <code>@contextlib.contextmanager</code> that prints <code>"&lt;label&gt;: &lt;elapsed&gt;s"</code> on exit — even if the block raises an exception.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> timed_block(<span class="st">"compute"</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">sum</span>(<span class="bu">range</span>(<span class="dv">10_000</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># prints: compute: 0.001s   (approx)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="enter__-__exit__-file-like-manager" class="level2">
+<h2 class="anchored" data-anchor-id="enter__-__exit__-file-like-manager">7. <code>__enter__</code> / <code>__exit__</code> file-like manager ★★</h2>
+<p>Write a class <code>Tee</code> that, given two file paths, opens both on <code>__enter__</code>, returns an object whose <code>.write(s)</code> writes to both, and closes both on <code>__exit__</code> — closing both even if one close call raises.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> Tee(<span class="st">"a.txt"</span>, <span class="st">"b.txt"</span>) <span class="im">as</span> t:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    t.write(<span class="st">"hi"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: both files contain "hi", both closed after the block</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="yield-fibonacci-generator" class="level2">
+<h2 class="anchored" data-anchor-id="yield-fibonacci-generator">8. <code>yield</code> — Fibonacci generator ★</h2>
+<p>Write a generator <code>fib()</code> that yields Fibonacci numbers indefinitely.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">list</span>(itertools.islice(fib(), <span class="dv">7</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: [0, 1, 1, 2, 3, 5, 8]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="yield-from-tree-flattener" class="level2">
+<h2 class="anchored" data-anchor-id="yield-from-tree-flattener">9. <code>yield from</code> — tree flattener ★★</h2>
+<p>Write a generator <code>flatten(nested)</code> that yields leaf values from an arbitrarily nested list of ints, using <code>yield from</code> for the recursive step.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">list</span>(flatten([<span class="dv">1</span>, [<span class="dv">2</span>, [<span class="dv">3</span>, <span class="dv">4</span>], <span class="dv">5</span>], <span class="dv">6</span>]))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: [1, 2, 3, 4, 5, 6]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="generator-expression-vs-list-comprehension" class="level2">
+<h2 class="anchored" data-anchor-id="generator-expression-vs-list-comprehension">10. Generator expression vs list comprehension ★</h2>
+<p>Given <code>data = range(10_000_000)</code>, write both (a) a list comprehension and (b) a generator expression that compute the sum of squares of even numbers. Then explain in one sentence why the generator version uses O(1) memory while the list comprehension uses O(n).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_sq_even(data):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    lc  <span class="op">=</span> [x<span class="op">*</span>x <span class="cf">for</span> x <span class="kw">in</span> data <span class="cf">if</span> x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    ge  <span class="op">=</span> (x<span class="op">*</span>x <span class="cf">for</span> x <span class="kw">in</span> data <span class="cf">if</span> x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(lc), <span class="bu">sum</span>(ge)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="iter__-__next__-custom-iterable" class="level2">
+<h2 class="anchored" data-anchor-id="iter__-__next__-custom-iterable">11. <code>__iter__</code> / <code>__next__</code> custom iterable ★★★</h2>
+<p>Write a class <code>Countdown(n)</code> implementing the iterator protocol <strong>directly</strong> (no <code>yield</code>) that yields <code>n, n-1, ..., 1</code> and raises <code>StopIteration</code> after.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">list</span>(Countdown(<span class="dv">3</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: [3, 2, 1]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="dataclass-with-fielddefault_factorylist" class="level2">
+<h2 class="anchored" data-anchor-id="dataclass-with-fielddefault_factorylist">12. <code>@dataclass</code> with <code>field(default_factory=list)</code> ★</h2>
+<p>Write a <code>@dataclass</code> <code>ShoppingCart</code> with fields <code>owner: str</code> and <code>items: list[str]</code> defaulting to an empty list (via <code>field(default_factory=list)</code>), and add an <code>add(self, item)</code> method.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ShoppingCart(owner<span class="op">=</span><span class="st">"Ada"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>c.add(<span class="st">"milk"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>c.items    <span class="co"># expected: ["milk"]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="functools.wraps-lru_cache" class="level2">
+<h2 class="anchored" data-anchor-id="functools.wraps-lru_cache">13. <code>functools.wraps</code> + <code>lru_cache</code> ★★</h2>
+<p>Write a decorator <code>@logged_cache(maxsize=128)</code> that composes <code>functools.lru_cache</code> with a logging layer printing <code>"HIT"</code> or <code>"MISS"</code> on each call. Preserve the wrapped function’s <code>__name__</code> and <code>__doc__</code> using <code>functools.wraps</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="at">@logged_cache</span>()</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sq(x):</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"square"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">*</span> x</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>sq(<span class="dv">3</span>)          <span class="co"># prints: MISS</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>sq(<span class="dv">3</span>)          <span class="co"># prints: HIT</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>sq.__doc__     <span class="co"># expected: "square"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="functools.reduce-args-unpacking" class="level2">
+<h2 class="anchored" data-anchor-id="functools.reduce-args-unpacking">14. <code>functools.reduce</code> + <code>*args</code> unpacking ★★</h2>
+<p>Write <code>compose(*funcs)</code> that returns a function equal to the left-to-right composition of its arguments, implemented with <code>functools.reduce</code>. <code>compose()</code> with no arguments must return the identity function.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>compose(<span class="bu">str</span>.strip, <span class="bu">str</span>.lower)(<span class="st">"  Hello "</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: "hello"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="dunder-complete-vector-with-__slots__" class="level2">
+<h2 class="anchored" data-anchor-id="dunder-complete-vector-with-__slots__">15. Dunder-complete <code>Vector</code> with <code>__slots__</code> ★★★</h2>
+<p>Write a 2D <code>Vector</code> class with <code>__slots__ = ("x", "y")</code>, implementing <code>__repr__</code>, <code>__eq__</code>, <code>__lt__</code> (lexicographic), <code>__add__</code>, and <code>__hash__</code> (consistent with <code>__eq__</code>). Verify that <code>Vector(1, 2).__dict__</code> raises <code>AttributeError</code> (which is what <code>__slots__</code> enforces).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">sorted</span>([Vector(<span class="dv">2</span>, <span class="dv">1</span>), Vector(<span class="dv">1</span>, <span class="dv">5</span>), Vector(<span class="dv">1</span>, <span class="dv">2</span>)])</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># expected: [Vector(1, 2), Vector(1, 5), Vector(2, 1)]</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">hash</span>(Vector(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="op">==</span> <span class="bu">hash</span>(Vector(<span class="dv">1</span>, <span class="dv">2</span>))   <span class="co"># expected: True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="how-to-work-these" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-work-these">How to work these</h2>
+<p>Treat each exercise as a self-contained micro-project:</p>
+<ol type="1">
+<li>Write the solution in a cell below the exercise.</li>
+<li>Write 2–3 assert-style checks that would fail if your implementation were wrong (expected output, edge case, error path).</li>
+<li>Run the checks.</li>
 </ol>
+<p>If stuck: the matching lecture section has the pattern you need. For decorators that’s L16 §1–§2; for context managers L16 §5–§6; for generators L14 §3; for dataclasses and <code>__slots__</code> L13 §6 plus L16 §7.</p>
 
 
 </section>
@@ -1729,6 +1626,9 @@ Example Input:</p>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../supplements/algorithms-bonus.html" class="pagination-link" aria-label="Algorithms bonus — optional drills">
+        <span class="nav-page-text"><span class="chapter-title">Algorithms bonus — optional drills</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

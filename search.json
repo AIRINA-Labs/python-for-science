@@ -1116,12 +1116,199 @@
   {
     "objectID": "supplements/challenge-3.html",
     "href": "supplements/challenge-3.html",
-    "title": "PyPro: Challenge 3",
+    "title": "Challenge 3 — Advanced Python",
     "section": "",
-    "text": "These exercises assess your grasp of fundamental Python concepts — loops, data types, string manipulations, list comprehensions, and higher-order functions.\n\nPyPro challenges\n\nPerfect Numbers Calculation\nBy definition, a natural number is called a perfect number if its value is equal to the sum of its divisors. For example, 6 and 28 are perfect numbers:\n1 + 2 + 3 = 6\n1 + 2 + 4 + 7 + 14 = 28\nWrite a function calc_perfect_numbers(max_exclusive) that calculates all perfect numbers up to a maximum value, such as 10,000.\nPrime Numbers Calculation\nWrite a function calc_primes_up_to(max_value) to compute all prime numbers up to a given value. A prime number is a natural number greater than 1 that is only divisible by 1 and itself. The Sieve of Eratosthenes is a useful algorithm for this task.\nTest your algorithm with the following values:\n\n\n\nInput\nResult\n\n\n\n\n15\n[2, 3, 5, 7, 11, 13]\n\n\n25\n[2, 3, 5, 7, 11, 13, 17, 19, 23]\n\n\n50\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31…]\n\n\n\nTwin, Cousin, and Sexy Prime Numbers\nCompute all pairs of prime numbers with a distance of 2 (twin), 4 (cousin), and 6 (sexy) up to an upper bound n.\nFor example, for limit=50, the expected results are:\n\nTwins: {3: 5, 5: 7, 11: 13, 17: 19, 29: 31, 41: 43}\nCousins: {3: 7, 7: 11, 13: 17, 19: 23, 37: 41, 43: 47}\nSexy: {5: 11, 7: 13, 11: 17, 13: 19, 17: 23, 23: 29, 31: 37, 37: 43, 41: 47, 47: 53}\n\nSum of Digits (Recursive)\nWrite a recursive function calc_sum_of_digits(value) that calculates the sum of the digits of a given number.\nExamples:\n\n\n\nInput\nNumber of Digits\nCross Sum\n\n\n\n\n1234\n4\n1 + 2 + 3 + 4 = 10\n\n\n1234567\n7\n1 + 2 + 3 + … 7 = 28\n\n\n\nConvert to Binary (Recursive)\nWrite a function to_binary(n) that recursively converts the given positive integer into its binary string representation (without using int(x, base)).\nExamples:\n\n\n\nInput\nResult\n\n\n\n\n5\n“101”\n\n\n7\n“111”\n\n\n22\n“10110”\n\n\n42\n“101010”\n\n\n256\n“100000000”\n\n\n\nLetter Permutations\nWrite a function calc_permutations(text) that calculates all possible permutations of the characters in the given string. Handle duplicate letters but avoid using Python’s itertools.permutations().\nExamples:\n\n\n\nInput\nResult\n\n\n\n\n“a”\n“a”\n\n\n“aa”\n“aa”\n\n\n“aB”\n“aB”, “Ba”\n\n\n“aBC”\n“aBC”, “BaC”, “aCB”, “CaB”, “CBa”, “BCa”\n\n\n“aaC”\n“aaC”, “aCa”, “Caa”\n\n\n\nJoin Strings with Delimiter\nWrite a function join(values, delimiter) that joins a list of strings with the given delimiter and returns it as a single string. Implement this without using Python’s built-in join() function.\nExample:\n\nInput: [\"hello\", \"world\", \"message\"], \" +++ \"\nResult: \"hello +++ world +++ message\"\n\nPascal’s Triangle\nWrite a function pascal(n) that computes Pascal’s triangle as nested lists. Each line is generated from the previous one, with sums of adjacent numbers and a 1 at the beginning and end.\nExample for n=5:\n[1]\n[1, 1]\n[1, 2, 1]\n[1, 3, 3, 1]\n[1, 4, 6, 4, 1]\nContains All Values\nWrite a function contains_all(values, search_values) that checks if all search values are present in the given list. Do not use Python’s all() function.\nExamples:\n\n\n\nInput\nSearch Values\nResult\n\n\n\n\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[7, 2]\nTrue\n\n\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[5, 11]\nFalse\n\n\n\nOptimized Insertion Sort\nRewrite the insertion sort algorithm to perform the sorting in one pass by finding the correct insertion point and swapping elements. Write an optimized version of insertion_sort(values).\nExample:\n\nInput: [7, 2, 5, 1, 6, 8, 9, 4, 3]\nResult: [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\n\n\n\nSudoku Solver\nWrite a function solve_sudoku(board) that solves a given 9x9 Sudoku puzzle using backtracking. The puzzle is represented as a 2D list with ‘0’ indicating empty cells. The function should modify the board in-place and return True if the puzzle is solved, otherwise False.\nSudoku - Wikipedia\nExample Input:\nboard = [\n    [5, 3, 0, 0, 7, 0, 0, 0, 0],\n    [6, 0, 0, 1, 9, 5, 0, 0, 0],\n    [0, 9, 8, 0, 0, 0, 0, 6, 0],\n    [8, 0, 0, 0, 6, 0, 0, 0, 3],\n    [4, 0, 0, 8, 0, 3, 0, 0, 1],\n    [7, 0, 0, 0, 2, 0, 0, 0, 6],\n    [0, 6, 0, 0, 0, 0, 2, 8, 0],\n    [0, 0, 0, 4, 1, 9, 0, 0, 5],\n    [0, 0, 0, 0, 8, 0, 0, 7, 9]\n]\nExample Output:\nboard = [\n    [5, 3, 4, 6, 7, 8, 9, 1, 2],\n    [6, 7, 2, 1, 9, 5, 3, 4, 8],\n    [1, 9, 8, 3, 4, 2, 5, 6, 7],\n    [8, 5, 9, 7, 6, 1, 4, 2, 3],\n    [4, 2, 6, 8, 5, 3, 7, 9, 1],\n    [7, 1, 3, 9, 2, 4, 8, 5, 6],\n    [9, 6, 1, 5, 3, 7, 2, 8, 4],\n    [2, 8, 7, 4, 1, 9, 6, 3, 5],\n    [3, 4, 5, 2, 8, 6, 1, 7, 9]\n]\nN-Queens Problem\nWrite a function solve_n_queens(n) to find all possible solutions for the n-queens problem. The function should return all distinct solutions as a list of lists, where each list represents the position of queens on the board. The board should be represented as a list of strings, where ‘Q’ and ‘.’ indicate a queen and an empty space, respectively.\nN-Queens - Wikipedia\nExample Input:\nn = 4\nExample Output:\n[\n    [\".Q..\",\n     \"...Q\",\n     \"Q...\",\n     \"..Q.\"],\n\n    [\"..Q.\",\n     \"Q...\",\n     \"...Q\",\n     \".Q..\"]\n]\nKnapsack Problem (Dynamic Programming)\nImplement a function knapsack(weights, values, capacity) that solves the 0/1 Knapsack problem using dynamic programming. Given a list of weights and corresponding values of n items, determine the maximum value that can be obtained by selecting items with a total weight not exceeding a given capacity.\nKnapsack Problem - Wikipedia\nExample Input:\nweights = [2, 3, 4, 5]\nvalues = [3, 4, 5, 6]\ncapacity = 5\nExample Output:\n7 (items with weights 2 and 3 are selected, values are 3 and 4)\nTravelling Salesman Problem (TSP)\nWrite a function tsp(graph) to solve the Travelling Salesman Problem (TSP) using dynamic programming with bit masking. Given a graph represented as an adjacency matrix, find the shortest possible route that visits each city exactly once and returns to the origin city.\nTravelling Salesman Problem - Wikipedia\nExample Input:\ngraph = [\n    [0, 10, 15, 20],\n    [10, 0, 35, 25],\n    [15, 35, 0, 30],\n    [20, 25, 30, 0]\n]\nExample Output:\n80 (minimum cost path: 0 → 1 → 3 → 2 → 0)\nWord Break Problem (Dynamic Programming)\nGiven a string s and a dictionary of words dict, write a function word_break(s, dict) to determine if s can be segmented into a space-separated sequence of one or more dictionary words. Return all such possible sentences.\nWord Break Problem - Wikipedia\nExample Input:\ns = \"catsanddog\"\ndict = [\"cat\", \"cats\", \"and\", \"sand\", \"dog\"]\nExample Output:\n[\"cats and dog\", \"cat sand dog\"]\nExample Input:\ns = \"pineapplepenapple\"\ndict = [\"apple\", \"pen\", \"applepen\", \"pine\", \"pineapple\"]\nExample Output:\n[\"pine apple pen apple\", \"pineapple pen apple\", \"pine applepen apple\"]\n\n\n\n\n\n Back to top",
+    "text": "1. @property for a Temperature class ★\nThese exercises drill the Advanced Python lecture topics (L13 object-oriented programming, L14 list comprehensions and generators, L16 decorators and context managers). Difficulty tiers reflect conceptual depth, not line count:\nWrite a Temperature class storing Celsius internally. Expose celsius and fahrenheit as properties with both getter and setter; the setter must reject values below -273.15 (absolute zero) with a ValueError.",
     "crumbs": [
       "Supplements",
-      "<span class='chapter-number'>25</span>  <span class='chapter-title'>PyPro: Challenge 3</span>"
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#property-for-a-temperature-class",
+    "href": "supplements/challenge-3.html#property-for-a-temperature-class",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "",
+    "text": "t = Temperature()\nt.fahrenheit = 32\nprint(t.celsius)          # expected: 0.0\nt.celsius = -300          # expected: raises ValueError",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#timing-decorator",
+    "href": "supplements/challenge-3.html#timing-decorator",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "2. Timing decorator ★",
+    "text": "2. Timing decorator ★\nWrite @timer that prints \"&lt;func_name&gt; took &lt;elapsed&gt;s\" after the wrapped function returns, and returns the original return value unchanged.\n@timer\ndef slow():\n    time.sleep(0.1)\n    return 42\n\nslow()\n# prints: slow took 0.10s   (approx)\n# returns: 42",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#retry-decorator-with-arguments",
+    "href": "supplements/challenge-3.html#retry-decorator-with-arguments",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "3. Retry decorator with arguments ★★",
+    "text": "3. Retry decorator with arguments ★★\nWrite @retry(times=3, exceptions=(ValueError,)) that re-invokes the wrapped function up to times attempts on the listed exceptions, and re-raises the last exception if all attempts fail.\n@retry(times=2)\ndef flaky():\n    raise ValueError(\"x\")\n\nflaky()\n# expected: raises ValueError(\"x\") after two attempts",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#classmethod-alternative-constructor",
+    "href": "supplements/challenge-3.html#classmethod-alternative-constructor",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "4. @classmethod alternative constructor ★",
+    "text": "4. @classmethod alternative constructor ★\nWrite a Date class with __init__(self, year, month, day) and a @classmethod from_string(cls, s) that parses \"YYYY-MM-DD\" and returns a Date instance.\nDate.from_string(\"2026-12-03\")\n# expected: Date(2026, 12, 3)",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#staticmethod-validator",
+    "href": "supplements/challenge-3.html#staticmethod-validator",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "5. @staticmethod validator ★",
+    "text": "5. @staticmethod validator ★\nAdd @staticmethod is_valid_date(s) to the Date class from #4; it returns True iff s matches \"YYYY-MM-DD\" and is a real calendar date.\nDate.is_valid_date(\"2026-02-30\")   # expected: False\nDate.is_valid_date(\"2026-03-01\")   # expected: True",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#contextmanager-for-timing-a-block",
+    "href": "supplements/challenge-3.html#contextmanager-for-timing-a-block",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "6. @contextmanager for timing a block ★★",
+    "text": "6. @contextmanager for timing a block ★★\nWrite a context manager timed_block(label) using @contextlib.contextmanager that prints \"&lt;label&gt;: &lt;elapsed&gt;s\" on exit — even if the block raises an exception.\nwith timed_block(\"compute\"):\n    sum(range(10_000))\n# prints: compute: 0.001s   (approx)",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#enter__-__exit__-file-like-manager",
+    "href": "supplements/challenge-3.html#enter__-__exit__-file-like-manager",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "7. __enter__ / __exit__ file-like manager ★★",
+    "text": "7. __enter__ / __exit__ file-like manager ★★\nWrite a class Tee that, given two file paths, opens both on __enter__, returns an object whose .write(s) writes to both, and closes both on __exit__ — closing both even if one close call raises.\nwith Tee(\"a.txt\", \"b.txt\") as t:\n    t.write(\"hi\")\n# expected: both files contain \"hi\", both closed after the block",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#yield-fibonacci-generator",
+    "href": "supplements/challenge-3.html#yield-fibonacci-generator",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "8. yield — Fibonacci generator ★",
+    "text": "8. yield — Fibonacci generator ★\nWrite a generator fib() that yields Fibonacci numbers indefinitely.\nimport itertools\nlist(itertools.islice(fib(), 7))\n# expected: [0, 1, 1, 2, 3, 5, 8]",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#yield-from-tree-flattener",
+    "href": "supplements/challenge-3.html#yield-from-tree-flattener",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "9. yield from — tree flattener ★★",
+    "text": "9. yield from — tree flattener ★★\nWrite a generator flatten(nested) that yields leaf values from an arbitrarily nested list of ints, using yield from for the recursive step.\nlist(flatten([1, [2, [3, 4], 5], 6]))\n# expected: [1, 2, 3, 4, 5, 6]",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#generator-expression-vs-list-comprehension",
+    "href": "supplements/challenge-3.html#generator-expression-vs-list-comprehension",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "10. Generator expression vs list comprehension ★",
+    "text": "10. Generator expression vs list comprehension ★\nGiven data = range(10_000_000), write both (a) a list comprehension and (b) a generator expression that compute the sum of squares of even numbers. Then explain in one sentence why the generator version uses O(1) memory while the list comprehension uses O(n).\ndef sum_sq_even(data):\n    lc  = [x*x for x in data if x % 2 == 0]\n    ge  = (x*x for x in data if x % 2 == 0)\n    return sum(lc), sum(ge)",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#iter__-__next__-custom-iterable",
+    "href": "supplements/challenge-3.html#iter__-__next__-custom-iterable",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "11. __iter__ / __next__ custom iterable ★★★",
+    "text": "11. __iter__ / __next__ custom iterable ★★★\nWrite a class Countdown(n) implementing the iterator protocol directly (no yield) that yields n, n-1, ..., 1 and raises StopIteration after.\nlist(Countdown(3))\n# expected: [3, 2, 1]",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#dataclass-with-fielddefault_factorylist",
+    "href": "supplements/challenge-3.html#dataclass-with-fielddefault_factorylist",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "12. @dataclass with field(default_factory=list) ★",
+    "text": "12. @dataclass with field(default_factory=list) ★\nWrite a @dataclass ShoppingCart with fields owner: str and items: list[str] defaulting to an empty list (via field(default_factory=list)), and add an add(self, item) method.\nc = ShoppingCart(owner=\"Ada\")\nc.add(\"milk\")\nc.items    # expected: [\"milk\"]",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#functools.wraps-lru_cache",
+    "href": "supplements/challenge-3.html#functools.wraps-lru_cache",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "13. functools.wraps + lru_cache ★★",
+    "text": "13. functools.wraps + lru_cache ★★\nWrite a decorator @logged_cache(maxsize=128) that composes functools.lru_cache with a logging layer printing \"HIT\" or \"MISS\" on each call. Preserve the wrapped function’s __name__ and __doc__ using functools.wraps.\n@logged_cache()\ndef sq(x):\n    \"square\"\n    return x * x\n\nsq(3)          # prints: MISS\nsq(3)          # prints: HIT\nsq.__doc__     # expected: \"square\"",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#functools.reduce-args-unpacking",
+    "href": "supplements/challenge-3.html#functools.reduce-args-unpacking",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "14. functools.reduce + *args unpacking ★★",
+    "text": "14. functools.reduce + *args unpacking ★★\nWrite compose(*funcs) that returns a function equal to the left-to-right composition of its arguments, implemented with functools.reduce. compose() with no arguments must return the identity function.\ncompose(str.strip, str.lower)(\"  Hello \")\n# expected: \"hello\"",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#dunder-complete-vector-with-__slots__",
+    "href": "supplements/challenge-3.html#dunder-complete-vector-with-__slots__",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "15. Dunder-complete Vector with __slots__ ★★★",
+    "text": "15. Dunder-complete Vector with __slots__ ★★★\nWrite a 2D Vector class with __slots__ = (\"x\", \"y\"), implementing __repr__, __eq__, __lt__ (lexicographic), __add__, and __hash__ (consistent with __eq__). Verify that Vector(1, 2).__dict__ raises AttributeError (which is what __slots__ enforces).\nsorted([Vector(2, 1), Vector(1, 5), Vector(1, 2)])\n# expected: [Vector(1, 2), Vector(1, 5), Vector(2, 1)]\nhash(Vector(1, 2)) == hash(Vector(1, 2))   # expected: True",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/challenge-3.html#how-to-work-these",
+    "href": "supplements/challenge-3.html#how-to-work-these",
+    "title": "Challenge 3 — Advanced Python",
+    "section": "How to work these",
+    "text": "How to work these\nTreat each exercise as a self-contained micro-project:\n\nWrite the solution in a cell below the exercise.\nWrite 2–3 assert-style checks that would fail if your implementation were wrong (expected output, edge case, error path).\nRun the checks.\n\nIf stuck: the matching lecture section has the pattern you need. For decorators that’s L16 §1–§2; for context managers L16 §5–§6; for generators L14 §3; for dataclasses and __slots__ L13 §6 plus L16 §7.",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Challenge 3 — Advanced Python</span>"
+    ]
+  },
+  {
+    "objectID": "supplements/algorithms-bonus.html",
+    "href": "supplements/algorithms-bonus.html",
+    "title": "Algorithms bonus — optional drills",
+    "section": "",
+    "text": "💡 These problems were previously the content of Challenge 3. They are classical algorithms exercises, not Python-feature exercises — they test whether you can design recursion, memoisation, backtracking, and dynamic programming, not whether you understand decorators or generators. They are preserved here for students who want algorithmic practice. Challenge 3 now covers Advanced Python language features; see challenge-3.html for that.\n\nDifficulty ramps from “write a function” (perfect numbers, primes) through recursive conversions to classical NP-hard-ish problems solved with backtracking or DP (N-Queens, Knapsack, TSP, Word Break).\n\n\nPyPro: Challenge 3\nThese exercises assess your grasp of fundamental Python concepts — loops, data types, string manipulations, list comprehensions, and higher-order functions.\n\n\nPyPro challenges\n\nPerfect Numbers Calculation\nBy definition, a natural number is called a perfect number if its value is equal to the sum of its divisors. For example, 6 and 28 are perfect numbers:\n1 + 2 + 3 = 6\n1 + 2 + 4 + 7 + 14 = 28\nWrite a function calc_perfect_numbers(max_exclusive) that calculates all perfect numbers up to a maximum value, such as 10,000.\nPrime Numbers Calculation\nWrite a function calc_primes_up_to(max_value) to compute all prime numbers up to a given value. A prime number is a natural number greater than 1 that is only divisible by 1 and itself. The Sieve of Eratosthenes is a useful algorithm for this task.\nTest your algorithm with the following values:\n\n\n\nInput\nResult\n\n\n\n\n15\n[2, 3, 5, 7, 11, 13]\n\n\n25\n[2, 3, 5, 7, 11, 13, 17, 19, 23]\n\n\n50\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31…]\n\n\n\nTwin, Cousin, and Sexy Prime Numbers\nCompute all pairs of prime numbers with a distance of 2 (twin), 4 (cousin), and 6 (sexy) up to an upper bound n.\nFor example, for limit=50, the expected results are:\n\nTwins: {3: 5, 5: 7, 11: 13, 17: 19, 29: 31, 41: 43}\nCousins: {3: 7, 7: 11, 13: 17, 19: 23, 37: 41, 43: 47}\nSexy: {5: 11, 7: 13, 11: 17, 13: 19, 17: 23, 23: 29, 31: 37, 37: 43, 41: 47, 47: 53}\n\nSum of Digits (Recursive)\nWrite a recursive function calc_sum_of_digits(value) that calculates the sum of the digits of a given number.\nExamples:\n\n\n\nInput\nNumber of Digits\nCross Sum\n\n\n\n\n1234\n4\n1 + 2 + 3 + 4 = 10\n\n\n1234567\n7\n1 + 2 + 3 + … 7 = 28\n\n\n\nConvert to Binary (Recursive)\nWrite a function to_binary(n) that recursively converts the given positive integer into its binary string representation (without using int(x, base)).\nExamples:\n\n\n\nInput\nResult\n\n\n\n\n5\n“101”\n\n\n7\n“111”\n\n\n22\n“10110”\n\n\n42\n“101010”\n\n\n256\n“100000000”\n\n\n\nLetter Permutations\nWrite a function calc_permutations(text) that calculates all possible permutations of the characters in the given string. Handle duplicate letters but avoid using Python’s itertools.permutations().\nExamples:\n\n\n\nInput\nResult\n\n\n\n\n“a”\n“a”\n\n\n“aa”\n“aa”\n\n\n“aB”\n“aB”, “Ba”\n\n\n“aBC”\n“aBC”, “BaC”, “aCB”, “CaB”, “CBa”, “BCa”\n\n\n“aaC”\n“aaC”, “aCa”, “Caa”\n\n\n\nJoin Strings with Delimiter\nWrite a function join(values, delimiter) that joins a list of strings with the given delimiter and returns it as a single string. Implement this without using Python’s built-in join() function.\nExample:\n\nInput: [\"hello\", \"world\", \"message\"], \" +++ \"\nResult: \"hello +++ world +++ message\"\n\nPascal’s Triangle\nWrite a function pascal(n) that computes Pascal’s triangle as nested lists. Each line is generated from the previous one, with sums of adjacent numbers and a 1 at the beginning and end.\nExample for n=5:\n[1]\n[1, 1]\n[1, 2, 1]\n[1, 3, 3, 1]\n[1, 4, 6, 4, 1]\nContains All Values\nWrite a function contains_all(values, search_values) that checks if all search values are present in the given list. Do not use Python’s all() function.\nExamples:\n\n\n\nInput\nSearch Values\nResult\n\n\n\n\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[7, 2]\nTrue\n\n\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[5, 11]\nFalse\n\n\n\nOptimized Insertion Sort\nRewrite the insertion sort algorithm to perform the sorting in one pass by finding the correct insertion point and swapping elements. Write an optimized version of insertion_sort(values).\nExample:\n\nInput: [7, 2, 5, 1, 6, 8, 9, 4, 3]\nResult: [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\n\n\n\nSudoku Solver\nWrite a function solve_sudoku(board) that solves a given 9x9 Sudoku puzzle using backtracking. The puzzle is represented as a 2D list with ‘0’ indicating empty cells. The function should modify the board in-place and return True if the puzzle is solved, otherwise False.\nSudoku - Wikipedia\nExample Input:\nboard = [\n    [5, 3, 0, 0, 7, 0, 0, 0, 0],\n    [6, 0, 0, 1, 9, 5, 0, 0, 0],\n    [0, 9, 8, 0, 0, 0, 0, 6, 0],\n    [8, 0, 0, 0, 6, 0, 0, 0, 3],\n    [4, 0, 0, 8, 0, 3, 0, 0, 1],\n    [7, 0, 0, 0, 2, 0, 0, 0, 6],\n    [0, 6, 0, 0, 0, 0, 2, 8, 0],\n    [0, 0, 0, 4, 1, 9, 0, 0, 5],\n    [0, 0, 0, 0, 8, 0, 0, 7, 9]\n]\nExample Output:\nboard = [\n    [5, 3, 4, 6, 7, 8, 9, 1, 2],\n    [6, 7, 2, 1, 9, 5, 3, 4, 8],\n    [1, 9, 8, 3, 4, 2, 5, 6, 7],\n    [8, 5, 9, 7, 6, 1, 4, 2, 3],\n    [4, 2, 6, 8, 5, 3, 7, 9, 1],\n    [7, 1, 3, 9, 2, 4, 8, 5, 6],\n    [9, 6, 1, 5, 3, 7, 2, 8, 4],\n    [2, 8, 7, 4, 1, 9, 6, 3, 5],\n    [3, 4, 5, 2, 8, 6, 1, 7, 9]\n]\nN-Queens Problem\nWrite a function solve_n_queens(n) to find all possible solutions for the n-queens problem. The function should return all distinct solutions as a list of lists, where each list represents the position of queens on the board. The board should be represented as a list of strings, where ‘Q’ and ‘.’ indicate a queen and an empty space, respectively.\nN-Queens - Wikipedia\nExample Input:\nn = 4\nExample Output:\n[\n    [\".Q..\",\n     \"...Q\",\n     \"Q...\",\n     \"..Q.\"],\n\n    [\"..Q.\",\n     \"Q...\",\n     \"...Q\",\n     \".Q..\"]\n]\nKnapsack Problem (Dynamic Programming)\nImplement a function knapsack(weights, values, capacity) that solves the 0/1 Knapsack problem using dynamic programming. Given a list of weights and corresponding values of n items, determine the maximum value that can be obtained by selecting items with a total weight not exceeding a given capacity.\nKnapsack Problem - Wikipedia\nExample Input:\nweights = [2, 3, 4, 5]\nvalues = [3, 4, 5, 6]\ncapacity = 5\nExample Output:\n7 (items with weights 2 and 3 are selected, values are 3 and 4)\nTravelling Salesman Problem (TSP)\nWrite a function tsp(graph) to solve the Travelling Salesman Problem (TSP) using dynamic programming with bit masking. Given a graph represented as an adjacency matrix, find the shortest possible route that visits each city exactly once and returns to the origin city.\nTravelling Salesman Problem - Wikipedia\nExample Input:\ngraph = [\n    [0, 10, 15, 20],\n    [10, 0, 35, 25],\n    [15, 35, 0, 30],\n    [20, 25, 30, 0]\n]\nExample Output:\n80 (minimum cost path: 0 → 1 → 3 → 2 → 0)\nWord Break Problem (Dynamic Programming)\nGiven a string s and a dictionary of words dict, write a function word_break(s, dict) to determine if s can be segmented into a space-separated sequence of one or more dictionary words. Return all such possible sentences.\nWord Break Problem - Wikipedia\nExample Input:\ns = \"catsanddog\"\ndict = [\"cat\", \"cats\", \"and\", \"sand\", \"dog\"]\nExample Output:\n[\"cats and dog\", \"cat sand dog\"]\nExample Input:\ns = \"pineapplepenapple\"\ndict = [\"apple\", \"pen\", \"applepen\", \"pine\", \"pineapple\"]\nExample Output:\n[\"pine apple pen apple\", \"pineapple pen apple\", \"pine applepen apple\"]\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Supplements",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>Algorithms bonus — optional drills</span>"
     ]
   }
 ]
