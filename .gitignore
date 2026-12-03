@@ -9,6 +9,9 @@
 /package.json
 /package-lock.json
 /node_modules/
+
+# plain-text dumps for hand review — regenerate via scripts/dump_for_review.py
+/CONTENT_AUDIT_DUMPS/
 # per-page HTML dropped at project root by some preview modes
 /*.html
 lectures/*.html
