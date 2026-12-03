@@ -172,6 +172,15 @@
   grid-template-columns: 1fr 1fr;
   column-gap: var(--sp-6);
 }
+/* 2-col default-path list only makes sense when the tile has room;
+   below 720px the right column overruns and titles get clipped. */
+@media (max-width: 720px) {
+  .path-list.path-list-default {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+  .path-list.path-list-default > li:nth-child(2) { border-top: 1px solid var(--rule); }
+}
 .path-list > li {
   margin: 0;
   padding: 0;
