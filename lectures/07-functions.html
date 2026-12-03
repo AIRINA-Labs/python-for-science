@@ -1063,7 +1063,7 @@ def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp
 Example with multiple returns:
 </p>
 <div>
-PI = 3.14<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
+from math import pi # 3.141592653589793…<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
 </div>
 <div>
 <span></span># Main program<br> radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
@@ -1073,7 +1073,7 @@ PI = 3.14<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;““
 </p>
 </div>
 <div id="cell-24" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>PI <span class="op">=</span> <span class="fl">3.14</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surfaceVolumeSphere(r):</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1775,7 +1775,7 @@ After creating a function (especially a relatively long and complex one), it is 
 <span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co">    which represents the radius of the sphere.</span></span>
 <span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="co">    It can take any positive value."""</span></span>
 <span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter the radius of the sphere: "</span>))</span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    PI <span class="op">=</span> <span class="fl">3.14</span></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
 <span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">4</span> <span class="op">*</span> PI <span class="op">*</span> r<span class="op">**</span><span class="dv">3</span>) <span class="op">/</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>

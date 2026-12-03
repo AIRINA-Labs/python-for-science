@@ -553,7 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This is a guide to set up a local development environment for this course.</p>
 <section id="python" class="level2">
 <h2 class="anchored" data-anchor-id="python">Python</h2>
-<p>You first need to set up a Python environment (if you do not have done so already). The easiest way to do this is by installing <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, which will install Python as well as a set of commonly used packages. We will be using Python 3, so be sure to install the right version. Always install a 64-bit installer (if your machine supports it), and we recommend using Python 3.10 or later.</p>
+<p>You first need to set up a Python environment (if you do not have done so already). The easiest way to do this is by installing <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, which will install Python as well as a set of commonly used packages. We will be using Python 3, so be sure to install the right version. Always install a 64-bit installer (if your machine supports it), and we recommend using Python 3.13 (3.11+ will also work).</p>
 <p>If you are completely new to Python, we recommend reading the <a href="https://github.com/jakevdp/PythonDataScienceHandbook">Python Data Science Handbook</a> or taking an introductory online course, such as the <a href="https://www.programiz.com/python-programming">Definite Guide to Python</a>, the <a href="https://github.com/jakevdp/WhirlwindTourOfPython">Whirlwind Tour of Python</a>, or <a href="https://www.python-course.eu/">this Python Course</a>. If you like a step-by-step approach, try the <a href="https://realpython.com/learning-paths/python-basics/">realpython.com — Python Basics path</a>.</p>
 <p>To practice your skills, try some <a href="https://www.hackerrank.com/domains/python">Hackerrank challenges</a>.</p>
 <section id="os-specific-notes" class="level3">
@@ -578,7 +578,7 @@ pip install "tensorflow-metal"</code></pre>
 <section id="using-conda" class="level4">
 <h4 class="anchored" data-anchor-id="using-conda">Using conda</h4>
 <p>To create a new conda environment called ‘mlcourse’ (or whatever you like), run</p>
-<pre><code>conda create -n mlcourse python=3.10</code></pre>
+<pre><code>conda create -n mlcourse python=3.13</code></pre>
 <p>You activate the environment with <code>conda activate mlcourse</code> and deacticate it with <code>conda deactivate</code>.</p>
 </section>
 <section id="using-virtualenv" class="level4">
@@ -597,10 +597,10 @@ virtualenv mlcourse</code></pre>
 <section id="course-materials-on-github" class="level2">
 <h2 class="anchored" data-anchor-id="course-materials-on-github">Course materials on GitHub</h2>
 <p>The course materials are available on GitHub, so that you can easily <code>pull</code> (download) the latest updates. We recommend <a href="https://git-scm.com/book/en/v1/Getting-Started-Installing-Git">installing git</a> (if you haven’t already), and then ‘clone’ the repository from the command line (you can also use a <a href="https://desktop.github.com/">GUI</a>)</p>
-<pre><code>git clone https://github.com/ML-course/master.git</code></pre>
+<pre><code>git clone https://github.com/AIRINA-Labs/python-for-science.git</code></pre>
 <p>To download updates, run <code>git pull</code></p>
 <p>For more details on using git, see the <a href="https://guides.github.com/activities/hello-world/">GitHub 10-minute tutorial</a> and <a href="https://www.youtube.com/watch?v=1ffBJ4sVUb4">Git for Ages 4 and up</a>. We’ll use git extensively in the course (e.g., to submit assignments).</p>
-<p>Alternatively, you can download the course <a href="https://github.com/ML-course/master.git">as a .zip file</a>. Click ‘Code’ and then ‘Download ZIP’. Or, download individual files with right-click -&gt; Save Link As…</p>
+<p>Alternatively, you can download the course <a href="https://github.com/AIRINA-Labs/python-for-science.git">as a .zip file</a>. Click ‘Code’ and then ‘Download ZIP’. Or, download individual files with right-click -&gt; Save Link As…</p>
 </section>
 <section id="installing-required-packages" class="level2">
 <h2 class="anchored" data-anchor-id="installing-required-packages">Installing required packages</h2>

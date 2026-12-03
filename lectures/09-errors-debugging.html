@@ -680,7 +680,7 @@ Below is a list of <strong>common exceptions</strong>, their meanings, and short
 <td><code>import non_existent_module</code></td>
 </tr>
 <tr class="odd">
-<td><code>IOError</code></td>
+<td><code>FileNotFoundError</code></td>
 <td>File or I/O operation fails (e.g., file not found).</td>
 <td><code>open("missing_file.txt")</code></td>
 </tr>
@@ -782,7 +782,7 @@ Your brain will keep processing the issue subconsciously — a phenomenon known 
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># code block</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>   <span class="cf">except</span> ErrorType:</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Error / warning message."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <code>ErrorType</code> is technical not necessary (i.e., <code>except</code>: does the job, too), but adding an <code>ErrorType</code> is good practice to enable efficient debugging or making other users understand the origin of an error or warning.</p>
+<p>The <code>ErrorType</code> is technically not necessary (i.e., <code>except</code>: does the job, too), but adding an <code>ErrorType</code> is good practice to enable efficient debugging or making other users understand the origin of an error or warning.</p>
 <div id="5f6b8c8b-a604-46ca-8ac2-07d4881ab836" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example of Raising an Exception</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validate_age(age):</span>
