@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c44beec275e7d67fb6402c543409ae75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e11a5c04289f811c741aed8aebd80708.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -564,25 +564,25 @@ What you’ll learn
 <a href="#lecture-17-data-formats-apis">● 📂 Lecture 17 — Data Formats &amp; APIs</a>
 </li>
 <li>
-<a href="#1-json-javascript-object-notation">1. ● 1. JSON — JavaScript Object Notation</a>
+<a href="#1-json-javascript-object-notation">● 1. JSON — JavaScript Object Notation</a>
 </li>
 <li>
-<a href="#2-csv-comma-separated-values">2. ● 2. CSV — Comma-Separated Values</a>
+<a href="#2-csv-comma-separated-values">● 2. CSV — Comma-Separated Values</a>
 </li>
 <li>
-<a href="#3-configuration-formats-yaml-toml">3. ● 3. Configuration Formats: YAML &amp; TOML</a>
+<a href="#3-configuration-formats-yaml-toml">● 3. Configuration Formats: YAML &amp; TOML</a>
 </li>
 <li>
-<a href="#4-fetching-data-from-web-apis">4. ● 4. Fetching Data from Web APIs</a>
+<a href="#4-fetching-data-from-web-apis">● 4. Fetching Data from Web APIs</a>
 </li>
 <li>
-<a href="#5-from-api-to-analysis-the-data-pipeline">5. ● 5. From API to Analysis: The Data Pipeline</a>
+<a href="#5-from-api-to-analysis-the-data-pipeline">● 5. From API to Analysis: The Data Pipeline</a>
 </li>
 <li>
-<a href="#6-practice-exercises">6. ● 6. Practice Exercises</a>
+<a href="#6-practice-exercises">● 6. Practice Exercises</a>
 </li>
 <li>
-<a href="#key-takeaways">7. ▸ 🎯 Key Takeaways</a>
+<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
 </li>
 </ul>
 </div>
@@ -592,14 +592,12 @@ What you’ll learn
 <p><a id="1-json-javascript-object-notation"></a></p>
 <div>
 <h2 class="anchored">
-<ol type="1">
-<li>JSON — JavaScript Object Notation
-</li></ol></h2>
+JSON — JavaScript Object Notation
+</h2>
 <p>
 JSON is the lingua franca of data exchange on the web. Every API you’ll ever use speaks JSON. It maps directly to Python’s dictionaries and lists, making it intuitive to work with.
 </p>
 </div>
-
 <p><strong>JSON ↔︎ Python type mapping:</strong>| JSON | Python ||——|——–|| <code>{}</code> object | <code>dict</code> || <code>[]</code> array | <code>list</code> || <code>"string"</code> | <code>str</code> || <code>123</code> / <code>3.14</code> | <code>int</code> / <code>float</code> || <code>true</code> / <code>false</code> | <code>True</code> / <code>False</code> || <code>null</code> | <code>None</code> |</p>
 <p>The mapping is almost one-to-one, which is why JSON feels so natural in Python. The <code>json</code> module in Python’s standard library handles all the conversion automatically. Let’s start with the two most common operations: <strong>serialization</strong> (Python → JSON string) and <strong>deserialization</strong> (JSON string → Python):</p>
 <div id="6f4c04ee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:12.987409Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:12.986414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.029041Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.018503Z&quot;}}" data-execution_count="1">
@@ -714,14 +712,12 @@ Loaded: Alice from Dakar</code></pre>
 <p><a id="2-csv-comma-separated-values"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="2" type="1">
-<li>CSV — Comma-Separated Values
-</li></ol></h2>
+CSV — Comma-Separated Values
+</h2>
 <p>
 CSV is the simplest tabular data format — just rows of values separated by commas (or other delimiters). While <a href="15-pandas.html">Pandas</a> is the best tool for heavy CSV work, Python’s built-in <code>csv</code> module is lightweight, dependency-free, and perfect for quick tasks.
 </p>
 </div>
-
 <div id="6e7f5867" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.133798Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.132755Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.152703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.151050Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, os</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -784,14 +780,12 @@ CSV is the simplest tabular data format — just rows of values separated by com
 <p><a id="3-configuration-formats-yaml-toml"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="3" type="1">
-<li>Configuration Formats: YAML &amp; TOML
-</li></ol></h2>
+Configuration Formats: YAML &amp; TOML
+</h2>
 <p>
 While JSON is great for data exchange, it’s not ideal for human-written configuration files (no comments, strict syntax). YAML and TOML are designed for exactly this use case.
 </p>
 </div>
-
 <div id="16657ccf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.223386Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.222565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.376231Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.374215Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YAML example (requires: pip install pyyaml)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> yaml</span>
@@ -858,14 +852,12 @@ Dependencies: {'numpy': '&gt;=1.24', 'pandas': '&gt;=2.0'}</code></pre>
 <p><a id="4-fetching-data-from-web-apis"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="4" type="1">
-<li>Fetching Data from Web APIs
-</li></ol></h2>
+Fetching Data from Web APIs
+</h2>
 <p>
 An API (Application Programming Interface) lets your Python code talk to web services and retrieve data programmatically. Most modern APIs return JSON. The <code>requests</code> library makes HTTP calls simple and intuitive.
 </p>
 </div>
-
 <div id="1c809b8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.433977Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.433207Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:15.467928Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:15.466007Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install if needed: pip install requests</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
@@ -940,14 +932,12 @@ HTTP error: 404 Client Error: Not Found for url: https://jsonplaceholder.typicod
 <p><a id="5-from-api-to-analysis-the-data-pipeline"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="5" type="1">
-<li>From API to Analysis: The Data Pipeline
-</li></ol></h2>
+From API to Analysis: The Data Pipeline
+</h2>
 <p>
 The real power comes from combining APIs with the tools you’ve learned. Let’s fetch data from an API and analyze it with <a href="15-pandas.html">Pandas</a>.
 </p>
 </div>
-
 <div id="62916072" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:19.713298Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:19.712336Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:24.208045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:24.205327Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1034,11 +1024,9 @@ Name: count, dtype: int64</code></pre>
 <p><a id="6-practice-exercises"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="6" type="1">
-<li>Practice Exercises
-</li></ol></h2>
+Practice Exercises
+</h2>
 </div>
-
 <p><strong>Exercise 1 (JSON):</strong> Create a nested Python dictionary representing a library catalog with at least 3 books (each having title, author, year, and genres). Save it to <code>library.json</code>, read it back, and print all books published after 2000.<em>Hint:</em> Use <code>json.dump()</code> to write and <code>json.load()</code> to read. Filter with a list comprehension: <code>[b for b in books if b["year"] &gt; 2000]</code>.<strong>Exercise 2 (CSV):</strong> Write a list of 5 product dictionaries (with name, price, quantity) to <code>products.csv</code> using <code>csv.DictWriter</code>. Read the file back and calculate the total inventory value (sum of price × quantity for each product).<em>Hint:</em> Remember that <code>csv</code> reads everything as strings — you’ll need <code>float(row["price"])</code> and <code>int(row["quantity"])</code>.<strong>Exercise 3 (API → Pandas):</strong> Fetch the first 10 users from <code>https://jsonplaceholder.typicode.com/users. Create a Pandas DataFrame and find: (a) all users whose company website ends in ".org", and (b) the most common city.*Hint:* Use</code>response.json()[:10]<code>, then filter with</code>df[df[“website”].str.endswith(“.org”)]<code>.**Exercise 4 (Challenge):** Build a function</code>download_dataset(url, filename)<code>that fetches JSON from a URL, converts it to a DataFrame, saves it as both CSV and JSON files, and prints a summary (shape, columns, first 3 rows). Include proper error handling for network and parsing failures.*Hint:* Combine</code>fetch_json()<code>,</code>pd.DataFrame()<code>,</code>df.to_csv()<code>, and</code>df.to_json()` in sequence.</p>
 <div id="0bafea38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.750788Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.749438Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.757894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.756124Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: JSON library catalog</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

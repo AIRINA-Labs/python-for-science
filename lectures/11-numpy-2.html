@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c44beec275e7d67fb6402c543409ae75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e11a5c04289f811c741aed8aebd80708.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -613,61 +613,61 @@ By the end of this lecture, you will be able to:
 <a href="#lecture-11-numpy-part-2">● 📊 Lecture 11 — NumPy — Part 2</a>
 </li>
 <li>
-<a href="#what-is-numpy-and-why-use-it">1. ● 🧩 What is NumPy and Why Use It?</a>
+<a href="#what-is-numpy-and-why-use-it">● 🧩 What is NumPy and Why Use It?</a>
 </li>
 <li>
-<a href="../supplements/lab-0.html#key-features">2. ▸ 🔹 Key Features</a>
+<a href="../supplements/lab-0.html#key-features">▸ 🔹 Key Features</a>
 </li>
 <li>
-<a href="10-numpy-1.html#numpy-arrays">3. ● NumPy arrays</a>
+<a href="10-numpy-1.html#numpy-arrays">● NumPy arrays</a>
 </li>
 <li>
-<a href="10-numpy-1.html#to-use-numpy-you-need-to-import-the-module">4. ▸ To use numpy you need to import the module</a>
+<a href="10-numpy-1.html#to-use-numpy-you-need-to-import-the-module">▸ To use numpy you need to import the module</a>
 </li>
 <li>
-<a href="#creating-numpy-arrays-examples-of-different-initialization-methods">5. ▸ 🧩 Creating NumPy Arrays — Examples of Different Initialization Methods</a>
+<a href="#creating-numpy-arrays-examples-of-different-initialization-methods">▸ 🧩 Creating NumPy Arrays — Examples of Different Initialization Methods</a>
 </li>
 <li>
-<a href="10-numpy-1.html#numpy-array-attributes">6. ▸ 🧩 NumPy Array Attributes</a>
+<a href="10-numpy-1.html#numpy-array-attributes">▸ 🧩 NumPy Array Attributes</a>
 </li>
 <li>
-<a href="#creating-and-reading-arrays-from-files-in-numpy">7. ▸ 🧩 Creating and Reading Arrays from Files in NumPy</a>
+<a href="#creating-and-reading-arrays-from-files-in-numpy">▸ 🧩 Creating and Reading Arrays from Files in NumPy</a>
 </li>
 <li>
-<a href="#accessing-and-modifying-array-elements-in-numpy">8. ▸ 🧩 Accessing and Modifying Array Elements in NumPy</a>
+<a href="#accessing-and-modifying-array-elements-in-numpy">▸ 🧩 Accessing and Modifying Array Elements in NumPy</a>
 </li>
 <li>
-<a href="10-numpy-1.html#reshaping-of-arrays">9. ▸ Reshaping of Arrays</a>
+<a href="10-numpy-1.html#reshaping-of-arrays">▸ Reshaping of Arrays</a>
 </li>
 <li>
-<a href="#fancy-indexing">10. ▸ Fancy indexing</a>
+<a href="#fancy-indexing">▸ Fancy indexing</a>
 </li>
 <li>
-<a href="#exercise">11. ▸ Exercise:</a>
+<a href="#exercise">▸ Exercise:</a>
 </li>
 <li>
-<a href="#array-math">12. ● Array math</a>
+<a href="#array-math">● Array math</a>
 </li>
 <li>
-<a href="#numpy-arrays-vs-python-lists-which-one-is-faster">13. ● NumPy Arrays vs.&nbsp;Python Lists, which one is faster ?</a>
+<a href="#numpy-arrays-vs-python-lists-which-one-is-faster">● NumPy Arrays vs.&nbsp;Python Lists, which one is faster ?</a>
 </li>
 <li>
-<a href="#what-just-happened-vectorization">14. ▸ ⚡ What Just Happened? — <strong>Vectorization</strong></a>
+<a href="#what-just-happened-vectorization">▸ ⚡ What Just Happened? — <strong>Vectorization</strong></a>
 </li>
 <li>
-<a href="#what-does-the-magic-command-timeit-do">15. ▸ 🧠 What Does the Magic Command <code>%timeit</code> Do?</a>
+<a href="#what-does-the-magic-command-timeit-do">▸ 🧠 What Does the Magic Command <code>%timeit</code> Do?</a>
 </li>
 <li>
-<a href="#data-types-for-numpy-arrays-ndarray">16. ▸ 🧩 Data Types for NumPy Arrays (<code>ndarray</code>)</a>
+<a href="#data-types-for-numpy-arrays-ndarray">▸ 🧩 Data Types for NumPy Arrays (<code>ndarray</code>)</a>
 </li>
 <li>
-<a href="#vectorizing-functions">17. ● Vectorizing functions</a>
+<a href="#vectorizing-functions">● Vectorizing functions</a>
 </li>
 <li>
-<a href="#broadcasting">18. ● Broadcasting</a>
+<a href="#broadcasting">● Broadcasting</a>
 </li>
 <li>
-<a href="#key-takeaways">19. ▸ 🎯 Key Takeaways</a>
+<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
 </li>
 </ul>
 </div>

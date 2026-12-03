@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c44beec275e7d67fb6402c543409ae75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e11a5c04289f811c741aed8aebd80708.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -564,34 +564,34 @@ What you’ll learn
 <a href="#lecture-16-decorators-context-managers">● 🎀 Lecture 16 — Decorators &amp; Context Managers</a>
 </li>
 <li>
-<a href="#1-functions-are-objects">1. ● 1. Functions Are Objects</a>
+<a href="#1-functions-are-objects">● 1. Functions Are Objects</a>
 </li>
 <li>
-<a href="#2-what-is-a-decorator">2. ● 2. What Is a Decorator?</a>
+<a href="#2-what-is-a-decorator">● 2. What Is a Decorator?</a>
 </li>
 <li>
-<a href="#3-preserving-function-identity-with-functools-wraps">3. ● 3. Preserving Function Identity with functools.wraps</a>
+<a href="#3-preserving-function-identity-with-functools-wraps">● 3. Preserving Function Identity with functools.wraps</a>
 </li>
 <li>
-<a href="#4-practical-decorator-patterns">4. ● 4. Practical Decorator Patterns</a>
+<a href="#4-practical-decorator-patterns">● 4. Practical Decorator Patterns</a>
 </li>
 <li>
-<a href="#5-the-property-decorator">5. ● 5. The <span class="citation" data-cites="property">@property</span> Decorator</a>
+<a href="#5-the-property-decorator">● 5. The <span class="citation" data-cites="property">@property</span> Decorator</a>
 </li>
 <li>
-<a href="#6-context-managers-and-the-with-statement">6. ● 6. Context Managers and the with Statement</a>
+<a href="#6-context-managers-and-the-with-statement">● 6. Context Managers and the with Statement</a>
 </li>
 <li>
-<a href="#7-the-contextlib-shortcut">7. ● 7. The contextlib Shortcut</a>
+<a href="#7-the-contextlib-shortcut">● 7. The contextlib Shortcut</a>
 </li>
 <li>
-<a href="#8-stacking-decorators-real-world-patterns">8. ● 8. Stacking Decorators &amp; Real-World Patterns</a>
+<a href="#8-stacking-decorators-real-world-patterns">● 8. Stacking Decorators &amp; Real-World Patterns</a>
 </li>
 <li>
-<a href="#9-practice-exercises">9. ● 9. Practice Exercises</a>
+<a href="#9-practice-exercises">● 9. Practice Exercises</a>
 </li>
 <li>
-<a href="#key-takeaways">10. ▸ 🎯 Key Takeaways</a>
+<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
 </li>
 </ul>
 </div>
@@ -601,14 +601,12 @@ What you’ll learn
 <p><a id="1-functions-are-objects"></a></p>
 <div>
 <h2 class="anchored">
-<ol type="1">
-<li>Functions Are Objects
-</li></ol></h2>
+Functions Are Objects
+</h2>
 <p>
 Before we can understand decorators, we need to appreciate a powerful fact about Python: functions are objects, just like integers or strings. You can store them in variables, pass them to other functions, and return them from other functions.
 </p>
 </div>
-
 <div id="508d41b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.561968Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.561675Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.572022Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.570836Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions can be assigned to variables</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(name):</span>
@@ -666,14 +664,12 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 <p><a id="2-what-is-a-decorator"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="2" type="1">
-<li>What Is a Decorator?
-</li></ol></h2>
+What Is a Decorator?
+</h2>
 <p>
 A decorator is a function that takes another function, extends or modifies its behavior, and returns the modified version — all without changing the original function’s source code. Think of it like wrapping a gift: the gift (your function) stays the same, but the wrapping (the decorator) adds something extra.
 </p>
 </div>
-
 <div id="61173177" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.595182Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.594879Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.631004Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.630325Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -731,14 +727,12 @@ Result: 499999500000</code></pre>
 <p><a id="3-preserving-function-identity-with-functools-wraps"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="3" type="1">
-<li>Preserving Function Identity with <code>functools.wraps</code>
-</li></ol></h2>
+Preserving Function Identity with <code>functools.wraps</code>
+</h2>
 <p>
 There’s a subtle problem with our decorator: the wrapped function loses its original name and docstring. The <code>functools.wraps</code> decorator fixes this by copying metadata from the original function to the wrapper.
 </p>
 </div>
-
 <div id="a9418b75" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.666191Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.665665Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.673907Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.672872Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
@@ -772,14 +766,12 @@ Sum numbers from 0 to n-1.</code></pre>
 <p><a id="4-practical-decorator-patterns"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="4" type="1">
-<li>Practical Decorator Patterns
-</li></ol></h2>
+Practical Decorator Patterns
+</h2>
 <p>
 Decorators are used everywhere in Python — from web frameworks (Flask’s <code><span class="citation" data-cites="app.route">@app.route</span></code>) to testing (<code><span class="citation" data-cites="pytest.mark.parametrize">@pytest.mark.parametrize</span></code>) to caching (<code><span class="citation" data-cites="lru_cache">@lru_cache</span></code>). Let’s build some useful ones.
 </p>
 </div>
-
 <div id="a762a3e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.677708Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.677446Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.685477Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.684819Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -872,14 +864,12 @@ Cache info: CacheInfo(hits=36, misses=20, maxsize=128, currsize=20)</code></pre>
 <p><a id="5-the-property-decorator"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="5" type="1">
-<li>The <code><span class="citation" data-cites="property">@property</span></code> Decorator
-</li></ol></h2>
+The <code><span class="citation" data-cites="property">@property</span></code> Decorator
+</h2>
 <p>
 In <a href="13-oop.html">Lecture 13</a> we used getter methods like <code>get_balance()</code>. Python’s <code><span class="citation" data-cites="property">@property</span></code> decorator provides a much cleaner approach — it lets you access a method as if it were a simple attribute.
 </p>
 </div>
-
 <div id="70b5d4de" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.706711Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.706453Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.712529Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.711815Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Temperature:</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Temperature with automatic Celsius &lt;-&gt; Fahrenheit conversion."""</span></span>
@@ -926,14 +916,12 @@ Error: Temperature below absolute zero!</code></pre>
 <p><a id="6-context-managers-and-the-with-statement"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="6" type="1">
-<li>Context Managers and the <code>with</code> Statement
-</li></ol></h2>
+Context Managers and the <code>with</code> Statement
+</h2>
 <p>
 You’ve been using context managers since <a href="03-strings-files.html">Lecture 3</a>: <code>with open(‘file.txt’) as f:</code>. A context manager is any object that defines setup and teardown actions — it guarantees that cleanup happens, even if an error occurs. Think of it like a try/finally block wrapped in a clean interface.
 </p>
 </div>
-
 <div id="e3b42dbf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.716147Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.715710Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.721634Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.720751Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You already know this pattern:</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># with open("data.txt", "w") as f:</span></span>
@@ -1025,14 +1013,12 @@ Cleaned up temp dir: C:\Users\User\AppData\Local\Temp\tmpflb2akp4</code></pre>
 <p><a id="7-the-contextlib-shortcut"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="7" type="1">
-<li>The <code>contextlib</code> Shortcut
-</li></ol></h2>
+The <code>contextlib</code> Shortcut
+</h2>
 <p>
 Writing a whole class with <code><strong>enter</strong></code> and <code><strong>exit</strong></code> for simple cases is verbose. Python’s <code>contextlib.contextmanager</code> decorator lets you write context managers as generator functions — everything before <code>yield</code> is setup, everything after is teardown.
 </p>
 </div>
-
 <div id="2aaf3f9e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:26.769982Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:26.769710Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:26.821129Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:26.820349Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> contextmanager</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1096,14 +1082,12 @@ Cell <span class="ansi-green-fg ansi-bold">In[15], line 18</span>
 <p><a id="8-stacking-decorators-real-world-patterns"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="8" type="1">
-<li>Stacking Decorators &amp; Real-World Patterns
-</li></ol></h2>
+Stacking Decorators &amp; Real-World Patterns
+</h2>
 <p>
 You can apply multiple decorators to a single function. They are applied bottom-up (closest to the function first) but execute top-down when the function is called.
 </p>
 </div>
-
 <div id="6f18ddc0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.536475Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.536189Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.541898Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.541163Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> wraps</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1137,11 +1121,9 @@ You can apply multiple decorators to a single function. They are applied bottom-
 <p><a id="9-practice-exercises"></a></p>
 <div>
 <h2 class="anchored">
-<ol start="9" type="1">
-<li>Practice Exercises
-</li></ol></h2>
+Practice Exercises
+</h2>
 </div>
-
 <p><strong>Exercise 1 (Beginner):</strong> Write a <code>@count_calls</code> decorator that tracks how many times a function has been called. Store the count as an attribute of the wrapper function (<code>wrapper.call_count</code>).<em>Hint:</em> Initialize <code>wrapper.call_count = 0</code> after defining <code>wrapper</code> but before returning it. Increment it inside <code>wrapper</code> on each call.<strong>Exercise 2 (Intermediate):</strong> Write a <code>@validate_positive</code> decorator that raises <code>ValueError</code> if any positional argument is negative. It should work with any function that takes numeric arguments.<em>Hint:</em> Loop through <code>args</code> inside the wrapper and check <code>if arg &lt; 0</code>. Use <code>func.__name__</code> in the error message.<strong>Exercise 3 (Intermediate):</strong> Create a <code>DatabaseConnection</code> context manager class that:- Prints “Connecting to database…” on enter- Prints “Connection closed.” on exit- If an exception occurs, prints “Rolling back transaction…” before closing<em>Hint:</em> Check if <code>exc_type is not None</code> in <code>__exit__</code> to detect exceptions.<strong>Exercise 4 (Advanced):</strong> Rewrite your <code>DatabaseConnection</code> from Exercise 3 using <code>@contextmanager</code>. Use a <code>try</code>/<code>finally</code> block around the <code>yield</code> to ensure cleanup always runs.</p>
 <div id="6688c218" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T22:45:27.545971Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T22:45:27.545385Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T22:45:27.549443Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T22:45:27.548683Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: count_calls decorator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
