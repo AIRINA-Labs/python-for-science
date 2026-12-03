@@ -31,6 +31,12 @@ BANNER_SCOPE = re.compile(
     r'(<div\s+class="banner\s+(?:' + "|".join(BANNER_CLASSES) + r')"[^>]*>)(.*?)(</div>)',
     re.DOTALL | re.IGNORECASE,
 )
+# Broader: any <div> that opens with a (possibly emoji-decorated) <h3>
+# — these are legacy sidebar-style boxes without the banner class.
+ORPHAN_SCOPE = re.compile(
+    r'(<div(?:\s[^>]*)?>)(\s*<h3[^>]*>.*?</h3>)',
+    re.DOTALL | re.IGNORECASE,
+)
 H3 = re.compile(r"<h3[^>]*>(.*?)</h3>", re.DOTALL | re.IGNORECASE)
 
 
@@ -56,6 +62,18 @@ def process(nb_path: pathlib.Path) -> int:
             return m.group(1) + new_inner + m.group(3)
 
         new = BANNER_SCOPE.sub(transform, text)
+        # also handle orphan <div>+<h3> combos (no banner class)
+        def orphan_transform(m):
+            nonlocal total
+            inner = H3.sub(
+                lambda h: f'<p class="banner-heading">{h.group(1)}</p>',
+                m.group(2),
+                count=1,
+            )
+            if inner != m.group(2):
+                total += 1
+            return m.group(1) + inner
+        new = ORPHAN_SCOPE.sub(orphan_transform, new)
         if new != text:
             cell["source"] = new.splitlines(keepends=True)
     if total:

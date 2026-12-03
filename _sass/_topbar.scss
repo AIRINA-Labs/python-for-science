@@ -49,6 +49,30 @@ nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item a {
   padding: 4px 8px;
 }
 
+/* Quarto's prev/next pagination at the bottom of lecture pages — Bootstrap
+   ships muted #6c757d for chapter titles. On dark navy bg that drops to
+   4.25:1. Boost to var(--ink-2) which is tokened AA-safe both themes. */
+.nav-page .pagination-link,
+.nav-page .pagination-link .nav-page-text,
+.nav-page .pagination-link .chapter-title {
+  color: var(--ink-2) !important;
+}
+.nav-page .pagination-link:hover,
+.nav-page .pagination-link:hover .chapter-title {
+  color: var(--accent) !important;
+}
+.nav-page .pagination-link .nav-page-text {
+  font-weight: 500;
+}
+/* make the whole pagination link a 44px hit target */
+.nav-page .pagination-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
 /* breadcrumb on lecture pages — injected by site.js */
 .breadcrumb-trail {
   display: flex;
