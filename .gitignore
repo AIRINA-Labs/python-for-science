@@ -3,6 +3,12 @@
 /site_libs/
 # nbconvert figure outputs (figures are already embedded in notebook cells)
 **/*_files/
+
+# audit tooling — not versioned (local-only dev dependencies)
+/audit-reports/
+/package.json
+/package-lock.json
+/node_modules/
 # per-page HTML dropped at project root by some preview modes
 /*.html
 lectures/*.html

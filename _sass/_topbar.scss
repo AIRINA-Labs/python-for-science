@@ -35,6 +35,20 @@
 }
 .skip-link:focus { top: var(--sp-2); color: var(--accent-fg); }
 
+/* Quarto's own prev/next breadcrumb — bump target size to 44px (WCAG 2.5.8). */
+nav.quarto-page-breadcrumbs ol.breadcrumb {
+  min-height: 44px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+nav.quarto-page-breadcrumbs ol.breadcrumb .breadcrumb-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+}
+
 /* breadcrumb on lecture pages — injected by site.js */
 .breadcrumb-trail {
   display: flex;
