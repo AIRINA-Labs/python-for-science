@@ -71,19 +71,24 @@
   --rule:          #e4e1d3;
   --rule-strong:   #c9c4b0;
 
-  --accent:        #b45309;
-  --accent-2:      #d97706;
+  /* Light-mode accent darkened for WCAG AA on cream + accent-soft
+     overlays. #b45309 → #92400e lifts contrast from ~4.5:1 to ~6.7:1
+     on bg/bg-elev, which keeps boxed-text + sidebar-active rows
+     readable when the user toggles day/night. */
+  --accent:        #92400e;
+  --accent-2:      #b45309;
   --accent-3:      #1e3a8a;
   --accent-blue:   #3776ab;
-  --accent-soft:   rgba(234, 179, 8, 0.10);
-  --accent-glow:   rgba(234, 179, 8, 0.22);
+  --accent-soft:   rgba(180, 83, 9, 0.12);
+  --accent-glow:   rgba(180, 83, 9, 0.22);
   --accent-fg:     #ffffff;
 
   --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 55%, transparent);
 
-  /* banner tints — light */
-  --tint-objective: rgba(180, 83, 9, 0.08);
-  --tint-takeaway:  rgba(217, 119, 6, 0.08);
+  /* banner tints — light. Slightly stronger alphas so the tint reads
+     at AA on the darker accent text. */
+  --tint-objective: rgba(146, 64, 14, 0.10);
+  --tint-takeaway:  rgba(146, 64, 14, 0.08);
   --tint-toc:       rgba(14, 116, 144, 0.08);
   --tint-resources: rgba(109, 40, 217, 0.08);
   --tint-summary:   rgba(16, 185, 129, 0.08);
