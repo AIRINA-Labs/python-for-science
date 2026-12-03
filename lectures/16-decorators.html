@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d3194b7007a15d009670ebe2c76e65d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4bba26ccfa22835aff0966766e0610cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7288d6cbc7c52ab8850f344fa2e6271b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10796ca22a19a51a157c7d9ab39c5129.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1639,9 +1639,16 @@ Course progress: 94% complete (17 of 18 lectures)
     input.addEventListener('input', () => render(input.value));
     backdrop.addEventListener('click', close);
 
+    // Escape listens on document so it fires regardless of focus target.
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dialog.classList.contains('cmdk-open')) {
+        e.preventDefault();
+        close();
+      }
+    });
+
     dialog.addEventListener('keydown', e => {
       const items = list.querySelectorAll('.cmdk-item');
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         if (items.length) { active = (active + 1) % items.length; updateActive(); }
@@ -1675,21 +1682,20 @@ Course progress: 94% complete (17 of 18 lectures)
       }
     });
 
-    // click hint badge in navbar
-    const navbarRight = document.querySelector('.navbar .quarto-navbar-tools, .navbar .navbar-nav:last-child, .navbar');
-    if (navbarRight) {
+    // click hint badge — target the navbar container Quarto actually ships
+    const toggleEl = document.querySelector('.quarto-color-scheme-toggle, .navbar .nav-item:last-child');
+    const navbarEl = document.querySelector('.navbar-container, nav.navbar > .container, nav.navbar > .container-fluid, nav.navbar');
+    if (navbarEl) {
       const hint = document.createElement('button');
       hint.type = 'button';
       hint.className = 'cmdk-hint';
       hint.setAttribute('aria-label', 'Open command palette');
-      hint.innerHTML = 'Jump to… <kbd>⌘K</kbd>';
+      hint.innerHTML = 'Jump to&hellip; <kbd>&#8984;K</kbd>';
       hint.addEventListener('click', open);
-      // insert before the theme toggle if we can find it
-      const toggle = navbarRight.querySelector('.quarto-color-scheme-toggle, [data-bs-toggle]');
-      if (toggle && toggle.parentElement) {
-        toggle.parentElement.insertBefore(hint, toggle);
+      if (toggleEl && toggleEl.parentElement) {
+        toggleEl.parentElement.insertBefore(hint, toggleEl);
       } else {
-        navbarRight.appendChild(hint);
+        navbarEl.appendChild(hint);
       }
     }
   }
