@@ -4,7 +4,7 @@ project:
 
 book:
   title: "PyPro-SCiDaS"
-  subtitle: "Python for Scientific Computing & Data Science"
+  subtitle: "Python for scientific computing & data science"
   author: "Yaé Ulrich Gaba"
   date: last-modified
   date-format: "YYYY-MM-DD"
@@ -38,14 +38,14 @@ book:
         - lectures/02-variables.ipynb
         - lectures/03-strings-files.ipynb
         - lectures/04-git.ipynb
-    - part: "Core Language"
+    - part: "Core language"
       chapters:
         - lectures/05-containers.ipynb
         - lectures/06-flow-control.ipynb
         - lectures/07-functions.ipynb
         - lectures/08-recursion-lambda.ipynb
         - lectures/09-errors-debugging.ipynb
-    - part: "Scientific Stack"
+    - part: "Scientific stack"
       chapters:
         - lectures/10-numpy-1.ipynb
         - lectures/11-numpy-2.ipynb
