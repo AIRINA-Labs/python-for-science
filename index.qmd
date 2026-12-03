@@ -46,22 +46,22 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 ```{=html}
 <div class="howto-grid">
   <a class="howto-card" href="lectures/00-shell.html" aria-label="Read online — every lecture renders as an HTML page with a searchable sidebar">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <span class="icon icon-book" aria-hidden="true"></span>
     <strong class="howto-title">Read online</strong>
     <p>Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.</p>
   </a>
   <a class="howto-card" href="https://colab.research.google.com/github/AIRINA-Labs/python-for-science/blob/main/lectures/00-shell.ipynb" target="_blank" rel="noopener" aria-label="Run on Google Colab — no local Python needed">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg></span>
+    <span class="icon icon-cloud-up" aria-hidden="true"></span>
     <strong class="howto-title">Run on Colab</strong>
     <p>Click the top-of-lecture icon to open in Google Colab. No local Python needed.</p>
   </a>
   <a class="howto-card" href="supplements/lab-prerequisites.html" aria-label="Run locally — follow the prerequisites lab to launch Jupyter from your machine">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+    <span class="icon icon-monitor" aria-hidden="true"></span>
     <strong class="howto-title">Run locally</strong>
     <p>Clone the repo, follow the Prerequisites lab, then launch Jupyter or JupyterLab.</p>
   </a>
   <a class="howto-card" href="https://github.com/AIRINA-Labs/python-for-science" target="_blank" rel="noopener" aria-label="Contribute on GitHub — open an issue or pull request">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+    <span class="icon icon-github" aria-hidden="true"></span>
     <strong class="howto-title">Contribute</strong>
     <p>Spot an issue or want to add something? Open an issue or PR — "Edit this page" is on every lecture.</p>
   </a>
