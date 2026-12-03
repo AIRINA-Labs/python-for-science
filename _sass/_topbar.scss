@@ -36,20 +36,25 @@
 .skip-link:focus { top: var(--sp-2); color: var(--accent-fg); }
 
 /* Quarto's secondary-nav / toolbar — hamburger + breadcrumb row.
-   Default Bootstrap-light is jarring on dark pages. Token-drive it so
-   it tracks the theme. */
-.quarto-secondary-nav {
+   Default cosmo ships a hard-coded #f8f9fa + #dee2e6 on `nav.quarto-
+   secondary-nav` (and again inside `.quarto-banner`). Match specificity
+   with element qualifiers and the banner-wrapper variant so dark mode
+   tracks correctly. */
+nav.quarto-secondary-nav,
+.quarto-banner nav.quarto-secondary-nav {
+  background-color: var(--bg-elev);
   background: var(--bg-elev);
   border-bottom: 1px solid var(--rule);
+  border-top-color: var(--rule);
   color: var(--ink-2);
 }
-.quarto-secondary-nav .quarto-btn-toggle {
+nav.quarto-secondary-nav .quarto-btn-toggle {
   color: var(--ink-2);
   border: 0;
   background: transparent;
 }
-.quarto-secondary-nav .quarto-btn-toggle:hover,
-.quarto-secondary-nav .quarto-btn-toggle:focus-visible {
+nav.quarto-secondary-nav .quarto-btn-toggle:hover,
+nav.quarto-secondary-nav .quarto-btn-toggle:focus-visible {
   color: var(--accent);
   background: var(--accent-soft);
 }
