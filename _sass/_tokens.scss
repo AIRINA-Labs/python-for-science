@@ -65,7 +65,9 @@
 
   --ink:        #0f172a;
   --ink-2:      #334155;
-  --ink-mute:   #64748b;
+  /* ink-mute darkened from #64748b (4.28:1 on bg-sub — below AA) to
+     slate-600 which hits ~5.2:1 and clears AA for small text. */
+  --ink-mute:   #475569;
   --ink-code:   #e2e8f0;
 
   --rule:          #e4e1d3;

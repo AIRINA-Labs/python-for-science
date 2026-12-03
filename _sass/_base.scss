@@ -102,6 +102,20 @@ button:focus-visible,
   color: transparent;
 }
 
+/* Quarto's book-format sidebar ships with a Bootstrap grey (#6f6f6f)
+   background in light mode, which drops text contrast to 2.06:1.
+   Force the sidebar onto bg-sub (cream) in light theme so ink-2 text
+   hits ~7.5:1. Dark theme already uses bg-elev, so no change needed. */
+:root:not([data-bs-theme="dark"]) .sidebar,
+:root:not([data-bs-theme="dark"]) nav#quarto-sidebar {
+  background: var(--bg-sub) !important;
+  border-right: 1px solid var(--rule);
+}
+:root:not([data-bs-theme="dark"]) .sidebar .sidebar-item-text,
+:root:not([data-bs-theme="dark"]) .sidebar .chapter-title {
+  color: var(--ink-2);
+}
+
 /* sidebar */
 .sidebar .sidebar-item-section > .sidebar-item-text {
   font-weight: 700;

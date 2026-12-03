@@ -46,6 +46,16 @@
   padding: 4px 6px;
 }
 
+/* "Back to top" pill — Quarto hard-codes a dark #222 background on
+   this element; text inherits the light-mode --ink-2 (#334155) which
+   gives 1.53:1 contrast. Force white text on the dark bg. */
+.nav-footer .toc-actions a,
+.quarto-back-to-top,
+a.back-to-top,
+#quarto-back-to-top {
+  color: #ffffff !important;
+}
+
 /* Quarto's secondary-nav / toolbar — hamburger + breadcrumb row.
    Default cosmo ships a hard-coded #f8f9fa + #dee2e6 on `nav.quarto-
    secondary-nav` (and again inside `.quarto-banner`). Match specificity
