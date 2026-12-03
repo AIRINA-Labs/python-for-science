@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0a3ff0af524be9497437dfcd464692d3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e1f5bc910eccc6a6025aae10e32f5636.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fd0634b0da6a5911ca243c6f0c9181b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c4de17a49381cf0ffe94cf3d7e753f34.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -570,9 +570,9 @@ By the end of this lecture, you will be able to:
 </ul>
 </div>
 <div class="learn-block">
-<h3 class="anchored">
+<p class="banner-heading">
 📑 Table of Contents
-</h3>
+</p>
 <ul>
 <li>
 <a href="#lecture-14-list-comprehensions-generators">● 💨 Lecture 14 — List Comprehensions &amp; Generators</a>
@@ -831,9 +831,9 @@ First letters: {'h', 'w'}</code></pre>
 <p><a id="3-generator-expressions"></a></p>
 <hr>
 <div>
-<h3 class="anchored">
+<p class="banner-heading">
 ⚙️ 3. Generator Expressions
-</h3>
+</p>
 <p>
 A <b>generator expression</b> looks like a list comprehension but uses parentheses <code>()</code> instead of brackets. The critical difference: it produces values <b>lazily</b> — one at a time, on demand — instead of creating the entire collection in memory.
 </p>
@@ -870,9 +870,9 @@ Ratio: 4005x more memory for the list!</code></pre>
 <p><a id="4-generator-functions-with-yield"></a></p>
 <hr>
 <div>
-<h3 class="anchored">
+<p class="banner-heading">
 🔄 4. Generator Functions with <code>yield</code>
-</h3>
+</p>
 <p>
 A <b>generator function</b> uses <code>yield</code> instead of <code>return</code>. Each time you call <code>next()</code> on it, the function resumes from where it paused and runs until the next <code>yield</code>. This lets you create infinite or very large sequences without storing them in memory.
 </p>
@@ -931,9 +931,9 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <p><a id="5-choosing-the-right-tool"></a></p>
 <hr>
 <div>
-<h3 class="anchored">
+<p class="banner-heading">
 🧭 5. Choosing the Right Tool
-</h3>
+</p>
 </div>
 <table class="caption-top table">
 <colgroup>
@@ -987,9 +987,9 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <p><a id="6-practice-exercises"></a></p>
 <hr>
 <div>
-<h3 class="anchored">
+<p class="banner-heading">
 📝 6. Practice Exercises
-</h3>
+</p>
 </div>
 <p><strong>Exercise 1:</strong> Using a list comprehension, create a list of all numbers from 1 to 100 that are divisible by both 3 and 5 (i.e., FizzBuzz numbers).</p>
 <p><strong>Exercise 2:</strong> Given the list of student dictionaries below, use a <strong>dict comprehension</strong> to create a <code>{name: grade}</code> mapping for students who passed (grade &gt;= 60).</p>
