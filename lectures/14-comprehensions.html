@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lecture 14 — List Comprehensions and Generators – PyPro-SCiDaS</title>
+<title>Lecture 14 — List comprehensions and generators – PyPro-SCiDaS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -128,10 +128,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 
 
-<meta property="og:title" content="Lecture 14 — List Comprehensions and Generators – PyPro-SCiDaS">
+<meta property="og:title" content="Lecture 14 — List comprehensions and generators – PyPro-SCiDaS">
 <meta property="og:description" content="">
 <meta property="og:site_name" content="PyPro-SCiDaS">
-<meta name="twitter:title" content="Lecture 14 — List Comprehensions and Generators – PyPro-SCiDaS">
+<meta name="twitter:title" content="Lecture 14 — List comprehensions and generators – PyPro-SCiDaS">
 <meta name="twitter:description" content="">
 <meta name="twitter:card" content="summary">
 </head>
@@ -313,7 +313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/14-comprehensions.html"><span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/14-comprehensions.html"><span class="chapter-title">Lecture 14 — List comprehensions and generators</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -365,17 +365,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/02-variables.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 2 — Variables, Types, and Assignment</span></a>
+  <a href="../lectures/02-variables.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 2 — Variables, types, and assignment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/03-strings-files.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 3 — Strings and Files</span></a>
+  <a href="../lectures/03-strings-files.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 3 — Strings and files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/04-git.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 4 — Version Control with Git</span></a>
+  <a href="../lectures/04-git.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 4 — Version control with Git</span></a>
   </div>
 </li>
       </ul>
@@ -388,27 +388,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/05-containers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 5 — Iterable Objects and Containers</span></a>
+  <a href="../lectures/05-containers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 5 — Iterable objects and containers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/06-flow-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 6 — Flow Control and Loops</span></a>
+  <a href="../lectures/06-flow-control.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 6 — Flow control and loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/07-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 7 — Functions, Modules, and Packages</span></a>
+  <a href="../lectures/07-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 7 — Functions, modules, and packages</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/08-recursion-lambda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 8 — Recursion and Lambda</span></a>
+  <a href="../lectures/08-recursion-lambda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 8 — Recursion and lambda</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/09-errors-debugging.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 9 — Errors and Debugging</span></a>
+  <a href="../lectures/09-errors-debugging.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 9 — Errors and debugging</span></a>
   </div>
 </li>
       </ul>
@@ -444,27 +444,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/13-oop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 13 — Object-Oriented Programming</span></a>
+  <a href="../lectures/13-oop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 13 — Object-Oriented programming</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/14-comprehensions.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></a>
+  <a href="../lectures/14-comprehensions.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lecture 14 — List comprehensions and generators</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/15-pandas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 15 — Pandas for Data Analysis</span></a>
+  <a href="../lectures/15-pandas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 15 — Pandas for data analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/16-decorators.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 16 — Decorators and Context Managers</span></a>
+  <a href="../lectures/16-decorators.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 16 — Decorators and context managers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/17-data-apis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 17 — Data Formats and APIs</span></a>
+  <a href="../lectures/17-data-apis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></a>
   </div>
 </li>
       </ul>
@@ -482,7 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/lab-0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 0 — Taking Control of a Jupyter Notebook</span></a>
+  <a href="../supplements/lab-0.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lab 0 — Taking control of a Jupyter notebook</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -512,12 +512,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#basic-syntax" id="toc-basic-syntax" class="nav-link active" data-scroll-target="#basic-syntax">1.1 Basic Syntax</a></li>
-  <li><a href="#filtering-with-conditions" id="toc-filtering-with-conditions" class="nav-link" data-scroll-target="#filtering-with-conditions">1.2 Filtering with Conditions</a></li>
-  <li><a href="#if-else-in-comprehensions" id="toc-if-else-in-comprehensions" class="nav-link" data-scroll-target="#if-else-in-comprehensions">1.3 If-Else in Comprehensions</a></li>
-  <li><a href="#nested-comprehensions" id="toc-nested-comprehensions" class="nav-link" data-scroll-target="#nested-comprehensions">1.4 Nested Comprehensions</a></li>
-  <li><a href="#dictionary-comprehensions" id="toc-dictionary-comprehensions" class="nav-link" data-scroll-target="#dictionary-comprehensions">2.1 Dictionary Comprehensions</a></li>
-  <li><a href="#set-comprehensions" id="toc-set-comprehensions" class="nav-link" data-scroll-target="#set-comprehensions">2.2 Set Comprehensions</a></li>
+  <li><a href="#basic-syntax" id="toc-basic-syntax" class="nav-link active" data-scroll-target="#basic-syntax">1.1 basic syntax</a></li>
+  <li><a href="#filtering-with-conditions" id="toc-filtering-with-conditions" class="nav-link" data-scroll-target="#filtering-with-conditions">1.2 filtering with conditions</a></li>
+  <li><a href="#if-else-in-comprehensions" id="toc-if-else-in-comprehensions" class="nav-link" data-scroll-target="#if-else-in-comprehensions">1.3 if-Else in comprehensions</a></li>
+  <li><a href="#nested-comprehensions" id="toc-nested-comprehensions" class="nav-link" data-scroll-target="#nested-comprehensions">1.4 nested comprehensions</a></li>
+  <li><a href="#dictionary-comprehensions" id="toc-dictionary-comprehensions" class="nav-link" data-scroll-target="#dictionary-comprehensions">2.1 dictionary comprehensions</a></li>
+  <li><a href="#set-comprehensions" id="toc-set-comprehensions" class="nav-link" data-scroll-target="#set-comprehensions">2.2 set comprehensions</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/14-comprehensions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/14-comprehensions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -525,9 +525,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/14-comprehensions.html"><span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/14-comprehensions.html"><span class="chapter-title">Lecture 14 — List comprehensions and generators</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Lecture 14 — List Comprehensions and Generators</span></h1>
+<h1 class="title"><span class="chapter-title">Lecture 14 — List comprehensions and generators</span></h1>
 </div>
 
 
@@ -577,41 +577,41 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#1-list-comprehensions">💨 List Comprehensions</a>
+<a href="#1-list-comprehensions">💨 List comprehensions</a>
 <ol class="toc-sublist">
 <li>
-<a href="#1-1-basic-syntax">Basic Syntax</a>
+<a href="#1-1-basic-syntax">Basic syntax</a>
 </li>
 <li>
-<a href="#1-2-filtering-with-conditions">Filtering with Conditions</a>
+<a href="#1-2-filtering-with-conditions">Filtering with conditions</a>
 </li>
 <li>
-<a href="#1-3-if-else-in-comprehensions">If-Else in Comprehensions</a>
+<a href="#1-3-if-else-in-comprehensions">If-Else in comprehensions</a>
 </li>
 <li>
-<a href="#1-4-nested-comprehensions">Nested Comprehensions</a>
+<a href="#1-4-nested-comprehensions">Nested comprehensions</a>
 </li></ol>
 </li>
 <li>
-<a href="#2-dictionary-set-comprehensions">📖 Dictionary &amp; Set Comprehensions</a>
+<a href="#2-dictionary-set-comprehensions">📖 Dictionary &amp; set comprehensions</a>
 <ol class="toc-sublist">
 <li>
-<a href="#2-1-dictionary-comprehensions">Dictionary Comprehensions</a>
+<a href="#2-1-dictionary-comprehensions">Dictionary comprehensions</a>
 </li>
 <li>
-<a href="#2-2-set-comprehensions">Set Comprehensions</a>
+<a href="#2-2-set-comprehensions">Set comprehensions</a>
 </li></ol>
 </li>
 <li>
-<a href="#3-generator-expressions">⚙️ 3. Generator Expressions</a>
+<a href="#3-generator-expressions">⚙️ 3. generator expressions</a>
 </li><li>
-<a href="#4-generator-functions-with-yield">🔄 Generator Functions with yield</a>
+<a href="#4-generator-functions-with-yield">🔄 Generator functions with yield</a>
 </li><li>
-<a href="#5-choosing-the-right-tool">🧭 Choosing the Right Tool</a>
+<a href="#5-choosing-the-right-tool">🧭 Choosing the right tool</a>
 </li><li>
-<a href="#6-practice-exercises">📝 Practice Exercises</a>
+<a href="#6-practice-exercises">📝 Practice exercises</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key Takeaways</a>
+<a href="#key-takeaways">🎯 Key takeaways</a>
 </li>
 </ol>
 </nav>
@@ -625,7 +625,7 @@ In this lecture
 </div>
 <p><a id="1-1-basic-syntax"></a></p>
 <section id="basic-syntax" class="level3">
-<h3 class="anchored" data-anchor-id="basic-syntax">1.1 Basic Syntax</h3>
+<h3 class="anchored" data-anchor-id="basic-syntax">1.1 basic syntax</h3>
 <p>The general form is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>new_list <span class="op">=</span> [expression <span class="cf">for</span> item <span class="kw">in</span> iterable]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is equivalent to:</p>
@@ -673,7 +673,7 @@ Sines: [0.0, 0.5, 0.7071, 0.866, 1.0]</code></pre>
 <p><a id="1-2-filtering-with-conditions"></a></p>
 </section>
 <section id="filtering-with-conditions" class="level3">
-<h3 class="anchored" data-anchor-id="filtering-with-conditions">1.2 Filtering with Conditions</h3>
+<h3 class="anchored" data-anchor-id="filtering-with-conditions">1.2 filtering with conditions</h3>
 <p>Add an <code>if</code> clause to include only items that meet a condition:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>new_list <span class="op">=</span> [expression <span class="cf">for</span> item <span class="kw">in</span> iterable <span class="cf">if</span> condition]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This replaces the “loop + if + append” pattern that you used in <a href="06-flow-control.html"></a><a href="06-flow-control.html">Lecture 6</a>.</p>
@@ -699,10 +699,10 @@ Even squares: [0, 4, 16, 36, 64, 100, 144, 196, 256, 324]</code></pre>
 <p><a id="1-3-if-else-in-comprehensions"></a></p>
 </section>
 <section id="if-else-in-comprehensions" class="level3">
-<h3 class="anchored" data-anchor-id="if-else-in-comprehensions">1.3 If-Else in Comprehensions</h3>
+<h3 class="anchored" data-anchor-id="if-else-in-comprehensions">1.3 if-Else in comprehensions</h3>
 <p>When you need an <code>else</code> branch, the conditional goes <strong>before</strong> the <code>for</code> (not after):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering (no else):     [expr for x in items if condition]</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Transforming (with else): [expr_true if condition else expr_false for x in items]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering (no else):     [expr For x in items if condition]</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Transforming (with else): [expr_true If condition else expr_false for x in items]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is a common source of confusion — remember: <strong>if-only goes after</strong>, <strong>if-else goes before</strong>.</p>
 <div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:08.214126Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:08.213084Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:08.225417Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:08.224181Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify numbers</span></span>
@@ -729,7 +729,7 @@ Grades: ['Pass', 'Fail', 'Pass', 'Pass', 'Fail', 'Pass', 'Pass']</code></pre>
 <p><a id="1-4-nested-comprehensions"></a></p>
 </section>
 <section id="nested-comprehensions" class="level3">
-<h3 class="anchored" data-anchor-id="nested-comprehensions">1.4 Nested Comprehensions</h3>
+<h3 class="anchored" data-anchor-id="nested-comprehensions">1.4 nested comprehensions</h3>
 <p>You can nest <code>for</code> loops inside a comprehension. This is especially useful for working with matrices and multi-dimensional data — something you’ll encounter frequently with <a href="10-numpy-1.html">NumPy</a>.</p>
 <div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:08.232373Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:08.231582Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:08.246979Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:08.245623Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flatten a 2D matrix into a 1D list</span></span>
@@ -776,7 +776,7 @@ Transposed: [[1, 4, 7], [2, 5, 8], [3, 6, 9]]</code></pre>
 <p><a id="2-1-dictionary-comprehensions"></a></p>
 </section>
 <section id="dictionary-comprehensions" class="level3">
-<h3 class="anchored" data-anchor-id="dictionary-comprehensions">2.1 Dictionary Comprehensions</h3>
+<h3 class="anchored" data-anchor-id="dictionary-comprehensions">2.1 dictionary comprehensions</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>new_dict <span class="op">=</span> {key_expr: value_expr <span class="cf">for</span> item <span class="kw">in</span> iterable}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:08.277109Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:08.276106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:08.292972Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:08.291556Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Square lookup table</span></span>
@@ -809,7 +809,7 @@ Expensive items: {'cherry': 3.0, 'date': 2.5}</code></pre>
 <p><a id="2-2-set-comprehensions"></a></p>
 </section>
 <section id="set-comprehensions" class="level3">
-<h3 class="anchored">2.2 Set Comprehensions</h3>
+<h3 class="anchored">2.2 set comprehensions</h3>
 <p>Same syntax as list comprehensions but with curly braces <code>{}</code>. Duplicates are automatically removed — that’s what sets do!</p>
 <div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:08.299931Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:08.299104Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:08.309065Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:08.307401Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Unique lengths of words</span></span>
@@ -829,7 +829,7 @@ First letters: {'h', 'w'}</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-⚙️ 3. Generator Expressions
+⚙️ 3. generator expressions
 </p>
 <p>
 A <b>generator expression</b> looks like a list comprehension but uses parentheses <code>()</code> instead of brackets. The critical difference: it produces values <b>lazily</b> — one at a time, on demand — instead of creating the entire collection in memory.
@@ -868,7 +868,7 @@ Ratio: 4005x more memory for the list!</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-🔄 4. Generator Functions with <code>yield</code>
+🔄 4. generator functions with <code>yield</code>
 </p>
 <p>
 A <b>generator function</b> uses <code>yield</code> instead of <code>return</code>. Each time you call <code>next()</code> on it, the function resumes from where it paused and runs until the next <code>yield</code>. This lets you create infinite or very large sequences without storing them in memory.
@@ -929,7 +929,7 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <hr>
 <div>
 <p class="banner-heading">
-🧭 5. Choosing the Right Tool
+🧭 5. choosing the right tool
 </p>
 </div>
 <table class="caption-top table">
@@ -985,7 +985,7 @@ A <b>generator function</b> uses <code>yield</code> instead of <code>return</cod
 <hr>
 <div>
 <p class="banner-heading">
-📝 6. Practice Exercises
+📝 6. practice exercises
 </p>
 </div>
 <p><strong>Exercise 1:</strong> Using a list comprehension, create a list of all numbers from 1 to 100 that are divisible by both 3 and 5.</p>
@@ -2093,13 +2093,13 @@ Course progress: 83% complete (15 of 18 lectures)
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/13-oop.html" class="pagination-link" aria-label="Lecture 13 — Object-Oriented Programming">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lecture 13 — Object-Oriented Programming</span></span>
+      <a href="../lectures/13-oop.html" class="pagination-link" aria-label="Lecture 13 — Object-Oriented programming">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lecture 13 — Object-Oriented programming</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/15-pandas.html" class="pagination-link" aria-label="Lecture 15 — Pandas for Data Analysis">
-        <span class="nav-page-text"><span class="chapter-title">Lecture 15 — Pandas for Data Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/15-pandas.html" class="pagination-link" aria-label="Lecture 15 — Pandas for data analysis">
+        <span class="nav-page-text"><span class="chapter-title">Lecture 15 — Pandas for data analysis</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
