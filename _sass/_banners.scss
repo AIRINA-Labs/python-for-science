@@ -58,3 +58,116 @@
 .learn-block p { margin: var(--sp-1) 0; }
 .learn-block ul { margin: var(--sp-1) 0 2px; padding-left: var(--sp-2); list-style: none; }
 .learn-block li { padding: 3px 0; font-size: 0.96rem; }
+
+/* learn-list — the refined 'What you'll learn' + 'Key takeaways' list.
+   Checkmark marker in the accent color, 2-column grid on wide screens. */
+.learn-block .learn-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px var(--sp-5);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.learn-block .learn-list li {
+  position: relative;
+  padding: 4px 0 4px var(--sp-5);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.learn-block .learn-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 16px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (min-width: 820px) {
+  .learn-block .learn-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* toc-block — the refined 'In this lecture' nested table of contents.
+   CSS counters auto-number entries 1, 1.1, 1.2, 2, 2.1... so the heading
+   text itself can stay clean (no manual "1." prefix). */
+nav.toc-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+  margin: var(--sp-5) 0 var(--sp-6);
+}
+nav.toc-block .toc-heading {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--sp-3);
+}
+nav.toc-block ol.toc-list {
+  counter-reset: toc-item;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+nav.toc-block ol.toc-list > li {
+  counter-increment: toc-item;
+  margin: 0;
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+}
+nav.toc-block ol.toc-list > li:first-child { border-top: 0; }
+nav.toc-block ol.toc-list > li > a::before {
+  content: counter(toc-item) ".";
+  display: inline-block;
+  min-width: 2.3ch;
+  color: var(--ink-mute);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  margin-right: var(--sp-2);
+  font-weight: 600;
+}
+nav.toc-block ol.toc-sublist {
+  counter-reset: toc-sub;
+  list-style: none;
+  padding-left: var(--sp-5);
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+nav.toc-block ol.toc-sublist > li {
+  counter-increment: toc-sub;
+  padding: 2px 0;
+}
+nav.toc-block ol.toc-sublist > li > a::before {
+  content: counter(toc-item) "." counter(toc-sub);
+  display: inline-block;
+  min-width: 3ch;
+  color: var(--ink-mute);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  margin-right: var(--sp-2);
+}
+nav.toc-block a {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 0.96rem;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+nav.toc-block a:hover,
+nav.toc-block a:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+}
+nav.toc-block ol.toc-sublist a {
+  font-size: 0.9rem;
+  color: var(--ink-mute);
+}
+nav.toc-block ol.toc-sublist a:hover { color: var(--accent); }
