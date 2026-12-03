@@ -14,7 +14,7 @@
     "href": "index.html#how-to-use-this-book",
     "title": "PyPro-SCiDaS",
     "section": "",
-    "text": "Read online\n\nEvery lecture renders as an HTML page with a searchable sidebar. Nothing to install.\n\n\n  Run on Colab\n\nClick the top-of-lecture icon to open in Google Colab. No local Python needed.\n\n\n  Run locally\n\nClone the repo, follow the Prerequisites lab, then launch Jupyter or JupyterLab.\n\n\n  Contribute\n\nSpot an issue or want to add something? Open an issue or PR — “Edit this page” is on every lecture.",
+    "text": "Read online\n    Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.\n  \n  \n    \n    Run on Colab\n    Click the top-of-lecture icon to open in Google Colab. No local Python needed.\n  \n  \n    \n    Run locally\n    Clone the repo, follow the Prerequisites lab, then launch Jupyter or JupyterLab.\n  \n  \n    \n    Contribute\n    Spot an issue or want to add something? Open an issue or PR — \"Edit this page\" is on every lecture.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
     ]
