@@ -310,7 +310,10 @@
       backdrop.classList.remove('cmdk-open');
       dialog.classList.remove('cmdk-open');
       document.body.style.overflow = '';
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      try { input.blur(); } catch (e) {}
+      if (lastFocus && typeof lastFocus.focus === 'function' && lastFocus !== input) {
+        lastFocus.focus();
+      }
     }
 
     input.addEventListener('input', () => render(input.value));
