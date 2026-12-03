@@ -316,9 +316,16 @@
     input.addEventListener('input', () => render(input.value));
     backdrop.addEventListener('click', close);
 
+    // Escape listens on document so it fires regardless of focus target.
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dialog.classList.contains('cmdk-open')) {
+        e.preventDefault();
+        close();
+      }
+    });
+
     dialog.addEventListener('keydown', e => {
       const items = list.querySelectorAll('.cmdk-item');
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         if (items.length) { active = (active + 1) % items.length; updateActive(); }
@@ -352,21 +359,20 @@
       }
     });
 
-    // click hint badge in navbar
-    const navbarRight = document.querySelector('.navbar .quarto-navbar-tools, .navbar .navbar-nav:last-child, .navbar');
-    if (navbarRight) {
+    // click hint badge — target the navbar container Quarto actually ships
+    const toggleEl = document.querySelector('.quarto-color-scheme-toggle, .navbar .nav-item:last-child');
+    const navbarEl = document.querySelector('.navbar-container, nav.navbar > .container, nav.navbar > .container-fluid, nav.navbar');
+    if (navbarEl) {
       const hint = document.createElement('button');
       hint.type = 'button';
       hint.className = 'cmdk-hint';
       hint.setAttribute('aria-label', 'Open command palette');
-      hint.innerHTML = 'Jump to… <kbd>⌘K</kbd>';
+      hint.innerHTML = 'Jump to&hellip; <kbd>&#8984;K</kbd>';
       hint.addEventListener('click', open);
-      // insert before the theme toggle if we can find it
-      const toggle = navbarRight.querySelector('.quarto-color-scheme-toggle, [data-bs-toggle]');
-      if (toggle && toggle.parentElement) {
-        toggle.parentElement.insertBefore(hint, toggle);
+      if (toggleEl && toggleEl.parentElement) {
+        toggleEl.parentElement.insertBefore(hint, toggleEl);
       } else {
-        navbarRight.appendChild(hint);
+        navbarEl.appendChild(hint);
       }
     }
   }
