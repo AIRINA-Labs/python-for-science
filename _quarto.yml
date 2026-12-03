@@ -30,6 +30,7 @@ book:
 
   chapters:
     - index.qmd
+    - paths.qmd
     - part: "Foundations"
       chapters:
         - lectures/00-shell.ipynb
@@ -84,6 +85,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_paths.scss
         - _sass/_command-palette.scss
         - _sass/_mobile.scss
       light:
@@ -95,6 +97,7 @@ format:
         - _sass/_code.scss
         - _sass/_banners.scss
         - _sass/_landing.scss
+        - _sass/_paths.scss
         - _sass/_command-palette.scss
         - _sass/_mobile.scss
     css: []

@@ -74,8 +74,12 @@
     headings.forEach(h => io.observe(h));
   }
 
-  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture
+  // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture + path
   const COURSE_INDEX = [
+    { num:'P1', part:'Learning paths',   title:'Scientific computing (default)',       slug:'paths', hash:'path-sci',  kw:'path scientific physics materials engineering default', time:0, group:'root' },
+    { num:'P2', part:'Learning paths',   title:'For computer scientists',              slug:'paths', hash:'path-cs',   kw:'path cs computer science fast-track idioms oop', time:0, group:'root' },
+    { num:'P3', part:'Learning paths',   title:'Toward data and ML',                   slug:'paths', hash:'path-ml',   kw:'path ai ml data pandas sklearn pytorch', time:0, group:'root' },
+    { num:'P4', part:'Learning paths',   title:'Toward numerics and applied math',     slug:'paths', hash:'path-math', kw:'path math numerical scipy sympy jax', time:0, group:'root' },
     { num:'00', part:'Foundations',      title:'The Shell',                           slug:'00-shell',             kw:'bash terminal unix cd ls grep pipes shell command line', time:60 },
     { num:'01', part:'Foundations',      title:'Introduction to Python',              slug:'01-intro-python',      kw:'python jupyter repl interpreter overview', time:60 },
     { num:'02', part:'Foundations',      title:'Variables, Types, and Assignment',    slug:'02-variables',         kw:'variables types int float bool str casting assignment dynamic typing', time:60 },
@@ -146,8 +150,14 @@
     const path = window.location.pathname;
     const inLecturesOrSupp = /\/(lectures|supplements)\//.test(path);
     const prefix = inLecturesOrSupp ? '../' : '';
-    const folder = item.group === 'supplements' ? 'supplements' : 'lectures';
-    return prefix + folder + '/' + item.slug + '.html';
+    let href;
+    if (item.group === 'root') {
+      href = prefix + item.slug + '.html';
+    } else {
+      const folder = item.group === 'supplements' ? 'supplements' : 'lectures';
+      href = prefix + folder + '/' + item.slug + '.html';
+    }
+    return item.hash ? href + '#' + item.hash : href;
   }
 
   function initCommandPalette() {
@@ -225,7 +235,7 @@
                 <span class="cmdk-title">${highlight(it.title, q)}</span>
                 <span class="cmdk-sub">${it.part}</span>
               </span>
-              <span class="cmdk-meta">~${it.time} min</span>
+              <span class="cmdk-meta">${it.time ? '~' + it.time + ' min' : 'overview'}</span>
             </a>
           `;
         }

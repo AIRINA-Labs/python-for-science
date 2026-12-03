@@ -30,6 +30,7 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 
 ::: {.cta-row}
 [Start Lecture 0 →](lectures/00-shell.html){.cta .cta-primary}
+[Choose your path →](paths.html){.cta .cta-ghost}
 [Full curriculum](#curriculum){.cta .cta-ghost}
 :::
 :::
