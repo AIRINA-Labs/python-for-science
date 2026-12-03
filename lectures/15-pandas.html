@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1cfc49089658d443e9ae9a2cd613ca20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-57cdc7804918ab603f8aac4e6a45b841.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -533,6 +533,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
 What you’ll learn
@@ -540,70 +541,57 @@ What you’ll learn
 <p>
 By the end of this lecture, you will be able to:
 </p>
-<ul>
+<ul class="learn-list">
 <li>
-✅ Understand the Pandas <code>Series</code> and <code>DataFrame</code> data structures
+Understand the Pandas <code>Series</code> and <code>DataFrame</code> data structures
 </li>
 <li>
-✅ Read and write data from CSV, Excel, and other formats
+Read and write data from CSV, Excel, and other formats
 </li>
 <li>
-✅ Select, filter, and transform data with indexing and boolean masks
+Select, filter, and transform data with indexing and boolean masks
 </li>
 <li>
-✅ Group, aggregate, and merge datasets for analysis
+Group, aggregate, and merge datasets for analysis
 </li>
 <li>
-✅ Perform basic data cleaning: handle missing values, duplicates, and type conversions
+Perform basic data cleaning: handle missing values, duplicates, and type conversions
 </li>
 </ul>
 </div>
-<div class="learn-block">
-<p class="banner-heading">
-📑 Table of Contents
+<!-- toc-nested-v1 -->
+<nav class="toc-block" aria-label="On this page">
+<p class="toc-heading">
+In this lecture
 </p>
-<ul>
+<ol class="toc-list">
 <li>
-<a href="#lecture-15-pandas-for-data-analysis">● 🐼 Lecture 15 — Pandas for Data Analysis</a>
+<a href="#1-what-is-pandas">🐼 What is Pandas?</a>
+</li><li>
+<a href="#2-series-1d-labeled-array">📊 Series — 1D Labeled Array</a>
+</li><li>
+<a href="#3-dataframe-the-core-of-pandas">📋 DataFrame — The Core of Pandas</a>
+</li><li>
+<a href="#4-reading-writing-data">📁 Reading &amp; Writing Data</a>
+</li><li>
+<a href="#5-selecting-filtering-data">🔍 Selecting &amp; Filtering Data</a>
+</li><li>
+<a href="#6-transforming-data">🔄 Transforming Data</a>
+</li><li>
+<a href="#7-grouping-aggregation">📊 Grouping &amp; Aggregation</a>
+</li><li>
+<a href="#8-handling-missing-data">🛠️ 8. Handling Missing Data</a>
+</li><li>
+<a href="#9-merging-joining-dataframes">🔗 Merging &amp; Joining DataFrames</a>
+</li><li>
+<a href="#10-putting-it-all-together">🚀 Putting It All Together</a>
+</li><li>
+<a href="#11-practice-exercises">📝 Practice Exercises</a>
+</li><li>
+<a href="#key-takeaways">🎯 Key Takeaways</a>
 </li>
-<li>
-<a href="#1-what-is-pandas">▸ 🐼 1. What is Pandas?</a>
-</li>
-<li>
-<a href="#2-series-1d-labeled-array">▸ 📊 2. Series — 1D Labeled Array</a>
-</li>
-<li>
-<a href="#3-dataframe-the-core-of-pandas">▸ 📋 3. DataFrame — The Core of Pandas</a>
-</li>
-<li>
-<a href="#4-reading-writing-data">▸ 📁 4. Reading &amp; Writing Data</a>
-</li>
-<li>
-<a href="#5-selecting-filtering-data">▸ 🔍 5. Selecting &amp; Filtering Data</a>
-</li>
-<li>
-<a href="#6-transforming-data">▸ 🔄 6. Transforming Data</a>
-</li>
-<li>
-<a href="#7-grouping-aggregation">▸ 📊 7. Grouping &amp; Aggregation</a>
-</li>
-<li>
-<a href="#8-handling-missing-data">▸ 🛠️ 8. Handling Missing Data</a>
-</li>
-<li>
-<a href="#9-merging-joining-dataframes">▸ 🔗 9. Merging &amp; Joining DataFrames</a>
-</li>
-<li>
-<a href="#10-putting-it-all-together">▸ 🚀 10. Putting It All Together</a>
-</li>
-<li>
-<a href="#11-practice-exercises">▸ 📝 11. Practice Exercises</a>
-</li>
-<li>
-<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
-</li>
-</ul>
-</div>
+</ol>
+</nav>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>

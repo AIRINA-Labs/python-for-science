@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1cfc49089658d443e9ae9a2cd613ca20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-57cdc7804918ab603f8aac4e6a45b841.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -588,6 +588,7 @@ window.Quarto = {
 </header>
 
 
+<!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
 What you’ll learn
@@ -595,88 +596,70 @@ What you’ll learn
 <p>
 By the end of this lecture, you will be able to:
 </p>
-<ul>
+<ul class="learn-list">
 <li>
-✅ Understand why NumPy is the foundation of scientific Python
+Understand why NumPy is the foundation of scientific Python
 </li>
 <li>
-✅ Create arrays from lists and with <code>arange</code>, <code>linspace</code>, <code>zeros</code>, <code>ones</code>
+Create arrays from lists and with <code>arange</code>, <code>linspace</code>, <code>zeros</code>, <code>ones</code>
 </li>
 <li>
-✅ Access and modify array elements with indexing and slicing
+Access and modify array elements with indexing and slicing
 </li>
 <li>
-✅ Reshape and restructure arrays
+Reshape and restructure arrays
 </li>
 <li>
-✅ Use fancy indexing and boolean masks
+Use fancy indexing and boolean masks
 </li>
 </ul>
 </div>
 <div class="transition-bridge">
 What happens when you try to operate on arrays of <strong>different shapes</strong>? NumPy’s broadcasting rules handle this elegantly.
 </div>
-<div class="learn-block">
-<p class="banner-heading">
-📑 Table of Contents
+<!-- toc-nested-v1 -->
+<nav class="toc-block" aria-label="On this page">
+<p class="toc-heading">
+In this lecture
 </p>
-<ul>
+<ol class="toc-list">
 <li>
-<a href="#lecture-10-numpy-part-1">● 📊 Lecture 10 — NumPy — Part 1</a>
+<a href="#what-is-numpy">What is NumPy?</a>
+</li><li>
+<a href="#numpy-arrays">NumPy arrays</a>
+</li><li>
+<a href="#to-use-numpy-you-need-to-import-the-module">To use numpy you need to import the module</a>
+</li><li>
+<a href="#from-lists">From lists</a>
+</li><li>
+<a href="#understanding-the-code">🧠 Understanding the Code</a>
+</li><li>
+<a href="#step-by-step-explanation">🔍 Step-by-Step Explanation</a>
+</li><li>
+<a href="#numpy-also-provides-many-functions-to-create-arrays">Numpy also provides many functions to create arrays:</a>
+</li><li>
+<a href="#numpy-array-attributes">NumPy Array Attributes</a>
+</li><li>
+<a href="#basic-data-types">Basic data types</a>
+</li><li>
+<a href="#array-indexing-accessing-elements-subarrays">Array Indexing: Accessing Elements/Subarrays</a>
+</li><li>
+<a href="#reshaping-of-arrays">Reshaping of Arrays</a>
+</li><li>
+<a href="#fancy-indexing">Fancy indexing</a>
+</li><li>
+<a href="#exercise">Exercise:</a>
+</li><li>
+<a href="#array-math">Array math</a>
+</li><li>
+<a href="#vectorizing-functions">Vectorizing functions</a>
+</li><li>
+<a href="#broadcasting">Broadcasting</a>
+</li><li>
+<a href="#key-takeaways">🎯 Key Takeaways</a>
 </li>
-<li>
-<a href="#what-is-numpy">● What is NumPy?</a>
-</li>
-<li>
-<a href="#numpy-arrays">● NumPy arrays</a>
-</li>
-<li>
-<a href="#to-use-numpy-you-need-to-import-the-module">▸ To use numpy you need to import the module</a>
-</li>
-<li>
-<a href="#from-lists">▸ From lists</a>
-</li>
-<li>
-<a href="#understanding-the-code">▸ 🧠 Understanding the Code</a>
-</li>
-<li>
-<a href="#step-by-step-explanation">▸ 🔍 Step-by-Step Explanation</a>
-</li>
-<li>
-<a href="#numpy-also-provides-many-functions-to-create-arrays">▸ Numpy also provides many functions to create arrays:</a>
-</li>
-<li>
-<a href="#numpy-array-attributes">▸ NumPy Array Attributes</a>
-</li>
-<li>
-<a href="#basic-data-types">▸ Basic data types</a>
-</li>
-<li>
-<a href="#array-indexing-accessing-elements-subarrays">● Array Indexing: Accessing Elements/Subarrays</a>
-</li>
-<li>
-<a href="#reshaping-of-arrays">▸ Reshaping of Arrays</a>
-</li>
-<li>
-<a href="#fancy-indexing">▸ Fancy indexing</a>
-</li>
-<li>
-<a href="#exercise">▸ Exercise:</a>
-</li>
-<li>
-<a href="#array-math">● Array math</a>
-</li>
-<li>
-<a href="#vectorizing-functions">● Vectorizing functions</a>
-</li>
-<li>
-<a href="#broadcasting">● Broadcasting</a>
-</li>
-<li>
-<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
-</li>
-</ul>
-</div>
+</ol>
+</nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
 🔗 Building on What You Know

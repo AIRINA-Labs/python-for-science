@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1cfc49089658d443e9ae9a2cd613ca20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-57cdc7804918ab603f8aac4e6a45b841.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -533,68 +533,58 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
 What you’ll learn
 </p>
-<ul>
+<ul class="learn-list">
 <li>
-✅ Understand what decorators are and how they modify function behavior
+Understand what decorators are and how they modify function behavior
 </li>
 <li>
-✅ Write your own decorators using closures and <code>functools.wraps</code>
+Write your own decorators using closures and <code>functools.wraps</code>
 </li>
 <li>
-✅ Use built-in decorators: <code><span class="citation" data-cites="property">@property</span></code>, <code><span class="citation" data-cites="staticmethod">@staticmethod</span></code>, <code><span class="citation" data-cites="classmethod">@classmethod</span></code>
+Use built-in decorators: <code><span class="citation" data-cites="property">@property</span></code>, <code><span class="citation" data-cites="staticmethod">@staticmethod</span></code>, <code><span class="citation" data-cites="classmethod">@classmethod</span></code>
 </li>
 <li>
-✅ Understand context managers and the <code>with</code> statement
+Understand context managers and the <code>with</code> statement
 </li>
 <li>
-✅ Build custom context managers using classes and <code>contextlib</code>
+Build custom context managers using classes and <code>contextlib</code>
 </li>
 </ul>
 </div>
-<div class="learn-block">
-<p class="banner-heading">
-📑 Table of Contents
+<!-- toc-nested-v1 -->
+<nav class="toc-block" aria-label="On this page">
+<p class="toc-heading">
+In this lecture
 </p>
-<ul>
+<ol class="toc-list">
 <li>
-<a href="#lecture-16-decorators-context-managers">● 🎀 Lecture 16 — Decorators &amp; Context Managers</a>
+<a href="#1-functions-are-objects">Functions Are Objects</a>
+</li><li>
+<a href="#2-what-is-a-decorator">What Is a Decorator?</a>
+</li><li>
+<a href="#3-preserving-function-identity-with-functools-wraps">Preserving Function Identity with functools.wraps</a>
+</li><li>
+<a href="#4-practical-decorator-patterns">Practical Decorator Patterns</a>
+</li><li>
+<a href="#5-the-property-decorator">The <span class="citation" data-cites="property">@property</span> Decorator</a>
+</li><li>
+<a href="#6-context-managers-and-the-with-statement">Context Managers and the with Statement</a>
+</li><li>
+<a href="#7-the-contextlib-shortcut">The contextlib Shortcut</a>
+</li><li>
+<a href="#8-stacking-decorators-real-world-patterns">Stacking Decorators &amp; Real-World Patterns</a>
+</li><li>
+<a href="#9-practice-exercises">Practice Exercises</a>
+</li><li>
+<a href="#key-takeaways">🎯 Key Takeaways</a>
 </li>
-<li>
-<a href="#1-functions-are-objects">● 1. Functions Are Objects</a>
-</li>
-<li>
-<a href="#2-what-is-a-decorator">● 2. What Is a Decorator?</a>
-</li>
-<li>
-<a href="#3-preserving-function-identity-with-functools-wraps">● 3. Preserving Function Identity with functools.wraps</a>
-</li>
-<li>
-<a href="#4-practical-decorator-patterns">● 4. Practical Decorator Patterns</a>
-</li>
-<li>
-<a href="#5-the-property-decorator">● 5. The <span class="citation" data-cites="property">@property</span> Decorator</a>
-</li>
-<li>
-<a href="#6-context-managers-and-the-with-statement">● 6. Context Managers and the with Statement</a>
-</li>
-<li>
-<a href="#7-the-contextlib-shortcut">● 7. The contextlib Shortcut</a>
-</li>
-<li>
-<a href="#8-stacking-decorators-real-world-patterns">● 8. Stacking Decorators &amp; Real-World Patterns</a>
-</li>
-<li>
-<a href="#9-practice-exercises">● 9. Practice Exercises</a>
-</li>
-<li>
-<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
-</li>
-</ul>
-</div>
+</ol>
+</nav>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>

@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8f2b887e89b234f56f480d8bce952cb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-70e79fe016e060354d6d6e020324e1ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1cfc49089658d443e9ae9a2cd613ca20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-57cdc7804918ab603f8aac4e6a45b841.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -553,6 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
 What you’ll learn
@@ -560,21 +561,21 @@ What you’ll learn
 <p>
 By the end of this lecture, you will be able to:
 </p>
-<ul>
+<ul class="learn-list">
 <li>
-✅ Create and name variables using Python’s naming conventions
+Create and name variables using Python’s naming conventions
 </li>
 <li>
-✅ Understand dynamic typing and type checking with <code>type()</code>
+Understand dynamic typing and type checking with <code>type()</code>
 </li>
 <li>
-✅ Work with numeric types: <code>int</code>, <code>float</code>, <code>complex</code>, <code>bool</code>
+Work with numeric types: <code>int</code>, <code>float</code>, <code>complex</code>, <code>bool</code>
 </li>
 <li>
-✅ Perform type conversions (casting) between types
+Perform type conversions (casting) between types
 </li>
 <li>
-✅ Use assignment operators and multiple assignment
+Use assignment operators and multiple assignment
 </li>
 </ul>
 </div>
@@ -2897,73 +2898,61 @@ Click to show solution
 <span id="cb135-45"><a href="#cb135-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Quotient:   </span><span class="sc">{</span>num1 <span class="op">/</span> num2<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div class="learn-block">
-<p class="banner-heading">
-📑 Table of Contents
+<!-- toc-nested-v1 -->
+<nav class="toc-block" aria-label="On this page">
+<p class="toc-heading">
+In this lecture
 </p>
-<ul>
+<ol class="toc-list">
 <li>
-<a href="#lecture-2-variables-types-and-assignment">● 📦 Lecture 2 — Variables, Types, and Assignment</a>
+<a href="#introduction-to-python-variables">🎯 Introduction to Python Variables</a>
+</li><li>
+<a href="#defining-variables-in-python">🔰 Defining Variables in Python</a>
+</li><li>
+<a href="#direct-assignment">🎯 Direct Assignment</a>
+</li><li>
+<a href="#displaying-variables-with-print">📤 Displaying Variables with print()</a>
+</li><li>
+<a href="#single-line-output-with-print">📝 Single-Line Output with print()</a>
+</li><li>
+<a href="#multiple-assignment">🔄 Multiple Assignment</a>
+</li><li>
+<a href="#parallel-assignment">⚡ Parallel Assignment</a>
+</li><li>
+<a href="#assignment-from-expressions">🧮 Assignment from Expressions</a>
+<ol class="toc-sublist">
+<li>
+<a href="#2-0-none-nothing">None (nothing)</a>
 </li>
 <li>
-<a href="#introduction-to-python-variables">▸ 🎯 Introduction to Python Variables</a>
+<a href="#2-1-string-types-str">String Types (<code>str</code>)</a>
 </li>
 <li>
-<a href="#defining-variables-in-python">▸ 🔰 Defining Variables in Python</a>
+<a href="#2-2-numeric-types">Numeric Types</a>
 </li>
 <li>
-<a href="#direct-assignment">▸ 🎯 Direct Assignment</a>
+<a href="#2-3-iterable-objects">Iterable Objects</a>
 </li>
 <li>
-<a href="#displaying-variables-with-print">▸ 📤 Displaying Variables with print()</a>
+<a href="#2-4-dynamic-typing-in-python">Dynamic Typing in Python</a>
 </li>
 <li>
-<a href="#single-line-output-with-print">▸ 📝 Single-Line Output with print()</a>
+<a href="#2-5-coercion-in-python">Coercion in Python</a>
+</li></ol>
 </li>
 <li>
-<a href="#multiple-assignment">▸ 🔄 Multiple Assignment</a>
+<a href="#3-methods-associated-with-variables">Methods associated with variables</a>
+</li><li>
+<a href="#4-arithmetic-and-logical-boolean-operators">Arithmetic and Logical (Boolean) Operators</a>
+</li><li>
+<a href="#5-user-input-the-input-function">User input ( the <code>input()</code> function)</a>
+</li><li>
+<a href="#practice-problem">Practice Problem</a>
+</li><li>
+<a href="#key-takeaways">🎯 Key Takeaways</a>
 </li>
-<li>
-<a href="#parallel-assignment">▸ ⚡ Parallel Assignment</a>
-</li>
-<li>
-<a href="#assignment-from-expressions">▸ 🧮 Assignment from Expressions</a>
-</li>
-<li>
-<a href="#2-0-none-nothing">▸ 2.0. None (nothing)</a>
-</li>
-<li>
-<a href="#2-1-string-types-str">▸ 2.1. String Types (<code>str</code>)</a>
-</li>
-<li>
-<a href="#2-2-numeric-types">▸ 2.2. Numeric Types</a>
-</li>
-<li>
-<a href="#2-3-iterable-objects">▸ 2.3. Iterable Objects</a>
-</li>
-<li>
-<a href="#2-4-dynamic-typing-in-python">▸ 2.4. Dynamic Typing in Python</a>
-</li>
-<li>
-<a href="#2-5-coercion-in-python">▸ 2.5. Coercion in Python</a>
-</li>
-<li>
-<a href="#3-methods-associated-with-variables">● 3. Methods associated with variables</a>
-</li>
-<li>
-<a href="#4-arithmetic-and-logical-boolean-operators">▸ 4. Arithmetic and Logical (Boolean) Operators</a>
-</li>
-<li>
-<a href="#5-user-input-the-input-function">▸ 5. User input ( the <code>input()</code> function)</a>
-</li>
-<li>
-<a href="#practice-problem">▸ Practice Problem</a>
-</li>
-<li>
-<a href="#key-takeaways">▸ 🎯 Key Takeaways</a>
-</li>
-</ul>
-</div>
+</ol>
+</nav>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
