@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="if / elif / else, for and while loops, break and continue, and the else-on-loops idiom. Control flow in idiomatic Python.">
 
 <title>Lecture 6 — Flow control and loops – PyPro-SCiDaS</title>
 <style>
@@ -129,8 +130,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Lecture 6 — Flow control and loops – PyPro-SCiDaS">
+<meta property="og:description" content="if / elif / else, for and while loops, break and continue, and the else-on-loops idiom. Control flow in idiomatic Python.">
 <meta property="og:site_name" content="PyPro-SCiDaS">
 <meta name="twitter:title" content="Lecture 6 — Flow control and loops – PyPro-SCiDaS">
+<meta name="twitter:description" content="if / elif / else, for and while loops, break and continue, and the else-on-loops idiom. Control flow in idiomatic Python.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -687,7 +690,7 @@ Note the <code>:</code> symbol following the <code>if</code> or <code>else</code
 It is crucial to observe the essential role of <i>indentation</i>, which delineates each block of statements, and the presence of colons after the condition and after the <code>else</code> keyword.
 </p>
 </div>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.199910Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.199085Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.214528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.212961Z&quot;}}" data-execution_count="2">
+<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.199910Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.199085Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.214528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.212961Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instructions with a simple "if" clause</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">150</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (a <span class="op">&gt;</span> <span class="dv">100</span>):</span>
@@ -722,7 +725,7 @@ The <code>if…elif…else</code> clause is used when there are multiple logical
 x = 0<br> if x &gt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is positive”)<br> elif x &lt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is negative”)<br> else:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is zero”)
 </div>
 </div>
-<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.354879Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.353854Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.364093Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.362647Z&quot;}}" data-execution_count="3">
+<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.354879Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.353854Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.364093Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.362647Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conditional check</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">0</span> :</span>
@@ -758,7 +761,7 @@ a = 15<br> b = 10<br><br> if a &gt; b:<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“a is
 In this example, there is an <code>if</code> statement nested within another <code>if</code> statement. This structure allows for more granular control over the conditions and the corresponding actions in your program.
 </p>
 </div>
-<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.372009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.371130Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.382875Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.380669Z&quot;}}" data-execution_count="4">
+<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.372009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.371130Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.382875Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.380669Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">15</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">10</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -775,7 +778,7 @@ In this example, there is an <code>if</code> statement nested within another <co
 The difference between a and b is 5 or less</code></pre>
 </div>
 </div>
-<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.390321Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.389339Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.401739Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.400086Z&quot;}}" data-execution_count="5">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.390321Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.389339Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.401739Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.400086Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nested if clauses for animal classification</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>phylum <span class="op">=</span> <span class="st">"vertebrates"</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>animal_class <span class="op">=</span> <span class="st">"mammals"</span></span>
@@ -852,7 +855,7 @@ Initialize increment variable<br> while condition:<br> &nbsp;&nbsp;&nbsp;&nbsp;b
 As with the <code>if</code> structure, the condition is first evaluated, and if it is true, the block of instructions is executed. However, with the <code>while</code> loop, after executing the block of instructions, the condition is evaluated again. This process repeats until the condition becomes false. Therefore, it is essential to define an increment variable whose value changes after each execution so that the condition can eventually become false. This increment is necessary to prevent the instructions from being evaluated indefinitely, creating an infinite loop (or endless loop). Such a situation requires forcibly stopping the program’s execution.
 </p>
 </div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.410417Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.409424Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.419046Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.417361Z&quot;}}" data-execution_count="6">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.410417Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.409424Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.419046Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.417361Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">1</span> <span class="co"># Initialization of the variable x</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> (x <span class="op">&lt;</span> <span class="dv">10</span>):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'The value of x is '</span>, x)</span>
@@ -869,7 +872,7 @@ The value of x is  8
 The value of x is  9</code></pre>
 </div>
 </div>
-<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.426448Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.425560Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.436725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.434880Z&quot;}}" data-execution_count="7">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.426448Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.425560Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.436725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.434880Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">'apples'</span>, <span class="st">'oranges'</span>, <span class="st">'strawberries'</span>, <span class="st">'bananas'</span>]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> i <span class="op">&lt;</span> <span class="bu">len</span>(fruits):</span>
@@ -900,7 +903,7 @@ The general syntax for defining <code>for… in…</code> loop instructions is a
 for element in sequence_of_values :<br> &nbsp;&nbsp;&nbsp;&nbsp;block of instructions
 </div>
 </div>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.444582Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.443699Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.453369Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.451956Z&quot;}}" data-execution_count="8">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.444582Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.443699Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.453369Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.451956Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'I repeat myself </span><span class="sc">{}</span><span class="st"> times.'</span> <span class="st">' (i=</span><span class="sc">{}</span><span class="st">)'</span>.<span class="bu">format</span>(n, i))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -912,7 +915,7 @@ I repeat myself 5 times. (i=3)
 I repeat myself 5 times. (i=4)</code></pre>
 </div>
 </div>
-<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.460701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.459643Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.473263Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.471485Z&quot;}}" data-execution_count="9">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.460701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.459643Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.473263Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.471485Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple "for...in..." loop</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">11</span>) :</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -929,7 +932,7 @@ I repeat myself 5 times. (i=4)</code></pre>
 10</code></pre>
 </div>
 </div>
-<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.481469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.480284Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.491320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.489770Z&quot;}}" data-execution_count="10">
+<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.481469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.480284Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.491320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.489770Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "for...in..." loop iterating over a string</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>listch <span class="op">=</span> <span class="st">"Hello world"</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> listch :</span>
@@ -948,7 +951,7 @@ l
 d</code></pre>
 </div>
 </div>
-<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.501021Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.500181Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.516314Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.514929Z&quot;}}" data-execution_count="11">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.501021Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.500181Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.516314Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.514929Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining a `for...in...` Loop with an `if` Clause</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>listnb <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> listnb:</span>
@@ -962,7 +965,7 @@ The condition is verified for the element 5
 The condition is not verified for the element 6</code></pre>
 </div>
 </div>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.523800Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.523046Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.538417Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.536688Z&quot;}}" data-execution_count="12">
+<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.523800Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.523046Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.538417Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.536688Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining a `for...in...` Loop with an `if` Clause</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>mych <span class="op">=</span> <span class="st">"Hello World"</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lettre <span class="kw">in</span> mych :</span>
@@ -984,7 +987,7 @@ The letter l is a consonant
 The letter d is a consonant</code></pre>
 </div>
 </div>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.545585Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.544505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.558193Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.556789Z&quot;}}" data-execution_count="13">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.545585Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.544505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.558193Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.556789Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining a `for...in...` Loop with an `if` Clause</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Considering the `space` character</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>mych <span class="op">=</span> <span class="st">"Hello World"</span></span>
@@ -1009,7 +1012,7 @@ The letter l is a consonant
 The letter d is a consonant</code></pre>
 </div>
 </div>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.566924Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.566068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.578057Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.576271Z&quot;}}" data-execution_count="14">
+<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.566924Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.566068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.578057Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.576271Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">'mango'</span>, <span class="st">'orange'</span>, <span class="st">'apple'</span>, <span class="st">'banana'</span>]</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> [<span class="dv">49</span>, <span class="dv">99</span>, <span class="dv">15</span>, <span class="dv">32</span>]</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit, price <span class="kw">in</span> <span class="bu">zip</span>(fruits, costs):</span>
@@ -1021,7 +1024,7 @@ A apple costs 15 cents.
 A banana costs 32 cents.</code></pre>
 </div>
 </div>
-<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.585042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.584269Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.594961Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.593467Z&quot;}}" data-execution_count="15">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.585042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.584269Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.594961Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.593467Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> {<span class="st">'mango'</span>: <span class="dv">49</span>, <span class="st">'orange'</span>: <span class="dv">99</span>, <span class="st">'apple'</span>: <span class="dv">15</span>, <span class="st">'banana'</span>: <span class="dv">32</span>}</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit, price <span class="kw">in</span> costs.items():</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"A"</span>, fruit, <span class="st">"costs"</span>, price, <span class="st">"cents."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1106,7 +1109,7 @@ The output will be:
 This approach is both readable and efficient for generating lists based on specific criteria or transformations.
 </p>
 </div>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.602621Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.601571Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.618245Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.616610Z&quot;}}" data-execution_count="16">
+<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.602621Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.601571Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.618245Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.616610Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>liste <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="dv">3</span><span class="op">*</span>x <span class="cf">for</span> x <span class="kw">in</span> liste])</span>
@@ -1143,7 +1146,7 @@ This approach is both readable and efficient for generating lists based on speci
 [0, 2, 4, 0, 4, 8, 0, 6, 12, 0, 8, 16, 0, 10, 20]</code></pre>
 </div>
 </div>
-<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.625686Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.624691Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.636847Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.635086Z&quot;}}" data-execution_count="17">
+<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.625686Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.624691Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.636847Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.635086Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Here is an example of an efficient way to get a list of leap years within a given range:</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>leap_years <span class="op">=</span> [year <span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>, <span class="dv">2100</span>) <span class="cf">if</span> (year <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> year <span class="op">%</span> <span class="dv">100</span> <span class="op">!=</span> <span class="dv">0</span>) <span class="kw">or</span> (year <span class="op">%</span> <span class="dv">400</span> <span class="op">==</span> <span class="dv">0</span>)]</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1167,7 +1170,7 @@ The reserved keywords <code>break</code> and <code>continue</code> are used to a
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">&gt;</span> <span class="dv">2</span>:</span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
 <span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.644113Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.643233Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.652464Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.651044Z&quot;}}" data-execution_count="18">
+<div id="cell-35" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.644113Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.643233Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.652464Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.651044Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through the sequence</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">&gt;</span> <span class="dv">2</span>:</span>
@@ -1199,7 +1202,7 @@ Therefore, the loop stops, and the value of <code>i</code> at the time the loop 
 for i in range(5):<br> &nbsp;&nbsp;&nbsp;&nbsp;if i == 2:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue<br> &nbsp;&nbsp;&nbsp;&nbsp;print(i)
 </section></div>
 </div>
-<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.659970Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.659097Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.667160Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.665475Z&quot;}}" data-execution_count="19">
+<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.659970Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.659097Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.667160Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.665475Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loop through the sequence</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">==</span> <span class="dv">2</span>:</span>
@@ -1239,7 +1242,7 @@ for i in range(5):<br> &nbsp;&nbsp;&nbsp;&nbsp;if i == 2:<br> &nbsp;&nbsp;&nbsp;
 </li>
 </ol>
 </div>
-<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.179956Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.179085Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.190766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.189258Z&quot;}}" data-execution_count="1">
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:24:09.179956Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:24:09.179085Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:24:09.190766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:24:09.189258Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: Grade classifier</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">85</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>

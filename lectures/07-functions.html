@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Parameters, defaults, *args and **kwargs, imports, modules, and packages. Organize Python code so it stays maintainable.">
 
 <title>Lecture 7 — Functions, modules, and packages – PyPro-SCiDaS</title>
 <style>
@@ -129,8 +130,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Lecture 7 — Functions, modules, and packages – PyPro-SCiDaS">
+<meta property="og:description" content="Parameters, defaults, *args and **kwargs, imports, modules, and packages. Organize Python code so it stays maintainable.">
 <meta property="og:site_name" content="PyPro-SCiDaS">
 <meta name="twitter:title" content="Lecture 7 — Functions, modules, and packages – PyPro-SCiDaS">
+<meta name="twitter:description" content="Parameters, defaults, *args and **kwargs, imports, modules, and packages. Organize Python code so it stays maintainable.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -725,7 +728,7 @@ The example below illustrates the definition of a simple function without argume
 def print_multiples_of_eight():<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Prints the first 20 multiples of 8.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, 21):<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f”8 x {i} = {8 * i}“)<br><br> # Calling the function<br> print_multiples_of_eight()
 </div>
 </div>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.088889Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.088029Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.101215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.099775Z&quot;}}" data-execution_count="1">
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.088889Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.088029Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.101215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.099775Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiplication_table_8():</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">    The purpose of this function is to display the first 20</span></span>
@@ -748,7 +751,7 @@ To execute the function <code>multiplication_table_8()</code> that we just defin
 multiplication_table_8()
 </div>
 </div>
-<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.109431Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.108425Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.134412Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.131862Z&quot;}}" data-execution_count="2">
+<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.109431Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.108425Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.134412Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.131862Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>multiplication_table_8()  <span class="co"># Calls the function tableMultiplication8()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1 x 8 = 8
@@ -773,7 +776,7 @@ multiplication_table_8()
 20 x 8 = 160</code></pre>
 </div>
 </div>
-<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.270757Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.269954Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.280578Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.278979Z&quot;}}" data-execution_count="3">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.270757Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.269954Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.280578Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.278979Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> print_multiples_of_eight():</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Prints the first 20 multiples of 8."""</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>):</span>
@@ -819,7 +822,7 @@ multiplication_table_8()
 A parameter is a variable that takes a constant value. In the previous example, we created a multiplication table for 8. We can generalize this function so that it returns the multiplication table for any specified number as an argument. Since these numbers are parameters, we need to define a function where the arguments are parameters. See the example below:
 </p>
 </div>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.289148Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.288106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.299679Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.298349Z&quot;}}" data-execution_count="4">
+<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.289148Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.288106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.299679Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.298349Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tableMultiplication(base):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> n <span class="op">&lt;=</span><span class="dv">20</span> :</span>
@@ -827,7 +830,7 @@ A parameter is a variable that takes a constant value. In the previous example, 
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(n, <span class="st">'x'</span>, base, <span class="st">'='</span>, v, sep <span class="op">=</span><span class="st">' '</span>)</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> n <span class="op">+</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.307303Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.306511Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.323604Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.322237Z&quot;}}" data-execution_count="5">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.307303Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.306511Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.323604Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.322237Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tableMultiplication(<span class="dv">2</span>) <span class="co"># returns the multiplication table for 2</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"============================</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>tableMultiplication(<span class="dv">8</span>) <span class="co"># returns the multiplication table for 8</span></span>
@@ -900,7 +903,7 @@ A parameter is a variable that takes a constant value. In the previous example, 
 20 x 11 = 220</code></pre>
 </div>
 </div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.330127Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.329346Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.347484Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.346006Z&quot;}}" data-execution_count="6">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.330127Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.329346Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.347484Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.346006Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># An example with a nicer display:</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -962,7 +965,7 @@ def table(base, start, end):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Displays the m
 table(7, 2, 11)<br> # 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br> # 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77
 </section></div>
 </div>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.355056Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.354159Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.369366Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.363636Z&quot;}}" data-execution_count="7">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.355056Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.354159Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.369366Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.363636Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> table(base, start, end):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Displays the multiplication table of &lt;base&gt; from &lt;start&gt; to &lt;end&gt;."""</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> start</span>
@@ -974,7 +977,7 @@ table(7, 2, 11)<br> # 2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42<br>
 <pre><code>2 x 7 = 14 3 x 7 = 21 4 x 7 = 28 5 x 7 = 35 6 x 7 = 42 7 x 7 = 49 8 x 7 = 56 9 x 7 = 63 10 x 7 = 70 11 x 7 = 77 </code></pre>
 </div>
 </div>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.376592Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.375690Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.388329Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.386937Z&quot;}}" data-execution_count="8">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.376592Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.375690Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.388329Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.386937Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cool display</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> table(base, start, end):</span>
@@ -1018,7 +1021,7 @@ def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp
 <small>The <code>return</code> statement sends a value back to the caller and exits the function.</small>
 </p>
 </div>
-<div id="cell-22" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="9">
+<div id="cell-23" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> square(x):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Calculate the square of a number.</span></span>
@@ -1071,7 +1074,7 @@ radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> 
 <small>Multiple values can be returned as a tuple and unpacked by the caller.</small>
 </p>
 </div>
-<div id="cell-24" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="10">
+<div id="cell-25" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surfaceVolumeSphere(r):</span>
@@ -1116,7 +1119,7 @@ tabulate(myFunction, -5, 5, 10)<br> # F(-5.00) = -260.00<br> # F(-4.00) = -137.0
 <small>Functions can be passed as arguments to other functions, enabling higher-order programming.</small>
 </p>
 </div>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.402982Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.401152Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.419060Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.414250Z&quot;}}" data-execution_count="9">
+<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.402982Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.401152Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.419060Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.414250Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tabulate(function, lowerBound, upperBound, numSteps):</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Display the values of &lt;function&gt;. Conditions: (lowerBound &lt; upperBound) and (numSteps &gt; 0)"""</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    h, x <span class="op">=</span> (upperBound <span class="op">-</span> lowerBound) <span class="op">/</span> <span class="bu">float</span>(numSteps), lowerBound</span>
@@ -1227,7 +1230,7 @@ Structured header and separator lines
 This structure makes it easy to understand how the function behaves over a specified range, providing clear and organized output.
 </p>
 </div>
-<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.426799Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.425915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.440528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.439066Z&quot;}}" data-execution_count="10">
+<div id="cell-29" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.426799Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.425915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.440528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.439066Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tabulate(function, lower_bound, upper_bound, num_steps):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Displays the values of &lt;function&gt; within the range from &lt;lower_bound&gt; to &lt;upper_bound&gt;.</span></span>
@@ -1293,7 +1296,7 @@ def greeting(name, title=‘Mr.’):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &
 </p>
 </div>
 </div>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.448005Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.446821Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.456483Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.454989Z&quot;}}" data-execution_count="11">
+<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.448005Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.446821Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.456483Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.454989Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greeting(name, title<span class="op">=</span><span class="st">'Mr.'</span>):</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Displays a greeting message with the given name and an optional title.</span></span>
@@ -1316,7 +1319,7 @@ def greeting(name, title=‘Mr.’):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &
 greeting(‘Smith’)<br> # Output: Hello mr. smith
 </div>
 </div>
-<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.464408Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.463533Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.472425Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.470753Z&quot;}}" data-execution_count="12">
+<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.464408Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.463533Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.472425Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.470753Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>greeting(<span class="st">'Smith'</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Output: Hello Mr. Smith</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1340,7 +1343,7 @@ greeting(‘Smith’)<br> # Output: Hello mr. smith
 greeting(‘Smith’, ‘Ms.’)<br> # Output: Hello ms. smith
 </div>
 </div>
-<div id="cell-35" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.479908Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.479262Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.494624Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.487633Z&quot;}}" data-execution_count="13">
+<div id="cell-36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.479908Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.479262Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.494624Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.487633Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>greeting(<span class="st">'Smith'</span>, <span class="st">'Ms.'</span>)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Output: Hello Ms. Smith</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1372,7 +1375,7 @@ def greeting(title=‘Mr.’, name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &
 </p>
 </div>
 </div>
-<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.502011Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.501176Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.517550Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.514312Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="14">
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.502011Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.501176Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.517550Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.514312Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(title<span class="op">=</span><span class="st">'Mr.'</span>, name):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1397,13 +1400,13 @@ A function that <strong>calls itself</strong> to solve a problem by breaking it 
 def fact(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1: # base case<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1<br> &nbsp;&nbsp;&nbsp;&nbsp;return n * fact(n-1) # recursive step
 </div>
 </div>
-<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.526543Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.525698Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.540071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.538458Z&quot;}}" data-execution_count="15">
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.526543Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.525698Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.540071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.538458Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fact(n):</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span>:           <span class="co"># base case</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> fact(n<span class="op">-</span><span class="dv">1</span>) <span class="co"># recursive step</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.548059Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.546946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.582478Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.573691Z&quot;}}" data-execution_count="16">
+<div id="cell-41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.548059Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.546946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.582478Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.573691Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fact(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>6</code></pre>
@@ -1464,7 +1467,7 @@ Python also lets you write <strong>recursive functions</strong> (a function that
 def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38
 </div>
 </div>
-<div id="cell-44" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.673129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.672377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.683580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.682253Z&quot;}}" data-execution_count="20">
+<div id="cell-45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.673129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.672377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.683580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.682253Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
@@ -1553,7 +1556,7 @@ Inside <code>myFunction()</code>, the <code>global</code> keyword is used to ind
 </li>
 </ol>
 </div>
-<div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.693700Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.692885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.706363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.702925Z&quot;}}" data-execution_count="21">
+<div id="cell-48" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.693700Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.692885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.706363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.702925Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
@@ -1589,7 +1592,7 @@ Use <code>*args</code> to pass a variable number of positional arguments as a tu
 def total(*args):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Returns the sum of the &lt;tuple&gt;.”““<br> &nbsp;&nbsp;&nbsp;&nbsp;result = 0<br> &nbsp;&nbsp;&nbsp;&nbsp;for nombre in args:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result += nombre<br> &nbsp;&nbsp;&nbsp;&nbsp;return result<br><br> # Example calls:<br> print(total(23)) # 23<br> print(total(23, 42, 13)) # 78
 </div>
 </div>
-<div id="cell-49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.715521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.714577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.728621Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.722881Z&quot;}}" data-execution_count="22">
+<div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.715521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.714577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.728621Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.722881Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(<span class="op">*</span>args):</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Returns the sum of the &lt;tuple&gt;."""</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="dv">0</span></span>
@@ -1614,7 +1617,7 @@ If the function has multiple arguments, the <i>tuple</i> is in the last position
 def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Example call:<br> elements = (2, 4, 6)<br> print(total(*elements)) # 12
 </div>
 </div>
-<div id="cell-51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.736414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.735498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.751993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.750463Z&quot;}}" data-execution_count="23">
+<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.736414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.735498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.751993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.750463Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total(a, b, c):</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b <span class="op">+</span> c</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1639,7 +1642,7 @@ Use <code>**kargs</code> to pass a variable number of keyword arguments as a dic
 def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
 </div>
 </div>
-<div id="cell-53" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
+<div id="cell-54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unDict(<span class="op">**</span>kargs):</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kargs</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1664,7 +1667,7 @@ def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Ex
 After creating a function (especially a relatively long and complex one), it is highly recommended to document it to allow other users to understand it quickly. Function documentation is typically a string that provides an overview of the function and useful details. This description is generally specified right after the function’s name declaration and before the definition of other instruction blocks. The example below illustrates how to document a function and how to access this documentation when needed.
 </p>
 </div>
-<div id="cell-55" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="24">
+<div id="cell-56" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> volumeSphere():</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" This program calculates the volume of a sphere.</span></span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co">    The function is defined with a single required argument r</span></span>
@@ -1683,7 +1686,7 @@ In the definition of the <code>volumeSphere</code> function, the string does not
 print(volumeSphere.__doc__)
 </div>
 </div>
-<div id="cell-57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.781920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.781080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.910221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.907632Z&quot;}}" data-execution_count="25">
+<div id="cell-58" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.781920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.781080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.910221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.907632Z&quot;}}" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volumeSphere.__doc__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1775,7 +1778,7 @@ Personal modules
 It is often said that Python comes “batteries included” due to its standard library, which is rich with over 200 packages and modules designed to address a wide range of common problems. See <a href="https://docs.python.org/3/library/index.html" target="_blank">The Python Standard Library</a>.
 </p>
 </div>
-<div id="cell-59" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.919568Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.918653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.938547Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.936415Z&quot;}}" data-execution_count="26">
+<div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.919568Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.918653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.938547Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.936415Z&quot;}}" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="bu">dir</span>(math)  <span class="co"># To see the list of functions and attributes in the module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="26">
@@ -1848,7 +1851,7 @@ It is often said that Python comes “batteries included” due to its standard 
  'ulp']</code></pre>
 </div>
 </div>
-<div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.947803Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.946837Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.958260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.956821Z&quot;}}" data-execution_count="27">
+<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.947803Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.946837Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.958260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.956821Z&quot;}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(math.gamma)  <span class="co"># Displays the documentation for the gamma function in the math module.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Help on built-in function gamma in module math:
@@ -1858,12 +1861,12 @@ gamma(x, /)
 </code></pre>
 </div>
 </div>
-<div id="cell-61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.965395Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.964462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.976589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.973413Z&quot;}}" data-execution_count="28">
+<div id="cell-62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.965395Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.964462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.976589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.973413Z&quot;}}" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin  <span class="co"># Imports the sine function</span></span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, sin, tan, pi  <span class="co"># Imports the cosine, sine, tangent functions, and the value of pi (3.14)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.986329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.983565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.995419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.994042Z&quot;}}" data-execution_count="29">
+<div id="cell-63" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:15.986329Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:15.983565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.995419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.994042Z&quot;}}" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span>  <span class="co"># Imports all functions and constants from the math module (equivalent to import math)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
@@ -1877,7 +1880,7 @@ gamma(x, /)
 from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Returns the square root of v<br> y = exp(v) # Returns the exponential of v<br> z = log(v) # Returns the natural logarithm of v
 </div>
 </div>
-<div id="cell-64" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.003447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.002615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.015308Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.013758Z&quot;}}" data-execution_count="30">
+<div id="cell-65" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.003447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.002615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.015308Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.013758Z&quot;}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="dv">16</span>  <span class="co"># defines a variable v</span></span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> sqrt(v)  <span class="co"># Returns the square root of v</span></span>
@@ -1899,7 +1902,7 @@ from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Retur
 from random import random, randint, seed, uniform, randrange, sample, shuffle # Imports some useful functions from random
 </div>
 </div>
-<div id="cell-66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.025277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.024419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.034799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.033068Z&quot;}}" data-execution_count="31">
+<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.025277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.024419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.034799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.033068Z&quot;}}" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.random()  <span class="co"># Returns a random number between 0.0 and 1.0</span></span>
@@ -1908,7 +1911,7 @@ from random import random, randint, seed, uniform, randrange, sample, shuffle # 
 <pre><code>0.5225958298766338</code></pre>
 </div>
 </div>
-<div id="cell-67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.041774Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.040812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.053481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.049703Z&quot;}}" data-execution_count="32">
+<div id="cell-68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.041774Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.040812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.053481Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.049703Z&quot;}}" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.randint(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random integer between 5 and 17 (inclusive)</span></span>
@@ -1917,7 +1920,7 @@ from random import random, randint, seed, uniform, randrange, sample, shuffle # 
 <pre><code>9</code></pre>
 </div>
 </div>
-<div id="cell-68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.060480Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.059481Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.075465Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.073839Z&quot;}}" data-execution_count="33">
+<div id="cell-69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.060480Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.059481Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.075465Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.073839Z&quot;}}" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> random.uniform(<span class="dv">5</span>, <span class="dv">17</span>)  <span class="co"># Returns a random floating-point number between 5 and 17</span></span>
@@ -2096,7 +2099,7 @@ Here, the constant <code>x</code> is imported from the <code>mesattributs</code>
 </p>
 </div>
 </div>
-<div id="cell-75" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.085382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.084549Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.169418Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.167814Z&quot;}}" data-execution_count="34">
+<div id="cell-76" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.085382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.084549Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.169418Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.167814Z&quot;}}" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesfonctions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -2109,7 +2112,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[34], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-76" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.177567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.176726Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.245969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.243054Z&quot;}}" data-execution_count="35">
+<div id="cell-77" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.177567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.176726Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.245969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.243054Z&quot;}}" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>mesfonctions.additionner(<span class="dv">23</span>,<span class="dv">89</span>) <span class="op">==</span> <span class="dv">112</span>  <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -2122,7 +2125,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[35], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-77" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.255419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.254575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.341322Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.339921Z&quot;}}" data-execution_count="36">
+<div id="cell-78" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.255419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.254575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.341322Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.339921Z&quot;}}" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> monpackage <span class="im">import</span> mesattributs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -2135,7 +2138,7 @@ Cell <span class="ansi-green-fg ansi-bold">In[36], line 1</span>
 </div>
 </div>
 </div>
-<div id="cell-78" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.351136Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.349620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.426123Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.423774Z&quot;}}" data-execution_count="37">
+<div id="cell-79" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:16.351136Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:16.349620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:16.426123Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:16.423774Z&quot;}}" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>mesattributs.x <span class="op">==</span> <span class="dv">100</span> <span class="co"># Returns True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
