@@ -64,6 +64,7 @@ book:
         - supplements/challenge-1.ipynb
         - supplements/challenge-2.ipynb
         - supplements/challenge-3.ipynb
+        - supplements/algorithms-bonus.ipynb
 
 bibliography: references.bib
 citeproc: false
