@@ -191,7 +191,9 @@ main.quarto-title-block { display: none; }
   margin-bottom: var(--sp-3);
 }
 .howto-grid .howto-card .icon svg { width: 100%; height: 100%; }
-.howto-grid .howto-card h3 {
+.howto-grid .howto-card h3,
+.howto-grid .howto-card .howto-title {
+  display: block;
   font-size: var(--fs-h4);
   font-weight: 600;
   margin: var(--sp-1) 0 var(--sp-2);
@@ -285,10 +287,16 @@ main.quarto-title-block { display: none; }
   font-size: var(--fs-body);
 }
 .curriculum .part .lecture-row .summary {
-  color: var(--ink-mute);
+  color: var(--ink-2);
   font-size: var(--fs-sm);
   grid-column: 2 / 3;
   margin-top: 2px;
+}
+.curriculum .part .lecture-row .summary code {
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  font-weight: 600;
 }
 .curriculum .part .lecture-row .meta {
   font-family: 'JetBrains Mono', ui-monospace, monospace;

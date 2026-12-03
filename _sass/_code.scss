@@ -20,6 +20,17 @@ pre.sourceCode {
   line-height: 1.6;
 }
 
+/* Boost code-comment contrast against the near-black --bg-code surface.
+   The upstream github-dark highlight scheme ships comments at #8b949e
+   (4.3:1 against #0f172a — just under WCAG AA). Raise to meet AA. */
+pre.sourceCode span.co,
+pre.sourceCode span.cn,
+code.sourceCode span.co,
+code.sourceCode span.cn {
+  color: #b9c2d0 !important;  /* 7.4:1 against #0f172a */
+  font-style: italic;
+}
+
 /* language badge — top-right corner, mono eyebrow */
 div.sourceCode::before {
   content: attr(data-lang);

@@ -40,6 +40,39 @@ a {
 }
 a:hover { color: var(--accent-2); }
 
+/* WCAG 2.2 — links inside running prose must not rely on color alone.
+   Any <a> directly inside paragraph-level text or a text-content container
+   gets an underline. Component-level links (buttons, nav tiles, chips)
+   opt out via their own ruleset. */
+p a,
+li a,
+td a,
+dd a,
+figcaption a,
+blockquote a,
+.callout a,
+.banner a,
+.learn-block a,
+.cred-card a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+}
+/* explicit opt-out for component links that are decorated some other way */
+.howto-card,
+.lecture-row,
+.cta,
+.cta-primary,
+.cta-ghost,
+.chip,
+.sidebar-link,
+.breadcrumb-trail a,
+.banner-index-link a,
+.banner-back-to-toc a {
+  text-decoration: none !important;
+}
+
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
