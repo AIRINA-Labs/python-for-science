@@ -52,8 +52,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d5a96f874ba10b79bda6337948361340.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-45bf52b1d7e6bd524f5f153a6e733ad7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-1fd2c3123c263fa8f18a1e04174e5ce8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7196de50b1680ee322a6e16531430589.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1140,7 +1140,10 @@ Technical support
     const hint = document.createElement('button');
     hint.type = 'button';
     hint.className = 'cmdk-hint cmdk-hint-floating';
-    hint.setAttribute('aria-label', 'Jump to a lecture — open command palette');
+    // aria-label must contain the visible text verbatim (axe rule
+    // label-content-name-mismatch). Visible = "Jump to…", so start
+    // the name with that string exactly, then add context.
+    hint.setAttribute('aria-label', 'Jump to… a lecture (open the command palette, ⌘K)');
     hint.innerHTML = 'Jump to&hellip; <kbd>&#8984;K</kbd>';
     hint.addEventListener('click', open);
     document.body.appendChild(hint);
