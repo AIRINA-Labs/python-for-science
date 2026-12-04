@@ -200,6 +200,90 @@ figure.figure img {
   background: #eef1f8;
 }
 
+/* Move 4 — Terminal-prompt code blocks.
+   Give pre.sourceCode a macOS-window chrome: three traffic-light dots
+   at the top-left, a 'python' pill at the top-right, a prompt prefix
+   on the first line, and an accent-gradient left border that lights
+   up on hover. Carries the course's dark-first palette instead of
+   github-dark's default dark grey. */
+pre.sourceCode {
+  position: relative;
+  padding-top: calc(var(--sp-5) + 14px) !important;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--bg-code) 96%, var(--accent)) 0%,
+    var(--bg-code) 100%) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-left: 3px solid var(--accent) !important;
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--accent) 12%, transparent) inset,
+    var(--shadow-md) !important;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+/* traffic lights */
+pre.sourceCode::before {
+  content: "";
+  position: absolute;
+  top: 10px; left: 14px;
+  width: 44px; height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, #ff5f57 5px, transparent 6px),
+    radial-gradient(circle at 22px 6px, #febc2e 5px, transparent 6px),
+    radial-gradient(circle at 38px 6px, #28c840 5px, transparent 6px);
+  pointer-events: none;
+  opacity: 0.85;
+}
+/* 'python' pill */
+pre.sourceCode::after {
+  content: "python";
+  position: absolute;
+  top: 8px; right: 14px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  background: color-mix(in oklab, var(--bg-code) 70%, transparent);
+  border: 1px solid var(--rule);
+  padding: 2px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+pre.sourceCode.bash::after,
+pre.sourceCode.shell::after,
+div.sourceCode.bash pre::after { content: "bash"; }
+pre.sourceCode.json::after    { content: "json"; }
+pre.sourceCode.yaml::after    { content: "yaml"; }
+pre.sourceCode.toml::after    { content: "toml"; }
+pre.sourceCode.markdown::after { content: "md"; }
+pre.sourceCode.html::after    { content: "html"; }
+
+/* copy button becomes a kbd chip */
+div.sourceCode:has(pre) .code-copy-button,
+.code-copy-button {
+  top: 6px !important;
+  right: 70px !important;
+  padding: 2px 8px !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-elev) !important;
+  border: 1px solid var(--rule-strong) !important;
+  color: var(--ink-2) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.68rem !important;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+div.sourceCode:hover .code-copy-button { opacity: 1; }
+
+/* hover lift */
+div.sourceCode:hover pre.sourceCode {
+  border-left-color: var(--accent-2) !important;
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--accent) 20%, transparent) inset,
+    0 24px 48px -20px var(--accent-glow) !important;
+}
+
 /* notebooks sometimes emit <img> with data URIs — same treatment */
 [data-bs-theme="dark"] .cell img[src^="data:"] {
   filter: invert(0.88) hue-rotate(180deg);

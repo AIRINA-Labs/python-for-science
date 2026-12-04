@@ -39,6 +39,75 @@
 .banner-exercise   { background: var(--tint-exercise);   border-left-color: var(--edge-exercise); }
 .banner-end        { background: var(--tint-end);        border-left-color: var(--edge-end); text-align: center; }
 
+/* Move 5 — six section-type callouts.
+   Each carries a distinctive badge in the top-right corner, a soft
+   gradient wash from the edge color, and a decorative hairline border.
+   Use with: <div class="banner banner-insight"> or .banner-example,
+   .banner-pitfall, .banner-takeaway, .banner-thread, .banner-reference.
+   The existing banner-bridge is aliased to banner-thread for
+   backward compatibility. */
+.banner-insight,
+.banner-example,
+.banner-pitfall,
+.banner-takeaway,
+.banner-thread,
+.banner-bridge,
+.banner-reference {
+  position: relative;
+  background: linear-gradient(135deg,
+    color-mix(in oklab, var(--_cue, var(--accent)) 10%, var(--bg-elev)) 0%,
+    var(--bg-elev) 45%,
+    var(--bg-elev) 100%) !important;
+  border: 1px solid var(--rule) !important;
+  border-left: 3px solid var(--_cue, var(--accent)) !important;
+  border-radius: var(--radius-md);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4) var(--sp-5);
+  overflow: hidden;
+}
+/* decorative gradient streak from top-right */
+.banner-insight::after,
+.banner-example::after,
+.banner-pitfall::after,
+.banner-takeaway::after,
+.banner-thread::after,
+.banner-bridge::after,
+.banner-reference::after {
+  content: var(--_label);
+  position: absolute;
+  top: 10px; right: 14px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--_cue, var(--accent));
+  background: color-mix(in oklab, var(--_cue, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--_cue, var(--accent)) 30%, transparent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.banner-insight    { --_cue: var(--edge-concepts);  --_label: "💡 insight"; }
+.banner-example    { --_cue: var(--edge-takeaway);  --_label: "🧪 example"; }
+.banner-pitfall    { --_cue: var(--edge-practice);  --_label: "⚠ pitfall"; }
+.banner-takeaway   { --_cue: var(--edge-summary);   --_label: "✅ takeaway"; }
+.banner-thread,
+.banner-bridge     { --_cue: var(--accent);         --_label: "🧵 thread"; }
+.banner-reference  { --_cue: var(--edge-resources); --_label: "📚 reference"; }
+
+/* heading inside callouts picks up the cue */
+.banner-insight   .banner-heading,
+.banner-example   .banner-heading,
+.banner-pitfall   .banner-heading,
+.banner-takeaway  .banner-heading,
+.banner-thread    .banner-heading,
+.banner-bridge    .banner-heading,
+.banner-reference .banner-heading {
+  color: var(--_cue, var(--accent)) !important;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
 /* lean learn block — Learning Objectives / Key Takeaways */
 .learn-block {
   border-left: 2px solid var(--accent);

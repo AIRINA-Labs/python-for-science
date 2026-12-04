@@ -65,6 +65,52 @@ h3 {
   margin-top: var(--sp-5);
 }
 
+/* Move 3 — decorative margin numerals on lecture H2s.
+   Distill-style: a big Fraunces numeral floats into the left margin
+   at 50% opacity. Uses CSS counters so the numbering self-updates as
+   sections are added or reordered. Only active on lecture pages
+   (scoped by .quarto-book-content on Quarto book format). */
+@counter-style pypro-pad {
+  system: extends decimal-leading-zero;
+  pad: 2 "0";
+}
+main.content {
+  counter-reset: section-h2;
+}
+main.content h2 {
+  position: relative;
+  counter-increment: section-h2;
+  padding-left: clamp(0px, 4vw, 92px);
+}
+@media (min-width: 1200px) {
+  main.content h2::before {
+    content: counter(section-h2, decimal-leading-zero);
+    position: absolute;
+    left: -2px;
+    top: -0.2em;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.6rem, 2vw + 1.8rem, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: color-mix(in oklab, var(--accent) 55%, transparent);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+/* opt-out for landing hero + page intros */
+.hero h2::before,
+.paths-intro h2::before,
+.curriculum-intro h2::before,
+section.landing-section > h2::before,
+h2.quarto-title::before { content: none !important; }
+section.landing-section > h2,
+.hero h2,
+.paths-intro h2,
+.curriculum-intro h2,
+h2.quarto-title { padding-left: 0; }
+
 a {
   color: var(--accent);
   text-decoration: none;
