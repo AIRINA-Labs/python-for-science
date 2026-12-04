@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1227,7 +1227,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <!-- batch1:fix-17-data-apis-ratelimit-v1 -->
 </section>
 <section id="rate-limits-and-exponential-backoff" class="level3">
-<h3 class="anchored">Rate limits and exponential backoff</h3>
+<h3 class="anchored" data-anchor-id="rate-limits-and-exponential-backoff">Rate limits and exponential backoff</h3>
 <p>APIs return HTTP 429 when you exceed their rate limit. Well-behaved clients read the <code>Retry-After</code> header (seconds to wait) and back off exponentially when it’s missing. Cap the retry count so a persistently failing server doesn’t loop forever, and break out immediately on success or on non-retryable errors.</p>
 <div id="cell-61" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
@@ -1248,45 +1248,6 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 </p>
 <p>The eighteen lectures give you a working Python for scientific computing: a language, a numerical stack (<code>numpy</code>, <code>matplotlib</code>, <code>pandas</code>), the engineering scaffolding around it (Git, debugging, OOP, decorators, I/O), and the habits to use them without fighting the tooling. From here, three destinations compound fastest for this audience: <code>scipy</code> for the algorithms you will actually call — optimization, integration, signal processing, sparse linear algebra — built on the <code>numpy</code> you already know; <code>pytest</code> because the moment your research code produces a number someone will cite, you need a mechanical way to check it has not silently broken; and <code>uv</code> with a <code>pyproject.toml</code> to turn a folder of scripts into an installable, reproducible project your collaborators can run. Apply all of it to your own research code first — a thesis chapter’s analysis, a simulation you rewrite cleanly, a personal toolkit you carry between projects — because that is where the fluency actually sets.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 class="anchored" data-anchor-id="rate-limits-and-exponential-backoff">
-🏁 End of Lecture 17 — Data Formats &amp; APIs
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 100% complete (18 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-<a href="16-decorators.html"><span>← Previous</span><br><span>🎀 Lecture 16: Decorators &amp; Context Managers</span></a>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<span>🎉</span><br><span>Course Complete!</span>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>

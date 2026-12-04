@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -3007,7 +3007,7 @@ Follow PEP 8 naming conventions: <code>snake_case</code> for variables and funct
 <h2 data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
 <!-- batch1:lesser-02-variables-mutability-v1 -->
 <section id="mutability-identity-and-aliasing" class="level3">
-<h3>Mutability, identity, and aliasing</h3>
+<h3 data-anchor-id="mutability-identity-and-aliasing">Mutability, identity, and aliasing</h3>
 <p>Python variables are names bound to objects, not boxes holding values. Two names can point to the same object — this is called aliasing, and it bites hard with mutable types (<code>list</code>, <code>dict</code>, <code>set</code>). <code>id(x)</code> returns the object’s memory address; <code>a is b</code> tests whether two names point to the <em>same</em> object; <code>a == b</code> tests whether their contents are equal. Immutable types (<code>int</code>, <code>str</code>, <code>tuple</code>, <code>None</code>) sidestep the issue because you can’t mutate them in place — any “change” rebinds the name to a new object. One consequence: compare against <code>None</code> with <code>is</code>, never <code>==</code>, because <code>None</code> is a singleton and identity is both faster and immune to overridden <code>__eq__</code>.</p>
 <div id="cell-125" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
@@ -3030,45 +3030,6 @@ Follow PEP 8 naming conventions: <code>snake_case</code> for variables and funct
 </p>
 <p>Values have types, names are bindings, and the two are not the same object — that distinction is what makes Python’s data model coherent once you start mutating things. The next natural object to study is the string, because it is simultaneously a primitive type, an iterable, and the interface Python uses to talk to the filesystem. L03 covers both: string methods and formatting, then reading and writing files through the same text layer.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 data-anchor-id="mutability-identity-and-aliasing">
-🏁 End of Lecture 2 — Variables, Types, and Assignment
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 17% complete (3 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-<a href="01-intro-python.html"><span>← Previous</span><br><span>🐍 Lecture 1: Introduction to Python</span></a>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<a href="03-strings-files.html"><span>Next →</span><br><span>📝 Lecture 3: Strings and Files</span></a>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>

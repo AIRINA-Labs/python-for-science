@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1307,7 +1307,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <!-- batch1:fix-11-numpy-2-aggregations-v1 -->
 </section>
 <section id="aggregations-along-an-axis" class="level3">
-<h3 class="anchored">Aggregations along an axis</h3>
+<h3 class="anchored" data-anchor-id="aggregations-along-an-axis">Aggregations along an axis</h3>
 <p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
 <div id="cell-52" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1325,45 +1325,6 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 </p>
 <p>You can now express most numerical computations without writing an explicit loop, which means the bottleneck shifts from <em>computing</em> a result to <em>seeing</em> it. L12 is <code>matplotlib</code>: the figure/axes model, the plotting commands that matter, and the conventions that make a plot publishable rather than merely visible.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 class="anchored" data-anchor-id="aggregations-along-an-axis">
-🏁 End of Lecture 11 — NumPy — Part 2
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 67% complete (12 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-<a href="10-numpy-1.html"><span>← Previous</span><br><span>📊 Lecture 10: NumPy — Part 1</span></a>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<a href="12-matplotlib.html"><span>Next →</span><br><span>🎨 Lecture 12: Matplotlib</span></a>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>

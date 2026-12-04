@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1503,7 +1503,7 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <!-- batch1:lesser-12-matplotlib-pyplot-vs-oo-v1 -->
 </section>
 <section id="pyplot-state-machine-vs-object-oriented-api" class="level3">
-<h3 class="anchored">pyplot state machine vs object-oriented API</h3>
+<h3 class="anchored" data-anchor-id="pyplot-state-machine-vs-object-oriented-api">pyplot state machine vs object-oriented API</h3>
 <p><code>matplotlib</code> ships two interfaces and most tutorials mix them without saying so. The <strong>state-machine API</strong> (<code>plt.plot</code>, <code>plt.xlabel</code>, <code>plt.title</code>) tracks a “current figure” and “current axes” in global state, mirroring MATLAB. The <strong>object-oriented API</strong> returns <code>Figure</code> and <code>Axes</code> objects explicitly: <code>fig, ax = plt.subplots()</code>, then <code>ax.plot(...)</code>, <code>ax.set_xlabel(...)</code>. For a throwaway one-panel plot the state machine is fine. For anything with subplots, shared axes, custom layouts, or code you’ll reread in six months, use the OO API — it scales, composes, and makes the figure’s structure visible in the code. We’ll default to OO from here on.</p>
 <div id="cell-65" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1529,45 +1529,6 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 </p>
 <p>Numbers go in, figures come out, and you control every element of what gets drawn. The code producing those figures is starting to accumulate state — data, parameters, styling — and procedural functions are no longer the cleanest container for it. L13 introduces classes and the object-oriented model as the right tool for that complexity.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 class="anchored" data-anchor-id="pyplot-state-machine-vs-object-oriented-api">
-🏁 End of Lecture 12 — Matplotlib
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 72% complete (13 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-<a href="11-numpy-2.html"><span>← Previous</span><br><span>📊 Lecture 11: NumPy — Part 2</span></a>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<a href="13-oop.html"><span>Next →</span><br><span>🏗️ Lecture 13: Object-Oriented Programming</span></a>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>

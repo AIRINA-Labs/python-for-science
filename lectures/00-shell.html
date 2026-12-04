@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2907,7 +2907,7 @@ Shell proficiency is foundational for programming, version control, and server m
 <!-- batch1:lesser-00-shell-path-env-v1 -->
 </section>
 <section id="path-environment-variables-and-.bashrc" class="level3">
-<h3><code>$PATH</code>, environment variables, and <code>.bashrc</code></h3>
+<h3 data-anchor-id="path-environment-variables-and-.bashrc"><code>$PATH</code>, environment variables, and <code>.bashrc</code></h3>
 <p>Environment variables are key-value pairs the shell passes to every process it spawns. <code>$PATH</code> is the one you’ll touch most: a colon-separated list of directories the shell searches, left-to-right, when you type a command. If two Pythons are installed, the one earlier in <code>$PATH</code> wins — which is exactly how a cluster node ends up running the wrong interpreter. <code>env</code> lists everything currently exported; <code>export</code> sets a variable for the current session; edits to <code>~/.bashrc</code> (or <code>~/.zshrc</code> on macOS) make them persist across logins. Prepending a directory to <code>$PATH</code> is the standard way to pin a specific Python for a job.</p>
 <!-- batch1-bash-to-md-v1 -->
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$PATH</span>                                   <span class="co"># see the search order</span></span>
@@ -2925,44 +2925,6 @@ Shell proficiency is foundational for programming, version control, and server m
 </p>
 <p>The shell is now a place you can navigate, inspect, and automate rather than a prompt that intimidates. That foundation matters because Python itself lives inside the shell: <code>python</code>, <code>pip</code>, <code>jupyter</code>, and every script you will write are invoked the same way, with the same path and environment rules you just learned. L01 picks up there, introducing Python as an interactive language and showing what the interpreter actually does when you type an expression.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 data-anchor-id="path-environment-variables-and-.bashrc">
-🏁 End of Lecture 0 — The shell
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 6% complete (1 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<a href="01-intro-python.html"><span>Next →</span><br><span>🐍 Lecture 1: Introduction to Python</span></a>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>

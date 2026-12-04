@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-da35f30ba2738883507e865ad284030e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e778e1fc986d34649d3b3de17af1686f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1369,7 +1369,7 @@ Special methods (<code><strong>str</strong></code>, <code><strong>repr</strong><
 <h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
 <!-- batch1:lesser-13-oop-iter-protocol-v1 -->
 <section id="previewing-l14-the-iterator-protocol" class="level3">
-<h3 class="anchored">Previewing L14: the iterator protocol</h3>
+<h3 class="anchored" data-anchor-id="previewing-l14-the-iterator-protocol">Previewing L14: the iterator protocol</h3>
 <p>Before we close this lecture: the <code>for</code> loop is syntactic sugar over the <strong>iterator protocol</strong>, two dunder methods any class can implement. <code>__iter__</code> returns an iterator object (often <code>self</code>); <code>__next__</code> returns the next value or raises <code>StopIteration</code> to signal the end. Once a class defines both, it works with <code>for</code>, <code>list(...)</code>, comprehensions, and unpacking — the same machinery <code>range</code> and <code>dict.items()</code> use. Writing iterators as classes is verbose, though: you manage state by hand and remember to raise <code>StopIteration</code>. In L14 we’ll see <code>yield</code> and generators as a drop-in, far cleaner way to express exactly the same protocol.</p>
 <div id="cell-51" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Fib:</span>
@@ -1390,45 +1390,6 @@ Special methods (<code><strong>str</strong></code>, <code><strong>repr</strong><
 </p>
 <p>Classes give state and behavior a shared name, which is how libraries like <code>numpy</code> and <code>matplotlib</code> are built internally. L14 returns to iteration with a sharper edge: comprehensions as a compact syntax for building containers, and generators as a way to produce values lazily without holding them all in memory. Both patterns show up constantly in data pipelines.</p>
 </div>
-—
-<div class="banner banner-end">
-<div>
-</div>
-<div>
-<h2 class="anchored" data-anchor-id="previewing-l14-the-iterator-protocol">
-🏁 End of Lecture 13 — Object-Oriented Programming
-</h2>
-<p>
-PyPro-SCiDaS • Python Proficiency for Scientific Computing and Data Science
-</p>
-<div>
-<div>
-</div>
-</div>
-<p>
-Course progress: 78% complete (14 of 18 lectures)
-</p>
-<p>
-© 2025 Yaé Gaba — <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>
-</p>
-</div>
-</div>
-<div>
-<table>
-<tbody><tr>
-<td>
-<a href="12-matplotlib.html"><span>← Previous</span><br><span>🎨 Lecture 12: Matplotlib</span></a>
-</td>
-<td>
-<a href="../index.html" title="Course Index">📚</a>
-</td>
-<td>
-<a href="14-comprehensions.html"><span>Next →</span><br><span>💨 Lecture 14: List Comprehensions &amp; Generators</span></a>
-</td>
-</tr>
-</tbody></table>
-</div>
-<hr>
 
 
 </section>
