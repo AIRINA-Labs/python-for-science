@@ -73,6 +73,18 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 ::::
 ::::
 
+## Welcome {.landing-section #welcome}
+
+::: {.landing-intro}
+
+Python for people who already *do* science. You know what a derivative is, what a Poisson distribution looks like, what the eigenvalues of a Hamiltonian are supposed to mean — this course does not re-explain any of that. It teaches the language you need to compute with it.
+
+The order of the eighteen lectures is deliberate. **Shell, Git, text, files** come first because scientific Python lives inside them. The **language core** — containers, control flow, functions, debugging — is next. Then the **scientific stack**: NumPy, Matplotlib. Finally the **engineering layer** that turns a working script into code you would publish, cite, or hand to a collaborator.
+
+Everything runs in a Jupyter notebook. Every line of code you see ran before this went online. Every number, plot, and `DataFrame` on these pages came out of the line above it. Nothing is pseudocode.
+
+:::
+
 ## Start here {.landing-section}
 
 ```{=html}

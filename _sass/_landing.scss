@@ -270,6 +270,92 @@ body:has(.hero) header.quarto-title-block { display: none; }
   .hero .hero-art { order: 1; }
 }
 
+/* ---------- Welcome — editorial prose intro on landing ---------- */
+.landing-intro {
+  max-width: 68ch;
+  margin: var(--sp-5) 0 var(--sp-7);
+  padding: var(--sp-5) 0 var(--sp-5) var(--sp-6);
+  border-left: 1px solid var(--rule);
+  position: relative;
+}
+.landing-intro::before {
+  content: "✎";
+  position: absolute;
+  left: -14px;
+  top: var(--sp-4);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-family: 'Fraunces', serif;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.landing-intro p {
+  font-size: var(--fs-lead);
+  line-height: 1.68;
+  color: var(--ink-2);
+  margin: 0 0 var(--sp-4);
+  text-wrap: pretty;
+}
+.landing-intro p:last-child { margin-bottom: 0; }
+.landing-intro p:first-of-type::first-letter {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-size: 3.2em;
+  line-height: 0.9;
+  float: left;
+  margin: 0.08em 0.12em 0 -0.05em;
+  color: var(--accent);
+  font-style: italic;
+}
+.landing-intro p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.landing-intro em {
+  font-style: italic;
+  color: var(--ink);
+}
+.landing-intro code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+/* ---------- lecture-intro — brief descriptive paragraph on each
+     lecture page, placed between title and the learn-block ---------- */
+.lecture-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--sp-5);
+  color: var(--ink-2);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  font-style: italic;
+  position: relative;
+  padding-left: var(--sp-4);
+  border-left: 2px solid var(--accent);
+  text-wrap: pretty;
+}
+.lecture-intro code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.86em;
+  font-weight: 500;
+  font-style: normal;
+}
+.lecture-intro strong { color: var(--ink); }
+
 /* ---------- "Start here" — 3-up grid, mode cards ---------- */
 .start-grid,
 .howto-grid {
