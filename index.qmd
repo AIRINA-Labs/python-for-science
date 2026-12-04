@@ -24,7 +24,13 @@ format:
 :::: {.hero}
 ::: {.hero-inner}
 ::: {.hero-copy}
-<span class="hero-eyebrow"><span class="dot"></span>PyPro-SCiDaS · v2026.12</span>
+<span class="hero-eyebrow">
+  <img class="eyebrow-logo" src="assets/icons/python.svg" alt="Python" width="18" height="18">
+  PyPro-SCiDaS · v2026.12
+  <span class="dot"></span>
+</span>
+
+<span class="hero-numeral" aria-hidden="true"><em>18</em><small>lectures</small></span>
 
 # Python for [scientific computing]{.accent} & data science
 
