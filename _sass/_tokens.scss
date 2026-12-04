@@ -116,6 +116,52 @@
   color-scheme: light;
 }
 
+/* Move 2 — per-part color theming.
+   Each lecture part gets a distinctive accent hue. body.part-*
+   classes are set by site.js based on URL. Scoped overrides below
+   re-tint --accent and its rgba variants without touching anything
+   else, so every treatment that references var(--accent) — margin
+   numerals, code-block left-stripe, callouts, chips, path tiles —
+   follows the theme. */
+body.part-foundations  { /* keep default Python yellow */ }
+body.part-core {
+  --accent:        #4b8bbe;  /* Python blue, lightened for dark */
+  --accent-2:      #93c5fd;
+  --accent-soft:   rgba(75, 139, 190, 0.18);
+  --accent-glow:   rgba(75, 139, 190, 0.32);
+}
+body.part-scistack {
+  --accent:        #34d399;  /* emerald */
+  --accent-2:      #6ee7b7;
+  --accent-soft:   rgba(52, 211, 153, 0.16);
+  --accent-glow:   rgba(52, 211, 153, 0.30);
+}
+body.part-advanced {
+  --accent:        #c4b5fd;  /* violet */
+  --accent-2:      #ddd6fe;
+  --accent-soft:   rgba(196, 181, 253, 0.18);
+  --accent-glow:   rgba(196, 181, 253, 0.32);
+}
+/* light-mode overrides — darker hues for AA contrast on cream */
+:root:not([data-bs-theme="dark"]) body.part-core {
+  --accent:        #1d4ed8;
+  --accent-2:      #3b82f6;
+  --accent-soft:   rgba(29, 78, 216, 0.10);
+  --accent-glow:   rgba(29, 78, 216, 0.22);
+}
+:root:not([data-bs-theme="dark"]) body.part-scistack {
+  --accent:        #047857;
+  --accent-2:      #059669;
+  --accent-soft:   rgba(4, 120, 87, 0.10);
+  --accent-glow:   rgba(4, 120, 87, 0.22);
+}
+:root:not([data-bs-theme="dark"]) body.part-advanced {
+  --accent:        #6d28d9;
+  --accent-2:      #7c3aed;
+  --accent-soft:   rgba(109, 40, 217, 0.10);
+  --accent-glow:   rgba(109, 40, 217, 0.22);
+}
+
 :root[data-bs-theme="dark"], [data-bs-theme="dark"] {
   --bg:         #050816;
   --bg-elev:    #0b1120;

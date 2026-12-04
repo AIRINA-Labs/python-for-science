@@ -6,6 +6,50 @@
 
 html, body { background: var(--bg); }
 
+/* Move 6 — scroll-triggered reveal.
+   JS adds .in-view when an element enters the viewport (unless
+   prefers-reduced-motion). The initial state fades everything down
+   10px with 0 opacity; .in-view returns to natural position + full
+   opacity. No layout shift (transform only). */
+.cell,
+.banner,
+.learn-block,
+.howto-card,
+.start-card,
+.path-tile,
+.chip-part,
+.cred-card,
+main.content > h2,
+main.content > h3 {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 450ms var(--ease),
+    transform 450ms var(--ease);
+}
+.cell.in-view,
+.banner.in-view,
+.learn-block.in-view,
+.howto-card.in-view,
+.start-card.in-view,
+.path-tile.in-view,
+.chip-part.in-view,
+.cred-card.in-view,
+main.content > h2.in-view,
+main.content > h3.in-view {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell, .banner, .learn-block, .howto-card, .start-card,
+  .path-tile, .chip-part, .cred-card,
+  main.content > h2, main.content > h3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-feature-settings: 'cv11', 'ss01', 'ss03';

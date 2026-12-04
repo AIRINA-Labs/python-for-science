@@ -334,6 +334,46 @@
     document.body.appendChild(hint);
   }
 
+  // 6. Per-part color theming — set body class based on URL so
+  //    Foundations / Core / Scientific Stack / Advanced each get a
+  //    distinct accent hue via CSS variable overrides.
+  function setPartTheme() {
+    const path = window.location.pathname;
+    const m = path.match(/\/lectures\/(\d{2})-/);
+    let part = null;
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if      (n <= 4)  part = 'foundations';
+      else if (n <= 9)  part = 'core';
+      else if (n <= 12) part = 'scistack';
+      else              part = 'advanced';
+    } else if (/\/supplements\//.test(path)) {
+      part = 'supplements';
+    }
+    if (part) document.body.classList.add('part-' + part);
+  }
+
+  // 7. Scroll-triggered reveals via IntersectionObserver. Applies the
+  //    .in-view class to selected elements as they enter the viewport.
+  //    Honors prefers-reduced-motion.
+  function initRevealOnScroll() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = document.querySelectorAll(
+      '.cell, .banner, .learn-block, nav.toc-block.toc-block-visible, ' +
+      '.howto-card, .start-card, .path-tile, .chip-part, .cred-card, ' +
+      'main.content > section, main.content > h2, main.content > h3'
+    );
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    targets.forEach(el => io.observe(el));
+  }
+
   // 5. Auto-open the matching .path-tile <details> when the URL hash
   //    points to one. Supports the command-palette deep-link + the hero
   //    CTA when it points at a specific path.
@@ -350,10 +390,12 @@
   }
 
   function init() {
+    try { setPartTheme(); }    catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
     try { openPathFromHash(); } catch (e) {}
+    try { initRevealOnScroll(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
