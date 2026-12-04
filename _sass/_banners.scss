@@ -124,7 +124,9 @@
 .banner-practice   { --_cue: var(--edge-practice);  --_label: "💪 practice"; }
 .banner-exercise   { --_cue: var(--edge-exercise);  --_label: "📝 exercise"; }
 
-/* heading inside callouts picks up the cue */
+/* heading inside callouts picks up the cue. Reserve right padding
+   so long headings wrap before colliding with the top-right pill
+   (pill ≈ 110px incl. "📚 REAL WORLD" worst case + 14px offset). */
 .banner-insight   .banner-heading,
 .banner-example   .banner-heading,
 .banner-pitfall   .banner-heading,
@@ -142,6 +144,39 @@
   color: var(--_cue, var(--accent)) !important;
   font-weight: 600;
   letter-spacing: -0.005em;
+  padding-right: 120px;
+}
+@media (max-width: 480px) {
+  /* At phone widths, the pill eats too much of the heading column;
+     hide it since the heading emoji already carries the semantic cue. */
+  .banner-insight::after,
+  .banner-example::after,
+  .banner-pitfall::after,
+  .banner-takeaway::after,
+  .banner-thread::after,
+  .banner-bridge::after,
+  .banner-reference::after,
+  .banner-objective::after,
+  .banner-summary::after,
+  .banner-resources::after,
+  .banner-concepts::after,
+  .banner-real::after,
+  .banner-practice::after,
+  .banner-exercise::after { display: none; }
+  .banner-insight   .banner-heading,
+  .banner-example   .banner-heading,
+  .banner-pitfall   .banner-heading,
+  .banner-takeaway  .banner-heading,
+  .banner-thread    .banner-heading,
+  .banner-bridge    .banner-heading,
+  .banner-reference .banner-heading,
+  .banner-objective .banner-heading,
+  .banner-summary   .banner-heading,
+  .banner-resources .banner-heading,
+  .banner-concepts  .banner-heading,
+  .banner-real      .banner-heading,
+  .banner-practice  .banner-heading,
+  .banner-exercise  .banner-heading { padding-right: 0; }
 }
 
 /* `.learn-list` ✓-prefix bullets inside any callout pick up the cue */

@@ -233,11 +233,13 @@ pre.sourceCode::before {
   pointer-events: none;
   opacity: 0.85;
 }
-/* 'python' pill */
+/* 'python' pill — sits top-LEFT next to the traffic lights (macOS
+   window-title convention). Keeps the right edge clear for Quarto's
+   copy button at right:14, which otherwise overlapped by 4px. */
 pre.sourceCode::after {
   content: "python";
   position: absolute;
-  top: 8px; right: 14px;
+  top: 8px; left: 70px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.68rem;
   font-weight: 600;
@@ -259,11 +261,12 @@ pre.sourceCode.toml::after    { content: "toml"; }
 pre.sourceCode.markdown::after { content: "md"; }
 pre.sourceCode.html::after    { content: "html"; }
 
-/* copy button becomes a kbd chip */
+/* copy button becomes a kbd chip — top-right, no longer competing
+   with the language pill for the same horizontal slot. */
 div.sourceCode:has(pre) .code-copy-button,
 .code-copy-button {
   top: 6px !important;
-  right: 70px !important;
+  right: 14px !important;
   padding: 2px 8px !important;
   border-radius: var(--radius-sm) !important;
   background: var(--bg-elev) !important;
@@ -275,6 +278,15 @@ div.sourceCode:has(pre) .code-copy-button,
   transition: opacity var(--dur-fast) var(--ease);
 }
 div.sourceCode:hover .code-copy-button { opacity: 1; }
+
+/* Touch devices have no hover state — keep the copy button discoverable
+   by making it faintly visible and firming on tap. */
+@media (hover: none) and (pointer: coarse) {
+  div.sourceCode:has(pre) .code-copy-button,
+  .code-copy-button { opacity: 0.6; }
+  div.sourceCode:active .code-copy-button,
+  div.sourceCode:focus-within .code-copy-button { opacity: 1; }
+}
 
 /* hover lift */
 div.sourceCode:hover pre.sourceCode {
