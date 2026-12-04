@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-cfdd8f2d1185f2ed3b3a15f9b455adf9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f855021d0f9af45d6b081929d3f51c89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d1d6606353d4cab621ec9d9f26688a08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-200b8928241023b188ed6665b9881754.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1905,6 +1905,46 @@ c &amp; d
     document.body.appendChild(hint);
   }
 
+  // 6. Per-part color theming — set body class based on URL so
+  //    Foundations / Core / Scientific Stack / Advanced each get a
+  //    distinct accent hue via CSS variable overrides.
+  function setPartTheme() {
+    const path = window.location.pathname;
+    const m = path.match(/\/lectures\/(\d{2})-/);
+    let part = null;
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if      (n <= 4)  part = 'foundations';
+      else if (n <= 9)  part = 'core';
+      else if (n <= 12) part = 'scistack';
+      else              part = 'advanced';
+    } else if (/\/supplements\//.test(path)) {
+      part = 'supplements';
+    }
+    if (part) document.body.classList.add('part-' + part);
+  }
+
+  // 7. Scroll-triggered reveals via IntersectionObserver. Applies the
+  //    .in-view class to selected elements as they enter the viewport.
+  //    Honors prefers-reduced-motion.
+  function initRevealOnScroll() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = document.querySelectorAll(
+      '.cell, .banner, .learn-block, nav.toc-block.toc-block-visible, ' +
+      '.howto-card, .start-card, .path-tile, .chip-part, .cred-card, ' +
+      'main.content > section, main.content > h2, main.content > h3'
+    );
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    targets.forEach(el => io.observe(el));
+  }
+
   // 5. Auto-open the matching .path-tile <details> when the URL hash
   //    points to one. Supports the command-palette deep-link + the hero
   //    CTA when it points at a specific path.
@@ -1921,10 +1961,12 @@ c &amp; d
   }
 
   function init() {
+    try { setPartTheme(); }    catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
     try { openPathFromHash(); } catch (e) {}
+    try { initRevealOnScroll(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
