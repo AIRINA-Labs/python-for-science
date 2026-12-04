@@ -2897,28 +2897,26 @@ Shell proficiency is foundational for programming, version control, and server m
 <section id="windows-users-get-a-real-shell-via-wsl" class="level3">
 <h3 data-anchor-id="windows-users-get-a-real-shell-via-wsl">Windows users: get a real shell via WSL</h3>
 <p>Mac and Linux readers already have a Unix shell — skip ahead. Windows readers: the rest of this course assumes <code>bash</code>, standard POSIX tools, and a package manager that doesn’t fight you. The cleanest way to get that on Windows is WSL2 (Windows Subsystem for Linux), which runs a real Ubuntu kernel under Windows. Open PowerShell as administrator and run the one-liner below. Reboot when prompted, then launch “Ubuntu” from the Start menu and set a username/password. From that terminal, every subsequent command in this course works unchanged.</p>
-<div id="cell-46" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In an elevated PowerShell (run as admin), then reboot:</span></span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>wsl <span class="op">--</span>install</span>
+<!-- batch1-bash-to-md-v1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In an elevated PowerShell (run as admin), then reboot:</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="ex">wsl</span> <span class="at">--install</span></span>
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="co"># After reboot, launch Ubuntu from Start menu; set user/pass.</span></span>
 <span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify you're in Linux now:</span></span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>uname <span class="op">-</span>a   <span class="co"># should print "Linux ... x86_64 GNU/Linux"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-a</span>   <span class="co"># should print "Linux ... x86_64 GNU/Linux"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <!-- batch1:lesser-00-shell-path-env-v1 -->
 </section>
 <section id="path-environment-variables-and-.bashrc" class="level3">
 <h3><code>$PATH</code>, environment variables, and <code>.bashrc</code></h3>
 <p>Environment variables are key-value pairs the shell passes to every process it spawns. <code>$PATH</code> is the one you’ll touch most: a colon-separated list of directories the shell searches, left-to-right, when you type a command. If two Pythons are installed, the one earlier in <code>$PATH</code> wins — which is exactly how a cluster node ends up running the wrong interpreter. <code>env</code> lists everything currently exported; <code>export</code> sets a variable for the current session; edits to <code>~/.bashrc</code> (or <code>~/.zshrc</code> on macOS) make them persist across logins. Prepending a directory to <code>$PATH</code> is the standard way to pin a specific Python for a job.</p>
-<div id="cell-48" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo $PATH                                   <span class="co"># see the search order</span></span>
-<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>env <span class="op">|</span> head                                   <span class="co"># all exported variables</span></span>
-<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>export FOO<span class="op">=</span>bar                               <span class="co"># session-only</span></span>
-<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo $FOO                                    <span class="co"># -&gt; bar</span></span>
-<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>which python                                 <span class="co"># which binary wins today</span></span>
-<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>echo <span class="st">'export PATH="$HOME/miniconda3/bin:$PATH"'</span> <span class="op">&gt;&gt;</span> <span class="op">~/</span>.bashrc</span>
-<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>source <span class="op">~/</span>.bashrc                             <span class="co"># reload without re-login</span></span>
-<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>which python                                 <span class="co"># should now resolve to miniconda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<!-- batch1-bash-to-md-v1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$PATH</span>                                   <span class="co"># see the search order</span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="fu">env</span> <span class="kw">|</span> <span class="fu">head</span>                                   <span class="co"># all exported variables</span></span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">FOO</span><span class="op">=</span>bar                               <span class="co"># session-only</span></span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$FOO</span>                                    <span class="co"># -&gt; bar</span></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> python                                 <span class="co"># which binary wins today</span></span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'export PATH="$HOME/miniconda3/bin:$PATH"'</span> <span class="op">&gt;&gt;</span> ~/.bashrc</span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc                             <span class="co"># reload without re-login</span></span>
+<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> python                                 <span class="co"># should now resolve to miniconda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <!-- batch1:bridge-00-shell-v1 -->
 <div class="banner banner-bridge">
 <p class="banner-heading">

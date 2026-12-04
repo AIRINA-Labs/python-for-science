@@ -1229,15 +1229,16 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <h3 class="anchored">Rate limits and exponential backoff</h3>
 <p>APIs return HTTP 429 when you exceed their rate limit. Well-behaved clients read the <code>Retry-After</code> header (seconds to wait) and back off exponentially when it’s missing. Cap the retry count so a persistently failing server doesn’t loop forever, and break out immediately on success or on non-retryable errors.</p>
 <div id="cell-61" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time, requests</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_with_backoff(url, max_retries<span class="op">=</span><span class="dv">5</span>):</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> attempt <span class="kw">in</span> <span class="bu">range</span>(max_retries):</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> requests.get(url, timeout<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r.status_code <span class="op">!=</span> <span class="dv">429</span>:</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>            r.raise_for_status()<span class="op">;</span> <span class="cf">return</span> r</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>        wait <span class="op">=</span> <span class="bu">float</span>(r.headers.get(<span class="st">"Retry-After"</span>, <span class="dv">2</span> <span class="op">**</span> attempt))</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>        time.sleep(wait)</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"rate-limited after </span><span class="sc">{</span>max_retries<span class="sc">}</span><span class="ss"> retries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time, requests</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_with_backoff(url, max_retries<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> attempt <span class="kw">in</span> <span class="bu">range</span>(max_retries):</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> requests.get(url, timeout<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> r.status_code <span class="op">!=</span> <span class="dv">429</span>:</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>            r.raise_for_status()<span class="op">;</span> <span class="cf">return</span> r</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>        wait <span class="op">=</span> <span class="bu">float</span>(r.headers.get(<span class="st">"Retry-After"</span>, <span class="dv">2</span> <span class="op">**</span> attempt))</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>        time.sleep(wait)</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"rate-limited after </span><span class="sc">{</span>max_retries<span class="sc">}</span><span class="ss"> retries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:capstone-l17-v1 -->
 <div class="banner banner-summary">
