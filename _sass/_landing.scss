@@ -155,6 +155,55 @@ body:has(.hero) header.quarto-title-block { display: none; }
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6),
               0 0 0 1px rgba(255, 255, 255, 0.08);
 }
+
+/* Move 7 — hero matrix cascade.
+   A vertical scrolling column of mono lecture titles that sits
+   behind the hero art. Opacity-masked top + bottom so it fades into
+   the aurora. Runs on a 60s loop, pauses on prefers-reduced-motion. */
+.hero-cascade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 10px;
+  overflow: hidden;
+  animation: cascade-scroll 48s linear infinite;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.22);
+  mask-image: linear-gradient(180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%);
+}
+.hero-cascade span {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.hero-cascade span:nth-child(3n)   { color: rgba(253, 224, 71, 0.38); }
+.hero-cascade span:nth-child(3n+1) { color: rgba(147, 197, 253, 0.28); }
+.hero-cascade span:nth-child(3n+2) { color: rgba(167, 243, 208, 0.24); }
+
+@keyframes cascade-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cascade { animation: none; opacity: 0.4; }
+}
+.hero .hero-art img { position: relative; z-index: 1; }
 .hero .hero-art img { width: 100%; height: auto; display: block; }
 
 @media (max-width: 880px) {

@@ -109,6 +109,77 @@ h3 {
   margin-top: var(--sp-5);
 }
 
+/* Move 8 — figure counter + margin-note treatment.
+   Figures inside lecture content auto-number via CSS counter so each
+   figcaption reads "Figure 1. <title>", "Figure 2. ...", etc.
+   .margin-note floats a paragraph into the right margin at ≥1200px
+   for Distill-style side-glosses. Authors tag a paragraph with
+   `<div class="margin-note">…</div>`.
+*/
+main.content { counter-reset: figure section-h2; }
+main.content figure { counter-increment: figure; }
+main.content figure > figcaption::before {
+  content: "Figure " counter(figure) ". ";
+  color: var(--accent);
+  font-weight: 600;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+}
+main.content figure > figcaption {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  margin-top: var(--sp-2);
+  text-align: left;
+}
+
+/* margin-note — pulls a paragraph into the right margin when wide */
+.margin-note {
+  background: color-mix(in oklab, var(--accent) 6%, var(--bg-elev));
+  border-left: 2px solid var(--accent);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: var(--sp-4) 0;
+  border-radius: var(--radius-sm);
+}
+.margin-note::before {
+  content: "sidebar";
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--sp-1);
+}
+@media (min-width: 1400px) {
+  main.content { position: relative; }
+  main.content .margin-note {
+    position: absolute;
+    right: calc(-280px - var(--sp-5));
+    width: 260px;
+    margin: 0;
+    background: none;
+    border-left: 2px solid var(--accent);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: 0.86rem;
+    border-radius: 0;
+  }
+  main.content .margin-note::before {
+    content: "note " counter(margin-note);
+  }
+  main.content {
+    counter-reset: figure section-h2 margin-note;
+  }
+  main.content .margin-note {
+    counter-increment: margin-note;
+  }
+}
+
 /* Move 3 — decorative margin numerals on lecture H2s.
    Distill-style: a big Fraunces numeral floats into the left margin
    at 50% opacity. Uses CSS counters so the numbering self-updates as

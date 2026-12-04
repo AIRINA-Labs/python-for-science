@@ -36,6 +36,29 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 
 ::: {.hero-art}
 ![](assets/hero.svg){fig-alt="Aurora gradient background with a scatter plot, regression curve, graph constellation, and a glass code-card showing a NumPy snippet."}
+
+```{=html}
+<div class="hero-cascade" aria-hidden="true">
+  <span>00 the shell</span>
+  <span>01 introduction to python</span>
+  <span>02 variables, types, assignment</span>
+  <span>03 strings and files</span>
+  <span>04 version control with git</span>
+  <span>05 iterable objects and containers</span>
+  <span>06 flow control and loops</span>
+  <span>07 functions, modules, packages</span>
+  <span>08 recursion and lambda</span>
+  <span>09 errors and debugging</span>
+  <span>10 numpy, part 1</span>
+  <span>11 numpy, part 2</span>
+  <span>12 matplotlib</span>
+  <span>13 object-oriented programming</span>
+  <span>14 list comprehensions and generators</span>
+  <span>15 pandas for data analysis</span>
+  <span>16 decorators and context managers</span>
+  <span>17 data formats and apis</span>
+</div>
+```
 :::
 ::::
 ::::
