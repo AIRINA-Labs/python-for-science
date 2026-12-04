@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-51936d78a1ac341e160b272af2eeb0ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2d2a34d0a6225b0928ede07edff49b67.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -595,6 +595,10 @@ window.Quarto = {
 </header>
 
 
+<!-- lecture-intro-v1 -->
+<div class="lecture-intro">
+<p>What makes NumPy actually powerful in practice: broadcasting, <code>numpy.linalg</code>, axis-aware aggregations, random-number generation, and performance measurement with <code>%timeit</code>. Builds strictly on Lecture 10 — we don’t re-teach the basics here.</p>
+</div>
 <!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
@@ -1295,7 +1299,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <section id="numpy.linalg-the-four-operations-you-actually-use" class="level3">
 <h3 class="anchored" data-anchor-id="numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</h3>
 <p><code>numpy.linalg</code> covers the four operations you reach for daily. Use <code>solve(A, b)</code> to solve <span class="math inline">\(Ax=b\)</span> — it’s faster and more numerically stable than forming <code>inv(A) @ b</code>, which should be avoided unless you genuinely need the inverse matrix itself. <code>eig</code> returns eigenvalues and eigenvectors as columns; <code>norm</code> defaults to the L2 (Euclidean) norm.</p>
-<div id="cell-50" class="cell">
+<div id="cell-51" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
@@ -1309,7 +1313,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <section id="aggregations-along-an-axis" class="level3">
 <h3 class="anchored" data-anchor-id="aggregations-along-an-axis">Aggregations along an axis</h3>
 <p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
-<div id="cell-52" class="cell">
+<div id="cell-53" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>

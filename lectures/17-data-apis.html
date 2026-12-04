@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-51936d78a1ac341e160b272af2eeb0ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2d2a34d0a6225b0928ede07edff49b67.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -556,6 +556,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- lecture-intro-v1 -->
+<div class="lecture-intro">
+<p>How data gets into your Python session from the world. File formats (<code>csv</code>, <code>json</code>, Parquet) and HTTP APIs (<code>requests</code>, REST patterns, rate limits, authentication) — the last mile between an external source and the array or <code>DataFrame</code> you actually want.</p>
+</div>
 <!-- learn-list-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
@@ -1213,7 +1217,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <section id="authentication-with-bearer-tokens" class="level3">
 <h3 class="anchored" data-anchor-id="authentication-with-bearer-tokens">Authentication with bearer tokens</h3>
 <p>Protected endpoints require a bearer token in the <code>Authorization</code> header. Never hard-code tokens in notebooks — keep them in a <code>.env</code> file (added to <code>.gitignore</code>) and load them with <code>python-dotenv</code>, then read via <code>os.getenv</code>. This pattern keeps secrets out of version control and lets the same code run locally and in CI with different credentials.</p>
-<div id="cell-59" class="cell">
+<div id="cell-60" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os, requests</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv        <span class="co"># pip install python-dotenv</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>load_dotenv()                         <span class="co"># reads .env in cwd into os.environ</span></span>
@@ -1229,7 +1233,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <section id="rate-limits-and-exponential-backoff" class="level3">
 <h3 class="anchored" data-anchor-id="rate-limits-and-exponential-backoff">Rate limits and exponential backoff</h3>
 <p>APIs return HTTP 429 when you exceed their rate limit. Well-behaved clients read the <code>Retry-After</code> header (seconds to wait) and back off exponentially when it’s missing. Cap the retry count so a persistently failing server doesn’t loop forever, and break out immediately on success or on non-retryable errors.</p>
-<div id="cell-61" class="cell">
+<div id="cell-62" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time, requests</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_with_backoff(url, max_retries<span class="op">=</span><span class="dv">5</span>):</span>

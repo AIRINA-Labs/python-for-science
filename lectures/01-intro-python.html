@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5212455eadd87f370860d695bce3cf19.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d4c8d4e89cbda1fb6880927ff4db4aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-51936d78a1ac341e160b272af2eeb0ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2d2a34d0a6225b0928ede07edff49b67.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -551,6 +551,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- lecture-intro-v1 -->
+<div class="lecture-intro">
+<p>Python is what happens when you type <code>python</code> at that prompt. The REPL, Jupyter, and the interpreter it all runs on — this lecture frames them as three doors into the same room, and gets you writing your first expressions.</p>
+</div>
 <!-- learn-list-v1 batch3:learn-v1 -->
 <div class="learn-block">
 <p class="learn-heading">
@@ -878,7 +882,7 @@ Run Python scripts (<code>.py</code> files) directly from within Jupyter using t
 <div>
 ✨ <i>Master these basics and you’ll be navigating Jupyter like a pro!</i> 🎯
 </div>
-<div id="cell-7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.352588Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.351707Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.371775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.369952Z&quot;}}" data-execution_count="1">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.352588Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.351707Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.371775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.369952Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run an external Python script</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>run hello.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -933,7 +937,7 @@ This displays comprehensive information about the <code>int</code> type, includi
 <div>
 ✨ <i>Don’t hesitate to use help() whenever you need guidance - it’s your built-in Python tutor!</i> 🎓
 </div>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.581667Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.580562Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.644202Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.642871Z&quot;}}" data-execution_count="2">
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.581667Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.580562Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.644202Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.642871Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get help documentation</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(<span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1208,7 +1212,7 @@ class int(object)
 </code></pre>
 </div>
 </div>
-<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.650990Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.650101Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.857967Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.856342Z&quot;}}" data-execution_count="3">
+<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.650990Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.650101Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.857967Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.856342Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect object details (Jupyter feature)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1265,36 +1269,36 @@ To force reset without confirmation:
 <div>
 ✨ <i>Use %reset for a clean slate while keeping your imported libraries ready to go!</i> 🧼
 </div>
-<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.865332Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.864454Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.872648Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.871031Z&quot;}}" data-execution_count="4">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.865332Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.864454Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.872648Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.871031Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>my_char1 <span class="op">=</span> <span class="st">"Let's do the necessary."</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Let's do the necessary.</code></pre>
 </div>
 </div>
-<div id="cell-13" class="cell" data-tags="[&quot;skip-execution&quot;]">
+<div id="cell-14" class="cell" data-tags="[&quot;skip-execution&quot;]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset all variables in the namespace</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-14" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.879579Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.878753Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.887843Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.885927Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="5">
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.879579Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.878753Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.887843Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.885927Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Let's do the necessary.</code></pre>
 </div>
 </div>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.894722Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.893906Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.901478Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.900202Z&quot;}}" data-execution_count="6">
+<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.894722Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.893906Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:56.901478Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:56.900202Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>my_char2 <span class="op">=</span> <span class="st">"Have we done it?"</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Have we done it?</code></pre>
 </div>
 </div>
-<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.909337Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.907740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:57.166729Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:57.165197Z&quot;}}" data-execution_count="7">
+<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:56.909337Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:56.907740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:14:57.166729Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:14:57.165197Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset all variables in the namespace</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reset <span class="op">-</span>f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:57.173405Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:57.172557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.351098Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.349386Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="8">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:14:57.173405Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:14:57.172557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.351098Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.349386Z&quot;}}" data-tags="[&quot;raises-exception&quot;]" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the result</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_char2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
@@ -1323,7 +1327,7 @@ Variable declaration is implicit in Python (integer, float, boolean, string).
 a = 4 # is an integer<br> b = 2. # is a float<br><br> # Note:<br> a/2 # the result is 1.5 in Python 3.4<br> # But 1 in 2.7
 </div>
 </div>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.358958Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.357968Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.377567Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.376263Z&quot;}}" data-execution_count="9">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.358958Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.357968Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.377567Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.376263Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">4</span>  <span class="co"># is an integer</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">2.</span>  <span class="co"># is a float</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1348,7 +1352,7 @@ Comparison operators: <code>==, &gt;, &lt;, !=</code> return a boolean result (<
 a = 5<br> b = 10<br> print(a == b) # This will print False because 5 is not equal to 10
 </div>
 </div>
-<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.386001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.384644Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.394785Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.393513Z&quot;}}" data-execution_count="10">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.386001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.384644Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.394785Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.393513Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">==</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
@@ -1366,7 +1370,7 @@ In Python, <code>type(a)</code> is used to determine the type of the variable <c
 a = 5<br> print(type(a)) # This will print &lt;class ‘int’&gt;<br><br> b = 3.14<br> print(type(b)) # This will print &lt;class ‘float’&gt;<br><br> c = “Hello”<br> print(type(c)) # This will print &lt;class ‘str’&gt;
 </div>
 </div>
-<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.401775Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.400843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.411512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.410068Z&quot;}}" data-execution_count="11">
+<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.401775Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.400843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.411512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.410068Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the variable type</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
@@ -1384,7 +1388,7 @@ In Python, concatenating strings is straightforward using the <code>+</code> ope
 a = ‘bonjour’<br> b = ‘tout le’<br> c = ‘monde’<br> d = ‘la famille’<br><br> result = a + b + c<br> print(result) # This will print ‘bonjour tout le monde’
 </div>
 </div>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.418744Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.417886Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.430755Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.429188Z&quot;}}" data-execution_count="12">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.418744Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.417886Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.430755Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.429188Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># String concatenation</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="st">'bonjour '</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="st">'tout le '</span></span>
@@ -1395,7 +1399,7 @@ a = ‘bonjour’<br> b = ‘tout le’<br> c = ‘monde’<br> d = ‘la famill
 <pre><code>'bonjour tout le monde'</code></pre>
 </div>
 </div>
-<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.438531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.437575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.447734Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.446350Z&quot;}}" data-execution_count="13">
+<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:15:00.438531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:15:00.437575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:15:00.447734Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:15:00.446350Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>'bonjour la famille'</code></pre>
