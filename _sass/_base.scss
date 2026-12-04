@@ -21,21 +21,49 @@ strong { color: var(--ink); font-weight: 600; }
 
 h1, h2, h3, h4, h5, h6 { color: var(--ink); letter-spacing: -0.02em; font-weight: 600; }
 
+/* Move 1 — Fraunces display face.
+   Variable font with optical-size + SOFT + WONK axes. We pin:
+     - `opsz` to match the font size (144 for display, 36 for section heads),
+     - `SOFT` low for sharp terminals, raised to 60 on H1 for warmth,
+     - `WONK` 0 by default; 1 on hero gives slightly idiosyncratic letterforms.
+*/
 h1 {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
+  font-family: 'Fraunces', 'Instrument Serif', Georgia, serif;
+  font-weight: 450;
   font-size: var(--fs-display);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0;
   margin: var(--sp-1) 0 var(--sp-5);
   max-width: 26ch;
   text-wrap: balance;
 }
-/* hero and section headings get their own size — don't inherit 22ch cap */
-.hero h1, h1.quarto-title { max-width: none; }
+.hero h1,
+h1.quarto-title,
+h1.title {
+  max-width: none;
+  font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+}
 
-h2 { font-size: var(--fs-h2); margin: var(--sp-7) 0 var(--sp-4); letter-spacing: -0.025em; }
-h3 { font-size: var(--fs-h3); margin-top: var(--sp-5); }
+h2 {
+  font-family: 'Fraunces', 'Instrument Serif', Georgia, serif;
+  font-weight: 500;
+  font-size: var(--fs-h2);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 0;
+  margin: var(--sp-7) 0 var(--sp-4);
+  text-wrap: balance;
+}
+h3 {
+  font-family: 'Fraunces', 'Instrument Serif', Georgia, serif;
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 48, "SOFT" 30, "WONK" 0;
+  margin-top: var(--sp-5);
+}
 
 a {
   color: var(--accent);
