@@ -39,20 +39,31 @@
 .banner-exercise   { background: var(--tint-exercise);   border-left-color: var(--edge-exercise); }
 .banner-end        { background: var(--tint-end);        border-left-color: var(--edge-end); text-align: center; }
 
-/* Move 5 — six section-type callouts.
-   Each carries a distinctive badge in the top-right corner, a soft
-   gradient wash from the edge color, and a decorative hairline border.
-   Use with: <div class="banner banner-insight"> or .banner-example,
-   .banner-pitfall, .banner-takeaway, .banner-thread, .banner-reference.
-   The existing banner-bridge is aliased to banner-thread for
-   backward compatibility. */
+/* Move 5 (extended) — unified section-callout treatment across
+   every banner type, new and legacy. Each carries:
+     - a distinctive emoji + uppercase badge in the top-right,
+     - a soft gradient wash from the semantic edge color,
+     - a 3px left stripe in the same cue.
+   Authors can use either the modern names (.banner-insight, -example,
+   -pitfall, -takeaway, -thread, -reference) or the legacy ones
+   (.banner-objective, -summary, -resources, -concepts, -real,
+   -practice, -exercise, -bridge). Both map to the same visual
+   system below.
+*/
 .banner-insight,
 .banner-example,
 .banner-pitfall,
 .banner-takeaway,
 .banner-thread,
 .banner-bridge,
-.banner-reference {
+.banner-reference,
+.banner-objective,
+.banner-summary,
+.banner-resources,
+.banner-concepts,
+.banner-real,
+.banner-practice,
+.banner-exercise {
   position: relative;
   background: linear-gradient(135deg,
     color-mix(in oklab, var(--_cue, var(--accent)) 10%, var(--bg-elev)) 0%,
@@ -64,14 +75,22 @@
   padding: var(--sp-5) var(--sp-5) var(--sp-4) var(--sp-5);
   overflow: hidden;
 }
-/* decorative gradient streak from top-right */
+
+/* top-right emoji + label pill */
 .banner-insight::after,
 .banner-example::after,
 .banner-pitfall::after,
 .banner-takeaway::after,
 .banner-thread::after,
 .banner-bridge::after,
-.banner-reference::after {
+.banner-reference::after,
+.banner-objective::after,
+.banner-summary::after,
+.banner-resources::after,
+.banner-concepts::after,
+.banner-real::after,
+.banner-practice::after,
+.banner-exercise::after {
   content: var(--_label);
   position: absolute;
   top: 10px; right: 14px;
@@ -87,6 +106,8 @@
   border-radius: 999px;
   pointer-events: none;
 }
+
+/* per-type cue + label */
 .banner-insight    { --_cue: var(--edge-concepts);  --_label: "💡 insight"; }
 .banner-example    { --_cue: var(--edge-takeaway);  --_label: "🧪 example"; }
 .banner-pitfall    { --_cue: var(--edge-practice);  --_label: "⚠ pitfall"; }
@@ -94,6 +115,14 @@
 .banner-thread,
 .banner-bridge     { --_cue: var(--accent);         --_label: "🧵 thread"; }
 .banner-reference  { --_cue: var(--edge-resources); --_label: "📚 reference"; }
+/* legacy types */
+.banner-objective  { --_cue: var(--edge-objective); --_label: "🎯 objective"; }
+.banner-summary    { --_cue: var(--edge-summary);   --_label: "✅ summary"; }
+.banner-resources  { --_cue: var(--edge-resources); --_label: "📚 resources"; }
+.banner-concepts   { --_cue: var(--edge-concepts);  --_label: "💡 concepts"; }
+.banner-real       { --_cue: var(--edge-real);      --_label: "🌍 real world"; }
+.banner-practice   { --_cue: var(--edge-practice);  --_label: "💪 practice"; }
+.banner-exercise   { --_cue: var(--edge-exercise);  --_label: "📝 exercise"; }
 
 /* heading inside callouts picks up the cue */
 .banner-insight   .banner-heading,
@@ -102,10 +131,26 @@
 .banner-takeaway  .banner-heading,
 .banner-thread    .banner-heading,
 .banner-bridge    .banner-heading,
-.banner-reference .banner-heading {
+.banner-reference .banner-heading,
+.banner-objective .banner-heading,
+.banner-summary   .banner-heading,
+.banner-resources .banner-heading,
+.banner-concepts  .banner-heading,
+.banner-real      .banner-heading,
+.banner-practice  .banner-heading,
+.banner-exercise  .banner-heading {
   color: var(--_cue, var(--accent)) !important;
   font-weight: 600;
   letter-spacing: -0.005em;
+}
+
+/* `.learn-list` ✓-prefix bullets inside any callout pick up the cue */
+.banner-insight   .learn-list li::before,
+.banner-example   .learn-list li::before,
+.banner-objective .learn-list li::before,
+.banner-takeaway  .learn-list li::before,
+.banner-summary   .learn-list li::before {
+  color: var(--_cue, var(--accent)) !important;
 }
 
 /* lean learn block — Learning Objectives / Key Takeaways */
