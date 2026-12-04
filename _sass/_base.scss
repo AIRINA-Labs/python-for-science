@@ -341,13 +341,22 @@ pre.sourceCode {
   box-shadow: var(--shadow-sm);
 }
 pre.sourceCode code { color: var(--ink-code); }
-p code, li code {
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 0.12em 0.42em;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 0.86em;
+/* Inline-code pill. Had to add !important because an earlier
+   code:not(pre code) rule has higher specificity (3 type selectors)
+   than this one (2) and was winning the cascade with transparent bg
+   + ink color — on light theme the result was dark-text-on-dark-fill,
+   unreadable (reported on L02's primitive-types bullet). */
+p code, li code, dd code, td code,
+.learn-block li code, .lecture-intro code,
+.banner li code, .banner p code,
+.landing-intro code {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  padding: 0.12em 0.42em !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  font-size: 0.86em !important;
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent) !important;
 }
 
 /* jupyter cell output */
