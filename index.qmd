@@ -73,11 +73,11 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 
 ::: {.landing-intro}
 
-Python for people who already *do* science. You know what a derivative is, what a Poisson distribution looks like, what the eigenvalues of a Hamiltonian are supposed to mean — this course does not re-explain any of that. It teaches the language you need to compute with it.
+A derivative is a derivative, a Poisson distribution is a Poisson distribution, and a Hamiltonian's eigenvalues mean whatever your field says they mean. This course will not re-introduce any of it. What it teaches is Python — the specific slice of it that someone already fluent in the mathematics of their field needs in order to actually compute with that mathematics.
 
-The order of the eighteen lectures is deliberate. **Shell, Git, text, files** come first because scientific Python lives inside them. The **language core** — containers, control flow, functions, debugging — is next. Then the **scientific stack**: NumPy, Matplotlib. Finally the **engineering layer** that turns a working script into code you would publish, cite, or hand to a collaborator.
+The lecture order is opinionated. **Shell and Git come first** because scientific Python runs inside them, not around them. The **language core** is next: containers, control flow, functions, debugging. **NumPy, Matplotlib, and Pandas** form the scientific stack in the middle. The last five lectures cover the **engineering layer** — writing scripts worth citing, worth handing to a collaborator, worth opening in two years without a wince.
 
-Everything runs in a Jupyter notebook. Every line of code you see ran before this went online. Every number, plot, and `DataFrame` on these pages came out of the line above it. Nothing is pseudocode.
+Every page on this site was executed before it was published. The numbers came from the code above them, the plots were rendered by the notebook, and the `DataFrame`s on screen printed exactly what their code produced. Clone the repo, rerun the notebooks, and you will get back the same site.
 
 :::
 
