@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="CSV, JSON, Parquet; requests, REST APIs, rate limits, authentication. Get data into your Python pipeline from any source.">
+<meta name="description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 
 <title>Lecture 17 — Data formats and APIs – PyPro-SCiDaS</title>
 <style>
@@ -131,11 +131,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="Lecture 17 — Data formats and APIs – PyPro-SCiDaS">
-<meta property="og:description" content="CSV, JSON, Parquet; requests, REST APIs, rate limits, authentication. Get data into your Python pipeline from any source.">
+<meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
+<meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-17.png">
 <meta property="og:site_name" content="PyPro-SCiDaS">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:width" content="2400">
 <meta name="twitter:title" content="Lecture 17 — Data formats and APIs – PyPro-SCiDaS">
-<meta name="twitter:description" content="CSV, JSON, Parquet; requests, REST APIs, rate limits, authentication. Get data into your Python pipeline from any source.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
+<meta name="twitter:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-17.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -1217,7 +1221,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <section id="authentication-with-bearer-tokens" class="level3">
 <h3 class="anchored" data-anchor-id="authentication-with-bearer-tokens">Authentication with bearer tokens</h3>
 <p>Protected endpoints require a bearer token in the <code>Authorization</code> header. Never hard-code tokens in notebooks — keep them in a <code>.env</code> file (added to <code>.gitignore</code>) and load them with <code>python-dotenv</code>, then read via <code>os.getenv</code>. This pattern keeps secrets out of version control and lets the same code run locally and in CI with different credentials.</p>
-<div id="cell-60" class="cell">
+<div id="ce11cc91" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os, requests</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv        <span class="co"># pip install python-dotenv</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>load_dotenv()                         <span class="co"># reads .env in cwd into os.environ</span></span>
@@ -1233,7 +1237,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <section id="rate-limits-and-exponential-backoff" class="level3">
 <h3 class="anchored" data-anchor-id="rate-limits-and-exponential-backoff">Rate limits and exponential backoff</h3>
 <p>APIs return HTTP 429 when you exceed their rate limit. Well-behaved clients read the <code>Retry-After</code> header (seconds to wait) and back off exponentially when it’s missing. Cap the retry count so a persistently failing server doesn’t loop forever, and break out immediately on success or on non-retryable errors.</p>
-<div id="cell-62" class="cell">
+<div id="9729f23f" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time, requests</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_with_backoff(url, max_retries<span class="op">=</span><span class="dv">5</span>):</span>
@@ -1786,7 +1790,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/airina-labs\.github\.io\/python-for-science");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the

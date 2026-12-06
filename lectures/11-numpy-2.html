@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Broadcasting, fancy indexing, vectorization patterns, and linear algebra with numpy.linalg. Write fast, numerical Python.">
+<meta name="description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 
 <title>Lecture 11 — NumPy, part 2 – PyPro-SCiDaS</title>
 <style>
@@ -160,11 +160,15 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Lecture 11 — NumPy, part 2 – PyPro-SCiDaS">
-<meta property="og:description" content="Broadcasting, fancy indexing, vectorization patterns, and linear algebra with numpy.linalg. Write fast, numerical Python.">
+<meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
+<meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-11.png">
 <meta property="og:site_name" content="PyPro-SCiDaS">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:width" content="2400">
 <meta name="twitter:title" content="Lecture 11 — NumPy, part 2 – PyPro-SCiDaS">
-<meta name="twitter:description" content="Broadcasting, fancy indexing, vectorization patterns, and linear algebra with numpy.linalg. Write fast, numerical Python.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
+<meta name="twitter:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-11.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -1299,7 +1303,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <section id="numpy.linalg-the-four-operations-you-actually-use" class="level3">
 <h3 class="anchored" data-anchor-id="numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</h3>
 <p><code>numpy.linalg</code> covers the four operations you reach for daily. Use <code>solve(A, b)</code> to solve <span class="math inline">\(Ax=b\)</span> — it’s faster and more numerically stable than forming <code>inv(A) @ b</code>, which should be avoided unless you genuinely need the inverse matrix itself. <code>eig</code> returns eigenvalues and eigenvectors as columns; <code>norm</code> defaults to the L2 (Euclidean) norm.</p>
-<div id="cell-51" class="cell">
+<div id="8e77ad3e" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
@@ -1313,7 +1317,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <section id="aggregations-along-an-axis" class="level3">
 <h3 class="anchored" data-anchor-id="aggregations-along-an-axis">Aggregations along an axis</h3>
 <p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
-<div id="cell-53" class="cell">
+<div id="59d69f78" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
@@ -1863,7 +1867,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/airina-labs\.github\.io\/python-for-science");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
