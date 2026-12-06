@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-39c9043a1ff5455a8fa533e05494dd48.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-831dd23808ade201454f98a5e26a24f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ff428e6fc7049bce5c23e65602a857a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-7e786d9a3b048383310d41fc9186fdcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1672,8 +1672,63 @@ The <code>with</code> statement and context managers handle resource setup/teard
     } catch (e) {}
   }
 
+  // 8. Sidebar enhancements: auto-expand all collapsible sections,
+  //    extract /lectures/NN- numeral from each link and inject it as
+  //    a <span class="lec-num">, strip the "Lecture N — " prefix from
+  //    the title text, and tag each section <li> with a .part-* class
+  //    so SCSS can per-part accent the section header.
+  function enhanceSidebar() {
+    const sidebar = document.getElementById('quarto-sidebar');
+    if (!sidebar) return;
+
+    // Auto-expand every section (no hidden lectures).
+    sidebar.querySelectorAll('.sidebar-item-section').forEach(section => {
+      const btn = section.querySelector('.sidebar-item-toggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.remove('collapsed');
+      }
+      const list = section.querySelector('ul.sidebar-section');
+      if (list) list.classList.add('show');
+    });
+
+    // Lecture-row numerals, from /lectures/NN- in href.
+    sidebar.querySelectorAll('.sidebar-link').forEach(link => {
+      const href = link.getAttribute('href') || '';
+      const m = href.match(/\/lectures\/(\d{2})-/);
+      if (!m) return;
+      const num = m[1];
+      const titleSpan = link.querySelector('.chapter-title');
+      if (!titleSpan) return;
+      // Strip "Lecture N — " / "Lecture N - " prefix from the visible title.
+      titleSpan.textContent = titleSpan.textContent.replace(/^Lecture\s+\d+\s+[—–-]\s+/, '');
+      // Avoid double-injection if this runs twice.
+      if (link.querySelector('.lec-num')) return;
+      const numEl = document.createElement('span');
+      numEl.className = 'lec-num';
+      numEl.textContent = num;
+      link.insertBefore(numEl, titleSpan);
+    });
+
+    // Per-part class on each .sidebar-item-section.
+    const PART_MAP = {
+      'Foundations':      'part-foundations',
+      'Core language':    'part-core',
+      'Scientific stack': 'part-scistack',
+      'Advanced Python':  'part-advanced',
+      'Supplements':      'part-supplements',
+    };
+    sidebar.querySelectorAll('.sidebar-item-section').forEach(section => {
+      const labelEl = section.querySelector('.menu-text');
+      if (!labelEl) return;
+      const cls = PART_MAP[labelEl.textContent.trim()];
+      if (cls) section.classList.add(cls);
+    });
+  }
+
   function init() {
     try { setPartTheme(); }    catch (e) {}
+    try { enhanceSidebar(); }  catch (e) {}
     try { initProgress(); }    catch (e) {}
     try { initTocHighlight(); }catch (e) {}
     try { initCommandPalette(); } catch (e) {}
