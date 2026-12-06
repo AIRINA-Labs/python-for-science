@@ -3,17 +3,13 @@ title: "PyPro-SCiDaS"
 pagetitle: "PyPro-SCiDaS — Python for Scientific Computing & Data Science"
 description: "An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science."
 author: "Yaé Ulrich Gaba"
+image: assets/og/landing.png
 toc: false
 page-layout: full
 format:
   html:
     include-in-header:
       text: |
-        <meta property="og:title" content="PyPro-SCiDaS — Python for Scientific Computing & Data Science">
-        <meta property="og:description" content="An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science.">
-        <meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/hero.svg">
-        <meta property="og:url" content="https://airina-labs.github.io/python-for-science/">
-        <meta name="twitter:card" content="summary_large_image">
         <meta name="color-scheme" content="dark light">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
