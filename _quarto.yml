@@ -87,6 +87,7 @@ format:
         - _sass/_tokens.scss
         - _sass/_base.scss
         - _sass/_topbar.scss
+        - _sass/_sidebar.scss
         - _sass/_toc.scss
         - _sass/_code.scss
         - _sass/_banners.scss
@@ -99,6 +100,7 @@ format:
         - _sass/_tokens.scss
         - _sass/_base.scss
         - _sass/_topbar.scss
+        - _sass/_sidebar.scss
         - _sass/_toc.scss
         - _sass/_code.scss
         - _sass/_banners.scss

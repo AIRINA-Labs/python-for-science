@@ -1,0 +1,285 @@
+/*-- scss:rules --*/
+/* === Sidebar rebuild — Dec 2026 ===
+   Replaces the Bootstrap-default chrome with a design-system sidebar:
+   per-part accent on section labels, mono numerals per lecture, left
+   accent bar on the active row, no chevrons (sections auto-expanded by
+   site-include.html). Scoped to #quarto-sidebar to avoid collateral. */
+
+/* ---------- Surface ---------- */
+#quarto-sidebar.sidebar,
+nav#quarto-sidebar {
+  padding: var(--sp-5) var(--sp-3) var(--sp-7) !important;
+  border-right: 1px solid var(--rule) !important;
+}
+:root:not([data-bs-theme="dark"]) #quarto-sidebar.sidebar,
+:root:not([data-bs-theme="dark"]) nav#quarto-sidebar {
+  background: var(--bg-sub) !important;
+}
+[data-bs-theme="dark"] #quarto-sidebar.sidebar,
+[data-bs-theme="dark"] nav#quarto-sidebar {
+  background: color-mix(in oklab, var(--bg) 65%, var(--bg-elev)) !important;
+}
+
+/* ---------- Header (brand + tools) ---------- */
+#quarto-sidebar .sidebar-header,
+#quarto-sidebar > .sidebar-title {
+  padding: 0 var(--sp-2) var(--sp-4);
+  margin: 0 0 var(--sp-4);
+  border-bottom: 1px solid var(--rule);
+}
+#quarto-sidebar .sidebar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+#quarto-sidebar .sidebar-title > a {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 0;
+  font-weight: 500;
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  text-decoration: none !important;
+}
+#quarto-sidebar .sidebar-title > a:hover { color: var(--accent) !important; }
+
+#quarto-sidebar .sidebar-tools-main {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool {
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--ink-mute);
+  border: 1px solid transparent;
+  background: transparent;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:hover,
+#quarto-sidebar .sidebar-tools-main .quarto-navigation-tool:focus-visible {
+  color: var(--accent);
+  border-color: var(--rule);
+  background: var(--bg-elev);
+}
+
+/* ---------- Search field ---------- */
+#quarto-sidebar .sidebar-search {
+  padding: 0 var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+#quarto-sidebar #quarto-search {
+  position: relative;
+}
+#quarto-sidebar #quarto-search .aa-Input,
+#quarto-sidebar input[type="search"] {
+  background: var(--bg-elev) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.78rem !important;
+  color: var(--ink-2) !important;
+  padding: 10px 44px 10px 32px !important;
+  min-height: 40px;
+  box-shadow: none !important;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+#quarto-sidebar #quarto-search .aa-Input::placeholder,
+#quarto-sidebar input[type="search"]::placeholder {
+  color: var(--ink-mute) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+}
+#quarto-sidebar #quarto-search .aa-Input:focus,
+#quarto-sidebar input[type="search"]:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent) !important;
+  outline: 0;
+}
+/* Magnifier glyph (left) + ⌘K hint (right), via ::before / ::after on the
+   search wrapper. We can't modify Quarto's search HTML, so decorate the
+   container. */
+#quarto-sidebar .sidebar-search::before {
+  content: "⌕";
+  position: absolute;
+  left: calc(var(--sp-2) + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--ink-mute);
+  pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  z-index: 1;
+  margin-top: 1px;
+}
+#quarto-sidebar .sidebar-search {
+  position: relative;
+}
+#quarto-sidebar .sidebar-search::after {
+  content: "⌘K";
+  position: absolute;
+  right: calc(var(--sp-2) + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  background: color-mix(in oklab, var(--bg-sub) 60%, transparent);
+  border: 1px solid var(--rule);
+  padding: 2px 7px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* ---------- Menu ---------- */
+#quarto-sidebar .sidebar-menu-container { padding: 0 var(--sp-2); }
+#quarto-sidebar .sidebar-menu-container > ul,
+#quarto-sidebar .sidebar-menu-container ul.sidebar-section {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- Top-level items (PyPro-SCiDaS, Full curriculum) ---------- */
+#quarto-sidebar .sidebar-item { margin: 0; font-size: 0.92rem; }
+
+/* ---------- Part section headers ---------- */
+#quarto-sidebar .sidebar-item.sidebar-item-section {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--rule);
+}
+#quarto-sidebar .sidebar-menu-container > ul > .sidebar-item.sidebar-item-section:first-of-type {
+  margin-top: var(--sp-5);
+}
+
+/* The section TOGGLE becomes a static label — JS also sets aria-expanded
+   true and un-collapses the child list. */
+#quarto-sidebar .sidebar-item-toggle {
+  padding: 0 var(--sp-2) var(--sp-3) !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-mute) !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: default !important;
+  pointer-events: none;
+  min-height: 0 !important;
+  width: 100%;
+  text-align: left !important;
+}
+#quarto-sidebar .sidebar-item-toggle .bi,
+#quarto-sidebar .sidebar-item-toggle .bi-chevron-right,
+#quarto-sidebar .sidebar-item-toggle .bi-chevron-down { display: none !important; }
+#quarto-sidebar .sidebar-item-toggle::before {
+  content: "— ";
+  color: inherit;
+  opacity: 0.55;
+  margin-right: 2px;
+}
+
+/* Per-part accent on the section label. JS tags each
+   .sidebar-item-section with .part-foundations / .part-core / etc. */
+#quarto-sidebar .sidebar-item-section.part-foundations .sidebar-item-toggle { color: #92400e !important; }
+#quarto-sidebar .sidebar-item-section.part-core        .sidebar-item-toggle { color: #1d4ed8 !important; }
+#quarto-sidebar .sidebar-item-section.part-scistack    .sidebar-item-toggle { color: #047857 !important; }
+#quarto-sidebar .sidebar-item-section.part-advanced    .sidebar-item-toggle { color: #6d28d9 !important; }
+#quarto-sidebar .sidebar-item-section.part-supplements .sidebar-item-toggle { color: var(--ink-mute) !important; }
+[data-bs-theme="dark"] #quarto-sidebar .sidebar-item-section.part-foundations .sidebar-item-toggle { color: #fde047 !important; }
+[data-bs-theme="dark"] #quarto-sidebar .sidebar-item-section.part-core        .sidebar-item-toggle { color: #93c5fd !important; }
+[data-bs-theme="dark"] #quarto-sidebar .sidebar-item-section.part-scistack    .sidebar-item-toggle { color: #34d399 !important; }
+[data-bs-theme="dark"] #quarto-sidebar .sidebar-item-section.part-advanced    .sidebar-item-toggle { color: #c4b5fd !important; }
+[data-bs-theme="dark"] #quarto-sidebar .sidebar-item-section.part-supplements .sidebar-item-toggle { color: var(--ink-mute) !important; }
+
+/* ---------- Lecture rows ---------- */
+#quarto-sidebar .sidebar-section .sidebar-item { margin: 1px 0; }
+#quarto-sidebar .sidebar-link {
+  display: grid !important;
+  grid-template-columns: 26px 1fr;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: 8px 10px !important;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2) !important;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.32;
+  position: relative;
+  min-height: 36px;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+#quarto-sidebar .sidebar-link .lec-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-mute);
+  text-align: left;
+}
+#quarto-sidebar .sidebar-link .chapter-title {
+  display: inline;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Top-level items (no numeral injected) collapse the grid to 1 col. */
+#quarto-sidebar .sidebar-menu-container > ul > .sidebar-item:not(.sidebar-item-section) .sidebar-link {
+  grid-template-columns: 1fr;
+}
+
+/* Hover + focus */
+#quarto-sidebar .sidebar-link:hover,
+#quarto-sidebar .sidebar-link:focus-visible {
+  background: color-mix(in oklab, var(--accent) 7%, transparent);
+  color: var(--ink) !important;
+}
+#quarto-sidebar .sidebar-link:hover .lec-num,
+#quarto-sidebar .sidebar-link:focus-visible .lec-num {
+  color: var(--accent);
+}
+
+/* Active row — left accent bar + tinted bg. */
+#quarto-sidebar .sidebar-item.active > .sidebar-item-container > .sidebar-link,
+#quarto-sidebar .sidebar-link.active {
+  background: color-mix(in oklab, var(--accent) 12%, transparent) !important;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+#quarto-sidebar .sidebar-item.active > .sidebar-item-container > .sidebar-link::before,
+#quarto-sidebar .sidebar-link.active::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+#quarto-sidebar .sidebar-item.active > .sidebar-item-container > .sidebar-link .lec-num,
+#quarto-sidebar .sidebar-link.active .lec-num {
+  color: var(--accent) !important;
+}
+
+/* Keep Quarto from throwing opacity:0 or transforms onto collapsed rows
+   now that we've forced the sections open via JS. */
+#quarto-sidebar ul.sidebar-section.collapse { display: block !important; }
+#quarto-sidebar ul.sidebar-section { visibility: visible !important; }
