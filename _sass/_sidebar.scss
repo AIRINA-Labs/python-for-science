@@ -240,8 +240,9 @@ nav#quarto-sidebar {
   text-overflow: ellipsis;
 }
 
-/* Top-level items (no numeral injected) collapse the grid to 1 col. */
-#quarto-sidebar .sidebar-menu-container > ul > .sidebar-item:not(.sidebar-item-section) .sidebar-link {
+/* Any link without an injected numeral (top-level items, supplements,
+   anything else Quarto emits in future) collapses to a single column. */
+#quarto-sidebar .sidebar-link:not(:has(.lec-num)) {
   grid-template-columns: 1fr;
 }
 
