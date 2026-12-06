@@ -15,8 +15,13 @@ book:
   repo-actions: [edit, issue, source]
   google-analytics: ""
 
+  site-url: https://airina-labs.github.io/python-for-science
+  image: assets/og/landing.png
+  description: "A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs."
+
   open-graph: true
-  twitter-card: true
+  twitter-card:
+    card-style: summary_large_image
 
   # Open in Colab + launch buttons shown on each notebook page
   back-to-top-navigation: true
