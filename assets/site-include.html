@@ -610,10 +610,46 @@
       target.appendChild(link);
     }
 
+    // --- 6. Course Map page state + per-part counters + progress bars ---
+    const PART_OF = {
+      'foundations': ['00-shell','01-intro-python','02-variables','03-strings-files','04-git'],
+      'core':        ['05-containers','06-flow-control','07-functions','08-recursion-lambda','09-errors-debugging'],
+      'scistack':    ['10-numpy-1','11-numpy-2','12-matplotlib'],
+      'advanced':    ['13-oop','14-comprehensions','15-pandas','16-decorators','17-data-apis'],
+      'supplements': ['lab-prerequisites','lab-0','challenge-1','challenge-2','challenge-3','algorithms-bonus'],
+    };
+    function renderMapPage() {
+      if (!document.querySelector('.map-parts')) return;
+      const p = readProgress();
+      // Tag each card
+      document.querySelectorAll('.map-card').forEach(card => {
+        const slug = card.getAttribute('data-slug');
+        const s = p.lectures[slug]?.state;
+        card.classList.toggle('progress-completed', s === 'completed');
+        card.classList.toggle('progress-visited',   s === 'visited');
+      });
+      // Per-part counters + bars
+      let overallDone = 0, overallTotal = 0;
+      for (const [part, slugs] of Object.entries(PART_OF)) {
+        const done = slugs.filter(s => p.lectures[s]?.state === 'completed').length;
+        overallDone += done;
+        overallTotal += slugs.length;
+        const countEl = document.querySelector(`[data-progress-part="${part}"]`);
+        if (countEl) countEl.textContent = `${done} / ${slugs.length}`;
+        const barEl = document.querySelector(`[data-progress-part-fill="${part}"]`);
+        if (barEl) barEl.style.width = (done / slugs.length * 100).toFixed(1) + '%';
+      }
+      const overallCount = document.querySelector('[data-progress-overall]');
+      if (overallCount) overallCount.textContent = `${overallDone} / ${overallTotal}`;
+      const overallFill = document.querySelector('[data-progress-overall-fill]');
+      if (overallFill) overallFill.style.width = (overallDone / overallTotal * 100).toFixed(1) + '%';
+    }
+
     if (currentSlug) insertCompleteButton(currentSlug);
     insertContinueBanner();
     addSidebarMarkers();
     addCurriculumMarkers();
+    renderMapPage();
     insertFooterResetLink();
   }
 

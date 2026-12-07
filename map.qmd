@@ -1,0 +1,210 @@
+---
+title: "Course map"
+pagetitle: "Course map"
+description: "Every lecture and supplement at a glance, with your local reading progress."
+image: assets/og/landing.png
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="canonical" href="https://airina-labs.github.io/python-for-science/map.html">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+---
+
+::: {.map-intro}
+# The whole course on one page
+
+Every lecture and supplement, grouped by part. Your progress is saved locally in this browser — nothing goes over the wire. Click any card to open the lecture; use the **Mark lecture complete** button at the bottom of each one to flip its state here.
+:::
+
+::: {.map-overall}
+<div class="map-overall-head">
+  <span class="map-overall-label">Overall</span>
+  <span class="map-overall-count" data-progress-overall>0 / 24</span>
+</div>
+<div class="map-overall-bar"><div class="map-overall-bar-fill" data-progress-overall-fill></div></div>
+:::
+
+::: {.map-parts}
+
+::: {.map-part .part-foundations}
+<header class="map-part-head">
+  <span class="map-part-roman">I</span>
+  <span class="map-part-title">Foundations</span>
+  <span class="map-part-count" data-progress-part="foundations">0 / 5</span>
+</header>
+<div class="map-part-bar"><div class="map-part-bar-fill" data-progress-part-fill="foundations"></div></div>
+::: {.map-grid}
+<a class="map-card" data-slug="00-shell" href="lectures/00-shell.html">
+  <span class="mc-num">00</span>
+  <span class="mc-title">The shell</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="01-intro-python" href="lectures/01-intro-python.html">
+  <span class="mc-num">01</span>
+  <span class="mc-title">Introduction to Python</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="02-variables" href="lectures/02-variables.html">
+  <span class="mc-num">02</span>
+  <span class="mc-title">Variables, types &amp; assignment</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="03-strings-files" href="lectures/03-strings-files.html">
+  <span class="mc-num">03</span>
+  <span class="mc-title">Strings and files</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="04-git" href="lectures/04-git.html">
+  <span class="mc-num">04</span>
+  <span class="mc-title">Version control with Git</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+:::
+:::
+
+::: {.map-part .part-core}
+<header class="map-part-head">
+  <span class="map-part-roman">II</span>
+  <span class="map-part-title">Core Language</span>
+  <span class="map-part-count" data-progress-part="core">0 / 5</span>
+</header>
+<div class="map-part-bar"><div class="map-part-bar-fill" data-progress-part-fill="core"></div></div>
+::: {.map-grid}
+<a class="map-card" data-slug="05-containers" href="lectures/05-containers.html">
+  <span class="mc-num">05</span>
+  <span class="mc-title">Iterables and containers</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="06-flow-control" href="lectures/06-flow-control.html">
+  <span class="mc-num">06</span>
+  <span class="mc-title">Flow control and loops</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="07-functions" href="lectures/07-functions.html">
+  <span class="mc-num">07</span>
+  <span class="mc-title">Functions, modules, packages</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="08-recursion-lambda" href="lectures/08-recursion-lambda.html">
+  <span class="mc-num">08</span>
+  <span class="mc-title">Recursion &amp; lambda</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="09-errors-debugging" href="lectures/09-errors-debugging.html">
+  <span class="mc-num">09</span>
+  <span class="mc-title">Errors and debugging</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+:::
+:::
+
+::: {.map-part .part-scistack}
+<header class="map-part-head">
+  <span class="map-part-roman">III</span>
+  <span class="map-part-title">Scientific Stack</span>
+  <span class="map-part-count" data-progress-part="scistack">0 / 3</span>
+</header>
+<div class="map-part-bar"><div class="map-part-bar-fill" data-progress-part-fill="scistack"></div></div>
+::: {.map-grid}
+<a class="map-card" data-slug="10-numpy-1" href="lectures/10-numpy-1.html">
+  <span class="mc-num">10</span>
+  <span class="mc-title">NumPy, part 1</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="11-numpy-2" href="lectures/11-numpy-2.html">
+  <span class="mc-num">11</span>
+  <span class="mc-title">NumPy, part 2</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="12-matplotlib" href="lectures/12-matplotlib.html">
+  <span class="mc-num">12</span>
+  <span class="mc-title">Matplotlib</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+:::
+:::
+
+::: {.map-part .part-advanced}
+<header class="map-part-head">
+  <span class="map-part-roman">IV</span>
+  <span class="map-part-title">Advanced Python</span>
+  <span class="map-part-count" data-progress-part="advanced">0 / 5</span>
+</header>
+<div class="map-part-bar"><div class="map-part-bar-fill" data-progress-part-fill="advanced"></div></div>
+::: {.map-grid}
+<a class="map-card" data-slug="13-oop" href="lectures/13-oop.html">
+  <span class="mc-num">13</span>
+  <span class="mc-title">Object-oriented programming</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="14-comprehensions" href="lectures/14-comprehensions.html">
+  <span class="mc-num">14</span>
+  <span class="mc-title">Comprehensions &amp; generators</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="15-pandas" href="lectures/15-pandas.html">
+  <span class="mc-num">15</span>
+  <span class="mc-title">Pandas for data analysis</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="16-decorators" href="lectures/16-decorators.html">
+  <span class="mc-num">16</span>
+  <span class="mc-title">Decorators &amp; context managers</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="17-data-apis" href="lectures/17-data-apis.html">
+  <span class="mc-num">17</span>
+  <span class="mc-title">Data formats and APIs</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+:::
+:::
+
+::: {.map-part .part-supplements}
+<header class="map-part-head">
+  <span class="map-part-roman">V</span>
+  <span class="map-part-title">Supplements</span>
+  <span class="map-part-count" data-progress-part="supplements">0 / 6</span>
+</header>
+<div class="map-part-bar"><div class="map-part-bar-fill" data-progress-part-fill="supplements"></div></div>
+::: {.map-grid}
+<a class="map-card" data-slug="lab-prerequisites" href="supplements/lab-prerequisites.html">
+  <span class="mc-num">LP</span>
+  <span class="mc-title">Prerequisites lab</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="lab-0" href="supplements/lab-0.html">
+  <span class="mc-num">L0</span>
+  <span class="mc-title">Lab 0 — Markdown + notebook basics</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="challenge-1" href="supplements/challenge-1.html">
+  <span class="mc-num">C1</span>
+  <span class="mc-title">Challenge 1 — Beginner</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="challenge-2" href="supplements/challenge-2.html">
+  <span class="mc-num">C2</span>
+  <span class="mc-title">Challenge 2 — Intermediate</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="challenge-3" href="supplements/challenge-3.html">
+  <span class="mc-num">C3</span>
+  <span class="mc-title">Challenge 3 — Advanced</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+<a class="map-card" data-slug="algorithms-bonus" href="supplements/algorithms-bonus.html">
+  <span class="mc-num">AB</span>
+  <span class="mc-title">Algorithms bonus</span>
+  <span class="mc-state" aria-hidden="true"></span>
+</a>
+:::
+:::
+
+:::

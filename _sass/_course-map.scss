@@ -1,0 +1,254 @@
+/*-- scss:rules --*/
+/* === Course map — /map.html ===
+   Every lecture + supplement laid out as a dashboard: overall progress
+   bar, per-part grid of 24 cards, per-part completion counter + mini
+   bar. State classes (.progress-completed, .progress-visited) are
+   applied by site-include.html::initLectureProgress() from the
+   browser-local store. */
+
+/* ---------- intro ---------- */
+.map-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--sp-5);
+}
+.map-intro h1 {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 72, "SOFT" 40;
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--sp-3);
+}
+.map-intro p {
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- overall progress bar ---------- */
+.map-overall {
+  max-width: 1160px;
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+.map-overall-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+.map-overall-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.map-overall-count {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.map-overall-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: color-mix(in oklab, var(--ink-mute) 20%, var(--bg-sub));
+  border-radius: 999px;
+  overflow: hidden;
+}
+.map-overall-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, #facc15 0%, #60a5fa 50%, #c4b5fd 100%);
+  border-radius: 999px;
+  transition: width var(--dur-slow) var(--ease);
+}
+
+/* ---------- parts container ---------- */
+.map-parts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+/* ---------- a part block ---------- */
+.map-part {
+  --_pa: var(--accent);
+}
+.map-part.part-foundations  { --_pa: #facc15; }
+.map-part.part-core         { --_pa: #60a5fa; }
+.map-part.part-scistack     { --_pa: #34d399; }
+.map-part.part-advanced     { --_pa: #c4b5fd; }
+.map-part.part-supplements  { --_pa: var(--ink-mute); }
+
+.map-part-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.map-part-roman {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--_pa);
+  min-width: 2ch;
+}
+.map-part-title {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 72, "SOFT" 40;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+.map-part-count {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.map-part-bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: color-mix(in oklab, var(--_pa) 14%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 var(--sp-4);
+}
+.map-part-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--_pa);
+  border-radius: 999px;
+  transition: width var(--dur-slow) var(--ease);
+}
+
+/* ---------- card grid ---------- */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--sp-3);
+}
+
+/* ---------- a card ---------- */
+.map-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  min-height: 60px;
+  background: color-mix(in oklab, var(--_pa) 5%, var(--bg-elev));
+  border: 1px solid color-mix(in oklab, var(--_pa) 18%, var(--rule));
+  border-radius: var(--radius-md);
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition:
+    background    var(--dur-fast) var(--ease),
+    border-color  var(--dur-fast) var(--ease),
+    transform     var(--dur-fast) var(--ease),
+    box-shadow    var(--dur-fast) var(--ease);
+}
+.map-card:hover,
+.map-card:focus-visible {
+  background: color-mix(in oklab, var(--_pa) 12%, var(--bg-elev));
+  border-color: var(--_pa);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--_pa) 35%, transparent);
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+.map-card:focus-visible {
+  outline: 0;
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--_pa) 40%, transparent),
+    0 8px 20px -8px color-mix(in oklab, var(--_pa) 35%, transparent);
+}
+
+.map-card .mc-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--_pa);
+  min-width: 2.4ch;
+}
+.map-card .mc-title {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.map-card .mc-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--ink-mute) 35%, transparent);
+  color: var(--ink-mute);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- state styles ---------- */
+.map-card.progress-visited .mc-state {
+  border-color: var(--_pa);
+  background: color-mix(in oklab, var(--_pa) 14%, transparent);
+  color: var(--_pa);
+}
+.map-card.progress-visited .mc-state::before {
+  content: "•";
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.map-card.progress-completed {
+  background: color-mix(in oklab, var(--_pa) 14%, var(--bg-elev));
+  border-color: var(--_pa);
+}
+.map-card.progress-completed .mc-state {
+  border-color: var(--_pa);
+  background: var(--_pa);
+  color: var(--bg);
+}
+.map-card.progress-completed .mc-state::before {
+  content: "✓";
+  font-size: 0.78rem;
+  line-height: 1;
+  font-weight: 800;
+}
+.map-card.progress-completed .mc-title {
+  opacity: 0.84;
+}
+
+/* ---------- light-mode refinements ---------- */
+:root:not([data-bs-theme="dark"]) .map-card.progress-completed .mc-state {
+  color: #ffffff;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .map-grid { grid-template-columns: 1fr; }
+  .map-part-title { font-size: 1.25rem; }
+  .map-part-roman { font-size: 1.5rem; }
+}
