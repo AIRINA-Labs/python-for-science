@@ -406,6 +406,21 @@
     const sidebar = document.getElementById('quarto-sidebar');
     if (!sidebar) return;
 
+    // Inject the Python logo mark next to the "PyPro-SCiDaS" wordmark
+    // in the sidebar header so the "back to home" affordance is visibly
+    // branded, not only text. Resolve the asset path relative to the
+    // page we're currently on (lectures/ + supplements/ need ../).
+    const brandLink = sidebar.querySelector('.sidebar-title > a');
+    if (brandLink && !brandLink.querySelector('.sidebar-brand-mark')) {
+      const inSubdir = /\/(lectures|supplements)\//.test(location.pathname);
+      const base = inSubdir ? '../' : '';
+      const mark = document.createElement('span');
+      mark.className = 'sidebar-brand-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.style.backgroundImage = `url(${base}assets/icons/python.svg)`;
+      brandLink.insertBefore(mark, brandLink.firstChild);
+    }
+
     // Auto-expand every section (no hidden lectures).
     sidebar.querySelectorAll('.sidebar-item-section').forEach(section => {
       const btn = section.querySelector('.sidebar-item-toggle');

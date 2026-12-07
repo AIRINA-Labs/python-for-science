@@ -34,6 +34,9 @@ nav#quarto-sidebar {
   gap: var(--sp-3);
 }
 #quarto-sidebar .sidebar-title > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
   font-family: 'Fraunces', serif;
   font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 0;
   font-weight: 500;
@@ -43,6 +46,15 @@ nav#quarto-sidebar {
   background: none !important;
   -webkit-background-clip: initial !important;
   text-decoration: none !important;
+}
+/* Python logo mark injected by site-include.html next to the wordmark.
+   Makes the "back to home" affordance visibly branded, not just text. */
+#quarto-sidebar .sidebar-title > a .sidebar-brand-mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: url(assets/icons/python.svg) no-repeat center / contain;
+  flex-shrink: 0;
 }
 #quarto-sidebar .sidebar-title > a:hover { color: var(--accent) !important; }
 
