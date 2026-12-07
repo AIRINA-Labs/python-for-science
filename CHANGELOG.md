@@ -36,6 +36,83 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.4 — Pédagogie manquante (2026-12-08)
+
+**Objectif :** combler les lacunes conceptuelles majeures identifiées en §1.2.6 et §2.3 de `AUDIT.md`. 5 nouvelles sections pédagogiques insérées à des emplacements choisis, pas juste des remplacements.
+
+**Script :** `scripts/apply_passe_3_4_pedagogy.py` (sentinel `passe-3-4-v1`) + `scripts/fix_passe_3_4_legb_position.py` (fix repositionnement, sentinel `passe-3-4-legb-fix-v1`). Idempotent.
+
+**16 cellules pédagogiques insérées sur 5 notebooks.**
+
+### L02 — IEEE 754 (6 cellules insérées à pos 70, avant la section coercion)
+
+Une nouvelle section "Floating-point arithmetic — IEEE 754" couvre :
+
+- `0.1 + 0.2 == 0.3` → `False`, démonstration en code
+- Pourquoi : représentation base-2 impossible pour 0.1 et 0.2
+- **Règle : ne jamais comparer des floats avec `==`**. Utiliser `math.isclose` pour les scalaires, `numpy.isclose` / `numpy.testing.assert_allclose` pour les arrays
+- Pièges associés : catastrophic cancellation ($1 - \cos x$ pour $x$ petit), epsilon machine (`sys.float_info.epsilon`), rounding cumulé (`math.fsum` pour une somme numériquement stable)
+
+Lacune marquée "**grave pour STEM**" dans l'audit — maintenant comblée.
+
+### L07 — Mutable default arguments (5 cellules à pos 32, avant SyntaxError greeting)
+
+Le piège n°1 des cours Python, précédemment absent :
+
+- Démo `def append_to(elem, lst=[])` qui accumule entre appels
+- Explication : l'argument par défaut est évalué **une fois** à la définition
+- Fix idiomatique : `lst=None` + `if lst is None: lst = []`
+- Note sur les défauts immutables (None, numbers, strings, tuples, frozenset) qui sont safe
+
+### L07 — LEGB + nonlocal (3 cellules à pos 87, avant Key takeaways)
+
+La vraie règle de scope moderne, absente du corps :
+
+- Local → Enclosing → Global → Built-in
+- Démo exécutée : `outer()` avec `inner_read` (lecture closure), `inner_write` (crée local silencieusement), `inner_nonlocal` (modifie le captured var)
+- Conseil éditorial : préférer passer l'état explicitement quand possible ; `global` réservé au module-level cache / config
+
+### C1 — Mapping leçons (1 banner à pos 1)
+
+Callout `{.callout-note}` en tête mappant exercices ↔ leçons :
+
+- #1-#18 ↔ L02-L05 (variables, strings, listes, higher-order)
+- #19-#31 ↔ L06 (flow control, boucles, comprehensions)
+- #32-#45 ↔ L07-L08 (fonctions, modules, récursion, lambda)
+
+Format d'exercice attendu : énoncé en markdown + solution en code + 2-3 `assert` par exercice.
+
+### C2 — Mapping leçons (1 banner à pos 1)
+
+Même pattern que C1 :
+
+- Q1-Q8 ↔ L05-L07 (data types, fonctions, I/O)
+- Q9-Q18 ↔ L07-L09 (fonctions, récursion, erreurs)
+- Q19-Q25 ↔ L13-L14 (OOP, comprehensions, generators)
+
+### algorithms-bonus — Table complexités (1 cellule appendée)
+
+Table big-O temps + espace pour les 15 problèmes :
+
+| Problème | Temps | Espace |
+|---|---|---|
+| Sieve of Eratosthenes | $O(n \log \log n)$ | $O(n)$ |
+| Fibonacci memoized | $O(n)$ | $O(n)$ |
+| Insertion sort | $O(n^2)$ | $O(1)$ |
+| Sudoku backtracking | $O(9^{n^2})$ worst | $O(n^2)$ |
+| Knapsack DP | $O(nW)$ | $O(nW)$ |
+| TSP bitmask DP | $O(n^2 \cdot 2^n)$ | $O(n \cdot 2^n)$ |
+| Word Break DP | $O(n^2)$ | $O(n)$ |
+
+Suivie des **idiomes Python 3.15 recommandés** : `@functools.cache` pour DP top-down, `sympy.sieve` pour primes larges, `itertools.permutations` avant backtracker custom, `heapq` pour priority queues, `collections.deque` pour queues O(1), `bisect` pour binary search. Et incitation à comparer son `%timeit` à la stdlib.
+
+**Non appliqué dans cette passe :**
+- `assert`-based solutions dans chaque exercice : trop de touches (~45 exos × 2-3 asserts). Reporté à passe manuelle / co-édition
+- `pytest`/`doctest`/`unittest` section en L09 : nécessite plus qu'une insertion (module entier)
+- Cross-linking explicite entre leçons (ex. L15 Pandas → rappel L13 OOP sur `__getitem__/__gt__`) : design éditorial à discuter
+
+---
+
 ## Passe 3.6 — Forme (2026-12-08)
 
 **Objectif :** corriger les problèmes de forme mécanisables identifiés en §2.2 et §3-7 de `AUDIT.md`. HTML cassé lab-0 (vrai bug de rendu Quarto), PEP 8 L07 (camelCase → snake_case), codecogs supprimés. TOC L11 non traitée : déjà cachée par défaut via `nav.toc-block { display: none }`, Quarto fournit la TOC auto à droite — pas un bug de rendu.
