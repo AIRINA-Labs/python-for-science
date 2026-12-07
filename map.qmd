@@ -4,6 +4,7 @@ pagetitle: "Course map"
 description: "Every lecture and supplement at a glance, with your local reading progress."
 image: assets/og/landing.png
 page-layout: full
+sidebar: false
 toc: false
 format:
   html:
