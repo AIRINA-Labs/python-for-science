@@ -188,6 +188,58 @@
   color: var(--_cue, var(--accent)) !important;
 }
 
+/* Reproducibility badge — "all outputs below are real".
+   Injected at the top of every lecture + supplement via
+   scripts/add_executed_badge.py. Mono pill in --edge-summary
+   (emerald) with a slow pulse on the dot. */
+.executed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.70rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  margin: var(--sp-3) 0 var(--sp-5);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--edge-summary) 10%, var(--bg-elev));
+  border: 1px solid color-mix(in oklab, var(--edge-summary) 25%, var(--rule));
+  color: var(--ink-2);
+  max-width: fit-content;
+}
+.executed-badge .eb-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--edge-summary);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--edge-summary) 50%, transparent);
+  animation: eb-pulse 2.6s ease-in-out infinite;
+}
+@keyframes eb-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+.executed-badge .eb-text {
+  color: var(--ink-2);
+}
+.executed-badge .eb-link {
+  color: var(--edge-summary) !important;
+  text-decoration: none !important;
+  margin-left: var(--sp-2);
+  padding-left: var(--sp-2);
+  border-left: 1px solid color-mix(in oklab, var(--edge-summary) 25%, var(--rule));
+}
+.executed-badge .eb-link:hover,
+.executed-badge .eb-link:focus-visible {
+  text-decoration: underline !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .executed-badge .eb-dot { animation: none; }
+}
+
 /* lean learn block — Learning Objectives / Key Takeaways */
 .learn-block {
   border-left: 2px solid var(--accent);
