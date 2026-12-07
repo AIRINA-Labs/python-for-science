@@ -84,7 +84,7 @@
     "href": "curriculum.html#supplements",
     "title": "Full curriculum",
     "section": "Supplements",
-    "text": "Supplements\n\n LP Prerequisites labInstall Python, set up Jupyter or JupyterLab, verify your environment. ~20 min setup   L0 Lab 0 — Markdown + notebook basicsA cheat sheet for Markdown, LaTeX in notebooks, and cell types. ~30 min setup   C1 Challenge 1 — BeginnerSmall exercises covering variables, strings, loops, and basic I/O. ~60 min beginner   C2 Challenge 2 — IntermediateContainers, functions, recursion, errors, and small design decisions. ~60 min intermediate   C3 Challenge 3 — AdvancedOOP, comprehensions, generators, decorators, context managers. ~60 min advanced",
+    "text": "Supplements\n\n LP Prerequisites labInstall Python, set up Jupyter or JupyterLab, verify your environment. ~20 min setup   L0 Lab 0 — Markdown + notebook basicsA cheat sheet for Markdown, LaTeX in notebooks, and cell types. ~30 min setup   C1 Challenge 1 — BeginnerSmall exercises covering variables, strings, loops, and basic I/O. ~60 min beginner   C2 Challenge 2 — IntermediateContainers, functions, recursion, errors, and small design decisions. ~60 min intermediate   C3 Challenge 3 — AdvancedOOP, comprehensions, generators, decorators, context managers. ~60 min advanced   AB Algorithms bonusThe original L13 problem set — sorting, searching, dynamic programming, graph basics. ~90 min advanced",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Full curriculum</span>"
     ]

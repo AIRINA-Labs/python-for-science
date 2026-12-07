@@ -1339,7 +1339,6 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<a class="skip-link" href="#quarto-content">Skip to content</a>
 <script>
 // site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
 // Degrades gracefully if JS is disabled.
@@ -1376,7 +1375,14 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
     const update = () => {
       const rect = main.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
-      if (total <= 0) { fill.style.width = '100%'; return; }
+      if (total <= 0) {
+        // Content fits the viewport — hide the bar entirely rather than
+        // leaving a filled 100% strip at the top.
+        fill.style.width = '0%';
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = '';
       const scrolled = Math.max(0, Math.min(total, -rect.top));
       fill.style.width = ((scrolled / total) * 100).toFixed(1) + '%';
     };
@@ -1413,6 +1419,9 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
       if (visible[0]) setActive(visible[0].target.id);
     }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
     headings.forEach(h => io.observe(h));
+    // Mark the first heading active immediately so the TOC isn't empty
+    // on initial load — the observer only fires on scroll.
+    setActive(headings[0].id);
   }
 
   // 4. Command palette (⌘K / Ctrl+K) — fuzzy search every lecture + path
@@ -1444,6 +1453,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
     { num:'C1', part:'Supplements',      title:'Challenge 1 — Beginner',              slug:'challenge-1',          kw:'challenge exercise beginner', time:60, group:'supplements' },
     { num:'C2', part:'Supplements',      title:'Challenge 2 — Intermediate',          slug:'challenge-2',          kw:'challenge exercise intermediate', time:60, group:'supplements' },
     { num:'C3', part:'Supplements',      title:'Challenge 3 — Advanced',              slug:'challenge-3',          kw:'challenge exercise advanced', time:60, group:'supplements' },
+    { num:'AB', part:'Supplements',      title:'Algorithms bonus',                    slug:'algorithms-bonus',     kw:'algorithms sorting searching dynamic programming graph recursion bonus', time:90, group:'supplements' },
   ];
 
   function scoreItem(item, q) {
@@ -1517,7 +1527,7 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
       <div class="cmdk-input-wrap">
         <span class="cmdk-prompt" aria-hidden="true">&gt;&gt;&gt;</span>
         <input id="cmdk-label" class="cmdk-input" type="search" autocomplete="off" spellcheck="false"
-               placeholder="Jump to a lecture — type a topic, a number, or <span class='literal'>numpy</span>" />
+               placeholder='Jump to a lecture — type a topic, a number, or "numpy"' />
         <span class="cmdk-esc" aria-hidden="true">Esc</span>
       </div>
       <div class="cmdk-list" role="listbox" aria-label="Lecture results"></div>
@@ -1532,8 +1542,6 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
     `;
 
     const input = dialog.querySelector('.cmdk-input');
-    // placeholder cannot contain HTML — strip the fake span
-    input.setAttribute('placeholder', 'Jump to a lecture — type a topic, a number, or "numpy"');
     const list = dialog.querySelector('.cmdk-list');
 
     document.body.appendChild(backdrop);
