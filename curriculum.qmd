@@ -1,7 +1,7 @@
 ---
 title: "Full curriculum"
-pagetitle: "Full curriculum — PyPro-SCiDaS"
-description: "The 18-lecture + 5-supplement curriculum, grouped into four parts with per-lecture summaries."
+pagetitle: "Full curriculum"
+description: "The 18-lecture + 6-supplement curriculum, grouped into four parts with per-lecture summaries."
 image: assets/og/landing.png
 page-layout: full
 toc: false
@@ -9,6 +9,7 @@ format:
   html:
     include-in-header:
       text: |
+        <link rel="canonical" href="https://airina-labs.github.io/python-for-science/curriculum.html">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -188,6 +189,12 @@ Grouped into four parts. Each lecture is a Jupyter notebook you can read online,
 <span class="num">C3</span>
 <span class="title">Challenge 3 — Advanced<br><span class="summary">OOP, comprehensions, generators, decorators, context managers.</span></span>
 <span class="meta">~60 min</span>
+<span class="chip advanced">advanced</span>
+</a>
+<a class="lecture-row" href="supplements/algorithms-bonus.html">
+<span class="num">AB</span>
+<span class="title">Algorithms bonus<br><span class="summary">The original L13 problem set — sorting, searching, dynamic programming, graph basics.</span></span>
+<span class="meta">~90 min</span>
 <span class="chip advanced">advanced</span>
 </a>
 :::

@@ -1,20 +1,66 @@
 ---
 title: "PyPro-SCiDaS"
-pagetitle: "PyPro-SCiDaS — Python for Scientific Computing & Data Science"
+pagetitle: "Python for Scientific Computing & Data Science"
 description: "An 18-lecture initiation to Python for students in mathematics, physics, engineering, and data science."
 author: "Yaé Ulrich Gaba"
 image: assets/og/landing.png
 toc: false
 page-layout: full
+title-block-style: none
 format:
   html:
     include-in-header:
       text: |
         <meta name="color-scheme" content="dark light">
+        <link rel="canonical" href="https://airina-labs.github.io/python-for-science/">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Course",
+          "name": "PyPro-SCiDaS — Python for Scientific Computing & Data Science",
+          "description": "An 18-lecture, hands-on initiation to Python for graduate and senior-undergraduate students in mathematics, physics, engineering, and the data sciences. Covers the shell, Git, the Python core, NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs — all in executable Jupyter notebooks.",
+          "url": "https://airina-labs.github.io/python-for-science/",
+          "image": "https://airina-labs.github.io/python-for-science/assets/og/landing.png",
+          "inLanguage": "en",
+          "educationalLevel": "Graduate, senior undergraduate",
+          "teaches": [
+            "Python programming", "NumPy", "Matplotlib", "Pandas",
+            "Scientific computing", "Data analysis", "Jupyter notebooks",
+            "Shell and Git for scientific work", "Object-oriented programming",
+            "Decorators and context managers", "HTTP APIs"
+          ],
+          "numberOfCredits": 18,
+          "educationalCredentialAwarded": "Self-paced completion",
+          "learningResourceType": "Online course",
+          "isAccessibleForFree": true,
+          "author": {
+            "@type": "Person",
+            "name": "Yaé Ulrich Gaba",
+            "url": "https://ygaba.com"
+          },
+          "provider": {
+            "@type": "Organization",
+            "name": "AIRINA Labs",
+            "sameAs": "https://github.com/AIRINA-Labs"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "category": "Free"
+          },
+          "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "Online",
+            "courseWorkload": "PT24H"
+          }
+        }
+        </script>
 ---
 
 :::: {.hero}
