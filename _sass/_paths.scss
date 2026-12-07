@@ -29,26 +29,37 @@
   .path-tiles { grid-template-columns: 1fr; }
 }
 
+/* Per-tile accent — mirrors the duotone icon color. Each tile's
+   background wash, border, hover glow, meta label, and open-state
+   border all derive from --_pa so the four paths differentiate at
+   a glance, not just via the icon. */
+.path-tile#path-sci  { --_pa: #facc15; }  /* Scientific — gold */
+.path-tile#path-cs   { --_pa: #60a5fa; }  /* For CS — Python blue */
+.path-tile#path-ml   { --_pa: #34d399; }  /* Data & ML — emerald */
+.path-tile#path-math { --_pa: #c4b5fd; }  /* Numerics & Math — violet */
+
 /* ------- the tile (collapsed) ------- */
 .path-tile {
-  background: var(--bg-elev);
-  border: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--_pa, var(--accent)) 7%, var(--bg-elev));
+  border: 1px solid color-mix(in oklab, var(--_pa, var(--accent)) 22%, var(--rule));
   border-radius: var(--radius-lg);
   padding: 0;
   transition: border-color var(--dur-fast) var(--ease),
-              box-shadow var(--dur-fast) var(--ease),
-              transform var(--dur-fast) var(--ease);
+              background    var(--dur-fast) var(--ease),
+              box-shadow    var(--dur-fast) var(--ease),
+              transform     var(--dur-fast) var(--ease);
   overflow: hidden;
 }
 .path-tile:not([open]):hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-md);
+  background: color-mix(in oklab, var(--_pa, var(--accent)) 12%, var(--bg-elev));
+  border-color: var(--_pa, var(--accent));
+  box-shadow: 0 14px 36px -16px color-mix(in oklab, var(--_pa, var(--accent)) 35%, transparent);
   transform: translateY(-2px);
 }
 .path-tile[open] {
   grid-column: 1 / -1;
-  border-color: var(--accent);
-  box-shadow: 0 16px 48px -20px var(--accent-glow);
+  border-color: var(--_pa, var(--accent));
+  box-shadow: 0 16px 48px -20px color-mix(in oklab, var(--_pa, var(--accent)) 40%, transparent);
 }
 
 /* summary = the always-visible tile header */
@@ -88,7 +99,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--_pa, var(--accent));
   display: block;
   margin-bottom: var(--sp-2);
 }
@@ -211,8 +222,8 @@
   border-radius: 999px;
   font-weight: 600;
   font-size: var(--fs-sm);
-  background: var(--accent);
-  color: var(--accent-fg) !important;
+  background: var(--_pa, var(--accent));
+  color: #0f172a !important;
   text-decoration: none !important;
   letter-spacing: -0.005em;
   margin: var(--sp-2) 0 var(--sp-4);
@@ -222,8 +233,8 @@
 .path-cta:hover,
 .path-cta:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -10px var(--accent-glow);
-  color: var(--accent-fg) !important;
+  box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--_pa, var(--accent)) 50%, transparent);
+  color: #0f172a !important;
 }
 
 .path-next {
