@@ -578,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="python" class="level2">
 <h2 class="anchored" data-anchor-id="python">Python</h2>
-<p>You first need to set up a Python environment (if you do not have done so already). The easiest way to do this is by installing <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, which will install Python as well as a set of commonly used packages. We will be using Python 3, so be sure to install the right version. Always install a 64-bit installer (if your machine supports it), and we recommend using Python 3.13 (3.11+ will also work).</p>
+<p>You first need to set up a Python environment (if you do not have done so already). The easiest way to do this is by installing <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, which will install Python as well as a set of commonly used packages. We will be using Python 3, so be sure to install the right version. Always install a 64-bit installer (if your machine supports it), and we recommend using Python 3.15 (3.11+ will also work).</p>
 <p>If you are completely new to Python, we recommend reading the <a href="https://github.com/jakevdp/PythonDataScienceHandbook">Python Data Science Handbook</a> or taking an introductory online course, such as the <a href="https://www.programiz.com/python-programming">Definite Guide to Python</a>, the <a href="https://github.com/jakevdp/WhirlwindTourOfPython">Whirlwind Tour of Python</a>, or <a href="https://www.python-course.eu/">this Python Course</a>. If you like a step-by-step approach, try the <a href="https://realpython.com/learning-paths/python-basics/">realpython.com — Python Basics path</a>.</p>
 <p>To practice your skills, try some <a href="https://www.hackerrank.com/domains/python">Hackerrank challenges</a>.</p>
 <section id="os-specific-notes" class="level3">
@@ -592,8 +592,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This procedure has been known to work using Miniconda3 and Python 3.10 on M1 chips:</p>
 <pre><code>cd to your miniconda directory
 conda install -c conda-forge cvxpy
-pip install "tensorflow"
-pip install "&lt;!-- removed: 2021-era Apple Silicon workarounds are no longer needed --&gt;"</code></pre>
+pip install "tensorflow"</code></pre>
 <p>The conda install of <code>cvxpy</code> is to resolve issues with libraries with poor M1 support (e.g.&nbsp;<code>fancyimpute</code>)</p>
 </section>
 </section>
@@ -603,7 +602,7 @@ pip install "&lt;!-- removed: 2021-era Apple Silicon workarounds are no longer n
 <section id="using-conda" class="level4">
 <h4 class="anchored" data-anchor-id="using-conda">Using conda</h4>
 <p>To create a new conda environment called ‘mlcourse’ (or whatever you like), run</p>
-<pre><code>conda create -n mlcourse python=3.13</code></pre>
+<pre><code>conda create -n mlcourse python=3.15</code></pre>
 <p>You activate the environment with <code>conda activate mlcourse</code> and deacticate it with <code>conda deactivate</code>.</p>
 </section>
 <section id="using-virtualenv" class="level4">

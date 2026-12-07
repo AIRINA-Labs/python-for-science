@@ -708,7 +708,7 @@ You have satellite imagery data: a 1000×1000 grid of pixel brightness values. U
 NumPy is the foundation of scientific Python. It replaces slow Python loops with fast, vectorized C-level operations on multi-dimensional arrays. Every data science library (Pandas, Matplotlib, Scikit-learn) is built on top of it.
 </p>
 </div>
-<p><a href="https://docs.scipy.org/doc/numpy/reference/">The NumPy Reference</a>.</p>
+<p><a href="https://numpy.org/doc/stable/reference/">The NumPy Reference</a>.</p>
 <p><a id="what-is-numpy"></a></p>
 <section id="what-is-numpy" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-numpy">What is NumPy?</h2>
@@ -975,7 +975,7 @@ E= [[0.08360895 0.72610431]
  [0.51335217 0.31084629]]</code></pre>
 </div>
 </div>
-<p>You can read about other methods of array creation <a href="https://docs.scipy.org/doc/numpy/user/basics.creation.html#arrays-creation">in the documentation</a>.</p>
+<p>You can read about other methods of array creation <a href="https://numpy.org/doc/stable/user/basics.creation.html#arrays-creation">in the documentation</a>.</p>
 <hr>
 <p>Exercise: <strong>Creating arrays using functions</strong></p>
 <blockquote class="blockquote">
@@ -1036,7 +1036,7 @@ x3 size:  60</code></pre>
 <span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>], dtype<span class="op">=</span>np.int64)   <span class="co"># Force a particular datatype</span></span>
 <span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dtype)                         <span class="co"># Prints "int64"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>You can read all about numpy datatypes <a href="https://docs.scipy.org/doc/numpy/reference/arrays.dtypes.html">in the documentation</a>.</p>
+<p>You can read all about numpy datatypes <a href="https://numpy.org/doc/stable/reference/arrays.dtypes.html">in the documentation</a>.</p>
 <div class="transition-bridge banner-back-to-toc">
 Now that we can create arrays, we need to <strong>access specific elements</strong> and sub-arrays. NumPy’s indexing is powerful and flexible.
 </div>
@@ -1262,18 +1262,18 @@ With arrays created and elements accessible, let’s put them to work: <strong>m
 <span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">11</span>, <span class="dv">12</span>])</span>
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Inner product of vectors; both produce 219</span></span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v.dot(w))</span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(v, w))</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v <span class="op">@</span> w)</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(v <span class="op">@</span> w)</span>
 <span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / vector product; both produce the rank 1 array [29 67]</span></span>
-<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(v))</span>
-<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, v))</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">@</span> v)</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">@</span> v)</span>
 <span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrix / matrix product; both produce the rank 2 array</span></span>
 <span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a><span class="co"># [[19 22]</span></span>
 <span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a><span class="co">#  [43 50]]</span></span>
-<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dot(y))</span>
-<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.dot(x, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">@</span> y)</span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">@</span> y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Numpy provides many useful functions for performing computations on arrays; one of the most useful is <code>sum</code></p>
 <div id="cell-63" class="cell">
@@ -1285,7 +1285,7 @@ With arrays created and elements accessible, let’s put them to work: <strong>m
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">sum</span>(x, axis<span class="op">=</span><span class="dv">0</span>))  <span class="co"># Compute sum of each column; prints "[4 6]"</span></span>
 <span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">sum</span>(x, axis<span class="op">=</span><span class="dv">1</span>))  <span class="co"># Compute sum of each row; prints "[3 7]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>You can find the full list of mathematical functions provided by numpy <a href="https://docs.scipy.org/doc/numpy/reference/routines.math.html">in the documentation</a>.</p>
+<p>You can find the full list of mathematical functions provided by numpy <a href="https://numpy.org/doc/stable/reference/routines.math.html">in the documentation</a>.</p>
 <div class="transition-bridge banner-back-to-toc">
 What if you have a custom Python function and want it to run on every element of an array? <strong>Vectorization</strong> makes this fast.
 </div>
@@ -1335,7 +1335,7 @@ What if you have a custom Python function and want it to run on every element of
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># it even works with scalar input</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>Theta(<span class="op">-</span><span class="fl">1.2</span>), Theta(<span class="fl">2.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Numpy provides many more functions for manipulating arrays; you can see the full list <a href="https://docs.scipy.org/doc/numpy/reference/routines.array-manipulation.html">in the documentation</a>.</p>
+<p>Numpy provides many more functions for manipulating arrays; you can see the full list <a href="https://numpy.org/doc/stable/reference/routines.array-manipulation.html">in the documentation</a>.</p>
 <p><a id="broadcasting"></a></p>
 </section>
 <section id="broadcasting" class="level2">
@@ -1405,7 +1405,7 @@ What if you have a custom Python function and want it to run on every element of
 <li><p>After broadcasting, each array behaves as if it had shape equal to the elementwise maximum of shapes of the two input arrays.</p></li>
 <li><p>In any dimension where one array had size 1 and the other array had size greater than 1, the first array behaves as if it were copied along that dimension</p></li>
 </ol>
-<p>If this explanation does not make sense, try reading the explanation from the <a href="https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html">documentation</a> Functions that support broadcasting are known as universal functions. You can find the list of all universal functions <a href="https://docs.scipy.org/doc/numpy/reference/ufuncs.html#available-ufuncs">in the documentation</a>.</p>
+<p>If this explanation does not make sense, try reading the explanation from the <a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">documentation</a> Functions that support broadcasting are known as universal functions. You can find the list of all universal functions <a href="https://numpy.org/doc/stable/reference/ufuncs.html#available-ufuncs">in the documentation</a>.</p>
 <div id="cell-84" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>Here are some applications of broadcasting:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
