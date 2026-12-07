@@ -36,6 +36,30 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.6 — Forme (2026-12-08)
+
+**Objectif :** corriger les problèmes de forme mécanisables identifiés en §2.2 et §3-7 de `AUDIT.md`. HTML cassé lab-0 (vrai bug de rendu Quarto), PEP 8 L07 (camelCase → snake_case), codecogs supprimés. TOC L11 non traitée : déjà cachée par défaut via `nav.toc-block { display: none }`, Quarto fournit la TOC auto à droite — pas un bug de rendu.
+
+**Script :** `scripts/apply_passe_3_6_form.py` (sentinel `passe-3-6-v1`). Idempotent.
+
+**30 changes sur 2 notebooks.**
+
+| Calepin | Cellules | Avant | Après | Raison |
+|---|---|---|---|---|
+| `supplements/lab-0.ipynb` | 3 | `<left>` | `<div style="text-align:left">` | `<left>` HTML2 obsolète, jamais standard HTML5 |
+| `supplements/lab-0.ipynb` | 6, 49, 50 | `<font color=X>Text</span>` (mismatched tags) | `<span style="color:X">Text</span>` | `<font>` deprecated HTML4 depuis ~2000, retiré HTML5. Les `</span>` fermaient mal l'ouverture `<font>` |
+| `supplements/lab-0.ipynb` | 114, 115, 116, 117, 118, 119, 120, 121 | Images via `latex.codecogs.com/svg.latex?...` | Cellules **supprimées** | Service tiers instable (pannes 2023-2024) et redondant avec MathJax natif Quarto qui rend le même LaTeX |
+| `lectures/07-functions.ipynb` | 18, 19, 24, 25, 26, 27, 28, 29, 46, 47, 48, 49, 50, 55, 56, 58, 59, 60 | `surfaceVolumeSphere`, `volumeSphere`, `tableMultiplication`, `squareArea`, `myFunction`, `unDict` | `surface_volume_sphere`, `volume_sphere`, `multiplication_table`, `square_area`, `my_function`, `un_dict` | PEP 8 impose `snake_case` pour les fonctions. Les 6 renommages sont propagés à tous les call sites via `\b{nom}\b` |
+
+**Non appliqué dans cette passe :**
+- **L11 TOC désynchronisée** : la cellule `nav.toc-block` est cachée par défaut via CSS (`_banners.scss` ligne 217). Quarto fournit la TOC auto dans la right-rail. Pas un bug visible en production — nettoyage source reporté à passe cosmétique future
+- **L00 densité emojis** : décision éditoriale (combien d'emojis à retirer par section). À arbitrer manuellement
+- **Typographie française** (guillemets « », espaces insécables) : décision éditoriale sur la langue cible du cours
+
+**Validation :** CI `execute-notebooks.yml` à déclencher.
+
+---
+
 ## Passe 3.2 — API modernization (2026-12-08)
 
 **Objectif :** corriger les 🟠 APIs obsolètes identifiées en §2.2 de `AUDIT.md`, avec des remplacements text-based conservateurs. Les refactors éditoriaux plus lourds (f-strings vs `.format()`, `pathlib` systématique, OO matplotlib comme principal) restent à faire via édition manuelle ciblée.
