@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-51b726036a85f472a95f17f67029f3c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1d061a69f38c54ef3372840dd3048753.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9510dd5af42b3a5f50be70379b35713a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1f520ec5bd82c2ded5504b21e55651f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2259,6 +2259,92 @@ NumPy and Matplotlib are essential libraries for numerical computing and plottin
     insertFooterResetLink();
   }
 
+  // 10. Lorenz-attractor hero canvas — a small scientific-computing
+  //     motif in place of the old generic scatter+line SVG. Uses the
+  //     site's duotone palette (gold → blue → violet) so the animation
+  //     reads as part of the brand, not stock SaaS particles.
+  function initHeroAttractor() {
+    const canvas = document.querySelector('.hero-attractor');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function fit() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width  = Math.max(1, Math.round(rect.width  * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.fillStyle = '#050816';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    fit();
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fit, 200);
+    });
+
+    // Lorenz: dx/dt = σ(y-x), dy/dt = x(ρ-z)-y, dz/dt = xy-βz
+    const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.006;
+    let x = 0.01, y = 0, z = 0, step = 0;
+    const palette = [[253, 204, 21], [96, 165, 250], [196, 181, 253]];
+
+    function project(X, Z) {
+      const w = canvas.width, h = canvas.height;
+      const scale = Math.min(w, h) / 58;
+      return { x: w / 2 + X * scale, y: h * 0.86 - Z * scale * 0.9 };
+    }
+    function colorAt(n) {
+      const phase = (n / 2800) % palette.length;
+      const i0 = Math.floor(phase), i1 = (i0 + 1) % palette.length;
+      const t = phase - i0;
+      const c0 = palette[i0], c1 = palette[i1];
+      return [
+        Math.round(c0[0] * (1 - t) + c1[0] * t),
+        Math.round(c0[1] * (1 - t) + c1[1] * t),
+        Math.round(c0[2] * (1 - t) + c1[2] * t),
+      ];
+    }
+    function stepOnce() {
+      const prev = project(x, z);
+      const dx = sigma * (y - x) * dt;
+      const dy = (x * (rho - z) - y) * dt;
+      const dz = (x * y - beta * z) * dt;
+      x += dx; y += dy; z += dz;
+      const cur = project(x, z);
+      const [r, g, b] = colorAt(step);
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(cur.x, cur.y);
+      ctx.stroke();
+      step++;
+    }
+
+    if (reduced) {
+      // Static snapshot — one dense frame, no animation afterward.
+      for (let i = 0; i < 7000; i++) stepOnce();
+      return;
+    }
+
+    function frame() {
+      // 5% fade on the whole canvas each frame — creates persistent
+      // trails without cumulative brightness drift.
+      ctx.fillStyle = 'rgba(5, 8, 22, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < 8; i++) stepOnce();
+      requestAnimationFrame(frame);
+    }
+    // Let the attractor settle onto the butterfly before starting
+    // the visible trail.
+    for (let i = 0; i < 500; i++) stepOnce();
+    ctx.fillStyle = '#050816';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    requestAnimationFrame(frame);
+  }
+
   function init() {
     try { setPartTheme(); }    catch (e) {}
     try { enhanceSidebar(); }  catch (e) {}
@@ -2268,6 +2354,7 @@ NumPy and Matplotlib are essential libraries for numerical computing and plottin
     try { openPathFromHash(); } catch (e) {}
     try { initRevealOnScroll(); } catch (e) {}
     try { initLectureProgress(); } catch (e) {}
+    try { initHeroAttractor(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
