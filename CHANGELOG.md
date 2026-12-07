@@ -36,6 +36,79 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.3 — Python 3.10+ features (2026-12-08)
+
+**Objectif :** combler les lacunes « cible 3.15 vs enseignement 3.8 » identifiées en §2.3 de `AUDIT.md`. 5 nouvelles sections pédagogiques insérées dans les leçons concernées, pas des mutations éparses.
+
+**Script :** `scripts/apply_passe_3_3_python310.py` (sentinel `passe-3-3-v1`). Idempotent via `nb.metadata["pypro_passes"]`.
+
+**23 cellules Python 3.10+ insérées sur 5 notebooks.**
+
+### L06 — `match/case` + walrus `:=` (5 cellules à pos 44, avant Key takeaways)
+
+Nouvelle section « Structural pattern matching — `match/case` (Python 3.10+) » :
+
+- Démo `classify(point)` qui pattern-matche `(0, 0)`, `(0, y)`, `(x, 0)`, `(x, y) if x == y`, `_`
+- Les 5 features clés : capture de variables, guard clauses, wildcard `_`, class patterns (dataclasses destructurés par attribut), OR patterns `1 | 2 | 3`
+- Quand préférer `match/case` à `if/elif` : dispatch sur structure (shapes, tagged unions, AST walks)
+
+Suivie de « The walrus operator `:=` (Python 3.8+) » : assignment expressions, démo squared-and-filter en un pass, canonical `while (line := next(lines, '')):` loop.
+
+### L07 — Modern type annotations (3 cellules à pos 90, avant Key takeaways)
+
+Nouvelle section « Modern type annotations (Python 3.10+) » avec exemple exécuté :
+
+- `surface_volume_sphere(radius: float) -> tuple[float, float]`
+- `find_user(user_id: int, users: dict[int, str]) -> str | None`
+- `norm(vec: list[float]) -> float`
+
+Reading guide : `tuple[float, float]` (fixed-length), `dict[int, str]` (3.9+), `str | None` (3.10+ remplace `Optional`), `list[float]`. Rappel : type hints non enforced à runtime — utiliser `mypy`, `pyright`, `ruff check`. Annoter les boundaries, laisser les helpers internes libres.
+
+### L08 — `@functools.cache` + `perf_counter` (4 cellules à pos 27, avant Key takeaways)
+
+Nouvelle section « Memoization done right — `@functools.cache` (Python 3.9+) » :
+
+- Comparaison `fib_naive` vs `@cache fib_cached` sur `n=32` avec `perf_counter`
+- Rapport speedup imprimé + `cache_info()`
+- Caveats : arguments hashables, `fn.cache_clear()`, `lru_cache(maxsize=N)` pour bornes, `sys.getrecursionlimit()`
+- Démo `RecursionError` sur `fact(2000)` + fix `sys.setrecursionlimit(3000)` avec warning stack overflow
+
+Comble l'omission marquée dans l'audit : L08 utilisait `@lru_cache` sans introduction, et ne benchmark-ait jamais la différence.
+
+### L09 — `breakpoint()` + `raise from` + `ExceptionGroup` (5 cellules à pos 56, avant la zone transition-bridge)
+
+Trois sous-sections :
+
+1. **`breakpoint()`** (Python 3.7+) : remplace `import pdb; pdb.set_trace()`. Variables d'env `PYTHONBREAKPOINT=0` (disable) ou `PYTHONBREAKPOINT=ipdb.set_trace` (reroute). Articulation avec Jupyter `%debug` / `%pdb on` (les notebooks gardent leur ergonomie).
+2. **`raise ... from ...`** : exemple `ConfigError` encapsulant `KeyError` et `ValueError`, avec `__cause__` imprimé pour montrer la chaîne de causalité.
+3. **`ExceptionGroup` + `except*`** (Python 3.11+) : contextualisé via `asyncio.TaskGroup`, bloc `except* ConnectionError as eg` / `except* ValueError as eg`. Pointeur vers L17 (async).
+
+### L13 — Modern dataclass + `typing.Self` + `typing.Protocol` + `abc.ABC` (6 cellules à pos 49, avant Key takeaways)
+
+Deux sous-sections musclées :
+
+1. **`@dataclass(slots=True, frozen=True, kw_only=True)`** avec `Point` :
+   - `slots=True` : 20-40 % de mémoire en moins, attribute access plus rapide
+   - `frozen=True` : immutable → hashable → usable comme clé de dict (démo cache)
+   - `kw_only=True` : prévient les bugs d'ordre d'arguments
+   - `from_polar(cls, r, theta) -> Self` : classmethod constructor avec `typing.Self` (3.11+) qui propage le type au subclass
+
+2. **Abstract bases — `abc.ABC` vs `typing.Protocol`** :
+   - Nominal (`Shape(ABC)` avec `@abstractmethod`) : TypeError à l'instanciation si incomplete
+   - Structural (`SupportsArea(Protocol)`) : duck typing avec teeth, `Circle` matche sans hériter
+   - Règle d'arbitrage : nominal pour hiérarchies fermées (ton codebase), structural pour API surfaces (la version Python des interfaces Go)
+
+Remplace le pattern `raise NotImplementedError` précédemment enseigné, et comble les omissions `slots=True`, `frozen=True`, `typing.Self`, `typing.Protocol` listées dans l'audit.
+
+**Non appliqué dans cette passe :**
+- `itertools.chain/product/groupby/accumulate/pairwise/batched` en L14 : nouvelle section plus substantielle, mérite son propre pass
+- `yield from` délégation en L14 : même raison
+- `functools.cached_property` + `Self` en L16 : L16 décorateurs, à articuler avec Passe 3.5
+- Copy-on-Write pandas (2.0+) + PyArrow backend en L15 : réservé à Passe 3.5 (Scientific Stack)
+- `pathlib.Path` systématique : touche tous les notebooks, à trancher éditorialement (une passe "pathlib-partout" ou acceptation du mix)
+
+---
+
 ## Passe 3.4 — Pédagogie manquante (2026-12-08)
 
 **Objectif :** combler les lacunes conceptuelles majeures identifiées en §1.2.6 et §2.3 de `AUDIT.md`. 5 nouvelles sections pédagogiques insérées à des emplacements choisis, pas juste des remplacements.
