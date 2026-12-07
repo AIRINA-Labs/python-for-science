@@ -255,6 +255,29 @@
   text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 var(--sp-2);
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+/* "~60 min" chip injected by site-include.html::insertLearnTime()
+   into the .learn-heading. Mono caps, muted color, divider rule to
+   the left. */
+.learn-block .learn-heading .learn-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  padding-left: var(--sp-2);
+  border-left: 1px solid color-mix(in oklab, var(--accent) 30%, var(--rule));
+  text-transform: uppercase;
+}
+.learn-block .learn-heading .learn-time .lt-icon {
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--accent);
 }
 .learn-block p { margin: var(--sp-1) 0; }
 .learn-block ul { margin: var(--sp-1) 0 2px; padding-left: var(--sp-2); list-style: none; }
