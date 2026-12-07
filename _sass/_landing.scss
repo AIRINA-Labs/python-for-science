@@ -7,6 +7,30 @@
 body:has(.hero) #title-block-header,
 body:has(.hero) header.quarto-title-block { display: none; }
 
+/* Marketing-style landing: when the page carries .hero, drop the
+   sidebar entirely + let main content fill the viewport width.
+   Belt-and-suspenders in case 'sidebar: false' in YAML doesn't
+   fully strip the column (it usually doesn't in book format). */
+body:has(.hero) #quarto-sidebar,
+body:has(.hero) .quarto-sidebar-collapse-item,
+body:has(.fourohfour) #quarto-sidebar {
+  display: none !important;
+}
+body:has(.hero) main#quarto-document-content,
+body:has(.hero) main.content,
+body:has(.fourohfour) main.content {
+  grid-column: 1 / -1 !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--sp-5);
+  padding-right: var(--sp-5);
+}
+body:has(.hero) .quarto-container.page-full,
+body:has(.fourohfour) .quarto-container.page-full {
+  grid-template-columns: 1fr !important;
+}
+
 .hero {
   position: relative;
   padding: var(--sp-8) var(--sp-5) var(--sp-9);
