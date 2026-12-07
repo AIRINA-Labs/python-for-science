@@ -118,7 +118,7 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 
 ::: {.landing-intro}
 
-Python is where modern science computes. The analysis in the paper, the figure next to the caption, the notebook attached to the preprint — more and more of it is written in Python. Eighteen lectures take you from the shell to real data pipelines, assuming you already know the math of your field and want to compute with it.
+Python is where modern science computes. The analysis in the paper, the figure next to the caption, the notebook attached to the preprint — most of it now written in Python. Eighteen lectures take you from the shell to real data pipelines.
 
 The order is opinionated. **Shell and Git come first** because scientific Python runs inside them, not around them. The **language core** is next, then **NumPy, Matplotlib, and Pandas**. The last five lectures cover the **engineering layer** — writing scripts worth opening in two years without a wince.
 
