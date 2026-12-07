@@ -36,6 +36,43 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.3bis — Reliquats Python 3.10+ (2026-12-08)
+
+**Objectif :** finir le périmètre « Python 3.10+ absent » que la Passe 3.3 avait repoussé : `itertools` + `yield from` en L14, `functools.cached_property` en L16.
+
+**Script :** `scripts/apply_passe_3_3bis_itertools_cached.py` (sentinel `passe-3-3bis-v1`). Idempotent.
+
+**12 cellules insérées sur 2 notebooks.**
+
+### L14 — `itertools` essentials + `yield from` (8 cellules à pos 45, avant Key takeaways)
+
+**Sous-section 1 — `itertools` essentials** :
+
+- `chain`, `product`, `groupby`, `accumulate` démontrés sur mini-datasets avec explication quand préférer chacun (`product` quand on écrit une boucle imbriquée, `groupby` sur iterable **déjà trié**, `accumulate` avec op binaire pour running-max / cumprod via `operator.mul`)
+- `pairwise` (Python 3.10+) : diffs consécutives, monotone-check
+- `batched` (Python 3.12+) : chunks taille fixe, avec recette de fallback utilisant `islice` + walrus pour 3.8–3.11
+- Note perf : 5-50× speedup vs naïf Python, $O(1)$ mémoire extra, C-implémenté
+
+**Sous-section 2 — `yield from` delegation** :
+
+- Walk DFS d'arbre `dict`/`list`/leaf : `yield from walk(sub)` au lieu du manuel `for x in sub: yield x`
+- Split d'input stream en sous-streams (numbers puis strings)
+- Précision PEP 380 : forwarding de `.send()`, propagation d'exceptions, `StopIteration` — pas juste du sucre syntaxique
+
+### L16 — `@functools.cached_property` (4 cellules à pos 60, avant Key takeaways)
+
+- Démo `Dataset.expensive_stat` sur un `list(range(1_000_000))` — première accès chronometré en ms, second accès en µs (dict lookup pur)
+- Comparaison avec `@property` (recompute) et `@cache` sur méthode (global, hashable `self` requis)
+- Invalidation : `del instance.attrname` + démo stale cached
+- Piège `__slots__` : il faut ajouter le nom aux slots pour que le cache puisse s'écrire
+
+**Non appliqué dans cette passe :**
+- `itertools.islice`, `combinations`, `permutations`, `takewhile`, `dropwhile` : couverts par le recette batched + implicitement familiers
+- `async def` / `async with` / `@asynccontextmanager` en L14/L16/L17 : demande une passe dédiée async
+- `functools.wraps` : à vérifier si pas déjà présent en L16 ; probablement déjà introduit quelque part
+
+---
+
 ## Passe 3.3 — Python 3.10+ features (2026-12-08)
 
 **Objectif :** combler les lacunes « cible 3.15 vs enseignement 3.8 » identifiées en §2.3 de `AUDIT.md`. 5 nouvelles sections pédagogiques insérées dans les leçons concernées, pas des mutations éparses.
