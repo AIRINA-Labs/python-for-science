@@ -241,9 +241,29 @@ nav#quarto-sidebar {
 }
 
 /* Any link without an injected numeral (top-level items, supplements,
-   anything else Quarto emits in future) collapses to a single column. */
+   anything else Quarto emits in future) collapses to a single column.
+   When a .nav-glyph is present (Home / Course map / Full curriculum),
+   the grid picks up a 20px glyph column aligned with lecture-row
+   numerals. */
 #quarto-sidebar .sidebar-link:not(:has(.lec-num)) {
   grid-template-columns: 1fr;
+}
+#quarto-sidebar .sidebar-link:has(.nav-glyph):not(:has(.lec-num)) {
+  grid-template-columns: 20px 1fr;
+}
+#quarto-sidebar .nav-glyph {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-mute);
+  line-height: 1;
+  text-align: center;
+  transition: color var(--dur-fast) var(--ease);
+}
+#quarto-sidebar .sidebar-link:hover .nav-glyph,
+#quarto-sidebar .sidebar-item.active > .sidebar-item-container > .sidebar-link .nav-glyph,
+#quarto-sidebar .sidebar-link.active .nav-glyph {
+  color: var(--accent);
 }
 
 /* Hover + focus */
