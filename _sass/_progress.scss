@@ -1,0 +1,174 @@
+/*-- scss:rules --*/
+/* === Local progress tracker === — browser-local lecture completion
+   state. Touches: sidebar + curriculum row markers, in-page
+   Mark-complete toggle at the end of each lecture, Continue banner on
+   the landing, Reset link in the page footer. All data lives in
+   localStorage under 'pypro-progress' — nothing is sent anywhere. */
+
+/* ---------- Sidebar completed markers ---------- */
+#quarto-sidebar .sidebar-link.progress-completed .lec-num {
+  color: var(--accent) !important;
+}
+#quarto-sidebar .sidebar-link.progress-completed .lec-num::after {
+  content: " ✓";
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.72em;
+  letter-spacing: 0;
+}
+#quarto-sidebar .sidebar-link.progress-completed .chapter-title {
+  opacity: 0.68;
+}
+/* Don't dim the active row even if completed. */
+#quarto-sidebar .sidebar-link.active.progress-completed .chapter-title {
+  opacity: 1;
+}
+
+/* ---------- Curriculum rows ---------- */
+.lecture-row.progress-completed .num {
+  color: var(--edge-summary);
+}
+.lecture-row.progress-completed .num::after {
+  content: " ✓";
+  color: var(--edge-summary);
+  font-weight: 700;
+  font-size: 0.78em;
+}
+.lecture-row.progress-completed .title {
+  opacity: 0.74;
+}
+
+/* ---------- Mark-complete button at end of each lecture ---------- */
+.lecture-progress-wrap {
+  margin: var(--sp-7) 0 var(--sp-5);
+  display: flex;
+  justify-content: center;
+}
+.lecture-progress-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 11px 22px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background   var(--dur-fast) var(--ease),
+    color        var(--dur-fast) var(--ease),
+    transform    var(--dur-fast) var(--ease);
+}
+.lecture-progress-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.lecture-progress-toggle:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+.lecture-progress-toggle.is-completed {
+  background: color-mix(in oklab, var(--edge-summary) 14%, var(--bg-elev));
+  border-color: var(--edge-summary);
+  color: var(--edge-summary);
+}
+.lecture-progress-toggle.is-completed:hover {
+  background: color-mix(in oklab, var(--edge-summary) 20%, var(--bg-elev));
+  border-color: var(--edge-summary);
+  color: var(--edge-summary);
+}
+.lecture-progress-toggle .lpt-check {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Continue banner (landing only) ---------- */
+.continue-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--sp-5);
+  row-gap: 2px;
+  margin: var(--sp-5) 0 var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--accent) 10%, var(--bg-elev));
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--rule));
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition:
+    transform    var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    background   var(--dur-fast) var(--ease);
+}
+.continue-banner:hover {
+  transform: translateX(4px);
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 16%, var(--bg-elev));
+  color: var(--ink) !important;
+}
+.continue-banner .cb-kicker {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.continue-banner .cb-title {
+  grid-column: 1;
+  grid-row: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 48, "SOFT" 40;
+  font-weight: 500;
+  font-size: 1.18rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.continue-banner .cb-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.continue-banner .cb-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: end;
+  font-size: 1.7rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* ---------- Footer reset link ---------- */
+.progress-reset-link {
+  display: inline-block;
+  margin-left: var(--sp-3);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.progress-reset-link:hover,
+.progress-reset-link:focus-visible {
+  color: var(--accent);
+}

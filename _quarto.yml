@@ -94,6 +94,7 @@ format:
         - _sass/_landing.scss
         - _sass/_paths.scss
         - _sass/_command-palette.scss
+        - _sass/_progress.scss
         - _sass/_mobile.scss
       light:
         - cosmo
@@ -107,6 +108,7 @@ format:
         - _sass/_landing.scss
         - _sass/_paths.scss
         - _sass/_command-palette.scss
+        - _sass/_progress.scss
         - _sass/_mobile.scss
     css: []
     include-after-body:
