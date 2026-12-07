@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -533,7 +533,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#loop-with-the-continue-statement" id="toc-loop-with-the-continue-statement" class="nav-link active" data-scroll-target="#loop-with-the-continue-statement">Loop with the continue statement<br></a></li>
+  <li><a href="#loop-with-the-continue-statement" id="toc-loop-with-the-continue-statement" class="nav-link active" data-scroll-target="#loop-with-the-continue-statement">Loop with the continue statement<br></a>
+  <ul class="collapse">
+  <li><a href="#structural-pattern-matching-matchcase-python-3.10" id="toc-structural-pattern-matching-matchcase-python-3.10" class="nav-link" data-scroll-target="#structural-pattern-matching-matchcase-python-3.10">Structural pattern matching — <code>match/case</code> (Python 3.10+)</a></li>
+  <li><a href="#the-walrus-operator-python-3.8" id="toc-the-walrus-operator-python-3.8" class="nav-link" data-scroll-target="#the-walrus-operator-python-3.8">The walrus operator <code>:=</code> (Python 3.8+)</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/06-flow-control.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/06-flow-control.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1346,6 +1350,57 @@ Click to show solution
 <span id="cb39-52"><a href="#cb39-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Primes (2-100): </span><span class="sc">{</span>primes<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
+<section id="structural-pattern-matching-matchcase-python-3.10" class="level2">
+<h2 class="anchored" data-anchor-id="structural-pattern-matching-matchcase-python-3.10">Structural pattern matching — <code>match/case</code> (Python 3.10+)</h2>
+<p>Python 3.10 introduced <code>match/case</code>, a powerful dispatch construct. It is <strong>not</strong> a <code>switch</code> statement — it matches on <strong>structure</strong>, not just equality.</p>
+<div id="110bcba5afe2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify(point):</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">match</span> point:</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>        case (<span class="dv">0</span>, <span class="dv">0</span>):</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="st">"origin"</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>        case (<span class="dv">0</span>, y):</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"on Y axis at y=</span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>        case (x, <span class="dv">0</span>):</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"on X axis at x=</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>        case (x, y) <span class="cf">if</span> x <span class="op">==</span> y:</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"on diagonal at </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>        case (x, y):</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"generic (</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">)"</span></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> _:</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="st">"not a 2D point"</span></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [(<span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">0</span>, <span class="dv">5</span>), (<span class="dv">3</span>, <span class="dv">0</span>), (<span class="dv">4</span>, <span class="dv">4</span>), (<span class="dv">2</span>, <span class="dv">7</span>), [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]]:</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, <span class="st">'→'</span>, classify(p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Key features:</p>
+<ul>
+<li><strong>Capture variables</strong> : <code>case (x, y)</code> binds <code>x</code> and <code>y</code> to the values</li>
+<li><strong>Guard clauses</strong> : <code>case (x, y) if x == y</code> adds a boolean condition</li>
+<li><strong>Wildcard</strong> <code>_</code> : catch-all (always matches)</li>
+<li><strong>Class patterns</strong> : <code>case Point(x=0, y=y)</code> destructures by attribute (works on dataclasses)</li>
+<li><strong>OR patterns</strong> : <code>case 1 | 2 | 3</code> matches any of the values</li>
+</ul>
+<p>Use <code>match/case</code> when you dispatch on structure (shapes, tagged unions, AST walks). For plain value equality with 2-3 branches, <code>if/elif</code> is still clearer.</p>
+</section>
+<section id="the-walrus-operator-python-3.8" class="level2">
+<h2 class="anchored" data-anchor-id="the-walrus-operator-python-3.8">The walrus operator <code>:=</code> (Python 3.8+)</h2>
+<p>The <strong>assignment expression</strong> <code>:=</code> lets you assign a value <strong>and</strong> use it in the same expression. Most useful in <code>while</code> loops and comprehensions.</p>
+<div id="7fc0c843acc5" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Without walrus : compute, assign, test — 3 statements</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>]</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>squared <span class="op">=</span> [x <span class="op">*</span> x <span class="cf">for</span> x <span class="kw">in</span> data]</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>filtered <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> squared <span class="cf">if</span> s <span class="op">&gt;</span> <span class="dv">20</span>]</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'without walrus:'</span>, filtered)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># With walrus : compute-and-filter in one pass</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>filtered <span class="op">=</span> [s <span class="cf">for</span> x <span class="kw">in</span> data <span class="cf">if</span> (s <span class="op">:=</span> x <span class="op">*</span> x) <span class="op">&gt;</span> <span class="dv">20</span>]</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'with walrus:   '</span>, filtered)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Canonical read-until-empty loop</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> <span class="bu">iter</span>([<span class="st">'first'</span>, <span class="st">'second'</span>, <span class="st">'third'</span>, <span class="st">''</span>])</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> (line <span class="op">:=</span> <span class="bu">next</span>(lines, <span class="st">''</span>)):</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'got:'</span>, line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
@@ -1381,6 +1436,7 @@ List comprehensions (<code>[x**2 for x in range(10)]</code>) provide a concise w
 </div>
 
 
+</section>
 
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

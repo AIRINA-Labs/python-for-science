@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -543,6 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" id="toc-using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py" class="nav-link" data-scroll-target="#using-this-module.-we-import-the-function-cube-from-the-file-cube_m.py">Using this module. we import the function cube() from the file cube_m.py:<br></a>
   <ul class="collapse">
   <li><a href="#name-resolution-the-legb-rule" id="toc-name-resolution-the-legb-rule" class="nav-link" data-scroll-target="#name-resolution-the-legb-rule">Name resolution : the LEGB rule</a></li>
+  <li><a href="#modern-type-annotations-python-3.10" id="toc-modern-type-annotations-python-3.10" class="nav-link" data-scroll-target="#modern-type-annotations-python-3.10">Modern type annotations (Python 3.10+)</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/07-functions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -2238,6 +2239,40 @@ Cell <span class="ansi-green-fg ansi-bold">In[37], line 1</span>
 </div>
 <p>Use <code>nonlocal</code> when you have a genuine closure (counter, cache, state machine) and need the inner function to mutate the captured variable. Prefer <strong>passing state explicitly</strong> when you can — a function that reaches up multiple scopes is harder to reason about than one that takes its inputs as parameters.</p>
 <p><code>global</code> is the heavy hammer : use it only when the top-level module truly owns the state (configuration flags, caches at module scope). Overuse of <code>global</code> is the surest sign a program should have been structured as a class or a closure.</p>
+</section>
+<section id="modern-type-annotations-python-3.10" class="level2">
+<h2 data-anchor-id="modern-type-annotations-python-3.10">Modern type annotations (Python 3.10+)</h2>
+<p>Python 3.9+ lets you write generic containers natively (<code>list[int]</code>, <code>dict[str, float]</code>), and Python 3.10+ adds the <code>|</code> syntax for union types. Prefer these over <code>typing.List</code>, <code>typing.Dict</code>, <code>typing.Union</code>, <code>typing.Optional</code>.</p>
+<div id="89c80b6c12f0" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi, sqrt</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surface_volume_sphere(radius: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>]:</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Surface area and volume of a sphere of given radius."""</span></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>    surface <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> pi <span class="op">*</span> radius <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>    volume <span class="op">=</span> <span class="dv">4</span> <span class="op">/</span> <span class="dv">3</span> <span class="op">*</span> pi <span class="op">*</span> radius <span class="op">**</span> <span class="dv">3</span></span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> surface, volume</span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_user(user_id: <span class="bu">int</span>, users: <span class="bu">dict</span>[<span class="bu">int</span>, <span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span>:</span>
+<span id="cb67-10"><a href="#cb67-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return the user name, or None if absent."""</span></span>
+<span id="cb67-11"><a href="#cb67-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> users.get(user_id)</span>
+<span id="cb67-12"><a href="#cb67-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-13"><a href="#cb67-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> norm(vec: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb67-14"><a href="#cb67-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Euclidean norm of a vector."""</span></span>
+<span id="cb67-15"><a href="#cb67-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sqrt(<span class="bu">sum</span>(x <span class="op">*</span> x <span class="cf">for</span> x <span class="kw">in</span> vec))</span>
+<span id="cb67-16"><a href="#cb67-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-17"><a href="#cb67-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(surface_volume_sphere(<span class="fl">1.0</span>))</span>
+<span id="cb67-18"><a href="#cb67-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(find_user(<span class="dv">1</span>, {<span class="dv">1</span>: <span class="st">'Ada'</span>, <span class="dv">2</span>: <span class="st">'Linus'</span>}))</span>
+<span id="cb67-19"><a href="#cb67-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(find_user(<span class="dv">99</span>, {<span class="dv">1</span>: <span class="st">'Ada'</span>}))</span>
+<span id="cb67-20"><a href="#cb67-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(norm([<span class="fl">3.0</span>, <span class="fl">4.0</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Reading guide:</p>
+<ul>
+<li><code>tuple[float, float]</code> — fixed-length 2-tuple of floats (vs <code>tuple[float, ...]</code> for variable length)</li>
+<li><code>dict[int, str]</code> — dict mapping int keys to str values (Python 3.9+, replaces <code>typing.Dict</code>)</li>
+<li><code>str | None</code> — either a string or None (Python 3.10+, replaces <code>Optional[str]</code>)</li>
+<li><code>list[float]</code> — list of floats (replaces <code>typing.List[float]</code>)</li>
+</ul>
+<p>Type hints are <strong>not</strong> enforced at runtime. Use <code>mypy</code>, <code>pyright</code>, or <code>ruff check</code> to catch violations. In scientific code, annotate public functions at module boundaries; internal helpers may be left unannotated.</p>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">

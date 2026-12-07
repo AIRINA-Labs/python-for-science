@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -557,6 +557,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#controlling-exceptions-xmode" id="toc-controlling-exceptions-xmode" class="nav-link" data-scroll-target="#controlling-exceptions-xmode">Controlling exceptions <code>%xmode</code></a></li>
   <li><a href="#debugging-when-reading-tracebacks-is-not-enough" id="toc-debugging-when-reading-tracebacks-is-not-enough" class="nav-link" data-scroll-target="#debugging-when-reading-tracebacks-is-not-enough">Debugging: When reading tracebacks is not enough</a></li>
+  <li><a href="#breakpoint-the-modern-way-to-debug-python-3.7" id="toc-breakpoint-the-modern-way-to-debug-python-3.7" class="nav-link" data-scroll-target="#breakpoint-the-modern-way-to-debug-python-3.7"><code>breakpoint()</code> — the modern way to debug (Python 3.7+)</a></li>
+  <li><a href="#exception-chaining-raise-...-from-..." id="toc-exception-chaining-raise-...-from-..." class="nav-link" data-scroll-target="#exception-chaining-raise-...-from-...">Exception chaining — <code>raise ... from ...</code></a></li>
+  <li><a href="#exceptiongroup-and-except-python-3.11" id="toc-exceptiongroup-and-except-python-3.11" class="nav-link" data-scroll-target="#exceptiongroup-and-except-python-3.11"><code>ExceptionGroup</code> and <code>except*</code> (Python 3.11+)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/09-errors-debugging.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/09-errors-debugging.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1520,6 +1523,69 @@ The table below summarizes some of the <strong>most common and useful commands</
 </table>
 <p>For a full list of commands and advanced features, use the <strong><code>help</code></strong> command inside the debugger<br>
 or consult the official <a href="https://github.com/gotcha/ipdb"><strong><code>ipdb</code> documentation</strong></a> online.</p>
+</section>
+<section id="breakpoint-the-modern-way-to-debug-python-3.7" class="level2">
+<h2 class="anchored" data-anchor-id="breakpoint-the-modern-way-to-debug-python-3.7"><code>breakpoint()</code> — the modern way to debug (Python 3.7+)</h2>
+<p>Drop <code>breakpoint()</code> anywhere in your code. It calls the configured debugger — <code>pdb</code> by default, or whatever <code>PYTHONBREAKPOINT</code> points to (<code>ipdb</code>, <code>pudb</code>, VS Code remote). This replaces the old <code>import pdb; pdb.set_trace()</code> boilerplate.</p>
+<div id="fc8496ba063a" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example (not run here — would open an interactive debugger)</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="co"># def divide(a, b):</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     breakpoint()      # inspect a, b, step through, 'c' to continue</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="co">#     return a / b</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="co"># divide(10, 0)</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="co"># To disable all breakpoints without editing code :</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   export PYTHONBREAKPOINT=0</span></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a><span class="co"># To route to a different debugger :</span></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   export PYTHONBREAKPOINT=ipdb.set_trace</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Jupyter equivalents still work and are often more ergonomic in notebooks :</span></span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a><span class="co">#   %debug         # post-mortem on the last exception</span></span>
+<span id="cb59-14"><a href="#cb59-14" aria-hidden="true" tabindex="-1"></a><span class="co">#   %pdb on        # auto-drop into pdb on every uncaught exception</span></span>
+<span id="cb59-15"><a href="#cb59-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'breakpoint() + </span><span class="sc">%d</span><span class="st">ebug + %pdb cover 95</span><span class="sc">% o</span><span class="st">f interactive debugging needs'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exception-chaining-raise-...-from-..." class="level2">
+<h2 class="anchored" data-anchor-id="exception-chaining-raise-...-from-...">Exception chaining — <code>raise ... from ...</code></h2>
+<p>When you catch one exception and raise another, chain them with <code>raise NewError(...) from original</code>. This preserves the original traceback and makes the real cause visible.</p>
+<div id="012525dd19b8" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ConfigError(<span class="pp">Exception</span>):</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_port(config: <span class="bu">dict</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">int</span>(config[<span class="st">"port"</span>])</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">KeyError</span> <span class="im">as</span> e:</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> ConfigError(<span class="st">"missing required key 'port'"</span>) <span class="im">from</span> e</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> e:</span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> ConfigError(<span class="ss">f"port must be an integer, got </span><span class="sc">{</span>config[<span class="st">'port'</span>]<span class="sc">!r}</span><span class="ss">"</span>) <span class="im">from</span> e</span>
+<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a>    load_port({<span class="st">"host"</span>: <span class="st">"localhost"</span>})</span>
+<span id="cb60-14"><a href="#cb60-14" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> ConfigError <span class="im">as</span> err:</span>
+<span id="cb60-15"><a href="#cb60-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span><span class="bu">type</span>(err)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>err<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb60-16"><a href="#cb60-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'caused by      : </span><span class="sc">{</span><span class="bu">type</span>(err.__cause__)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>err<span class="sc">.</span>__cause__<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb60-17"><a href="#cb60-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-18"><a href="#cb60-18" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb60-19"><a href="#cb60-19" aria-hidden="true" tabindex="-1"></a>    load_port({<span class="st">"port"</span>: <span class="st">"not-a-number"</span>})</span>
+<span id="cb60-20"><a href="#cb60-20" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> ConfigError <span class="im">as</span> err:</span>
+<span id="cb60-21"><a href="#cb60-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span><span class="bu">type</span>(err)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>err<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb60-22"><a href="#cb60-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'caused by      : </span><span class="sc">{</span><span class="bu">type</span>(err.__cause__)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>err<span class="sc">.</span>__cause__<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exceptiongroup-and-except-python-3.11" class="level2">
+<h2 class="anchored" data-anchor-id="exceptiongroup-and-except-python-3.11"><code>ExceptionGroup</code> and <code>except*</code> (Python 3.11+)</h2>
+<p>When several independent operations may each fail — parallel tasks, batch processing, multi-source retrievals — you can collect their exceptions into an <code>ExceptionGroup</code> and handle them collectively with <code>except*</code>. Essential for <code>asyncio.TaskGroup</code> (Python 3.11+) which raises an <code>ExceptionGroup</code> when multiple tasks fail.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">with</span> asyncio.TaskGroup() <span class="im">as</span> tg:</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>        tg.create_task(fetch_a())</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>        tg.create_task(fetch_b())</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>        tg.create_task(fetch_c())</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span><span class="op">*</span> <span class="pp">ConnectionError</span> <span class="im">as</span> eg:</span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>    log.warning(<span class="st">"some fetches failed: </span><span class="sc">%s</span><span class="st">"</span>, eg.exceptions)</span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span><span class="op">*</span> <span class="pp">ValueError</span> <span class="im">as</span> eg:</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>    log.error(<span class="st">"bad data from upstream: </span><span class="sc">%s</span><span class="st">"</span>, eg.exceptions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Asynchronous programming is covered in L17.</p>
 <div class="learn-block">
 <p class="learn-heading">
 Key takeaways

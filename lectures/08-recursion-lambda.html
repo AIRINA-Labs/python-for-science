@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -572,6 +572,7 @@ window.Quarto = {
   <li><a href="#recursive-functions-why-they-matter" id="toc-recursive-functions-why-they-matter" class="nav-link" data-scroll-target="#recursive-functions-why-they-matter">Recursive functions (why they matter)</a></li>
   <li><a href="#lambda-functions-why-they-matter" id="toc-lambda-functions-why-they-matter" class="nav-link" data-scroll-target="#lambda-functions-why-they-matter"><code>lambda</code> functions (why they matter)</a></li>
   </ul></li>
+  <li><a href="#memoization-done-right-functools.cache-python-3.9" id="toc-memoization-done-right-functools.cache-python-3.9" class="nav-link" data-scroll-target="#memoization-done-right-functools.cache-python-3.9">Memoization done right — <code>@functools.cache</code> (Python 3.9+)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/08-recursion-lambda.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -933,6 +934,65 @@ Meanwhile, when sorting a list, you might need a tiny throwaway function just to
 <li><strong>Trade-offs</strong>: single-expression only; overuse can hurt readability—use <code>def</code> when logic grows or needs documentation/tests.</li>
 </ul>
 <p><strong>Rule of thumb:</strong> use recursion when the problem is naturally recursive and depth is bounded; use <code>lambda</code> for short, local transformations—otherwise write a named <code>def</code> for clarity.</p>
+</section>
+</section>
+<section id="memoization-done-right-functools.cache-python-3.9" class="level2">
+<h2 class="anchored" data-anchor-id="memoization-done-right-functools.cache-python-3.9">Memoization done right — <code>@functools.cache</code> (Python 3.9+)</h2>
+<p><code>@functools.cache</code> is the modern name for <code>@functools.lru_cache(maxsize=None)</code> — an unbounded memoization decorator that trades memory for repeated compute. It turns exponential recursive Fibonacci into linear.</p>
+<div id="00cd59eb1f8c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> cache</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> time <span class="im">import</span> perf_counter</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fib_naive(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> n</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fib_naive(n <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> fib_naive(n <span class="op">-</span> <span class="dv">2</span>)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">@cache</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fib_cached(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> n</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fib_cached(n <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> fib_cached(n <span class="op">-</span> <span class="dv">2</span>)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Time both on n=32 (small enough that the naive one finishes)</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> perf_counter()</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>fib_naive(<span class="dv">32</span>)</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>t_naive <span class="op">=</span> perf_counter() <span class="op">-</span> t0</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> perf_counter()</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>fib_cached(<span class="dv">32</span>)</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>t_cached <span class="op">=</span> perf_counter() <span class="op">-</span> t0</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'naive   fib(32) : </span><span class="sc">{</span>t_naive <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> ms'</span>)</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'cached  fib(32) : </span><span class="sc">{</span>t_cached <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.4f}</span><span class="ss"> ms'</span>)</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'speedup         : </span><span class="sc">{</span>t_naive <span class="op">/</span> <span class="bu">max</span>(t_cached, <span class="fl">1e-9</span>)<span class="sc">:,.0f}</span><span class="ss">x'</span>)</span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'cache info      : </span><span class="sc">{</span>fib_cached<span class="sc">.</span>cache_info()<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Use <code>perf_counter</code> (Python 3.3+) for wall-clock benchmarks — monotonic and higher-resolution than <code>time.time()</code>. For statistical timing in Jupyter, prefer <code>%timeit</code>.</p>
+<p>Caveats :</p>
+<ul>
+<li>Arguments must be <strong>hashable</strong>. Lists and dicts raise <code>TypeError</code></li>
+<li>Cache lives for the lifetime of the function object. Use <code>fn.cache_clear()</code> to reset</li>
+<li>For bounded memory use <code>@functools.lru_cache(maxsize=1024)</code> instead of <code>@cache</code></li>
+<li>Recursion still bounded : <code>sys.getrecursionlimit()</code> applies</li>
+</ul>
+<div id="9bc73552b78e" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">@cache</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fact(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="cf">if</span> n <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> n <span class="op">*</span> fact(n <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'recursion limit :'</span>, sys.getrecursionlimit())</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    fact(<span class="dv">2000</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">RecursionError</span> <span class="im">as</span> e:</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'RecursionError  :'</span>, e)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Fix : raise the limit (use with care — stack overflow is a hard crash)</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>sys.setrecursionlimit(<span class="dv">3000</span>)</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'fact(2000) OK   :'</span>, <span class="bu">len</span>(<span class="bu">str</span>(fact(<span class="dv">2000</span>))), <span class="st">'digits'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
@@ -982,7 +1042,6 @@ Use <code>lambda</code> with <code>map()</code>, <code>filter()</code>, and <cod
 </div>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
