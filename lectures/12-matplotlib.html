@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-088aa348c7f38b9832009fd0af75cf4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4e098b4551ce135915e6044926306aee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2338,6 +2338,105 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
     heading.appendChild(chip);
   }
 
+  // 12.5. Output toggle on each Jupyter cell + global control.
+  //       Preference persisted in localStorage['pypro-outputs-hidden'].
+  function initOutputToggle() {
+    const KEY = 'pypro-outputs-hidden';
+    const defaultHide = localStorage.getItem(KEY) === 'true';
+    const cells = Array.from(document.querySelectorAll('main.content .cell'));
+    const withOutputs = [];
+
+    cells.forEach(cell => {
+      const outputs = cell.querySelectorAll(
+        ':scope > .cell-output, :scope > .cell-output-stdout, ' +
+        ':scope > .cell-output-display, :scope > .cell-output-stderr'
+      );
+      if (outputs.length === 0) return;
+      if (cell.querySelector(':scope > .cell-output-toggle')) return; // idempotent
+
+      withOutputs.push(cell);
+
+      const toggle = document.createElement('div');
+      toggle.className = 'cell-output-toggle';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cell-output-toggle-btn';
+      btn.setAttribute('aria-controls', '');
+      toggle.appendChild(btn);
+
+      outputs[0].parentNode.insertBefore(toggle, outputs[0]);
+
+      function render() {
+        const hidden = cell.classList.contains('output-hidden');
+        btn.textContent = hidden ? 'Show output ↓' : 'Hide output ↑';
+        btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      }
+
+      if (defaultHide) cell.classList.add('output-hidden');
+      render();
+
+      btn.addEventListener('click', () => {
+        cell.classList.toggle('output-hidden');
+        render();
+        // Update default for future cell renders in same browser
+        try {
+          localStorage.setItem(
+            KEY,
+            cell.classList.contains('output-hidden') ? 'true' : 'false'
+          );
+        } catch (e) {}
+      });
+    });
+
+    // Global show-all / hide-all control, injected at the top of main.
+    if (withOutputs.length > 0 && document.querySelector('main.content')) {
+      const main = document.querySelector('main.content');
+      // Find a sensible insert point: after the learn-block, or after the
+      // executed-badge, or at the very top of main.
+      const anchor =
+        main.querySelector('.learn-block') ||
+        main.querySelector('.executed-badge') ||
+        main.firstElementChild;
+      if (anchor) {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.className = 'outputs-control';
+        control.setAttribute('aria-label', 'Toggle all cell outputs');
+
+        function renderControl() {
+          const hiddenCount = withOutputs.filter(c =>
+            c.classList.contains('output-hidden')
+          ).length;
+          const allHidden = hiddenCount === withOutputs.length;
+          control.textContent = allHidden
+            ? '⊕ Show all outputs (' + withOutputs.length + ')'
+            : '⊖ Hide all outputs (' + withOutputs.length + ')';
+        }
+        renderControl();
+        control.addEventListener('click', () => {
+          const hiddenCount = withOutputs.filter(c =>
+            c.classList.contains('output-hidden')
+          ).length;
+          const allHidden = hiddenCount === withOutputs.length;
+          withOutputs.forEach(cell => {
+            cell.classList.toggle('output-hidden', !allHidden);
+            const btn = cell.querySelector('.cell-output-toggle-btn');
+            if (btn) {
+              const hidden = cell.classList.contains('output-hidden');
+              btn.textContent = hidden ? 'Show output ↓' : 'Hide output ↑';
+              btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+            }
+          });
+          try {
+            localStorage.setItem(KEY, allHidden ? 'false' : 'true');
+          } catch (e) {}
+          renderControl();
+        });
+        anchor.parentNode.insertBefore(control, anchor.nextSibling);
+      }
+    }
+  }
+
   // 12. "Copy BibTeX" button on the landing citation block.
   function initCiteCopy() {
     const btn = document.querySelector('[data-cite-copy]');
@@ -2367,6 +2466,7 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
     try { initLectureProgress(); } catch (e) {}
     try { initHeroAttractor(); } catch (e) {}
     try { insertLearnTime(); } catch (e) {}
+    try { initOutputToggle(); } catch (e) {}
     try { initCiteCopy(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
