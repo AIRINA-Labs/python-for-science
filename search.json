@@ -6,7 +6,7 @@
     "section": "",
     "text": "Welcome",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -16,7 +16,7 @@
     "section": "Python for scientific computing & data science",
     "text": "Python for scientific computing & data science\n\nAn 18-lecture, hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines.\n\n\nStart learning → Pick your path",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -26,7 +26,7 @@
     "section": "",
     "text": "Python is where modern science computes. The analysis in the paper, the figure next to the caption, the notebook attached to the preprint — most of it now written in Python. Eighteen lectures take you from the shell to real data pipelines.\nThe order is opinionated. Shell and Git come first because scientific Python runs inside them, not around them. The language core is next, then NumPy, Matplotlib, and Pandas. The last five lectures cover the engineering layer — writing scripts worth opening in two years without a wince.\nEvery page on this site was executed before it was published. The numbers came from the code above them, the plots were rendered by the notebook, and the DataFrames on screen printed what their code produced. Clone the repo, rerun the notebooks, and you will get back the same site.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -36,7 +36,7 @@
     "section": "Start here",
     "text": "Start here\n\n  \n    \n    Read online\n    Every lecture renders as an HTML page with a searchable sidebar. Nothing to install.\n  \n  \n    \n    Run on Colab\n    Open any lecture in Google Colab with one click. No local Python needed.\n  \n  \n    \n    Run locally\n    Clone the repo, follow the Prerequisites lab, then launch Jupyter from your machine.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -46,7 +46,7 @@
     "section": "Learning paths",
     "text": "Learning paths\nFour ways through the 18 lectures. Pick your lens — the lectures stay the same; the order and the read-next pointer are what changes.\n\n\n  \n    \n      \n      Default · 18 lectures\n      Scientific computing\n      The canonical curriculum. For physicists, engineers, and anyone who ends up driving a numerical pipeline.\n      See path\n    \n    \n      The canonical curriculum. Shell, Git, the Python core, NumPy, Matplotlib, Pandas. The version you'd teach a first-year graduate student in physics, materials science, or engineering who has never touched Python.\n      \n        00The shell\n        01Introduction to Python\n        02Variables, types, and assignment\n        03Strings and files\n        04Version control with Git\n        05Iterable objects and containers\n        06Flow control and loops\n        07Functions, modules, and packages\n        08Recursion and lambda\n        09Errors and debugging\n        10NumPy, part 1\n        11NumPy, part 2\n        12Matplotlib\n        13Object-oriented programming\n        14List comprehensions and generators\n        15Pandas for data analysis\n        16Decorators and context managers\n        17Data formats and APIs\n      \n      Start with Lecture 00 →\n      Read next Python Data Science Handbook (VanderPlas); SciPy lecture notes; Effective Python (Slatkin).\n    \n  \n\n  \n    \n      \n      Fast-track · 10 lectures\n      For computer scientists\n      Skip the scientific stack. Lean hard into Pythonic patterns, OOP, decorators, and data formats.\n      See path\n    \n    \n      You already know a systems language and want Python idioms fast. Skip the scientific stack entirely; lean hard into Pythonic patterns, OOP, decorators, and the data-formats layer that'll show up in any production service you touch.\n      \n        01Introduction to Python\n        02Variables, types, and assignment\n        05Iterable objects and containers\n        06Flow control and loops\n        07Functions, modules, and packages\n        08Recursion and lambda\n        13Object-oriented programming\n        14List comprehensions and generators\n        16Decorators and context managers\n        17Data formats and APIs\n      \n      Start with Lecture 01 →\n      Read next Fluent Python (Ramalho); the CPython internals series; PEP 8 / PEP 20 / PEP 257.\n    \n  \n\n  \n    \n      \n      Data-first · 10 lectures\n      Toward data and ML\n      Headed for pandas pipelines, scikit-learn, or PyTorch. Minimize shell and Git; maximize NumPy and Pandas.\n      See path\n    \n    \n      You're headed for pandas pipelines, scikit-learn, or PyTorch. Minimize shell and Git; move fast through containers and functions; spend time on NumPy, Matplotlib, Pandas, and the data-formats that'll feed your models.\n      \n        01Introduction to Python\n        02Variables, types, and assignment\n        05Iterable objects and containers\n        06Flow control and loops\n        07Functions, modules, and packages\n        10NumPy, part 1\n        11NumPy, part 2\n        12Matplotlib\n        15Pandas for data analysis\n        17Data formats and APIs\n      \n      Start with Lecture 01 →\n      Read next scikit-learn user guide; Python Data Science Handbook (VanderPlas); Hands-On Machine Learning (Géron); the PyTorch or JAX tutorials.\n    \n  \n\n  \n    \n      \n      Applied math · 9 lectures\n      Toward numerics and math\n      Headed for SciPy, SymPy, or JAX. Python as a vehicle for algorithms and symbolic computation.\n      See path\n    \n    \n      You'll end up in SciPy, SymPy, or JAX. Python here is a vehicle for numerical algorithms, discretizations, and symbolic computation. The course gets you to the NumPy ceiling; the read-next list takes you the rest of the way.\n      \n        01Introduction to Python\n        02Variables, types, and assignment\n        05Iterable objects and containers\n        06Flow control and loops\n        07Functions, modules, and packages\n        10NumPy, part 1\n        11NumPy, part 2\n        12Matplotlib\n        14List comprehensions and generators\n      \n      Start with Lecture 01 →\n      Read next SciPy lecture notes; Numerical Recipes (3rd ed.); SymPy tutorial; Deep Learning with JAX; the QuantEcon lectures.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -56,7 +56,7 @@
     "section": "The 18 lectures",
     "text": "The 18 lectures\nGrouped into four parts. Click a chip for the lecture; hover for the title.\n\n\n  \n    \n      I\n      Foundations\n      5 lectures\n    \n    \n      00\n      01\n      02\n      03\n      04\n    \n  \n\n  \n    \n      II\n      Core language\n      5 lectures\n    \n    \n      05\n      06\n      07\n      08\n      09\n    \n  \n\n  \n    \n      III\n      Scientific stack\n      3 lectures\n    \n    \n      10\n      11\n      12\n    \n  \n\n  \n    \n      IV\n      Advanced Python\n      5 lectures\n    \n    \n      13\n      14\n      15\n      16\n      17\n    \n  \n\n  \n    \n      S\n      Supplements\n      5 items\n    \n    \n      LP\n      L0\n      C1\n      C2\n      C3\n    \n  \n\n\n\nView full curriculum with descriptions →",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -66,7 +66,7 @@
     "section": "Resources",
     "text": "Resources\n\n\n\nFrancophone\n\nIn2Py — bases de programmation Python · Cahiers virtuels In2Py · Atelier-3P · Le tutoriel Python officiel (fr) · Au cœur de Python · Programmation Python\n\n\n\nAnglophone\n\nSoftware Carpentry — Python lessons · How to Think Like a Computer Scientist · The Python Tutorial (docs.python.org) · Dive Into Python 3 · AIMS Python course",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -76,7 +76,7 @@
     "section": "Credits",
     "text": "Credits\n\n\n\nAuthor\n\nYaé Ulrich Gaba    \n\n\n\nTechnical support\n\n\n\nai.technipreneurs\n\n\nAwadi Katanga\n\n\nDomini Leko\n\n\n\n\n\nSpot a bug or want to add a lecture? Open an issue or PR on GitHub →",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {
@@ -86,7 +86,7 @@
     "section": "Cite this course",
     "text": "Cite this course\n\n  If you reference this course in a paper, a syllabus, or a talk, the suggested citation is:\n  Gaba, Y. U. (2026). PyPro-SCiDaS: Python for Scientific Computing & Data Science. AIRINA Labs. Available at airina-labs.github.io/python-for-science.\n  \n    BibTeX\n    Copy\n  \n  @misc{gaba2026pyproscidas,\n  author       = {Gaba, Yaé Ulrich},\n  title        = {PyPro-SCiDaS: Python for Scientific Computing \\& Data Science},\n  year         = {2026},\n  howpublished = {\\url{https://airina-labs.github.io/python-for-science/}},\n  note         = {18-lecture open course, AIRINA Labs}\n}",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Home</span>"
     ]
   },
   {

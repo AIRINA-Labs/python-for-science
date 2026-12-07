@@ -323,7 +323,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-title">PyPro-SCiDaS</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-title">Home</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -354,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">PyPro-SCiDaS</span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -1351,6 +1351,21 @@ Technical support
       numEl.className = 'lec-num';
       numEl.textContent = num;
       link.insertBefore(numEl, titleSpan);
+    });
+
+    // Prepend tiny glyphs to the three top-level entries so Home /
+    // Course map / Full curriculum carry an affordance beyond text.
+    const TOP_GLYPHS = { 'Home': '⌂', 'Course map': '◉', 'Full curriculum': '☰' };
+    sidebar.querySelectorAll('.sidebar-menu-container > ul > .sidebar-item:not(.sidebar-item-section) .sidebar-link .chapter-title').forEach(t => {
+      const label = t.textContent.trim();
+      const glyph = TOP_GLYPHS[label];
+      if (!glyph) return;
+      if (t.previousElementSibling && t.previousElementSibling.classList.contains('nav-glyph')) return;
+      const g = document.createElement('span');
+      g.className = 'nav-glyph';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = glyph;
+      t.parentNode.insertBefore(g, t);
     });
 
     // Per-part class on each .sidebar-item-section.

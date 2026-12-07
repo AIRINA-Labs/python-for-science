@@ -379,7 +379,7 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro-SCiDaS</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -1983,6 +1983,21 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
       numEl.className = 'lec-num';
       numEl.textContent = num;
       link.insertBefore(numEl, titleSpan);
+    });
+
+    // Prepend tiny glyphs to the three top-level entries so Home /
+    // Course map / Full curriculum carry an affordance beyond text.
+    const TOP_GLYPHS = { 'Home': '⌂', 'Course map': '◉', 'Full curriculum': '☰' };
+    sidebar.querySelectorAll('.sidebar-menu-container > ul > .sidebar-item:not(.sidebar-item-section) .sidebar-link .chapter-title').forEach(t => {
+      const label = t.textContent.trim();
+      const glyph = TOP_GLYPHS[label];
+      if (!glyph) return;
+      if (t.previousElementSibling && t.previousElementSibling.classList.contains('nav-glyph')) return;
+      const g = document.createElement('span');
+      g.className = 'nav-glyph';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = glyph;
+      t.parentNode.insertBefore(g, t);
     });
 
     // Per-part class on each .sidebar-item-section.
