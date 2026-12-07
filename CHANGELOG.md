@@ -36,6 +36,33 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.2 — API modernization (2026-12-08)
+
+**Objectif :** corriger les 🟠 APIs obsolètes identifiées en §2.2 de `AUDIT.md`, avec des remplacements text-based conservateurs. Les refactors éditoriaux plus lourds (f-strings vs `.format()`, `pathlib` systématique, OO matplotlib comme principal) restent à faire via édition manuelle ciblée.
+
+**Script :** `scripts/apply_passe_3_2_modernization.py` (sentinel `passe-3-2-v2` dans `.ipynb` metadata). Idempotent.
+
+| Calepin | Cellules | Avant | Après | Raison |
+|---|---|---|---|---|
+| `lectures/01-intro-python.ipynb` | 7 | `# the result is 1.5 in Python 3.4 // but 1 in 2.7` + `jupyter-contrib-nbextensions` | `# / is true division; // is floor division` + `(deprecated — see Jupyter Lab extensions instead)` | Python 2.7 EOL depuis 2020, nbextensions deprecated depuis JupyterLab 4 |
+| `lectures/04-git.ipynb` | 7, 23 | « usually called `master` or `trunk` » + `[master (root-commit) ...]` | « usually called `main` (historically `master`) » + `[main (root-commit) ...]` | `main` par défaut depuis Git 2.28 (2020) et GitHub 2020 — supprime la contradiction interne avec `git init` qui affiche déjà `main` |
+| `lectures/10-numpy-1.ipynb` | 9, 25, 36, 64, 75, 83 | `docs.scipy.org/doc/numpy/reference/` | `numpy.org/doc/stable/reference/` | URL canonique NumPy depuis ~2020 |
+| `lectures/10-numpy-1.ipynb` | 61 | `print(v.dot(w))` | `print(v @ w)` | Opérateur `@` idiomatique depuis Python 3.5 / NumPy 1.10 (2015) |
+| `lectures/11-numpy-2.ipynb` | 44 | `docs.scipy.org/doc/numpy/reference/` | `numpy.org/doc/stable/reference/` | Même raison |
+| `lectures/11-numpy-2.ipynb` | 27 | `print(v.dot(w))` | `print(v @ w)` | Même raison |
+| `lectures/12-matplotlib.ipynb` | 50, 52 | `cmap=plt.cm.hot` | `cmap=plt.cm.viridis` | `hot` non perceptuellement uniforme ni colorblind-friendly. `viridis` est le default mpl 2.0 depuis 2015, perceptuellement uniforme |
+| `supplements/lab-prerequisites.ipynb` | 3, 4, 5 | `Python 3.13` / `python=3.13` | `Python 3.15` / `python=3.15` | Cible du cours = Python 3.15 (sortie 2026-10-09) |
+
+**Non appliqué dans cette passe :**
+- L08 cell 16 `@lru_cache(None)` → `@cache` : la mention est dans une cellule markdown (code snippet documentaire), pas dans une cellule code exécutable. Modification markdown reportée à passe forme.
+- L11 cell 52 `np.linalg.eig(A)` → `np.linalg.eigh(A)` : pattern automatique trop strict (ne match que si la cellule contient le mot "symmetric" / "hermitian" ou `A.T`). La cellule actuelle ne contient aucun de ces indicateurs. À inspecter manuellement pour décider si la matrice A est bien symétrique et préférer `eigh`.
+- `np.dot(x, y)` forme explicite : recherché, aucun match (L10/L11 utilisent uniquement la forme `.dot(y)`).
+- Refactors éditoriaux (f-strings corps principal L03, OO matplotlib L12, `pathlib` systématique) : hors scope automatisation, à faire en édition manuelle guidée.
+
+**Validation :** CI `execute-notebooks.yml` à déclencher après commit.
+
+---
+
 ## Feature output-hide (2026-12-08)
 
 Toggle show/hide sur chaque cellule `.cell-output` + contrôle global "Show all / Hide all" injecté en tête de chaque leçon.
