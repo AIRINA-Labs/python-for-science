@@ -80,6 +80,16 @@
     ]
   },
   {
+    "objectID": "index.html#cite",
+    "href": "index.html#cite",
+    "title": "PyPro-SCiDaS",
+    "section": "Cite this course",
+    "text": "Cite this course\n\n  If you reference this course in a paper, a syllabus, or a talk, the suggested citation is:\n  Gaba, Y. U. (2026). PyPro-SCiDaS: Python for Scientific Computing & Data Science. AIRINA Labs. Available at airina-labs.github.io/python-for-science.\n  \n    BibTeX\n    Copy\n  \n  @misc{gaba2026pyproscidas,\n  author       = {Gaba, Yaé Ulrich},\n  title        = {PyPro-SCiDaS: Python for Scientific Computing \\& Data Science},\n  year         = {2026},\n  howpublished = {\\url{https://airina-labs.github.io/python-for-science/}},\n  note         = {18-lecture open course, AIRINA Labs}\n}",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>PyPro-SCiDaS</span>"
+    ]
+  },
+  {
     "objectID": "map.html",
     "href": "map.html",
     "title": "Course map",

@@ -51,8 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-43a5276faefccf429beb97a8de8f8d11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1f58a989df3219af0df529ca4f3c0d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-b009154348806d7ea9c9b469da15fc1c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8b87f4ba8b9cea5ef2f2a51d8ea54ea4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1638,6 +1638,24 @@ The output should be:<br>
     heading.appendChild(chip);
   }
 
+  // 12. "Copy BibTeX" button on the landing citation block.
+  function initCiteCopy() {
+    const btn = document.querySelector('[data-cite-copy]');
+    const codeEl = document.getElementById('cite-bibtex-code');
+    if (!btn || !codeEl || !navigator.clipboard) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch (e) {}
+    });
+  }
+
   function init() {
     try { setPartTheme(); }    catch (e) {}
     try { enhanceSidebar(); }  catch (e) {}
@@ -1649,6 +1667,7 @@ The output should be:<br>
     try { initLectureProgress(); } catch (e) {}
     try { initHeroAttractor(); } catch (e) {}
     try { insertLearnTime(); } catch (e) {}
+    try { initCiteCopy(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
