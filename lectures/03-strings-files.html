@@ -2081,7 +2081,7 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
       return { x: w / 2 + X * scale, y: h * 0.86 - Z * scale * 0.9 };
     }
     function colorAt(n) {
-      const phase = (n / 2800) % palette.length;
+      const phase = (n / 1400) % palette.length;
       const i0 = Math.floor(phase), i1 = (i0 + 1) % palette.length;
       const t = phase - i0;
       const c0 = palette[i0], c1 = palette[i1];
@@ -2099,8 +2099,8 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
       x += dx; y += dy; z += dz;
       const cur = project(x, z);
       const [r, g, b] = colorAt(step);
-      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
-      ctx.lineWidth = 1.4 * dpr;
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.95)`;
+      ctx.lineWidth = 1.9 * dpr;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(prev.x, prev.y);
@@ -2116,11 +2116,11 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
     }
 
     function frame() {
-      // 5% fade on the whole canvas each frame — creates persistent
+      // 2% fade on the whole canvas each frame — creates persistent
       // trails without cumulative brightness drift.
-      ctx.fillStyle = 'rgba(5, 8, 22, 0.05)';
+      ctx.fillStyle = 'rgba(5, 8, 22, 0.02)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < 8; i++) stepOnce();
+      for (let i = 0; i < 10; i++) stepOnce();
       requestAnimationFrame(frame);
     }
     // Let the attractor settle onto the butterfly before starting
