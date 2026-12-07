@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./lectures/00-shell.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./map.html" rel="prev">
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -51,8 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0cf55ef3e472164ca505c9c83c223843.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c02ce5ee23dfd8c9975c10605aca8368.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-51b726036a85f472a95f17f67029f3c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1d061a69f38c54ef3372840dd3048753.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -309,6 +309,11 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro-SCiDaS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Course map</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -1165,10 +1170,46 @@ ul.task-list li input[type="checkbox"] {
       target.appendChild(link);
     }
 
+    // --- 6. Course Map page state + per-part counters + progress bars ---
+    const PART_OF = {
+      'foundations': ['00-shell','01-intro-python','02-variables','03-strings-files','04-git'],
+      'core':        ['05-containers','06-flow-control','07-functions','08-recursion-lambda','09-errors-debugging'],
+      'scistack':    ['10-numpy-1','11-numpy-2','12-matplotlib'],
+      'advanced':    ['13-oop','14-comprehensions','15-pandas','16-decorators','17-data-apis'],
+      'supplements': ['lab-prerequisites','lab-0','challenge-1','challenge-2','challenge-3','algorithms-bonus'],
+    };
+    function renderMapPage() {
+      if (!document.querySelector('.map-parts')) return;
+      const p = readProgress();
+      // Tag each card
+      document.querySelectorAll('.map-card').forEach(card => {
+        const slug = card.getAttribute('data-slug');
+        const s = p.lectures[slug]?.state;
+        card.classList.toggle('progress-completed', s === 'completed');
+        card.classList.toggle('progress-visited',   s === 'visited');
+      });
+      // Per-part counters + bars
+      let overallDone = 0, overallTotal = 0;
+      for (const [part, slugs] of Object.entries(PART_OF)) {
+        const done = slugs.filter(s => p.lectures[s]?.state === 'completed').length;
+        overallDone += done;
+        overallTotal += slugs.length;
+        const countEl = document.querySelector(`[data-progress-part="${part}"]`);
+        if (countEl) countEl.textContent = `${done} / ${slugs.length}`;
+        const barEl = document.querySelector(`[data-progress-part-fill="${part}"]`);
+        if (barEl) barEl.style.width = (done / slugs.length * 100).toFixed(1) + '%';
+      }
+      const overallCount = document.querySelector('[data-progress-overall]');
+      if (overallCount) overallCount.textContent = `${overallDone} / ${overallTotal}`;
+      const overallFill = document.querySelector('[data-progress-overall-fill]');
+      if (overallFill) overallFill.style.width = (overallDone / overallTotal * 100).toFixed(1) + '%';
+    }
+
     if (currentSlug) insertCompleteButton(currentSlug);
     insertContinueBanner();
     addSidebarMarkers();
     addCurriculumMarkers();
+    renderMapPage();
     insertFooterResetLink();
   }
 
@@ -1740,8 +1781,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="PyPro-SCiDaS">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">PyPro-SCiDaS</span></span>
+      <a href="./map.html" class="pagination-link" aria-label="Course map">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Course map</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
