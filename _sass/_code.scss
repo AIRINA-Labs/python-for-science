@@ -93,6 +93,93 @@ div.sourceCode::before {
   line-height: 1.55;
 }
 
+/* Output toggle — per-cell button to show/hide outputs on demand.
+   Injected by assets/site-include.html::initOutputToggle(). */
+.cell-output-toggle {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  margin: 0;
+}
+.cell:has(.cell-output-toggle:not(:last-child)),
+.cell:has(.cell-output-toggle + .cell-output),
+.cell:has(.cell-output-toggle + .cell-output-stdout),
+.cell:has(.cell-output-toggle + .cell-output-display),
+.cell:has(.cell-output-toggle + .cell-output-stderr) {
+  /* when outputs follow the toggle, the toggle is not the last child;
+     reset its bottom corners so outputs attach cleanly below */
+}
+.cell:not(.output-hidden) > .cell-output-toggle:not(:last-child),
+.cell:not(.output-hidden) > .cell-output-toggle + * {
+  border-radius: 0;
+}
+.cell-output-toggle-btn {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  background: transparent;
+  border: 0;
+  padding: 3px 10px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+.cell-output-toggle-btn:hover,
+.cell-output-toggle-btn:focus-visible {
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  outline: 0;
+}
+.cell.output-hidden > .cell-output,
+.cell.output-hidden > .cell-output-stdout,
+.cell.output-hidden > .cell-output-display,
+.cell.output-hidden > .cell-output-stderr {
+  display: none !important;
+}
+.cell.output-hidden > .cell-output-toggle {
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* Global show/hide-all control injected at the top of lecture pages */
+.outputs-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin: var(--sp-3) 0 var(--sp-5);
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.outputs-control:hover,
+.outputs-control:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* tie the LAST output to the bottom of the cell with a stronger radius */
 .cell > *:last-child {
   border-bottom-left-radius: var(--radius-md);
