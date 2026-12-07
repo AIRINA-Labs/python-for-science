@@ -6,7 +6,6 @@ author: "Yaé Ulrich Gaba"
 image: assets/og/landing.png
 toc: false
 page-layout: full
-title-block-style: none
 format:
   html:
     include-in-header:
@@ -74,7 +73,7 @@ format:
 
 <span class="hero-numeral" aria-hidden="true"><em>18</em><small>lectures</small></span>
 
-# Python for [scientific computing]{.accent} & data science
+## Python for [scientific computing]{.accent} & data science {.hero-title}
 
 ::: {.lede}
 An 18-lecture, hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines.

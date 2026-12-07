@@ -141,15 +141,22 @@ body:has(.hero) header.quarto-title-block { display: none; }
   .hero .hero-eyebrow .dot { animation: none; }
 }
 
-.hero h1 {
+/* Hero title. Semantically an h2 so the page's single h1 is Quarto's
+   title-block "PyPro-SCiDaS" (the site/brand name). Styled h1-scale. */
+.hero h1,
+.hero h2.hero-title,
+.hero .hero-title {
   color: #ffffff;
   margin-top: 0;
   font-size: var(--fs-hero);
   line-height: 1.08;
   text-shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
   max-width: 14ch;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.hero h1 .accent {
+.hero h1 .accent,
+.hero .hero-title .accent {
   background: linear-gradient(120deg, #fde047 0%, #facc15 50%, #f59e0b 100%);
   -webkit-background-clip: text;
   background-clip: text;
