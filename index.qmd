@@ -86,9 +86,9 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 :::
 
 ::: {.hero-art}
-![](assets/hero.svg){fig-alt="Aurora gradient background with a scatter plot, regression curve, graph constellation, and a glass code-card showing a NumPy snippet."}
-
 ```{=html}
+<canvas class="hero-attractor" role="img" aria-label="Lorenz attractor — a scientific-computing motif animated in the site's palette."></canvas>
+
 <div class="hero-cascade" aria-hidden="true">
   <span>00 the shell</span>
   <span>01 introduction to python</span>
