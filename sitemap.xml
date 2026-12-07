@@ -2,106 +2,106 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://airina-labs.github.io/python-for-science/index.html</loc>
-    <lastmod>2026-12-07T01:59:23.347Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.411Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/curriculum.html</loc>
-    <lastmod>2026-12-07T01:59:23.347Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.411Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/00-shell.html</loc>
-    <lastmod>2026-12-07T01:59:23.348Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.411Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/01-intro-python.html</loc>
-    <lastmod>2026-12-07T01:59:23.349Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/02-variables.html</loc>
-    <lastmod>2026-12-07T01:59:23.350Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/03-strings-files.html</loc>
-    <lastmod>2026-12-07T01:59:23.350Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/04-git.html</loc>
-    <lastmod>2026-12-07T01:59:23.350Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/05-containers.html</loc>
-    <lastmod>2026-12-07T01:59:23.351Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/06-flow-control.html</loc>
-    <lastmod>2026-12-07T01:59:23.351Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/07-functions.html</loc>
-    <lastmod>2026-12-07T01:59:23.351Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/08-recursion-lambda.html</loc>
-    <lastmod>2026-12-07T01:59:23.352Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/09-errors-debugging.html</loc>
-    <lastmod>2026-12-07T01:59:23.352Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/10-numpy-1.html</loc>
-    <lastmod>2026-12-07T01:59:23.352Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.413Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/11-numpy-2.html</loc>
-    <lastmod>2026-12-07T01:59:23.352Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.414Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/12-matplotlib.html</loc>
-    <lastmod>2026-12-07T01:59:23.365Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.426Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/13-oop.html</loc>
-    <lastmod>2026-12-07T01:59:23.365Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.427Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/14-comprehensions.html</loc>
-    <lastmod>2026-12-07T01:59:23.366Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.427Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/15-pandas.html</loc>
-    <lastmod>2026-12-07T01:59:23.366Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.427Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/16-decorators.html</loc>
-    <lastmod>2026-12-07T01:59:23.366Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.427Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/lectures/17-data-apis.html</loc>
-    <lastmod>2026-12-07T01:59:23.366Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.427Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/lab-prerequisites.html</loc>
-    <lastmod>2026-12-07T01:59:23.375Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.436Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/lab-0.html</loc>
-    <lastmod>2026-12-07T01:59:23.375Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.436Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/challenge-1.html</loc>
-    <lastmod>2026-12-07T01:59:23.371Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.432Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/challenge-2.html</loc>
-    <lastmod>2026-12-07T01:59:23.371Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.432Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/challenge-3.html</loc>
-    <lastmod>2026-12-07T01:59:23.371Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.432Z</lastmod>
   </url>
   <url>
     <loc>https://airina-labs.github.io/python-for-science/supplements/algorithms-bonus.html</loc>
-    <lastmod>2026-12-07T01:59:23.370Z</lastmod>
+    <lastmod>2026-12-07T02:23:50.430Z</lastmod>
   </url>
 </urlset>
