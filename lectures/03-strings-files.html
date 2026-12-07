@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9510dd5af42b3a5f50be70379b35713a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1f520ec5bd82c2ded5504b21e55651f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fb8412ee53b5a44093cd84e29e3d7849.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8cc7daa68ddaade48ee2be17d919b6da.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -564,6 +564,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<!-- executed-badge-v1 -->
+<div class="executed-badge" title="Every number, plot, and DataFrame on this page is the direct output of the code above it.">
+<span class="eb-dot" aria-hidden="true">●</span> <span class="eb-text">All outputs below are real</span> <a class="eb-link" href="https://github.com/AIRINA-Labs/python-for-science#readme">clone the repo →</a>
+</div>
 <!-- lecture-intro-v1 -->
 <div class="lecture-intro">
 <p>Text in memory and text on disk are the same conversation, mediated by a single interface. This lecture covers both — string slicing and <code>f</code>-strings on the memory side, <code>pathlib</code> and <code>open()</code> on the disk side — and the moments they meet.</p>
@@ -723,7 +727,7 @@ This lecture aims to present <code>strings</code>, reviewing some of the most co
 A string variable is defined in the traditional manner by direct assignment using the equality symbol (as discussed in the section on variable creation). The only distinction between string variables and numerical variables is that the values of string variables must be enclosed in quotation marks during assignment. The three examples below illustrate this.
 </p>
 </div>
-<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.657714Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.656843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.686292Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.679392Z&quot;}}" data-execution_count="1">
+<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.657714Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.656843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.686292Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.679392Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: A string variable is defined in the traditional manner by direct assignment usin]</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ch1 <span class="op">=</span> <span class="st">'Will you be at the meeting tonight?'</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ch2 <span class="op">=</span> <span class="st">'"Yes," he replies.'</span></span>
@@ -845,7 +849,7 @@ ch = “Christelle”<br> print(ch[0]) # Returns ‘C’<br> print(ch[2]) # Retu
 These operations make it easy to manipulate and extract data from strings, which is crucial for text processing and data manipulation in Python.
 </p>
 </div>
-<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.870713Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.869928Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.885197Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.882813Z&quot;}}" data-execution_count="2">
+<div id="cell-16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.870713Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.869928Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.885197Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.882813Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ch<span class="op">=</span><span class="st">"Christelle"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ch[<span class="dv">0</span>]) <span class="co"># returns 'C'</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ch[<span class="dv">2</span>]) <span class="co"># returns 'r'</span></span>
@@ -885,7 +889,7 @@ To determine the length of a string, the <code>len()</code> function is used.
 ch = “This is a string of several words”<br> print(len(ch)) # returns 33; The string ‘ch’ consists of 37 characters, including spaces.
 </div>
 </div>
-<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.897360Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.896592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.930170Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.924122Z&quot;}}" data-execution_count="3">
+<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.897360Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.896592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.930170Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.924122Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ch <span class="op">=</span> <span class="st">"This is a string of several words"</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(ch)  <span class="co"># returns 33; The string 'ch' consists of 36 characters, including spaces.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -904,7 +908,7 @@ String addition refers to the process of placing strings together, one after the
 str1 = “Hello”<br> str2 = “World”<br> result = str1 + ” ” + str2 # Concatenates ‘Hello’ and ‘World’ with a space in between<br> print(result) # Outputs: Hello World
 </div>
 </div>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.939222Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.938181Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.958631Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.957149Z&quot;}}" data-execution_count="4">
+<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.939222Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.938181Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.958631Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.957149Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">"One small step for man,"</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="st">"one giant leap for mankind."</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> y  <span class="co"># Concatenates the two strings with a space in between</span></span>
@@ -931,7 +935,7 @@ If you want to concatenate <code>x</code>, <code>y</code>, and <code>z</code> to
 result = x + ” ” + str(y) + ” ” + z<br> print(result) # Outputs: ‘The price of the pen is 5 dollars’
 </div>
 </div>
-<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.966278Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.965470Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.987221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.985653Z&quot;}}" data-execution_count="5">
+<div id="cell-23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.966278Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.965470Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:19.987221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:19.985653Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="st">'The price of the pen is'</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="st">'dollars'</span></span>
@@ -953,7 +957,7 @@ Strings come with <a href="https://docs.python.org/3/library/stdtypes.html#strin
 These methods allow for operations such as converting text to different cases, searching for and replacing substrings, and checking string content for specific patterns. They are crucial for text processing and data manipulation tasks, enabling efficient handling and transformation of string data. Understanding and utilizing these methods effectively can greatly enhance the capability to work with and analyze text-based information in Python.
 </p>
 </div>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.999119Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.997800Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.011487Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.009408Z&quot;}}" data-execution_count="6">
+<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:19.999119Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:19.997800Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.011487Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.009408Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>title <span class="op">=</span> <span class="st">"Python course"</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(title.replace)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -971,7 +975,7 @@ replace(old, new, /, count=-1) method of builtins.str instance
 </code></pre>
 </div>
 </div>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.019215Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.018308Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.067724Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.061342Z&quot;}}" data-execution_count="7">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.019215Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.018308Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.067724Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.061342Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>enfant, peluche <span class="op">=</span> <span class="st">"Calvin"</span>, <span class="st">'Hobbes'</span>  <span class="co"># Multiple assignment</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>titre <span class="op">=</span> enfant <span class="op">+</span> <span class="st">' et '</span> <span class="op">+</span> peluche  <span class="co"># +: String concatenation</span></span>
@@ -1128,7 +1132,7 @@ Using the <code>str.format()</code> method
 We will illustrate just one example using the <code>str.format()</code> method. The formatting system allows for precise control over the conversion of variables into strings. It primarily relies on the <code>str.format()</code> method, which enables detailed specification of how variables should be inserted and formatted within a string. For more information, you can refer to the <a href="https://docs.python.org/3/library/string.html#formatstrings" target="_blank">formatting documentation</a>.
 </p>
 </div>
-<div id="cell-27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.079486Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.078870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.110867Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.097909Z&quot;}}" data-execution_count="8">
+<div id="cell-28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.079486Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.078870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.110867Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.097909Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{nom}</span><span class="st"> a </span><span class="sc">{age}</span><span class="st"> ans"</span>.<span class="bu">format</span>(nom<span class="op">=</span><span class="st">'Calvin'</span>, age<span class="op">=</span><span class="dv">6</span>)) <span class="co"># 'Calvin a 6 ans'</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"================================================"</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
@@ -1180,7 +1184,7 @@ Calvin a 6 ans
 </li>
 </ul>
 </div>
-<div id="cell-29" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.142020Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.140997Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.166279Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.160468Z&quot;}}" data-execution_count="9">
+<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.142020Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.140997Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.166279Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.160468Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Calvin and Hobbes</span><span class="ch">\n</span><span class="st">Scientific progress goes 'boink'"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Calvin and Hobbes Scientific progress goes 'boink'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1188,7 +1192,7 @@ Calvin a 6 ans
 Scientific progress goes 'boink'</code></pre>
 </div>
 </div>
-<div id="cell-30" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.187706Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.183637Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.228499Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.208556Z&quot;}}" data-execution_count="10">
+<div id="cell-31" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:20:20.187706Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:20:20.183637Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:20:20.228499Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:20:20.208556Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{0}</span><span class="st"> fois </span><span class="sc">{1}</span><span class="st"> font </span><span class="sc">{2}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span><span class="op">*</span><span class="dv">4</span>)) <span class="co"># Formatting and display</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Output: 3 fois 4 font 12</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A small exercise in this section is to display a multiplication table.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1240,7 +1244,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 📄 File I/O in modern Python
 </p>
 <p>File I/O means moving text (or bytes) between your program and the filesystem. The modern idiom combines two things: <code>pathlib.Path</code> for the path itself, and the <code>with</code> statement for the open handle. Both guarantee the file is closed cleanly, even if your code crashes mid-read.</p>
-<div id="cell-35" class="cell">
+<div id="cell-36" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up a working directory next to this notebook</span></span>
@@ -1252,7 +1256,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 ✍️ Writing with <code>with</code>
 </p>
 <p>Open a file with <code>Path.open(mode)</code> inside a <code>with</code> block. The <code>“w”</code> mode creates the file (or overwrites it). The handle closes automatically when the block exits — even if an exception is raised inside.</p>
-<div id="cell-37" class="cell">
+<div id="cell-38" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>testfile <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"testfile.txt"</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>content <span class="op">=</span> <span class="st">"fghij</span><span class="ch">\n</span><span class="st">aims class</span><span class="ch">\n</span><span class="st">Rwanda 2025</span><span class="ch">\n</span><span class="st">this is really cool</span><span class="ch">\n</span><span class="st">"</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1265,7 +1269,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 📖 Reading a whole file as one string
 </p>
 <p>For small files, <code>Path.read_text()</code> is the shortest form: no handle, no <code>with</code>, just the content. Use it when you want everything at once.</p>
-<div id="cell-39" class="cell">
+<div id="cell-40" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> testfile.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">repr</span>(text))        <span class="co"># keep the \n visible</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---"</span>)</span>
@@ -1275,7 +1279,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 🪄 Reading line by line (the right way)
 </p>
 <p>For files that might be large, iterate the handle directly: Python yields one line at a time without loading the whole file into memory. Each line keeps its trailing <code></code> — use <code>.rstrip()</code> to drop it.</p>
-<div id="cell-41" class="cell">
+<div id="cell-42" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> testfile.<span class="bu">open</span>(<span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> [line.rstrip(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> line <span class="kw">in</span> f]</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1285,7 +1289,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 ➕ Appending vs overwriting
 </p>
 <p>Mode <code>“w”</code> truncates the file to zero bytes before writing. Mode <code>“a”</code> appends to the end without touching what’s already there. Pick deliberately — <code>“w”</code> on the wrong file destroys data.</p>
-<div id="cell-43" class="cell">
+<div id="cell-44" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> testfile.<span class="bu">open</span>(<span class="st">"a"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">"appended line</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1295,7 +1299,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 🔢 Binary mode for non-text data
 </p>
 <p>Text mode decodes bytes into <code>str</code> using an encoding (default UTF-8 on most systems). For images, PDFs, archives, or any non-text data, use <code>“rb”</code> / <code>“wb”</code> — Python then gives you raw <code>bytes</code>.</p>
-<div id="cell-45" class="cell">
+<div id="cell-46" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write some bytes — the first eight bytes of a PNG file</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>blob <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"blob.bin"</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>blob.write_bytes(<span class="st">b"</span><span class="ch">\x89</span><span class="st">PNG</span><span class="ch">\r\n\x1a\n</span><span class="st">"</span>)</span>
@@ -1308,7 +1312,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 🧭 Path operations with <code>pathlib</code>
 </p>
 <p><code>Path</code> objects compose with <code>/</code>, carry methods like <code>.exists()</code>, <code>.stat()</code>, <code>.suffix</code>, <code>.stem</code>, <code>.parent</code>, and iterate directories via <code>.iterdir()</code> or <code>.glob(pattern)</code>. No <code>os.path.join</code> needed.</p>
-<div id="cell-47" class="cell">
+<div id="cell-48" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Text mode decodes bytes into &lt;code&gt;str&lt;/code&gt; using an encoding (default]</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Exists:    "</span>, testfile.exists())</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:      "</span>, testfile.name)</span>
@@ -1325,7 +1329,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 ⚠️ Handling missing files
 </p>
 <p>Reading a file that doesn’t exist raises <code>FileNotFoundError</code>. Wrap I/O in <code>try/except</code> when the path comes from user input or an external source — never for control flow when you already know the file is there.</p>
-<div id="cell-49" class="cell">
+<div id="cell-50" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>ghost <span class="op">=</span> workdir <span class="op">/</span> <span class="st">"does_not_exist.txt"</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
@@ -1370,7 +1374,7 @@ File I/O uses <code>open()</code> with modes <code>r</code>, <code>w</code>, <co
 <section id="f-strings-the-modern-formatting-workflow" class="level3">
 <h3 data-anchor-id="f-strings-the-modern-formatting-workflow">f-strings — the modern formatting workflow</h3>
 <p>F-strings (PEP 498) are the modern way to build strings in Python. Three features cover 95% of daily use: interpolation of any expression inside <code>{...}</code>, a format spec after <code>:</code> for width/precision/thousands separators (same mini-language as <code>format()</code>), and a trailing <code>=</code> that prints both the expression and its value — invaluable for debugging without rewriting the variable name twice.</p>
-<div id="cell-53" class="cell">
+<div id="cell-54" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>x, n <span class="op">=</span> math.pi, <span class="dv">1_234_567</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x = </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">, 2x = </span><span class="sc">{</span><span class="dv">2</span><span class="op">*</span>x<span class="sc">}</span><span class="ss">"</span>)          <span class="co"># interpolation + expressions</span></span>

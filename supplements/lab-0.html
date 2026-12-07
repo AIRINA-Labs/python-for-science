@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9510dd5af42b3a5f50be70379b35713a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1f520ec5bd82c2ded5504b21e55651f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fb8412ee53b5a44093cd84e29e3d7849.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8cc7daa68ddaade48ee2be17d919b6da.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -660,6 +660,10 @@ window.Quarto = {
 </header>
 
 
+<!-- executed-badge-v1 -->
+<div class="executed-badge" title="Every number, plot, and DataFrame on this page is the direct output of the code above it.">
+<span class="eb-dot" aria-hidden="true">●</span> <span class="eb-text">All outputs below are real</span> <a class="eb-link" href="https://github.com/AIRINA-Labs/python-for-science#readme">clone the repo →</a>
+</div>
 <p><left> <b> <span> This notebook is designed to introduce you to the basics of Jupyter Notebooks. You should proceed through it line by line and step by step, experimenting with each code cell as you go. Follow the instructions to understand how to create, edit, and run cells, and learn how to use Markdown for formatting. By actively engaging with the examples and modifying the code, you will gain a solid foundation in using Jupyter Notebooks for interactive computing and documentation. </span> </b></left></p>
 <section id="introduction-to-jupyter-notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="introduction-to-jupyter-notebooks">Introduction to Jupyter notebooks</h2>
@@ -717,21 +721,21 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="command-mode">Command mode</h3>
 <p>Let’s practice the command mode first.</p>
 <p>To start, select the next cell and press <span class="label label-default">Shift</span> + <span class="label label-default">Enter</span> to run that cell and select the next cell</p>
-<div id="cell-7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.653998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.652771Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.687515Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.679720Z&quot;}}" data-execution_count="1">
+<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.653998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.652771Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.687515Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.679720Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and selected the next cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and selected the next cell</code></pre>
 </div>
 </div>
 <p>With the next cell selected, press <span class="label label-default">Ctrl</span> + <span class="label label-default">Enter</span> to run the cell and keep the same cell selected</p>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.922552Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.921472Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.930438Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.929106Z&quot;}}" data-execution_count="2">
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.922552Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.921472Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.930438Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.929106Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and the focus stayed in that cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and the focus stayed in that cell</code></pre>
 </div>
 </div>
 <p>With the next cell selected, press <span class="label label-default">Alt</span> + <span class="label label-default">Enter</span> to run the cell and insert a new cell below</p>
-<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.938734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.937855Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.965408Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.961930Z&quot;}}" data-execution_count="3">
+<div id="cell-12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.938734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.937855Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:09.965408Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:09.961930Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"You just ran the cell and inserted a new cell below it"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>You just ran the cell and inserted a new cell below it</code></pre>
@@ -744,14 +748,14 @@ window.Quarto = {
 <p>Then, press <span class="label label-default">B</span> to insert a new cell below.</p>
 <hr>
 <p>Copy the next cell with <span class="label label-default">C</span> and then paste it with <span class="label label-default">V</span></p>
-<div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.985062Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.984119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.014766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.007526Z&quot;}}" data-execution_count="4">
+<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:09.985062Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:09.984119Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.014766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.007526Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"copy me"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>copy me</code></pre>
 </div>
 </div>
 <p>Delete the cell below by selecting it and press <span class="label label-default">D</span> <span class="label label-default">D</span> (i.e., hit the <span class="label label-default">D</span> button twice)</p>
-<div id="cell-21" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.027719Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.026790Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.051311Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.046633Z&quot;}}" data-execution_count="5">
+<div id="cell-22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.027719Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.026790Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.051311Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.046633Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"delete me"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>delete me</code></pre>
@@ -760,13 +764,13 @@ window.Quarto = {
 <hr>
 <p>Merge the following two cells by selecting the first one and then press <span class="label label-default">Shift</span> + <span class="label label-default">M</span></p>
 <p>First select the cells to merge by pressing <span class="label label-default">Shift</span> + <span class="label label-default">⬆</span> or <span class="label label-default">⬇</span></p>
-<div id="cell-24" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.082897Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.081599Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.205594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.188605Z&quot;}}" data-execution_count="6">
+<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.082897Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.081599Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.205594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.188605Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"click me and then merge me with the next cell"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>click me and then merge me with the next cell</code></pre>
 </div>
 </div>
-<div id="cell-25" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.260049Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.247362Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.321829Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.320235Z&quot;}}" data-execution_count="7">
+<div id="cell-26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.260049Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.247362Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.321829Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.320235Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"merge me with the cell above"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>merge me with the cell above</code></pre>
@@ -781,7 +785,7 @@ window.Quarto = {
 <p>print(“I should be code. Select me and then type <strong><kbd><code>Y</code></kbd></strong> to change me to <strong><code>code</code></strong> mode”)</p>
 <hr>
 <p>Select the entire text in the next cell and press <span class="label label-default">Ctrl</span> + <span class="label label-default">/</span> to toggle comment lines</p>
-<div id="cell-32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.359310Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.358441Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.388632Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.386668Z&quot;}}" data-execution_count="8">
+<div id="cell-33" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.359310Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.358441Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:10.388632Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:10.386668Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"this"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"is"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a big"</span>)</span>
@@ -797,12 +801,12 @@ text to comment</code></pre>
 </div>
 <hr>
 <p>Run the next cell to import numpy and then put your cursor next to the <strong><code>np.</code></strong> in the following cell. Then, press <span class="label label-default">Tab</span> to see what code completions are available</p>
-<div id="cell-34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.419033Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.416982Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.981637Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.980076Z&quot;}}" data-execution_count="9">
+<div id="cell-35" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:10.419033Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:10.416982Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.981637Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.980076Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>To get tab-completion in Jupyter / IPython, type <code>np.</code> then press <strong>Tab</strong>. A list of available attributes (functions, submodules) appears.</p>
 <p>Use <span class="label label-default">Ctrl</span> + <span class="label label-default">Shift</span> + <span class="label label-default">-</span> split the following cell between the two functions</p>
-<div id="cell-37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:11.990001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:11.988983Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.999010Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.997488Z&quot;}}" data-execution_count="10">
+<div id="cell-38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:11.990001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:11.988983Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:11.999010Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:11.997488Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func1():</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"I'm func1. Separate me from func2"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func2():</span>
@@ -810,7 +814,7 @@ text to comment</code></pre>
 </div>
 <section id="insert-image" class="level4">
 <h4 class="anchored" data-anchor-id="insert-image">Insert image</h4>
-<div id="cell-39" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:12.006382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:12.005491Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:12.026260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:12.024417Z&quot;}}" data-execution_count="11">
+<div id="cell-40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:26:12.006382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:26:12.005491Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:26:12.026260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:26:12.024417Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Image(<span class="st">"images/logo-python.png"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
