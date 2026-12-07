@@ -85,8 +85,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -128,6 +128,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   })();
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Algorithms bonus — optional drills – PyPro-SCiDaS">
 <meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
@@ -502,12 +531,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -533,7 +562,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#pypro-challenge-3" id="toc-pypro-challenge-3" class="nav-link active" data-scroll-target="#pypro-challenge-3">PyPro: Challenge 3</a></li>
-  <li><a href="#pypro-challenges" id="toc-pypro-challenges" class="nav-link" data-scroll-target="#pypro-challenges">PyPro challenges</a></li>
+  <li><a href="#pypro-challenges" id="toc-pypro-challenges" class="nav-link" data-scroll-target="#pypro-challenges">PyPro challenges</a>
+  <ul class="collapse">
+  <li><a href="#expected-complexities" id="toc-expected-complexities" class="nav-link" data-scroll-target="#expected-complexities">Expected complexities</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/algorithms-bonus.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/algorithms-bonus.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -832,8 +864,131 @@ Example Input:</p>
 <p>Example Output:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>[<span class="st">"pine apple pen apple"</span>, <span class="st">"pineapple pen apple"</span>, <span class="st">"pine applepen apple"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
+<section id="expected-complexities" class="level2">
+<h2 class="anchored" data-anchor-id="expected-complexities">Expected complexities</h2>
+<p>A good grad-level solution comes with its complexity analysis — if you skip this, half the exercise is missing. Here is the expected time and space complexity for each problem (big-O, worst case).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Problem</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Perfect numbers</td>
+<td><span class="math inline">\(O(n\sqrt{n})\)</span></td>
+<td><span class="math inline">\(O(1)\)</span></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Sieve of Eratosthenes</td>
+<td><span class="math inline">\(O(n \log \log n)\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Twin / cousin / sexy primes</td>
+<td><span class="math inline">\(O(n \log \log n)\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Sum of digits (recursive)</td>
+<td><span class="math inline">\(O(\log n)\)</span></td>
+<td><span class="math inline">\(O(\log n)\)</span></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Decimal → binary conversion</td>
+<td><span class="math inline">\(O(\log n)\)</span></td>
+<td><span class="math inline">\(O(\log n)\)</span></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Fibonacci (memoized)</td>
+<td><span class="math inline">\(O(n)\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Permutations</td>
+<td><span class="math inline">\(O(n \cdot n!)\)</span></td>
+<td><span class="math inline">\(O(n \cdot n!)\)</span></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Pascal’s triangle</td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Contains all (sieve-based check)</td>
+<td><span class="math inline">\(O(n)\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Insertion sort</td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+<td><span class="math inline">\(O(1)\)</span></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Sudoku backtracking</td>
+<td><span class="math inline">\(O(9^{n^2})\)</span> worst, far better in practice</td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><span class="math inline">\(n\)</span>-Queens</td>
+<td><span class="math inline">\(O(n!)\)</span> worst, far better with pruning</td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>0/1 Knapsack DP</td>
+<td><span class="math inline">\(O(nW)\)</span></td>
+<td><span class="math inline">\(O(nW)\)</span></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>TSP bitmask DP</td>
+<td><span class="math inline">\(O(n^2 \cdot 2^n)\)</span></td>
+<td><span class="math inline">\(O(n \cdot 2^n)\)</span></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Word Break DP</td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Idiomatic Python 3.15 picks :</strong></p>
+<ul>
+<li>DP top-down : <code>@functools.cache</code> on a recursive function (Python 3.9+) is shorter and often as fast as a hand-rolled memo dict.</li>
+<li>DP bottom-up : a <code>list</code> or 2D <code>list</code> as the DP table — the explicit version is often clearer and uses less memory than the memoized recursion.</li>
+<li>Primes : for larger <span class="math inline">\(n\)</span>, compare your sieve to <code>sympy.sieve</code> / <code>sympy.primerange</code>.</li>
+<li>Permutations : <code>itertools.permutations</code> before your own backtracker.</li>
+<li>Priority queues : <code>heapq</code>, not a hand-rolled heap.</li>
+<li>Deques : <code>collections.deque</code>, O(1) on both ends.</li>
+<li>Binary search : <code>bisect.bisect_left</code> / <code>bisect.bisect_right</code> before writing your own.</li>
+</ul>
+<p>After you solve each problem, compare your solution’s <code>%timeit</code> to the stdlib equivalent — that is where the real learning happens.</p>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

@@ -8,7 +8,7 @@
 
 <meta name="description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 
-<title>PyPro: Challenge 2 – PyPro-SCiDaS</title>
+<title>Lesson mapping – PyPro-SCiDaS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -51,8 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5fae28a2b449fd800693daad11413c5f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-10f45fabf0a26f3c87765c45ab720686.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-0e3aa7b6d7d4ab52eaa76947ac2a3054.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-75460c14804d8935ec41c16b51b5fe9c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -95,13 +95,13 @@ ul.task-list li input[type="checkbox"] {
 </script>
 
 
-<meta property="og:title" content="PyPro: Challenge 2 – PyPro-SCiDaS">
+<meta property="og:title" content="Lesson mapping – PyPro-SCiDaS">
 <meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 <meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/og/landing.png">
 <meta property="og:site_name" content="PyPro-SCiDaS">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:width" content="2400">
-<meta name="twitter:title" content="PyPro: Challenge 2 – PyPro-SCiDaS">
+<meta name="twitter:title" content="Lesson mapping – PyPro-SCiDaS">
 <meta name="twitter:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 <meta name="twitter:image" content="https://airina-labs.github.io/python-for-science/assets/og/landing.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -284,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-2.html"><span class="chapter-title">PyPro: Challenge 2</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-2.html"><span class="chapter-title">Lesson mapping</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -468,12 +468,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">PyPro: Challenge 2</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lesson mapping</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -493,16 +493,22 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#pypro-challenge-2" id="toc-pypro-challenge-2" class="nav-link active" data-scroll-target="#pypro-challenge-2">PyPro: Challenge 2</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-2.html"><span class="chapter-title">PyPro: Challenge 2</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../supplements/lab-prerequisites.html">Supplements</a></li><li class="breadcrumb-item"><a href="../supplements/challenge-2.html"><span class="chapter-title">Lesson mapping</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">PyPro: Challenge 2</span></h1>
+<h1 class="title"><span class="chapter-title">Lesson mapping</span></h1>
 </div>
 
 
@@ -519,6 +525,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These exercises map onto the course as follows :</p>
+<ul>
+<li><strong>Q1-Q8</strong> build on <strong>L05-L07</strong> — data types, functions, basic I/O</li>
+<li><strong>Q9-Q18</strong> build on <strong>L07-L09</strong> — functions, recursion, errors</li>
+<li><strong>Q19-Q25</strong> build on <strong>L13-L14</strong> — OOP, comprehensions, generators</li>
+</ul>
+<p>For each exercise : (1) restate the problem, (2) solve it, (3) write 2-3 <code>assert</code> statements that pin the behaviour. Mix your own tests with the examples given in the problem statement.</p>
+</div>
+</div>
 <!-- batch5:c2-tiers-v1 -->
 <div class="banner banner-objective">
 <p class="banner-heading">
@@ -538,6 +563,8 @@ ul.task-list li input[type="checkbox"] {
 <p>If you are moving up from C1, you can either skip Q1–Q8 (you have seen the pattern) or use them as a timing baseline before attempting Q9 onward.</p>
 </div>
 <!-- challenge2-reordered-by-level-v1 -->
+<section id="pypro-challenge-2" class="level1">
+<h1>PyPro: Challenge 2</h1>
 <p><em>These exercises assess your grasp of fundamental Python concepts — loops, data types, string manipulations, list comprehensions, and higher-order functions.</em></p>
 <table class="caption-top table">
 <colgroup>
@@ -875,6 +902,7 @@ The output should be:<br>
 </div>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -2357,8 +2385,8 @@ The output should be:<br>
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../supplements/challenge-1.html" class="pagination-link" aria-label="PyPro: Challenge 1">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">PyPro: Challenge 1</span></span>
+      <a href="../supplements/challenge-1.html" class="pagination-link" aria-label="Lesson mapping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lesson mapping</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -2375,7 +2403,7 @@ The output should be:<br>
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/supplements/challenge-2.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
