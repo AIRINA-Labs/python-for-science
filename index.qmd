@@ -73,7 +73,7 @@ format:
 
 <span class="hero-numeral" aria-hidden="true"><em>18</em><small>lectures</small></span>
 
-## Python for [scientific computing]{.accent} & data science {.hero-title}
+## Python for [scientific computing]{.accent} & [data science]{.accent-2} {.hero-title}
 
 ::: {.hero-subtitle}
 An 18-lecture, hands-on initiation for students in mathematics, physics, engineering, and the data sciences — from the shell to real data pipelines.

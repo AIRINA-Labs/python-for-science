@@ -163,6 +163,15 @@ body:has(.hero) header.quarto-title-block { display: none; }
   background-clip: text;
   color: transparent;
 }
+/* Second accent — Python blue, echoes the yellow+blue duotone of the
+   Python logo and the OG landing card's "18" numeral. */
+.hero h1 .accent-2,
+.hero .hero-title .accent-2 {
+  background: linear-gradient(120deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* Hero deck / small title below the h2. Fraunces italic, caption-size
    — sits near body-scale but keeps editorial serif italic for feel. */
