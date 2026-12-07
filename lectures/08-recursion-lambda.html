@@ -86,8 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2facd3499f4af7c7155a4d2ff7ff7abc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-81092a5ab253eff2df43c02311a2478b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1039df31bc13296f7fda659675a9b55e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-052489693d90c3d72468618630351dbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1430,6 +1430,172 @@ Use <code>lambda</code> with <code>map()</code>, <code>filter()</code>, and <cod
     });
   }
 
+  // 9. Lecture progress tracker — local, browser-only. Marks each
+  //    lecture page "visited" on load. Shows a "Mark lecture complete"
+  //    button at the end of each lecture. Surfaces a "Continue where
+  //    you left off" banner on the landing. Tags sidebar + curriculum
+  //    rows with .progress-completed so CSS can render a check mark.
+  //    Adds a "Reset course progress" link to the page footer.
+  function initLectureProgress() {
+    const KEY = 'pypro-progress';
+
+    function readProgress() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return { lectures: {}, lastVisited: null };
+        const p = JSON.parse(raw);
+        return { lectures: p.lectures || {}, lastVisited: p.lastVisited || null };
+      } catch (e) {
+        return { lectures: {}, lastVisited: null };
+      }
+    }
+    function writeProgress(p) {
+      try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+    }
+    function stateOf(slug) {
+      return readProgress().lectures[slug]?.state || null;
+    }
+    function mark(slug, state) {
+      const p = readProgress();
+      p.lectures[slug] = { state, at: Date.now() };
+      if (state === 'visited' || state === 'completed') p.lastVisited = slug;
+      writeProgress(p);
+    }
+    function slugFromUrl(url) {
+      const path = (url || location.pathname) || '';
+      const m = path.match(/\/(lectures|supplements)\/([^.\/]+)\.html?$/);
+      return m ? m[2] : null;
+    }
+    function findInCourseIndex(slug) {
+      if (typeof COURSE_INDEX === 'undefined') return null;
+      return COURSE_INDEX.find(x => x.slug === slug) || null;
+    }
+
+    // --- 1. mark current page visited on load (unless already completed) ---
+    const currentSlug = slugFromUrl();
+    if (currentSlug && stateOf(currentSlug) !== 'completed') {
+      mark(currentSlug, 'visited');
+    }
+
+    // --- 2. insert "Mark lecture complete" toggle on each lecture ---
+    function insertCompleteButton(slug) {
+      if (document.querySelector('.lecture-progress-toggle')) return;
+      const main = document.querySelector('main.content');
+      if (!main) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'lecture-progress-wrap';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lecture-progress-toggle';
+      btn.setAttribute('data-slug', slug);
+      wrap.appendChild(btn);
+
+      function render() {
+        const done = stateOf(slug) === 'completed';
+        btn.innerHTML = done
+          ? '<span class="lpt-check" aria-hidden="true">✓</span> Lecture completed'
+          : '<span class="lpt-check" aria-hidden="true">○</span> Mark lecture complete';
+        btn.classList.toggle('is-completed', done);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      }
+      btn.addEventListener('click', () => {
+        const nextState = stateOf(slug) === 'completed' ? 'visited' : 'completed';
+        mark(slug, nextState);
+        render();
+        addSidebarMarkers();
+      });
+      render();
+
+      // Place before any Quarto page-nav footer so it sits inside content flow.
+      const nav = main.querySelector('.page-navigation, .quarto-page-breadcrumbs');
+      if (nav && nav.parentNode === main) {
+        main.insertBefore(wrap, nav);
+      } else {
+        main.appendChild(wrap);
+      }
+    }
+
+    // --- 3. "Continue where you left off" banner on landing ---
+    function insertContinueBanner() {
+      const isLanding = /\/(index\.html)?$/.test(location.pathname);
+      if (!isLanding) return;
+      const p = readProgress();
+      const slug = p.lastVisited;
+      if (!slug) return;
+      if (p.lectures[slug]?.state === 'completed') return;
+      const lec = findInCourseIndex(slug);
+      if (!lec) return;
+
+      // Resolve href from landing: supplements/XX.html or lectures/XX.html
+      const folder = lec.group === 'supplements' ? 'supplements' : 'lectures';
+      const href = folder + '/' + lec.slug + '.html';
+
+      const banner = document.createElement('a');
+      banner.className = 'continue-banner';
+      banner.href = href;
+      banner.innerHTML = `
+        <span class="cb-kicker">Continue where you left off</span>
+        <span class="cb-title">
+          <span class="cb-num">${lec.num}</span>
+          <span class="cb-text">${lec.title.replace(/[<>&]/g, '')}</span>
+        </span>
+        <span class="cb-arrow" aria-hidden="true">→</span>
+      `;
+      const welcome = document.getElementById('welcome');
+      if (welcome && welcome.parentNode) {
+        welcome.parentNode.insertBefore(banner, welcome);
+      } else {
+        document.querySelector('main.content')?.prepend(banner);
+      }
+    }
+
+    // --- 4. sidebar + curriculum visual markers ---
+    function addSidebarMarkers() {
+      const sidebar = document.getElementById('quarto-sidebar');
+      if (!sidebar) return;
+      sidebar.querySelectorAll('.sidebar-link').forEach(link => {
+        const slug = slugFromUrl(link.getAttribute('href'));
+        if (!slug) return;
+        const s = stateOf(slug);
+        link.classList.toggle('progress-completed', s === 'completed');
+      });
+    }
+    function addCurriculumMarkers() {
+      document.querySelectorAll('.lecture-row').forEach(row => {
+        const slug = slugFromUrl(row.getAttribute('href'));
+        if (!slug) return;
+        const s = stateOf(slug);
+        row.classList.toggle('progress-completed', s === 'completed');
+      });
+    }
+
+    // --- 5. footer reset link ---
+    function insertFooterResetLink() {
+      const center = document.querySelector('.nav-footer-center, footer .nav-footer-center');
+      const target = center || document.querySelector('footer .nav-footer, footer');
+      if (!target) return;
+      if (target.querySelector('.progress-reset-link')) return;
+      const link = document.createElement('a');
+      link.className = 'progress-reset-link';
+      link.href = '#';
+      link.textContent = 'Reset course progress';
+      link.setAttribute('title', 'Clear your local reading progress (stored in your browser only).');
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        if (!confirm('Clear your local reading progress? This only affects this browser.')) return;
+        try { localStorage.removeItem(KEY); } catch (err) {}
+        location.reload();
+      });
+      target.appendChild(link);
+    }
+
+    if (currentSlug) insertCompleteButton(currentSlug);
+    insertContinueBanner();
+    addSidebarMarkers();
+    addCurriculumMarkers();
+    insertFooterResetLink();
+  }
+
   function init() {
     try { setPartTheme(); }    catch (e) {}
     try { enhanceSidebar(); }  catch (e) {}
@@ -1438,6 +1604,7 @@ Use <code>lambda</code> with <code>map()</code>, <code>filter()</code>, and <cod
     try { initCommandPalette(); } catch (e) {}
     try { openPathFromHash(); } catch (e) {}
     try { initRevealOnScroll(); } catch (e) {}
+    try { initLectureProgress(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {
