@@ -846,7 +846,7 @@ A parameter is a variable that takes a constant value. In the previous example, 
 </p>
 </div>
 <div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.289148Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.288106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.299679Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.298349Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tableMultiplication(base):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> multiplication_table(base):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> n <span class="op">&lt;=</span><span class="dv">20</span> :</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        v<span class="op">=</span>n<span class="op">*</span>base</span>
@@ -854,11 +854,11 @@ A parameter is a variable that takes a constant value. In the previous example, 
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> n <span class="op">+</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.307303Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.306511Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.323604Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.322237Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tableMultiplication(<span class="dv">2</span>) <span class="co"># returns the multiplication table for 2</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>multiplication_table(<span class="dv">2</span>) <span class="co"># returns the multiplication table for 2</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"============================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>tableMultiplication(<span class="dv">8</span>) <span class="co"># returns the multiplication table for 8</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>multiplication_table(<span class="dv">8</span>) <span class="co"># returns the multiplication table for 8</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"============================</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>tableMultiplication(<span class="dv">11</span>) <span class="co"># returns the multiplication table for 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>multiplication_table(<span class="dv">11</span>) <span class="co"># returns the multiplication table for 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1 x 2 = 2
 2 x 2 = 4
@@ -1038,7 +1038,7 @@ Number    Result
 Example with a single <code>return</code> statement:
 </p>
 <div>
-def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def squareArea(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> # Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, squareArea(side))
+def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the square of a number.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;x (float): The number to be squared.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The square of the input number.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return x**2<br><br> def square_area(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the area of a square given the length of its side.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The length of the side of the square.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;float: The area of the square.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;return square(r)<br><br> # Input for the side length and display of the area<br> side = float(input(‘Side:’))<br> print(”Square area =“, square_area(side))
 </div>
 <p>
 <small>The <code>return</code> statement sends a value back to the caller and exits the function.</small>
@@ -1057,7 +1057,7 @@ def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x<span class="op">**</span><span class="dv">2</span></span>
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> squareArea(r):</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> square_area(r):</span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">    Calculate the area of a square given the length of its side.</span></span>
 <span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
@@ -1071,7 +1071,7 @@ def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp
 <span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Input for the side length and display of the area</span></span>
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">'Side: '</span>))</span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Square area ="</span>, squareArea(side))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Square area ="</span>, square_area(side))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdin">
 <pre><code>Side:  3</code></pre>
 </div>
@@ -1085,13 +1085,13 @@ def square(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp
 Example with multiple returns:
 </p>
 <div>
-from math import pi # 3.141592653589793…<br><br> def surfaceVolumeSphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
+from math import pi # 3.141592653589793…<br><br> def surface_volume_sphere(r):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &nbsp;&nbsp;&nbsp;&nbsp;Calculate the surface area and volume of a sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Args:<br> &nbsp;&nbsp;&nbsp;&nbsp;r (float): The radius of the sphere.<br><br> &nbsp;&nbsp;&nbsp;&nbsp;Returns:<br> &nbsp;&nbsp;&nbsp;&nbsp;tuple: A tuple containing the surface area and volume of the sphere.<br> &nbsp;&nbsp;&nbsp;&nbsp;”““<br> &nbsp;&nbsp;&nbsp;&nbsp;surf = 4.0 * PI * r**2<br> &nbsp;&nbsp;&nbsp;&nbsp;vol = surf * r / 3<br> &nbsp;&nbsp;&nbsp;&nbsp;return surf, vol
 </div>
 <div>
 
 <section id="main-program" class="level1">
 <h1>Main program<br></h1>
-radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
+radius = float(input(‘Radius:’))<br> s, v = surface_volume_sphere(radius)<br> print(“Sphere with surface {:g} and volume {:g}”.format(s, v))
 </section></div>
 <p>
 <small>Multiple values can be returned as a tuple and unpacked by the caller.</small>
@@ -1100,7 +1100,7 @@ radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> 
 <div id="cell-27" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi  <span class="co"># 3.141592653589793...</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surfaceVolumeSphere(r):</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surface_volume_sphere(r):</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Calculate the surface area and volume of a sphere.</span></span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -1115,7 +1115,7 @@ radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> 
 <span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> surf, vol</span>
 <span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>radius <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">'Radius: '</span>))</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>s, v <span class="op">=</span> surfaceVolumeSphere(radius)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>s, v <span class="op">=</span> surface_volume_sphere(radius)</span>
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sphere with surface </span><span class="sc">{:g}</span><span class="st"> and volume </span><span class="sc">{:g}</span><span class="st">"</span>.<span class="bu">format</span>(s, v))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdin">
 <pre><code>Radius:  4</code></pre>
@@ -1133,10 +1133,10 @@ radius = float(input(‘Radius:’))<br> s, v = surfaceVolumeSphere(radius)<br> 
 def tabulate(function, lowerBound, upperBound, numSteps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Display the values of &lt;function&gt;. Conditions: (lowerBound &lt; upperBound) and (numSteps &gt; 0)”““<br> &nbsp;&nbsp;&nbsp;&nbsp;h, x = (upperBound - lowerBound) / float(numSteps), lowerBound<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upperBound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:.2f}) = {:.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += h
 </div>
 <div>
-def myFunction(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5
+def my_function(x):<br> &nbsp;&nbsp;&nbsp;&nbsp;return 2 * x**3 + x - 5
 </div>
 <div>
-tabulate(myFunction, -5, 5, 10)<br> # F(-5.00) = -260.00<br> # F(-4.00) = -137.00<br> # …<br> # F(5.00) = 250.00
+tabulate(my_function, -5, 5, 10)<br> # F(-5.00) = -260.00<br> # F(-4.00) = -137.00<br> # …<br> # F(5.00) = 250.00
 </div>
 <p>
 <small>Functions can be passed as arguments to other functions, enabling higher-order programming.</small>
@@ -1152,11 +1152,11 @@ tabulate(myFunction, -5, 5, 10)<br> # F(-5.00) = -260.00<br> # F(-4.00) = -137.0
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        x <span class="op">+=</span> h</span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction(x):</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_function(x):</span>
 <span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">3</span> <span class="op">+</span> x <span class="op">-</span> <span class="dv">5</span></span>
 <span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>tabulate(myFunction, <span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>tabulate(my_function, <span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>f(-5.00) = -260.00
 f(-4.00) = -137.00
@@ -1487,11 +1487,11 @@ Python also lets you write <strong>recursive functions</strong> (a function that
 </p>
 </div>
 <div>
-def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38
+def my_function():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> my_function() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 15 38
 </div>
 </div>
 <div id="cell-47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.673129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.672377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.683580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.682253Z&quot;}}" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_function():</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1499,7 +1499,7 @@ def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp
 <span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
 <span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>my_function()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
 <span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>15 38
@@ -1517,10 +1517,10 @@ def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp
 <strong>Global and Local Variables:</strong>
 <ul>
 <li>
-The variables <code>p</code> and <code>q</code> are defined in the global scope, outside the function <code>myFunction()</code>. Hence, they are global variables.
+The variables <code>p</code> and <code>q</code> are defined in the global scope, outside the function <code>my_function()</code>. Hence, they are global variables.
 </li>
 <li>
-Inside <code>myFunction()</code>, a new variable <code>p</code> is defined with the value <code>20</code>. This <code>p</code> is local to the function and does not affect the global <code>p</code>.
+Inside <code>my_function()</code>, a new variable <code>p</code> is defined with the value <code>20</code>. This <code>p</code> is local to the function and does not affect the global <code>p</code>.
 </li>
 </ul>
 </li>
@@ -1531,7 +1531,7 @@ Inside <code>myFunction()</code>, a new variable <code>p</code> is defined with 
 <strong>Before Function Call (<code>print(p, q)</code>):</strong> This prints the global values of <code>p</code> and <code>q</code>, which are <code>15</code> and <code>38</code>, respectively.
 </li>
 <li>
-<strong>Inside Function (<code>myFunction()</code>):</strong> When <code>myFunction()</code> is called, it prints the local <code>p</code> (which is <code>20</code>) and the global <code>q</code> (which remains <code>38</code>). The local <code>p</code> inside the function shadows the global <code>p</code> but does not change it.
+<strong>Inside Function (<code>my_function()</code>):</strong> When <code>my_function()</code> is called, it prints the local <code>p</code> (which is <code>20</code>) and the global <code>q</code> (which remains <code>38</code>). The local <code>p</code> inside the function shadows the global <code>p</code> but does not change it.
 </li>
 <li>
 <strong>After Function Call (<code>print(p, q)</code>):</strong> This again prints the global values of <code>p</code> and <code>q</code>, which are still <code>15</code> and <code>38</code>, as the local <code>p</code> inside the function did not alter the global <code>p</code>.
@@ -1546,7 +1546,7 @@ Inside <code>myFunction()</code>, a new variable <code>p</code> is defined with 
 However, you can modify this default behavior by allowing the function to modify the value of a global variable. To do this, you must explicitly declare the variable as global within the function. Example:
 </p>
 <div>
-def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> myFunction() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 20 38
+def my_function():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbsp;print(p, q)<br><br> p = 15<br> q = 38<br><br> print(p, q) # Outputs: 15 38<br> my_function() # Calls the function, Outputs: 20 38<br> print(p, q) # Outputs: 20 38
 </div>
 </div>
 <hr>
@@ -1559,7 +1559,7 @@ def myFunction():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&nb
 <strong>Global Declaration:</strong>
 <ul>
 <li>
-Inside <code>myFunction()</code>, the <code>global</code> keyword is used to indicate that <code>p</code> refers to the global variable <code>p</code>, not a new local variable.
+Inside <code>my_function()</code>, the <code>global</code> keyword is used to indicate that <code>p</code> refers to the global variable <code>p</code>, not a new local variable.
 </li>
 </ul>
 </li>
@@ -1570,17 +1570,17 @@ Inside <code>myFunction()</code>, the <code>global</code> keyword is used to ind
 <strong>Before Function Call (<code>print(p, q)</code>):</strong> This prints the global values of <code>p</code> and <code>q</code>, which are <code>15</code> and <code>38</code>, respectively.
 </li>
 <li>
-<strong>Inside Function (<code>myFunction()</code>):</strong> When <code>myFunction()</code> is called, it sets the global <code>p</code> to <code>20</code> and prints this new value of <code>p</code> along with the global <code>q</code> (which remains <code>38</code>).
+<strong>Inside Function (<code>my_function()</code>):</strong> When <code>my_function()</code> is called, it sets the global <code>p</code> to <code>20</code> and prints this new value of <code>p</code> along with the global <code>q</code> (which remains <code>38</code>).
 </li>
 <li>
-<strong>After Function Call (<code>print(p, q)</code>):</strong> This prints the updated global values of <code>p</code> and <code>q</code>, which are now <code>20</code> and <code>38</code>, respectively, reflecting the change made inside <code>myFunction()</code>.
+<strong>After Function Call (<code>print(p, q)</code>):</strong> This prints the updated global values of <code>p</code> and <code>q</code>, which are now <code>20</code> and <code>38</code>, respectively, reflecting the change made inside <code>my_function()</code>.
 </li>
 </ul>
 </li>
 </ol>
 </div>
 <div id="cell-50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.693700Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.692885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.706363Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.702925Z&quot;}}" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myFunction():</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> my_function():</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> p</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="dv">20</span></span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p, q)</span>
@@ -1589,7 +1589,7 @@ Inside <code>myFunction()</code>, the <code>global</code> keyword is used to ind
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="dv">38</span></span>
 <span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 15 38</span></span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>myFunction()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>my_function()  <span class="co"># Calls the function, Outputs: 20 38</span></span>
 <span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, q)  <span class="co"># Outputs: 20 38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>15 38
@@ -1662,20 +1662,20 @@ def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Examp
 Use <code>**kargs</code> to pass a variable number of keyword arguments as a dictionary.
 </p>
 <div>
-def unDict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(unDict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(unDict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
+def un_dict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # Examples of calls<br> ## Using named parameters:<br> print(un_dict(a=23, b=42)) # {‘a’: 23, ‘b’: 42}<br><br> ## Providing a dictionary:<br> mots = {‘d’: 85, ‘e’: 14, ‘f’: 9}<br> print(un_dict(</strong>mots)) # {‘d’: 85, ‘e’: 14, ‘f’: 9}
 </div>
 </div>
 <div id="cell-56" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.759916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.759028Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:13.772942Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:13.771449Z&quot;}}" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unDict(<span class="op">**</span>kargs):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> un_dict(<span class="op">**</span>kargs):</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kargs</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Examples of calls</span></span>
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="co">## Using named parameters:</span></span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(a<span class="op">=</span><span class="dv">23</span>, b<span class="op">=</span><span class="dv">42</span>)) <span class="co"># {'a': 23, 'b': 42}</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(un_dict(a<span class="op">=</span><span class="dv">23</span>, b<span class="op">=</span><span class="dv">42</span>)) <span class="co"># {'a': 23, 'b': 42}</span></span>
 <span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co">## Providing a dictionary:</span></span>
 <span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>mots <span class="op">=</span> {<span class="st">'d'</span>: <span class="dv">85</span>, <span class="st">'e'</span>: <span class="dv">14</span>, <span class="st">'f'</span>: <span class="dv">9</span>}</span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unDict(<span class="op">**</span>mots)) <span class="co"># {'d': 85, 'e': 14, 'f': 9}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(un_dict(<span class="op">**</span>mots)) <span class="co"># {'d': 85, 'e': 14, 'f': 9}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'a': 23, 'b': 42}
 {'d': 85, 'e': 14, 'f': 9}</code></pre>
@@ -1691,7 +1691,7 @@ After creating a function (especially a relatively long and complex one), it is 
 </p>
 </div>
 <div id="cell-58" class="cell" data-tags="[&quot;skip-execution&quot;]" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> volumeSphere():</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> volume_sphere():</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" This program calculates the volume of a sphere.</span></span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co">    The function is defined with a single required argument r</span></span>
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co">    which represents the radius of the sphere.</span></span>
@@ -1703,14 +1703,14 @@ After creating a function (especially a relatively long and complex one), it is 
 <hr>
 <div>
 <p>
-In the definition of the <code>volumeSphere</code> function, the string does not play any functional role in the script; it is treated by Python as a simple comment but is stored as internal documentation for the function. This documentation is stored in an attribute called <code><strong>doc</strong></code>. To display this attribute, you use:
+In the definition of the <code>volume_sphere</code> function, the string does not play any functional role in the script; it is treated by Python as a simple comment but is stored as internal documentation for the function. This documentation is stored in an attribute called <code><strong>doc</strong></code>. To display this attribute, you use:
 </p>
 <div>
-print(volumeSphere.__doc__)
+print(volume_sphere.__doc__)
 </div>
 </div>
 <div id="cell-60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:25:13.781920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:25:13.781080Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:25:15.910221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:25:15.907632Z&quot;}}" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volumeSphere.__doc__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volume_sphere.__doc__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg ansi-bold">---------------------------------------------------------------------------</span>

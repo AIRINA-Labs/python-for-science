@@ -664,7 +664,9 @@ window.Quarto = {
 <div class="executed-badge" title="Every number, plot, and DataFrame on this page is the direct output of the code above it.">
 <span class="eb-dot" aria-hidden="true">●</span> <span class="eb-text">All outputs below are real</span> <a class="eb-link" href="https://github.com/AIRINA-Labs/python-for-science#readme">clone the repo →</a>
 </div>
-<p><left> <b> <span> This notebook is designed to introduce you to the basics of Jupyter Notebooks. You should proceed through it line by line and step by step, experimenting with each code cell as you go. Follow the instructions to understand how to create, edit, and run cells, and learn how to use Markdown for formatting. By actively engaging with the examples and modifying the code, you will gain a solid foundation in using Jupyter Notebooks for interactive computing and documentation. </span> </b></left></p>
+<div style="text-align:left">
+<b> <span> This notebook is designed to introduce you to the basics of Jupyter Notebooks. You should proceed through it line by line and step by step, experimenting with each code cell as you go. Follow the instructions to understand how to create, edit, and run cells, and learn how to use Markdown for formatting. By actively engaging with the examples and modifying the code, you will gain a solid foundation in using Jupyter Notebooks for interactive computing and documentation. </span> </b>
+</div>
 <section id="introduction-to-jupyter-notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="introduction-to-jupyter-notebooks">Introduction to Jupyter notebooks</h2>
 <p>A Jupyter Notebook is an open-source web application that allows users to create and share documents containing live code, equations, visualizations, and narrative text. It is an interactive tool widely used in data science, research, education, and software development, offering a versatile environment where users can experiment, explore, and present their work.</p>
@@ -713,9 +715,9 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="command-vs.-edit-modes">Command vs.&nbsp;edit modes</h2>
 <p>But first…something key to be aware of: Jupyter Notebooks have two different keyboard input modes:</p>
 <ol type="1">
-<li><strong>Command mode</strong> - binds the keyboard to notebook level actions. Indicated by a grey cell border with a <font color="teal"><strong>blue</strong> left margin.</font></li><font color="teal">
-<li><strong>Edit mode</strong> - when you’re typing in a cell. Indicated by a green cell border with a <font color="green"><strong>green</strong> left margin.</font></li><font color="green">
-</font></font></ol><font color="teal"><font color="green">
+<li><strong>Command mode</strong> - binds the keyboard to notebook level actions. Indicated by a grey cell border with a <span style="color:teal"><strong>blue</strong></span> left margin.</li>
+<li><strong>Edit mode</strong> - when you’re typing in a cell. Indicated by a green cell border with a <span style="color:green"><strong>green</strong></span> left margin.</li>
+</ol>
 <p>Experiment with switching between command and edit modes in this cell. Hint: If you’re in command mode, press <span class="label label-default">Enter</span> to enter edit mode. If you’re in edit mode, press <span class="label label-default">Esc</span> to enter command mode.</p>
 <section id="command-mode" class="level3">
 <h3 class="anchored" data-anchor-id="command-mode">Command mode</h3>
@@ -827,7 +829,7 @@ text to comment</code></pre>
 </div>
 </section>
 </section>
-</font></font></section><font color="teal"><font color="green">
+</section>
 <section id="markdown" class="level2">
 <h2 class="anchored" data-anchor-id="markdown">Markdown</h2>
 <p>For each sub-section: The first cell is code representation and next cell is the output representation in <strong><code>Markdown</code></strong>.</p>
@@ -835,7 +837,7 @@ text to comment</code></pre>
 <h3 class="anchored" data-anchor-id="headers">Headers</h3>
 </section>
 </section>
-</font></font></section><font color="teal"><font color="green">
+</section>
 <section id="heading-1" class="level1">
 <h1>Heading 1</h1>
 <section id="heading-2" class="level2">
@@ -897,14 +899,14 @@ text to comment</code></pre>
 </section>
 <section id="colors" class="level3">
 <h3 class="anchored" data-anchor-id="colors">Colors</h3>
-<p>Use this code: <font color="blue|red|green|pink|yellow">Text Not all markdown code works within a font tag, so review your colored text carefully!</font></p><font color="blue|red|green|pink|yellow">
-<p><font color="red">Front color is blue</font></p><font color="red">
-<p><font color="blue">Front color is red</font></p><font color="blue">
-<p><font color="magenta">Front color is yellow</font></p><font color="magenta">
-<p>Use this code: <font color="blue|red|green|pink|yellow">Text Not all markdown code works within a font tag, so review your colored text carefully!</font></p><font color="blue|red|green|pink|yellow">
-<p><font color="red">Front color is blue</font></p><font color="red">
-<p><font color="blue">Front color is red</font></p><font color="blue">
-<p><font color="magenta">Front color is yellow</font></p><font color="magenta">
+<p>Use this code: <span style="color:X">Text</span> Not all markdown code works within a font tag, so review your colored text carefully!</p>
+<p><span style="color:red">Front color is blue</span></p>
+<p><span style="color:blue">Front color is red</span></p>
+<p><span style="color:magenta">Front color is yellow</span></p>
+<p>Use this code: <span style="color:X">Text</span> Not all markdown code works within a font tag, so review your colored text carefully!</p>
+<p><span style="color:red">Front color is blue</span></p>
+<p><span style="color:blue">Front color is red</span></p>
+<p><span style="color:magenta">Front color is yellow</span></p>
 <p><a id="lists"></a> ### Lists</p>
 <ol type="1">
 <li>First ordered list item</li>
@@ -1017,7 +1019,7 @@ text to comment</code></pre>
 </ul>
 <p><a href="#links">Links</a></p>
 </section>
-</font></font></font></font></font></font></font></font></section><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta">
+</section>
 <section id="blockquotes" class="level3">
 <h3 class="anchored" data-anchor-id="blockquotes">Blockquotes</h3>
 <blockquote class="blockquote">
@@ -1470,7 +1472,7 @@ row 2 - column 3
 <p>A full description of TeX math symbols is beyond the scope of this cheatsheet. Here’s a <a href="https://en.wikibooks.org/wiki/LaTeX/Mathematics">good reference</a>, and you can try stuff out on <a href="https://www.codecogs.com/latex/eqneditor.php">CodeCogs</a>. You can also play with formula in the Markdown Here options page. Jupyter Notebooks support rendering LaTeX mathematical expressions using MathJax. You can include mathematical formulae in both inline and block formats.</p>
 <p>Here are some examples to try out:</p>
 </section>
-</font></font></font></font></font></font></font></font></section><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta">
+</section>
 <section id="inline-examples" class="level2">
 <h2 class="anchored" data-anchor-id="inline-examples">Inline examples</h2>
 <p>Inline formulae can be included within a line of text using single dollar signs <code>$ ... $</code>.</p>
@@ -1534,52 +1536,14 @@ c &amp; d
 <section id="limits" class="level3">
 <h3 class="anchored" data-anchor-id="limits">Limits</h3>
 <p>The limit of <span class="math inline">\(f(x)\)</span> as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(a\)</span> is: <span class="math display">\[ \lim_{x \to a} f(x) \]</span></p>
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" alt="Figure output"></p>
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" alt="Figure output"></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac%7B-b\pm\sqrt%7Bb%5E2-4ac%7D%7D%7B2a%7D" class="img-fluid figure-img"></p>
-<figcaption>x=</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=\frac%7B-b\pm\sqrt%7Bb%5E2-4ac%7D%7D%7B2a%7D" class="img-fluid figure-img"></p>
-<figcaption>x=</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=a_0+\frac%7B1%7D%7Ba_1+\frac%7B1%7D%7Ba_2+\frac%7B1%7D%7Ba_3+a_4%7D%7D%7D" class="img-fluid figure-img"></p>
-<figcaption>x=a_0+</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;x=a_0+\frac%7B1%7D%7Ba_1+\frac%7B1%7D%7Ba_2+\frac%7B1%7D%7Ba_3+a_4%7D%7D%7D" class="img-fluid figure-img"></p>
-<figcaption>x=a_0+</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;\forall%7Bx%7D\in%7BX%7D,\quad\exists%7By%7D\leq\epsilon" class="img-fluid figure-img"></p>
-<figcaption>x X, y </figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://latex.codecogs.com/svg.latex?\Large&amp;space;\forall%7Bx%7D\in%7BX%7D,\quad\exists%7By%7D\leq\epsilon" class="img-fluid figure-img"></p>
-<figcaption>x X, y </figcaption>
-</figure>
-</div>
 <p>Here is a simple script to convert the equation into html: https://jsfiddle.net/8ndx694g/. You can explore it.</p>
 
 
 </section>
 </section>
-</font></font></font></font></font></font></font></font></section><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta">
+</section>
 
-</font></font></font></font></font></font></font></font></font></font><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><font color="teal"><font color="green"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
 // Degrades gracefully if JS is disabled.
@@ -3069,7 +3033,7 @@ c &amp; d
       </a>
   </div>
 </nav>
-</font></font></font></font></font></font></font></font></font></font></div><font color="teal"><font color="green"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"><font color="blue|red|green|pink|yellow"><font color="red"><font color="blue"><font color="magenta"> <!-- /content -->
+</div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
@@ -3087,5 +3051,5 @@ c &amp; d
 
 
 
-</font></font></font></font></font></font></font></font></font></font><script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
