@@ -164,20 +164,20 @@ body:has(.hero) header.quarto-title-block { display: none; }
   color: transparent;
 }
 
-/* Hero deck / small title below the h2. Fraunces italic, editorial
-   subtitle treatment — bigger than body, smaller than the title. */
+/* Hero deck / small title below the h2. Fraunces italic, caption-size
+   — sits near body-scale but keeps editorial serif italic for feel. */
 .hero p.hero-subtitle,
 .hero .hero-subtitle,
 .hero .hero-subtitle p {
   font-family: 'Fraunces', serif;
-  font-variation-settings: "opsz" 48, "SOFT" 30, "WONK" 0;
+  font-variation-settings: "opsz" 14, "SOFT" 30, "WONK" 0;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.45rem);
-  line-height: 1.35;
-  letter-spacing: -0.005em;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 44ch;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 54ch;
   margin: var(--sp-2) 0 var(--sp-6);
   text-wrap: balance;
 }
