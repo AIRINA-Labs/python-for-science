@@ -528,8 +528,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#functools.cached_property-python-3.8" id="toc-functools.cached_property-python-3.8" class="nav-link active" data-scroll-target="#functools.cached_property-python-3.8"><code>@functools.cached_property</code> (Python 3.8+)</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -1253,6 +1259,48 @@ Click to show solution
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+<section id="functools.cached_property-python-3.8" class="level2">
+<h2 class="anchored" data-anchor-id="functools.cached_property-python-3.8"><code>@functools.cached_property</code> (Python 3.8+)</h2>
+<p>A hybrid of <code>@property</code> and <code>@functools.cache</code>. The decorated method is computed on first access and cached as an instance attribute — subsequent reads hit the instance dict directly, bypassing the descriptor. Ideal for derived values that are expensive to compute and change rarely for a given instance.</p>
+<div id="ff5913ec9e41" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> cached_property</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> time <span class="im">import</span> perf_counter</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Dataset:</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, values: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.values <span class="op">=</span> values</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@cached_property</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> expensive_stat(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Pretend this is an O(n log n) or network-bound computation."""</span></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">'  computing...'</span>)</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">sum</span>(x <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="va">self</span>.values) <span class="op">/</span> <span class="bu">len</span>(<span class="va">self</span>.values)</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> Dataset(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1_000_000</span>)))</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> perf_counter()</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'first access  :'</span>, ds.expensive_stat)</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'  took </span><span class="sc">{</span>(perf_counter() <span class="op">-</span> t0) <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> ms'</span>)</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> perf_counter()</span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'second access :'</span>, ds.expensive_stat)</span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'  took </span><span class="sc">{</span>(perf_counter() <span class="op">-</span> t0) <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.2f}</span><span class="ss"> us (dict lookup only)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Key differences with <code>@property</code> and <code>@cache</code> :</p>
+<ul>
+<li><strong>vs <code>@property</code></strong> : <code>cached_property</code> stores in <code>instance.__dict__</code>, so no recompute on each access. <code>@property</code> recomputes every time.</li>
+<li><strong>vs <code>@functools.cache</code> on a method</strong> : <code>@cache</code> caches globally (across all instances) and requires hashable <code>self</code>. <code>cached_property</code> caches per-instance in the instance dict.</li>
+<li><strong>Invalidation</strong> : <code>del instance.attrname</code> clears the cache for that instance. The next access recomputes.</li>
+<li><strong>Mutation hazard</strong> : if the underlying data changes after first access, the cached value is now stale. <code>cached_property</code> has no automatic invalidation on dependency change.</li>
+</ul>
+<p>Does <strong>not</strong> work on classes with <code>__slots__</code> unless you add the name to <code>__slots__</code> — the cache needs a dict to write to.</p>
+<div id="f719d412edd7" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Invalidation demo</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>ds.values <span class="op">=</span> [<span class="fl">0.0</span>]                       <span class="co"># underlying data changed</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'stale cached  :'</span>, ds.expensive_stat)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> ds.expensive_stat                   <span class="co"># invalidate</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'recomputed    :'</span>, ds.expensive_stat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
@@ -1288,6 +1336,7 @@ The <code>with</code> statement and context managers handle resource setup/teard
 </div>
 
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
@@ -2787,7 +2836,7 @@ The <code>with</code> statement and context managers handle resource setup/teard
     </div>   
     <div class="nav-footer-center">
 <p>© Yaé Ulrich Gaba · PyPro-SCiDaS</p>
-<div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/16-decorators.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

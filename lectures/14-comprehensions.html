@@ -129,6 +129,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   })();
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Lecture 14 — List comprehensions and generators – PyPro-SCiDaS">
 <meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
@@ -539,6 +568,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#nested-comprehensions" id="toc-nested-comprehensions" class="nav-link" data-scroll-target="#nested-comprehensions">1.4 nested comprehensions</a></li>
   <li><a href="#dictionary-comprehensions" id="toc-dictionary-comprehensions" class="nav-link" data-scroll-target="#dictionary-comprehensions">2.1 dictionary comprehensions</a></li>
   <li><a href="#set-comprehensions" id="toc-set-comprehensions" class="nav-link" data-scroll-target="#set-comprehensions">2.2 set comprehensions</a></li>
+  <li><a href="#itertools-essentials" id="toc-itertools-essentials" class="nav-link" data-scroll-target="#itertools-essentials"><code>itertools</code> essentials</a></li>
+  <li><a href="#generator-delegation-yield-from" id="toc-generator-delegation-yield-from" class="nav-link" data-scroll-target="#generator-delegation-yield-from">Generator delegation — <code>yield from</code></a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/14-comprehensions.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/14-comprehensions.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1114,6 +1145,94 @@ Click to show solution
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
+</section>
+<section id="itertools-essentials" class="level2">
+<h2 class="anchored" data-anchor-id="itertools-essentials"><code>itertools</code> essentials</h2>
+<p>The <code>itertools</code> module in the stdlib composes iterators efficiently — no intermediate lists built in memory. Six functions cover 90 % of real-world uses.</p>
+<div id="675b70aa9b97" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> chain, product, groupby, accumulate</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># chain : concatenate iterables lazily</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>flat <span class="op">=</span> <span class="bu">list</span>(chain([<span class="dv">1</span>, <span class="dv">2</span>], (<span class="dv">3</span>, <span class="dv">4</span>), <span class="bu">range</span>(<span class="dv">5</span>, <span class="dv">7</span>)))</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'chain      :'</span>, flat)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># product : cartesian product — the right tool when you catch yourself writing nested for-loops</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> <span class="bu">list</span>(product([<span class="dv">0</span>, <span class="dv">1</span>], repeat<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'product 2^3:'</span>, grid)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="co"># groupby : run-length encoding on a *sorted* iterable (does not sort for you)</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="bu">sorted</span>([<span class="st">'apple'</span>, <span class="st">'ant'</span>, <span class="st">'bee'</span>, <span class="st">'bear'</span>, <span class="st">'cat'</span>], key<span class="op">=</span><span class="bu">len</span>)</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> length, group <span class="kw">in</span> groupby(data, key<span class="op">=</span><span class="bu">len</span>):</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  length </span><span class="sc">{</span>length<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">list</span>(group)<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="co"># accumulate : running reduction (default is sum, pass a binary op for others)</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> operator</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'cumsum     :'</span>, <span class="bu">list</span>(accumulate([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])))</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'running max:'</span>, <span class="bu">list</span>(accumulate([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">2</span>, <span class="dv">6</span>], <span class="bu">max</span>)))</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'cumprod    :'</span>, <span class="bu">list</span>(accumulate([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>], operator.mul)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Two recent additions deserve a spotlight — they used to require hand-written recipes:</p>
+<ul>
+<li><strong><code>pairwise</code></strong> (Python 3.10+) : yields overlapping 2-windows <code>(x[0], x[1]), (x[1], x[2]), ...</code></li>
+<li><strong><code>batched</code></strong> (Python 3.12+) : yields fixed-size chunks <code>(x[0], x[1], x[2]), (x[3], x[4], x[5]), ...</code></li>
+</ul>
+<div id="76a7ee989153" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> pairwise</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="co"># pairwise : perfect for differences, sliding comparisons, consecutive-check</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">102</span>, <span class="dv">105</span>, <span class="dv">103</span>, <span class="dv">108</span>, <span class="dv">110</span>]</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>deltas <span class="op">=</span> [b <span class="op">-</span> a <span class="cf">for</span> a, b <span class="kw">in</span> pairwise(prices)]</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'pairwise diffs :'</span>, deltas)</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co"># is the sequence monotonically non-decreasing?</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>monotone <span class="op">=</span> <span class="bu">all</span>(a <span class="op">&lt;=</span> b <span class="cf">for</span> a, b <span class="kw">in</span> pairwise(prices))</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'monotone up    :'</span>, monotone)</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="co"># batched requires Python 3.12+ ; fallback recipe for 3.8–3.11</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> itertools <span class="im">import</span> batched</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'batched(3)     :'</span>, <span class="bu">list</span>(batched(<span class="bu">range</span>(<span class="dv">10</span>), <span class="dv">3</span>)))</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ImportError</span>:</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> itertools <span class="im">import</span> islice</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> batched(iterable, n):</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>        it <span class="op">=</span> <span class="bu">iter</span>(iterable)</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> (chunk <span class="op">:=</span> <span class="bu">tuple</span>(islice(it, n))):</span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> chunk</span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'batched(3)     :'</span>, <span class="bu">list</span>(batched(<span class="bu">range</span>(<span class="dv">10</span>), <span class="dv">3</span>)), <span class="st">'(fallback)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>When <code>itertools</code> is the right tool, it typically delivers 5-50x speedup versus naive Python and uses <span class="math inline">\(O(1)\)</span> extra memory. The stdlib version is also C-implemented. Reach for it whenever you catch yourself writing a combinatorial nested loop, a sliding window, a fixed-size chunker, or a running reduction.</p>
+</section>
+<section id="generator-delegation-yield-from" class="level2">
+<h2 class="anchored" data-anchor-id="generator-delegation-yield-from">Generator delegation — <code>yield from</code></h2>
+<p>When a generator wraps another iterable or another generator, <code>yield from</code> delegates the iteration cleanly — one line instead of a manual <code>for x in sub: yield x</code> loop. Crucial for recursive generators (tree walks, graph traversals).</p>
+<div id="e619b7bd1911" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> walk(tree):</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Depth-first traversal of a nested dict/list tree, yielding leaves."""</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(tree, <span class="bu">dict</span>):</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> key, sub <span class="kw">in</span> tree.items():</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="cf">from</span> walk(sub)       <span class="co"># delegate to recursive call</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">isinstance</span>(tree, <span class="bu">list</span>):</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> item <span class="kw">in</span> tree:</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="cf">from</span> walk(item)</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> tree                     <span class="co"># leaf</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>nested <span class="op">=</span> {</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'a'</span>: [<span class="dv">1</span>, <span class="dv">2</span>, {<span class="st">'nested'</span>: [<span class="dv">3</span>, <span class="dv">4</span>]}],</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'b'</span>: {<span class="st">'c'</span>: <span class="dv">5</span>, <span class="st">'d'</span>: [<span class="dv">6</span>, <span class="dv">7</span>]},</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'e'</span>: <span class="dv">8</span>,</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'leaves :'</span>, <span class="bu">list</span>(walk(nested)))</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Also used to split an input stream into sub-streams</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> numbers_then_strings(items):</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="cf">from</span> (x <span class="cf">for</span> x <span class="kw">in</span> items <span class="cf">if</span> <span class="bu">isinstance</span>(x, <span class="bu">int</span>))</span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="cf">from</span> (x <span class="cf">for</span> x <span class="kw">in</span> items <span class="cf">if</span> <span class="bu">isinstance</span>(x, <span class="bu">str</span>))</span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>mixed <span class="op">=</span> [<span class="dv">1</span>, <span class="st">'a'</span>, <span class="dv">2</span>, <span class="st">'b'</span>, <span class="dv">3</span>, <span class="st">'c'</span>]</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'regrouped :'</span>, <span class="bu">list</span>(numbers_then_strings(mixed)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>yield from</code> also forwards <code>.send()</code> values, exception propagation, and <code>StopIteration</code> cleanly — which is why PEP 380 added it to the language in Python 3.3. It is not just syntactic sugar.</p>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
