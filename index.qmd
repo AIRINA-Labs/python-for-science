@@ -118,11 +118,11 @@ An 18-lecture, hands-on initiation for students in mathematics, physics, enginee
 
 ::: {.landing-intro}
 
-A derivative is a derivative, a Poisson distribution is a Poisson distribution, and a Hamiltonian's eigenvalues mean whatever your field says they mean. This course will not re-introduce any of it. What it teaches is Python — the specific slice of it that someone already fluent in the mathematics of their field needs in order to actually compute with that mathematics.
+Python is where modern science computes. The analysis in the paper, the figure next to the caption, the notebook attached to the preprint — more and more of it is written in Python. Eighteen lectures take you from the shell to real data pipelines, assuming you already know the math of your field and want to compute with it.
 
-The lecture order is opinionated. **Shell and Git come first** because scientific Python runs inside them, not around them. The **language core** is next, then **NumPy, Matplotlib, and Pandas**. The last five lectures cover the **engineering layer** — writing scripts worth opening in two years without a wince.
+The order is opinionated. **Shell and Git come first** because scientific Python runs inside them, not around them. The **language core** is next, then **NumPy, Matplotlib, and Pandas**. The last five lectures cover the **engineering layer** — writing scripts worth opening in two years without a wince.
 
-Every page on this site was executed before it was published. The numbers came from the code above them, the plots were rendered by the notebook, and the `DataFrame`s on screen printed exactly what their code produced. Clone the repo, rerun the notebooks, and you will get back the same site.
+Every page on this site was executed before it was published. The numbers came from the code above them, the plots were rendered by the notebook, and the `DataFrame`s on screen printed what their code produced. Clone the repo, rerun the notebooks, and you will get back the same site.
 
 :::
 
