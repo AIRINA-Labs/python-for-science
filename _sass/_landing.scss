@@ -419,38 +419,24 @@ body:has(.hero) header.quarto-title-block { display: none; }
   box-shadow: var(--shadow-md);
   text-decoration: none;
 }
-/* Icons are external .svg files loaded as CSS masks so (a) Pandoc
-   doesn't lowercase viewBox and break the rendering, and (b) each
-   icon takes the current theme's accent color automatically. */
+/* Icons are external .svg files loaded via background-image so the
+   duotone colors baked into the SVG (primary stroke + secondary fill)
+   render as-is without being flattened by CSS mask + background-color.
+   Pandoc still doesn't touch the externalized files, so viewBox stays
+   intact. */
 .howto-grid .howto-card .icon {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   margin-bottom: var(--sp-3);
-  background-color: var(--accent);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
-.howto-grid .howto-card .icon-book {
-  mask-image: url(assets/icons/book.svg);
-  -webkit-mask-image: url(assets/icons/book.svg);
-}
-.howto-grid .howto-card .icon-cloud-up {
-  mask-image: url(assets/icons/cloud-up.svg);
-  -webkit-mask-image: url(assets/icons/cloud-up.svg);
-}
-.howto-grid .howto-card .icon-monitor {
-  mask-image: url(assets/icons/monitor.svg);
-  -webkit-mask-image: url(assets/icons/monitor.svg);
-}
-.howto-grid .howto-card .icon-github {
-  mask-image: url(assets/icons/github.svg);
-  -webkit-mask-image: url(assets/icons/github.svg);
-}
+.howto-grid .howto-card .icon-book      { background-image: url(assets/icons/book.svg); }
+.howto-grid .howto-card .icon-cloud-up  { background-image: url(assets/icons/cloud-up.svg); }
+.howto-grid .howto-card .icon-monitor   { background-image: url(assets/icons/monitor.svg); }
+.howto-grid .howto-card .icon-github    { background-image: url(assets/icons/github.svg); }
 .howto-grid .howto-card h3,
 .howto-grid .howto-card .howto-title,
 .start-grid .start-card .start-title {
@@ -467,32 +453,19 @@ body:has(.hero) header.quarto-title-block { display: none; }
   color: var(--ink-2);
   line-height: var(--lh-ui);
 }
-/* start-card icons reuse the mask pipeline from howto-card */
+/* start-card icons share the same duotone background-image pipeline */
 .start-grid .start-card .icon {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   margin-bottom: var(--sp-3);
-  background-color: var(--accent);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
-.start-grid .start-card .icon-book {
-  mask-image: url(assets/icons/book.svg);
-  -webkit-mask-image: url(assets/icons/book.svg);
-}
-.start-grid .start-card .icon-cloud-up {
-  mask-image: url(assets/icons/cloud-up.svg);
-  -webkit-mask-image: url(assets/icons/cloud-up.svg);
-}
-.start-grid .start-card .icon-monitor {
-  mask-image: url(assets/icons/monitor.svg);
-  -webkit-mask-image: url(assets/icons/monitor.svg);
-}
+.start-grid .start-card .icon-book      { background-image: url(assets/icons/book.svg); }
+.start-grid .start-card .icon-cloud-up  { background-image: url(assets/icons/cloud-up.svg); }
+.start-grid .start-card .icon-monitor   { background-image: url(assets/icons/monitor.svg); }
 @media (max-width: 1000px) { .howto-grid, .start-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px)  { .howto-grid, .start-grid { grid-template-columns: 1fr; } }
 

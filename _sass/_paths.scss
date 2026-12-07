@@ -70,33 +70,17 @@
 
 .path-tile .path-icon {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   margin-bottom: var(--sp-3);
-  background-color: var(--accent);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: left center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
 }
-.path-tile .path-icon.icon-flask {
-  mask-image: url(assets/icons/flask.svg);
-  -webkit-mask-image: url(assets/icons/flask.svg);
-}
-.path-tile .path-icon.icon-code {
-  mask-image: url(assets/icons/code.svg);
-  -webkit-mask-image: url(assets/icons/code.svg);
-}
-.path-tile .path-icon.icon-cpu {
-  mask-image: url(assets/icons/cpu.svg);
-  -webkit-mask-image: url(assets/icons/cpu.svg);
-}
-.path-tile .path-icon.icon-sigma {
-  mask-image: url(assets/icons/sigma.svg);
-  -webkit-mask-image: url(assets/icons/sigma.svg);
-}
+.path-tile .path-icon.icon-flask { background-image: url(assets/icons/flask.svg); }
+.path-tile .path-icon.icon-code  { background-image: url(assets/icons/code.svg); }
+.path-tile .path-icon.icon-cpu   { background-image: url(assets/icons/cpu.svg); }
+.path-tile .path-icon.icon-sigma { background-image: url(assets/icons/sigma.svg); }
 
 .path-tile .path-meta {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
