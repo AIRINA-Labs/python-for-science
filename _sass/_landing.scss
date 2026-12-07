@@ -173,6 +173,173 @@ body:has(.hero) header.quarto-title-block { display: none; }
   color: transparent;
 }
 
+/* Cite-this-course block on landing — plain-text human citation +
+   BibTeX with a copy button. Lives just above the contribute footer. */
+.cite-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  margin: var(--sp-3) 0 var(--sp-5);
+  max-width: 920px;
+}
+.cite-block .cite-plain {
+  color: var(--ink-mute);
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--sp-2);
+}
+.cite-block .cite-human {
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  margin: 0 0 var(--sp-4);
+}
+.cite-block .cite-human a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cite-block .cite-bibtex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-2);
+}
+.cite-block .cite-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.cite-block .cite-copy {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.cite-block .cite-copy:hover,
+.cite-block .cite-copy:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cite-block .cite-copy.is-copied {
+  color: var(--edge-summary);
+  border-color: var(--edge-summary);
+  background: color-mix(in oklab, var(--edge-summary) 10%, transparent);
+}
+.cite-block pre.cite-bibtex {
+  background: var(--bg-code);
+  color: var(--ink-code);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3) var(--sp-4);
+  margin: 0;
+  overflow-x: auto;
+}
+.cite-block pre.cite-bibtex code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* 404 page — stylized "not found" with three CTAs to the main
+   entry points (map, curriculum, L00). */
+.fourohfour {
+  max-width: 720px;
+  margin: var(--sp-8) auto var(--sp-9);
+  padding: 0 var(--sp-4);
+  text-align: center;
+}
+.fourohfour .fof-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--sp-4);
+}
+.fourohfour h1 {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 1;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 var(--sp-4);
+}
+.fourohfour .fof-lede {
+  font-size: var(--fs-lead);
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 54ch;
+  margin: 0 auto var(--sp-6);
+}
+.fourohfour .fof-ctas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin: 0 auto var(--sp-6);
+}
+.fourohfour .fof-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink) !important;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-decoration: none !important;
+  transition: transform var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+}
+.fourohfour .fof-cta:hover,
+.fourohfour .fof-cta:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px -12px var(--accent-glow);
+  color: var(--ink) !important;
+}
+.fourohfour .fof-cta-primary {
+  background: var(--accent);
+  color: var(--accent-fg) !important;
+  border-color: var(--accent);
+}
+.fourohfour .fof-cta-primary:hover,
+.fourohfour .fof-cta-primary:focus-visible {
+  color: var(--accent-fg) !important;
+}
+.fourohfour .fof-meta {
+  font-size: var(--fs-sm);
+  color: var(--ink-mute);
+  margin-top: var(--sp-5);
+}
+.fourohfour .fof-meta a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Hero deck / small title below the h2. Fraunces italic, caption-size
    — sits near body-scale but keeps editorial serif italic for feel. */
 .hero p.hero-subtitle,

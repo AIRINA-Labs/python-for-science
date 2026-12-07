@@ -758,6 +758,24 @@
     heading.appendChild(chip);
   }
 
+  // 12. "Copy BibTeX" button on the landing citation block.
+  function initCiteCopy() {
+    const btn = document.querySelector('[data-cite-copy]');
+    const codeEl = document.getElementById('cite-bibtex-code');
+    if (!btn || !codeEl || !navigator.clipboard) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch (e) {}
+    });
+  }
+
   function init() {
     try { setPartTheme(); }    catch (e) {}
     try { enhanceSidebar(); }  catch (e) {}
@@ -769,6 +787,7 @@
     try { initLectureProgress(); } catch (e) {}
     try { initHeroAttractor(); } catch (e) {}
     try { insertLearnTime(); } catch (e) {}
+    try { initCiteCopy(); } catch (e) {}
     window.addEventListener('hashchange', openPathFromHash);
   }
   if (document.readyState === 'loading') {

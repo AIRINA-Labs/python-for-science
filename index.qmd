@@ -395,3 +395,23 @@ Grouped into four parts. Click a chip for the lecture; hover for the title.
 ::: {.contribute-footer}
 Spot a bug or want to add a lecture? [Open an issue or PR on GitHub →](https://github.com/AIRINA-Labs/python-for-science)
 :::
+
+## Cite this course {.landing-section #cite}
+
+```{=html}
+<div class="cite-block">
+  <p class="cite-plain">If you reference this course in a paper, a syllabus, or a talk, the suggested citation is:</p>
+  <p class="cite-human"><strong>Gaba, Y. U.</strong> (2026). <em>PyPro-SCiDaS: Python for Scientific Computing &amp; Data Science</em>. AIRINA Labs. Available at <a href="https://airina-labs.github.io/python-for-science/">airina-labs.github.io/python-for-science</a>.</p>
+  <div class="cite-bibtex-head">
+    <span class="cite-label">BibTeX</span>
+    <button type="button" class="cite-copy" data-cite-copy aria-label="Copy BibTeX to clipboard">Copy</button>
+  </div>
+  <pre class="cite-bibtex"><code id="cite-bibtex-code">@misc{gaba2026pyproscidas,
+  author       = {Gaba, Yaé Ulrich},
+  title        = {PyPro-SCiDaS: Python for Scientific Computing \&amp; Data Science},
+  year         = {2026},
+  howpublished = {\url{https://airina-labs.github.io/python-for-science/}},
+  note         = {18-lecture open course, AIRINA Labs}
+}</code></pre>
+</div>
+```

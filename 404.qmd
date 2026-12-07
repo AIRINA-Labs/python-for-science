@@ -1,0 +1,25 @@
+---
+title: "404"
+pagetitle: "Not found — PyPro-SCiDaS"
+description: "The page you were looking for doesn't exist."
+image: assets/og/landing.png
+page-layout: full
+toc: false
+sidebar: false
+---
+
+::: {.fourohfour}
+<p class="fof-eyebrow">ERROR · 404 · NOT FOUND</p>
+
+# This page is not in the course.
+
+<p class="fof-lede">Either the URL has a typo, or something was moved while nobody was looking. The course itself is still intact. Here are the three places you most likely meant to be:</p>
+
+::: {.fof-ctas}
+[Course map →](map.html){.fof-cta .fof-cta-primary}
+[Full curriculum →](curriculum.html){.fof-cta}
+[Start with Lecture 00 →](lectures/00-shell.html){.fof-cta}
+:::
+
+<p class="fof-meta">If you got here by following a link on this site, <a href="https://github.com/AIRINA-Labs/python-for-science/issues/new">open an issue</a> — it's a bug on our side.</p>
+:::
