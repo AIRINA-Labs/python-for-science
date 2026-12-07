@@ -36,6 +36,32 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe async — asyncio + TaskGroup en L17 (2026-12-08)
+
+**Objectif :** combler l'omission `async def` / `async with` / `@asynccontextmanager` / `asyncio.TaskGroup` listée en §2.3 de `AUDIT.md`. Positionné en L17 (data APIs) juste avant la section exercices, car l'async prend son sens quand les fetches HTTP séquentiels de la section 5 deviennent lents sur 20+ URLs.
+
+**Script :** `scripts/apply_passe_async_l17.py` (sentinel `passe-async-v1`). Idempotent.
+
+**5 cellules insérées en L17 à pos 48** (juste avant `<a id="6-practice-exercises">`).
+
+### Contenu
+
+- **Motivation** : fetches séquentiels bloquent sur I/O, CPU idle 99 % du temps. `asyncio` = un seul thread, mais yield à chaque `await` → overlap d'I/O sans GIL en jeu
+- **Démo sequential** : 4 fetches simulés (`asyncio.sleep(d)`) → temps total = somme des delays
+- **Démo concurrent** : `asyncio.TaskGroup` (Python 3.11+) avec `tg.create_task(fetch(...))` → temps total = max des delays, speedup imprimé
+- **Trois règles** : `async def` ne lance rien, seul `await` ou `asyncio.run` exécute ; `await` seulement dans un `async def` ; mixing blocking sync (`time.sleep`, `requests.get`) tue la boucle ; `TaskGroup` ≻ `gather` pour la structured concurrency (annule en cascade, les erreurs multiples remontent en `ExceptionGroup` — pont vers L09)
+- **`async with` + `@asynccontextmanager`** : pattern `api_session(base_url)` avec `aiohttp.ClientSession`, exemple complet en markdown non-exécuté (dépendance absente des requirements)
+- **Stack async scientifique** : `httpx` (requests-compatible), `aiofiles`, `asyncpg`, `anyio` ; rappel que async = I/O-bound, pas CPU-bound (pour CPU : `concurrent.futures` / `joblib`)
+
+**Choix technique :** les cellules code utilisent **top-level `await`** (idiome moderne Jupyter / IPython 7+) plutôt que `asyncio.run()` qui échouerait avec "event loop is already running" dans un noyau IPython. Note en commentaire pointant que la version `.py` nécessiterait `asyncio.run(...)`.
+
+**Non appliqué dans cette passe :**
+- Teaser `@asynccontextmanager` en L16 : couvert par la cellule markdown L17 — éviter la redondance
+- Async generators (`async def` + `yield`) + `async for` : demanderaient un bloc plus substantiel, à ajouter si pass dédiée gens asyncio
+- Benchmark `requests` vs `httpx.AsyncClient` sur vraie API : réseau non fiable en CI
+
+---
+
 ## Passe 3.3bis — Reliquats Python 3.10+ (2026-12-08)
 
 **Objectif :** finir le périmètre « Python 3.10+ absent » que la Passe 3.3 avait repoussé : `itertools` + `yield from` en L14, `functools.cached_property` en L16.
