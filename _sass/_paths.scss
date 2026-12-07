@@ -25,6 +25,11 @@
 @media (max-width: 640px) {
   .path-tiles { grid-template-columns: 1fr; }
 }
+/* Staggered reveal for the four path tiles as they come into view. */
+.path-tiles .path-tile:nth-child(1) { transition-delay: 0s; }
+.path-tiles .path-tile:nth-child(2) { transition-delay: 0.10s; }
+.path-tiles .path-tile:nth-child(3) { transition-delay: 0.20s; }
+.path-tiles .path-tile:nth-child(4) { transition-delay: 0.30s; }
 
 /* Per-tile accent — mirrors the duotone icon color. Each tile's
    background wash, border, hover glow, meta label, and open-state
