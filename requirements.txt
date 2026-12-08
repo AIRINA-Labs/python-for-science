@@ -2,7 +2,7 @@
 # See .github/workflows/execute-notebooks.yml — CI runs `python -m pip install
 # -r requirements.txt` then executes every notebook.
 #
-# Baseline tested against 2026-12-02. Bumping these pins: run
+# Baseline tested against 2026-12-08. Bumping these pins: run
 # `python scripts/run_all_notebooks.py` locally, resolve any new warnings,
 # commit.
 
@@ -11,6 +11,9 @@ numpy>=2.1,<3
 pandas>=2.2,<3.2
 matplotlib>=3.9,<4
 scipy>=1.14,<2
+
+# lecture 15 — pandas 2.0+ PyArrow backend demo (dtype_backend="pyarrow")
+pyarrow>=16,<21
 
 # jupyter / nbconvert
 jupyter>=1.1,<2
