@@ -36,6 +36,48 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.5 — STEM examples L10→L12 (fil narratif) (2026-12-08)
+
+**Objectif :** injecter un exemple scientifique canonique dans chaque leçon de la Scientific Stack, en les liant par un **fil narratif unique** : un signal produit en L10 (vectorisation d'une trajectoire + bruit), analysé en L11 (convolution + FFT), rendu publication en L12 (OO API, deux panels, log-y). Trois leçons, un seul objet scientifique.
+
+**Script :** `scripts/apply_passe_3_5_stem.py` (sentinel `passe-3-5-v1`). Idempotent.
+
+**16 cellules insérées sur 3 notebooks**, toutes avant leur `<a id="key-takeaways">`.
+
+### L10 — Vectorizing a projectile trajectory (5 cellules à pos 87)
+
+- Problème : projectile $v_0 = 30$ m/s, $\theta = 45°$, $g = 9.81$, échantillonné sur 1M points
+- **Loop version** : Python `for i in range(n): x[i] = ...; y[i] = ...` — slow
+- **Vectorized version** : `x = v0 * cos(θ) * t ; y = v0 * sin(θ) * t - 0.5 * g * t**2` — one-liner
+- Benchmark `perf_counter` → typiquement 100-1000× speedup, `np.allclose` vérifie identité
+- Règle : *if the computation can be expressed as an operation on whole arrays, write it that way. Loops reserved for branching per sample, state-dependent updates, I/O*
+- Ajout de bruit d'observation : `rng.normal(0, 0.3, size=...)` → `y_measured`. Check `flags.owndata` pour view-vs-copy, stats résiduel
+
+### L11 — Convolution + FFT sur signal bruité (7 cellules à pos 49)
+
+- Signal : résonateur mécanique $f_0 = 5$ Hz, $f_s = 500$ Hz sur 1 s, bruit blanc $\sigma = 0.6$
+- **Convolution** avec noyau gaussien ($\sigma = 5$ samples, normalisation unit-area) via `np.convolve(..., mode="same")`. RMS error pre/post smoothing, speedup imprimé
+- **FFT** : `np.fft.rfft` + `np.fft.rfftfreq(n, d=1/f_sample)`. Power spectrum $|X(f)|^2$, peak detection via `.argmax()`, noise floor via `np.median(power)` (résistant aux pics)
+- Lecture physique : sinusoïde propre → spike à $f_0$ ; bruit blanc → floor uniforme ; ratio peak/floor = SNR fréquentiel, bien plus généreux que temporel pour signal narrowband
+
+### L12 — Publication-ready two-panel figure (4 cellules à pos 62)
+
+- Rebuilds le signal L11 pour que L12 soit self-contained (notebooks exécutés indépendamment par CI)
+- `fig, (ax_time, ax_freq) = plt.subplots(nrows=2, ncols=1, figsize=(7.0, 5.0), constrained_layout=True)`
+- Top panel : `signal_noisy` (gris, fin), `signal_smooth` (C0), `signal_clean` dashed (C1), labels/legend/grid
+- Bottom panel : `semilogy(freqs, power)`, `axvline(f0, ls="--")`, `set_xlim(0, 50)`, log-y pour voir le floor
+- **Cinq habitudes publication-ready** : (1) OO API toujours, (2) units sur chaque axe, (3) `constrained_layout=True`, (4) log scales where warranted, (5) `C0, C1, ...` colorblind cycle
+- Export : `savefig("figure.pdf", dpi=300, bbox_inches="tight")` — PDF vectoriel ≻ PNG raster. Jamais `dpi=72`
+
+**Validation locale :** L10 speedup validé, L11 peak frequency recovered à `5.00 Hz` exactement (expected 5 Hz), L12 figure construite sans erreur sur backend Agg.
+
+**Non appliqué :**
+- Partage d'état entre notebooks (pickle intermediate, module commun) : rejeté, chaque notebook doit être exécutable indépendamment par CI
+- Exemple image / RGB → grayscale : alternative crédible à la time-series mais fil narratif cassé. Skip
+- L15 ne reçoit pas de STEM example : L15 déjà consolidé par Passe 3.5' (pandas 2.0+) qui agit comme son exemple canonique (CSV défensif + named agg sont le STEM move en tabular data)
+
+---
+
 ## Passe 3.4bis — pytest + doctest en L09 (2026-12-08)
 
 **Objectif :** combler l'omission `pytest` listée en §2.3 d'`AUDIT.md`. L09 enseigne errors + debugging, pytest = next step naturel. Position : fin de L09, après la section ExceptionGroup de Passe 3.3, avant le learn-block de fin.
