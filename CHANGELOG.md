@@ -36,6 +36,68 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Étape 4 — Quarto polish (callouts + figs + emoji suite-wide) (2026-12-08)
+
+Trois passes scriptables consolidant l'infrastructure Quarto du site. YAML frontmatter audité : déjà cohérent partout (description + og-image + sentinels), aucune action requise. Labels pour cross-refs non ajoutés : pas de cross-refs existantes dans le texte pour l'instant, à faire au moment où un renvoi sera écrit.
+
+### Passe Quarto 1 — Callouts natifs (sentinel `passe-quarto-callouts-v1`)
+
+**Script :** `scripts/apply_passe_quarto_callouts.py`. Idempotent.
+
+Scope strict : les 7 callouts ad-hoc HTML `<div><strong>💡 Note:</strong><span>...</span></div>` et `<div><strong>🔬 In scientific computing:</strong>...</div>` en L16/L17 convertis en callouts Quarto natifs (`:::{.callout-note}` et `:::{.callout-tip title="In scientific computing"}`).
+
+**Préservé intentionnellement :** les 61 banners `banner-bridge`, `banner-exercise`, `banner-resources`, `banner-real`, `banner-practice`, `banner-objective`, `banner-summary`. C'est le **design system fancy** (14 banner types documentés en memory), pas du HTML brittle à remplacer. Les toucher casserait le langage visuel du site.
+
+- L16 : 3 callouts convertis (Note sur closures, wraps, @property)
+- L17 : 4 callouts convertis (Note sur dump/dumps/load/loads, Note sur `newline=''`, Note sur HTTP status codes, Tip "In scientific computing")
+
+### Passe Quarto 2 — fig-alt / fig-cap / label (sentinel `passe-quarto-figs-v1`)
+
+**Script :** `scripts/apply_passe_quarto_figs.py`. Idempotent.
+
+**4 cellules de figures L12 annotées** avec `label` + `fig-cap` + `fig-alt` :
+
+- `fig-3d-surface-sine` : 3D surface $z = \sin(\sqrt{x^2 + y^2})$
+- `fig-signal-and-spectrum` : two-panel signal + spectrum (STEM Passe 3.5)
+- `fig-grouped-bar-errorbars` : grouped bar chart with error bars
+- `fig-pyplot-vs-oo-sine` : pyplot vs OO API comparison
+
+Les 17 cellules L12 qui avaient déjà `fig-alt` ont été laissées — leurs captions nécessitent rédaction manuelle (pas de valeur ajoutée à les générer par script). L10, L11 ne contiennent pas de code `plt.*` — pas de cellules à annoter.
+
+### Passe 3.6ter — Purge emoji étendue (sentinel `passe-3-6ter-v1`)
+
+**Script :** `scripts/apply_passe_3_6ter_emoji_all.py`. Idempotent.
+
+Même règle que Passe 3.6bis (whitelist sémantique `💡 ⚠️ 🔬 ✅ ❗ ❌`), appliquée à L01-L17 + supplements. Mon spot-check initial était incorrect ; l'audit complet a révélé que plusieurs leçons sont denses :
+
+| Notebook | Emojis retirés |
+|---|---|
+| L02 variables | 85 |
+| L01 intro-python | 83 |
+| L07 functions | 60 |
+| L03 strings-files | 36 |
+| L05 containers | 30 |
+| L06 flow-control | 26 |
+| L15 pandas | 23 |
+| L11 numpy-2 | 20 |
+| L09 errors | 18 |
+| L13 oop | 16 |
+| challenge-1 | 65 |
+| challenge-2 | 50 |
+| challenge-3 | 31 |
+| autres | < 15 chacun |
+
+**Total : 576 emojis décoratifs retirés** sur 22 notebooks (L00 déjà fait en Passe 3.6bis = 203). **779 emojis purgés au total.**
+
+### Non appliqué dans Étape 4
+
+- Labels `#| label: fig-*` sur les 17 cellules L12 qui ont déjà fig-alt : pas de cross-refs à destination, pas de valeur ajoutée
+- Labels sur cellules non-figure : prématuré (ajouter quand un `@fig-x` sera écrit dans le texte)
+- `collapse=true` sur certains callouts pour masquer par défaut : décision éditoriale, à prendre si la densité callout devient gênante
+- Conversion des `banner-*` en callouts : rejeté — c'est le design system
+
+---
+
 ## Passe 3.6bis — L00 emoji audit (whitelist sémantique) (2026-12-08)
 
 **Objectif :** réduire la densité emoji en L00 (listée en §8.3 d'`AUDIT.md`). Règle appliquée : **whitelist sémantique**. Les emojis qui signalent une catégorie (Note, Warning, In scientific computing, OK, Critical) restent. Tout le reste — décoration en heading, puce décorative — est retiré.
