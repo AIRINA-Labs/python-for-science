@@ -572,6 +572,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#broadcasting-in-action" id="toc-broadcasting-in-action" class="nav-link" data-scroll-target="#broadcasting-in-action">Broadcasting in action</a></li>
   </ul></li>
+  <li><a href="#a-stem-lens-convolution-and-fft-on-a-noisy-signal" id="toc-a-stem-lens-convolution-and-fft-on-a-noisy-signal" class="nav-link" data-scroll-target="#a-stem-lens-convolution-and-fft-on-a-noisy-signal">A STEM lens — convolution and FFT on a noisy signal</a>
+  <ul class="collapse">
+  <li><a href="#convolution-smoothing-with-a-gaussian-kernel" id="toc-convolution-smoothing-with-a-gaussian-kernel" class="nav-link" data-scroll-target="#convolution-smoothing-with-a-gaussian-kernel">Convolution — smoothing with a Gaussian kernel</a></li>
+  <li><a href="#fft-power-spectrum-of-the-signal" id="toc-fft-power-spectrum-of-the-signal" class="nav-link" data-scroll-target="#fft-power-spectrum-of-the-signal">FFT — power spectrum of the signal</a></li>
+  </ul></li>
   <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-11-numpy-2-v1 --></a></li>
   <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
   <ul class="collapse">
@@ -1276,6 +1281,64 @@ Cell <span class="ansi-green-fg ansi-bold">In[28], line 5</span>, in <span class
 </div>
 </div>
 <p>Broadcasting typically makes your code more concise and faster, so you should strive to use it where possible.</p>
+<p><a id="stem-signal-fft"></a></p>
+</section>
+</section>
+<section id="a-stem-lens-convolution-and-fft-on-a-noisy-signal" class="level2">
+<h2 class="anchored" data-anchor-id="a-stem-lens-convolution-and-fft-on-a-noisy-signal">A STEM lens — convolution and FFT on a noisy signal</h2>
+<p>Two operations handle 80 % of scientific signal processing : <strong>convolution</strong> (smoothing, moving averages, matched filters, derivatives via finite differences) and the <strong>discrete Fourier transform</strong> (identifying periodic components, filtering in the frequency domain). NumPy implements both with vectorized primitives that outpace any hand-rolled loop by orders of magnitude.</p>
+<p>Toy signal : a mechanical resonator at <span class="math inline">\(f_0 = 5\,\text{Hz}\)</span> embedded in white noise, sampled at <span class="math inline">\(f_s = 500\,\text{Hz}\)</span> for one second.</p>
+<div id="9d5958cd46af" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Signal setup</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>f0, f_sample, duration <span class="op">=</span> <span class="fl">5.0</span>, <span class="fl">500.0</span>, <span class="fl">1.0</span>           <span class="co"># Hz, Hz, seconds</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">0</span>, duration, <span class="dv">1</span> <span class="op">/</span> f_sample)</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> t.size                                           <span class="co"># 500 samples</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>signal_clean <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> f0 <span class="op">*</span> t)</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>signal_noisy <span class="op">=</span> signal_clean <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, size<span class="op">=</span>n)</span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'sampling   : </span><span class="sc">{</span>f_sample<span class="sc">}</span><span class="ss"> Hz (</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> samples over </span><span class="sc">{</span>duration<span class="sc">}</span><span class="ss">s)'</span>)</span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'SNR (rough): </span><span class="sc">{</span>signal_clean<span class="sc">.</span>std() <span class="op">/</span> <span class="fl">0.6</span><span class="sc">:.2f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="convolution-smoothing-with-a-gaussian-kernel" class="level3">
+<h3 class="anchored" data-anchor-id="convolution-smoothing-with-a-gaussian-kernel">Convolution — smoothing with a Gaussian kernel</h3>
+<p><code>np.convolve(signal, kernel, mode="same")</code> slides the kernel across the signal and returns the weighted sums. A Gaussian kernel of width <span class="math inline">\(\sigma\)</span> acts as a low-pass filter : frequencies above <span class="math inline">\(\sim 1/(2\pi\sigma)\)</span> are attenuated. For a known resonance frequency <span class="math inline">\(f_0\)</span>, pick <span class="math inline">\(\sigma\)</span> small enough to preserve <span class="math inline">\(f_0\)</span> but wide enough to average out noise.</p>
+<div id="818bcaabb007" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build a normalized Gaussian kernel</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>sigma_samples <span class="op">=</span> <span class="dv">5</span>                                    <span class="co"># width in samples</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>kw <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> sigma_samples                               <span class="co"># kernel half-width</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="op">-</span>kw, kw <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>kernel <span class="op">=</span> np.exp(<span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> (k <span class="op">/</span> sigma_samples) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>kernel <span class="op">/=</span> kernel.<span class="bu">sum</span>()                               <span class="co"># unit-area normalization</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>signal_smooth <span class="op">=</span> np.convolve(signal_noisy, kernel, mode<span class="op">=</span><span class="st">'same'</span>)</span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Residual after smoothing — is it close to the clean signal?</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>rms_before <span class="op">=</span> np.sqrt(np.mean((signal_noisy <span class="op">-</span> signal_clean) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>rms_after  <span class="op">=</span> np.sqrt(np.mean((signal_smooth <span class="op">-</span> signal_clean) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'RMS error pre-smoothing : </span><span class="sc">{</span>rms_before<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'RMS error post-smoothing: </span><span class="sc">{</span>rms_after<span class="sc">:.3f}</span><span class="ss">  (</span><span class="sc">{</span>rms_before <span class="op">/</span> rms_after<span class="sc">:.1f}</span><span class="ss">x better)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="fft-power-spectrum-of-the-signal" class="level3">
+<h3 class="anchored" data-anchor-id="fft-power-spectrum-of-the-signal">FFT — power spectrum of the signal</h3>
+<p>For real-valued signals, use <code>np.fft.rfft</code> (half the storage, half the compute of the complex-in / complex-out <code>np.fft.fft</code>). Pair it with <code>np.fft.rfftfreq(n, d)</code> to get the frequency axis in physical units. The <strong>power spectrum</strong> <span class="math inline">\(|X(f)|^2\)</span> shows which frequencies carry energy.</p>
+<div id="6774ae129410" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>spectrum <span class="op">=</span> np.fft.rfft(signal_noisy)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>freqs <span class="op">=</span> np.fft.rfftfreq(n, d<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> f_sample)</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> np.<span class="bu">abs</span>(spectrum) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>peak_idx <span class="op">=</span> power.argmax()</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'spectrum shape : </span><span class="sc">{</span>spectrum<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">  (complex; half + 1 for rfft)'</span>)</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'peak frequency : </span><span class="sc">{</span>freqs[peak_idx]<span class="sc">:.2f}</span><span class="ss"> Hz  (expected ~</span><span class="sc">{</span>f0<span class="sc">}</span><span class="ss"> Hz)'</span>)</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'peak power     : </span><span class="sc">{</span>power[peak_idx]<span class="sc">:.1f}</span><span class="ss">'</span>)</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'noise floor    : </span><span class="sc">{</span>np<span class="sc">.</span>median(power)<span class="sc">:.2f}</span><span class="ss"> (median, resistant to peaks)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Reading the spectrum : the clean signal is a single sinusoid, so its spectrum is a spike at <span class="math inline">\(f_0\)</span> ; the white noise is energy spread uniformly across all frequencies, giving a flat “noise floor”. The ratio peak-over-floor is your SNR in the frequency domain, and it is far more generous than in the time domain when the signal is narrowband — which is why spectral analysis is the first thing you reach for on noisy periodic data.</p>
+<p>In L12 we render <code>signal_noisy</code>, <code>signal_smooth</code>, and the power spectrum as a two-panel publication figure.</p>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
@@ -1314,13 +1377,13 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <h3 class="anchored" data-anchor-id="numpy.linalg-the-four-operations-you-actually-use"><code>numpy.linalg</code> — the four operations you actually use</h3>
 <p><code>numpy.linalg</code> covers the four operations you reach for daily. Use <code>solve(A, b)</code> to solve <span class="math inline">\(Ax=b\)</span> — it’s faster and more numerically stable than forming <code>inv(A) @ b</code>, which should be avoided unless you genuinely need the inverse matrix itself. <code>eig</code> returns eigenvalues and eigenvectors as columns; <code>norm</code> defaults to the L2 (Euclidean) norm.</p>
 <div id="8e77ad3e" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)              <span class="co"># preferred over inv(A) @ b</span></span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eig(A)                <span class="co"># w: eigenvalues, V[:, i]: eigenvector i</span></span>
-<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, <span class="st">"residual:"</span>, np.linalg.norm(A <span class="op">@</span> x <span class="op">-</span> b))</span>
-<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigvals:"</span>, w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">4.</span>, <span class="fl">1.</span>, <span class="fl">2.</span>], [<span class="fl">1.</span>, <span class="fl">3.</span>, <span class="fl">0.</span>], [<span class="fl">2.</span>, <span class="fl">0.</span>, <span class="fl">5.</span>]])</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">7.</span>, <span class="fl">4.</span>, <span class="fl">9.</span>])</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)              <span class="co"># preferred over inv(A) @ b</span></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eig(A)                <span class="co"># w: eigenvalues, V[:, i]: eigenvector i</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, <span class="st">"residual:"</span>, np.linalg.norm(A <span class="op">@</span> x <span class="op">-</span> b))</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigvals:"</span>, w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:fix-11-numpy-2-aggregations-v1 -->
 </section>
@@ -1328,13 +1391,13 @@ NumPy integrates seamlessly with Matplotlib and Pandas for analysis pipelines.
 <h3 class="anchored" data-anchor-id="aggregations-along-an-axis">Aggregations along an axis</h3>
 <p>Aggregations collapse an array along an axis. With no <code>axis</code>, they collapse everything to a scalar. <code>axis=0</code> collapses rows (one result per column); <code>axis=1</code> collapses columns (one result per row). The mnemonic: <code>axis=k</code> means “the axis that disappears.” This is the single most common NumPy stumble — always print <code>shape</code> to check.</p>
 <div id="59d69f78" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean())            <span class="co"># scalar: 3.5</span></span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">0</span>))      <span class="co"># per column: [2.5, 3.5, 4.5], shape (3,)</span></span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">1</span>))      <span class="co"># per row:    [2., 5.],       shape (2,)</span></span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.std(axis<span class="op">=</span><span class="dv">0</span>), X.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>), X.<span class="bu">max</span>(), X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span>],</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">6.</span>]])</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean())            <span class="co"># scalar: 3.5</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">0</span>))      <span class="co"># per column: [2.5, 3.5, 4.5], shape (3,)</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.mean(axis<span class="op">=</span><span class="dv">1</span>))      <span class="co"># per row:    [2., 5.],       shape (2,)</span></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.std(axis<span class="op">=</span><span class="dv">0</span>), X.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>), X.<span class="bu">max</span>(), X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:bridge-11-numpy-2-v1 -->
 <div class="banner banner-bridge">

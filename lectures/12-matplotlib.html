@@ -578,6 +578,7 @@ window.Quarto = {
   <li><a href="#logarithmic-scale" id="toc-logarithmic-scale" class="nav-link" data-scroll-target="#logarithmic-scale"><strong>Logarithmic Scale</strong></a></li>
   <li><a href="#histogram-plot" id="toc-histogram-plot" class="nav-link" data-scroll-target="#histogram-plot"><strong>Histogram Plot</strong></a></li>
   <li><a href="#common-types-of-plots" id="toc-common-types-of-plots" class="nav-link" data-scroll-target="#common-types-of-plots"><strong>Common Types of plots</strong></a></li>
+  <li><a href="#a-stem-lens-publication-ready-signal-spectrum" id="toc-a-stem-lens-publication-ready-signal-spectrum" class="nav-link" data-scroll-target="#a-stem-lens-publication-ready-signal-spectrum">A STEM lens — publication-ready signal + spectrum</a></li>
   <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-12-matplotlib-v1 --></a></li>
   <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
   <ul class="collapse">
@@ -1464,6 +1465,74 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 </div>
 </div>
 </div>
+<p><a id="stem-publication-figure"></a></p>
+</section>
+<section id="a-stem-lens-publication-ready-signal-spectrum" class="level2">
+<h2 class="anchored" data-anchor-id="a-stem-lens-publication-ready-signal-spectrum">A STEM lens — publication-ready signal + spectrum</h2>
+<p>The pyplot <code>plt.plot(...)</code> API is fine for exploration. For anything that will leave your laptop — paper, report, slide deck — switch to the <strong>object-oriented API</strong> : explicit <code>Figure</code> and <code>Axes</code>, fine typography, consistent units, and <code>savefig</code> with a resolution high enough to survive printing.</p>
+<p>We render the noisy signal from L11, its smoothed version, and its power spectrum, in a single two-panel figure.</p>
+<div id="305b53ae5425" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rebuild the L11 signal here so this notebook is self-contained.</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>f0, f_sample, duration <span class="op">=</span> <span class="fl">5.0</span>, <span class="fl">500.0</span>, <span class="fl">1.0</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">0</span>, duration, <span class="dv">1</span> <span class="op">/</span> f_sample)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> t.size</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>signal_clean <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> f0 <span class="op">*</span> t)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>signal_noisy <span class="op">=</span> signal_clean <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, size<span class="op">=</span>n)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>sigma_samples <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">4</span> <span class="op">*</span> sigma_samples, <span class="dv">4</span> <span class="op">*</span> sigma_samples <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>kernel <span class="op">=</span> np.exp(<span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> (k <span class="op">/</span> sigma_samples) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>kernel <span class="op">/=</span> kernel.<span class="bu">sum</span>()</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>signal_smooth <span class="op">=</span> np.convolve(signal_noisy, kernel, mode<span class="op">=</span><span class="st">'same'</span>)</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>spectrum <span class="op">=</span> np.fft.rfft(signal_noisy)</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>freqs <span class="op">=</span> np.fft.rfftfreq(n, d<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> f_sample)</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> np.<span class="bu">abs</span>(spectrum) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'signals and spectrum rebuilt.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="56b29e8f41a3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-oriented figure : explicit Figure and 2 Axes stacked vertically.</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>fig, (ax_time, ax_freq) <span class="op">=</span> plt.subplots(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    nrows<span class="op">=</span><span class="dv">2</span>, ncols<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    figsize<span class="op">=</span>(<span class="fl">7.0</span>, <span class="fl">5.0</span>),               <span class="co"># 7x5 inches, standard single-column width</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    constrained_layout<span class="op">=</span><span class="va">True</span>,          <span class="co"># modern replacement for tight_layout</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Top panel : time-domain signal ---</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>ax_time.plot(t, signal_noisy, color<span class="op">=</span><span class="st">'0.75'</span>, lw<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="st">'noisy'</span>)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>ax_time.plot(t, signal_smooth, color<span class="op">=</span><span class="st">'C0'</span>, lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">'smoothed'</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>ax_time.plot(t, signal_clean,  color<span class="op">=</span><span class="st">'C1'</span>, lw<span class="op">=</span><span class="fl">1.2</span>, ls<span class="op">=</span><span class="st">'--'</span>, label<span class="op">=</span><span class="st">'clean (truth)'</span>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>ax_time.set_xlabel(<span class="st">'time (s)'</span>)</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>ax_time.set_ylabel(<span class="st">'amplitude'</span>)</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>ax_time.set_title(<span class="ss">f'Resonator at </span><span class="sc">{</span>f0<span class="sc">}</span><span class="ss"> Hz with white noise'</span>)</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>ax_time.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, framealpha<span class="op">=</span><span class="fl">0.9</span>)</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>ax_time.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Bottom panel : power spectrum, log scale ---</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>ax_freq.semilogy(freqs, power, color<span class="op">=</span><span class="st">'C2'</span>, lw<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>ax_freq.axvline(f0, color<span class="op">=</span><span class="st">'C1'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="fl">1.0</span>, label<span class="op">=</span><span class="ss">f'$f_0 = </span><span class="sc">{</span>f0<span class="sc">:.1f}</span><span class="ss">$ Hz'</span>)</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>ax_freq.set_xlabel(<span class="st">'frequency (Hz)'</span>)</span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>ax_freq.set_ylabel(<span class="vs">r'</span><span class="dv">$</span><span class="cf">|</span><span class="vs">X</span><span class="kw">(</span><span class="vs">f</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">'</span>)</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>ax_freq.set_title(<span class="st">'Power spectrum (rfft, log-y)'</span>)</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>ax_freq.set_xlim(<span class="dv">0</span>, <span class="dv">50</span>)                <span class="co"># focus near the resonance</span></span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>ax_freq.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, framealpha<span class="op">=</span><span class="fl">0.9</span>)</span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>ax_freq.grid(which<span class="op">=</span><span class="st">'both'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Five habits that make a plot publication-ready :</p>
+<ul>
+<li><strong>OO API, always</strong> — <code>fig, ax = plt.subplots(...)</code> + <code>ax.plot(...)</code>, never the hidden-state <code>plt.plot(...)</code> for anything that leaves your laptop</li>
+<li><strong>Units on every axis</strong> — <code>"time (s)"</code>, <code>"frequency (Hz)"</code>, <code>r"$|X(f)|^2$"</code>. A plot without units is a plot that will be misread</li>
+<li><strong><code>constrained_layout=True</code></strong> — the modern replacement for <code>plt.tight_layout()</code> ; computes spacing from axis labels and titles, no more clipping</li>
+<li><strong>Log scales where warranted</strong> — <code>semilogy</code> for power spectra, <code>loglog</code> for scaling laws. Data spanning several orders of magnitude on a linear axis hides the structure</li>
+<li><strong>Reproducible colors</strong> — the <code>C0, C1, C2, ...</code> cycle is colorblind-aware (viridis-like) since matplotlib 2.0. Avoid raw <code>"red"</code>, <code>"blue"</code> ; let the cycle manage you</li>
+</ul>
+<p>For export, <code>fig.savefig("figure.pdf", dpi=300, bbox_inches="tight")</code>. PDF preserves text and vectors — infinitely scalable. For raster-only venues, <code>savefig("figure.png", dpi=300)</code> is the minimum. Never <code>dpi=72</code>.</p>
 <p><a id="key-takeaways"></a></p>
 <div class="learn-block">
 <p class="learn-heading">
@@ -1500,42 +1569,42 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <section id="grouped-bar-chart-with-error-bars" class="level3">
 <h3 class="anchored" data-anchor-id="grouped-bar-chart-with-error-bars">Grouped bar chart with error bars</h3>
 <p>Grouped bar charts compare several conditions across several trials. The trick is to offset each group by a fraction of the bar width. Pass <code>yerr</code> to show measurement uncertainty (standard deviation or standard error, labeled in the caption), and always label axes with units.</p>
-<div id="cell-65" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Grouped bar chart with error bars]</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> {<span class="st">"Trial 1"</span>: [<span class="fl">2.1</span>, <span class="fl">3.4</span>, <span class="fl">2.8</span>, <span class="fl">4.0</span>],</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 2"</span>: [<span class="fl">2.3</span>, <span class="fl">3.1</span>, <span class="fl">3.0</span>, <span class="fl">4.2</span>],</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 3"</span>: [<span class="fl">2.0</span>, <span class="fl">3.5</span>, <span class="fl">2.9</span>, <span class="fl">4.1</span>]}</span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> [<span class="fl">0.1</span>, <span class="fl">0.15</span>, <span class="fl">0.12</span>, <span class="fl">0.18</span>]</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="bu">len</span>(conditions))<span class="op">;</span> w <span class="op">=</span> <span class="fl">0.25</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (label, vals) <span class="kw">in</span> <span class="bu">enumerate</span>(trials.items()):</span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>    ax.bar(x <span class="op">+</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> w, vals, w, yerr<span class="op">=</span>err, capsize<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span>label)</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(x, conditions)<span class="op">;</span> ax.set_xlabel(<span class="st">"Condition"</span>)</span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal (mV)"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-69" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Grouped bar chart with error bars]</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> {<span class="st">"Trial 1"</span>: [<span class="fl">2.1</span>, <span class="fl">3.4</span>, <span class="fl">2.8</span>, <span class="fl">4.0</span>],</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 2"</span>: [<span class="fl">2.3</span>, <span class="fl">3.1</span>, <span class="fl">3.0</span>, <span class="fl">4.2</span>],</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Trial 3"</span>: [<span class="fl">2.0</span>, <span class="fl">3.5</span>, <span class="fl">2.9</span>, <span class="fl">4.1</span>]}</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> [<span class="fl">0.1</span>, <span class="fl">0.15</span>, <span class="fl">0.12</span>, <span class="fl">0.18</span>]</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="bu">len</span>(conditions))<span class="op">;</span> w <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (label, vals) <span class="kw">in</span> <span class="bu">enumerate</span>(trials.items()):</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    ax.bar(x <span class="op">+</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> w, vals, w, yerr<span class="op">=</span>err, capsize<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span>label)</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(x, conditions)<span class="op">;</span> ax.set_xlabel(<span class="st">"Condition"</span>)</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal (mV)"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:lesser-12-matplotlib-pyplot-vs-oo-v1 -->
 </section>
 <section id="pyplot-state-machine-vs-object-oriented-api" class="level3">
 <h3 class="anchored" data-anchor-id="pyplot-state-machine-vs-object-oriented-api">pyplot state machine vs object-oriented API</h3>
 <p><code>matplotlib</code> ships two interfaces and most tutorials mix them without saying so. The <strong>state-machine API</strong> (<code>plt.plot</code>, <code>plt.xlabel</code>, <code>plt.title</code>) tracks a “current figure” and “current axes” in global state, mirroring MATLAB. The <strong>object-oriented API</strong> returns <code>Figure</code> and <code>Axes</code> objects explicitly: <code>fig, ax = plt.subplots()</code>, then <code>ax.plot(...)</code>, <code>ax.set_xlabel(...)</code>. For a throwaway one-panel plot the state machine is fine. For anything with subplots, shared axes, custom layouts, or code you’ll reread in six months, use the OO API — it scales, composes, and makes the figure’s structure visible in the code. We’ll default to OO from here on.</p>
-<div id="cell-67" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.pi, <span class="dv">200</span>)</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># State-machine style</span></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x))</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)<span class="op">;</span> plt.title(<span class="st">"sin(x)"</span>)</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-oriented style (preferred)</span></span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.sin(x))</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)<span class="op">;</span> ax.set_title(<span class="st">"sin(x)"</span>)</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-71" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.pi, <span class="dv">200</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co"># State-machine style</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x))</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)<span class="op">;</span> plt.title(<span class="st">"sin(x)"</span>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-oriented style (preferred)</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.sin(x))</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)<span class="op">;</span> ax.set_title(<span class="st">"sin(x)"</span>)</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:bridge-12-matplotlib-v1 -->
 <div class="banner banner-bridge">
