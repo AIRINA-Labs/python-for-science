@@ -1786,7 +1786,9 @@ Example Input:</p>
   //       Preference persisted in localStorage['pypro-outputs-hidden'].
   function initOutputToggle() {
     const KEY = 'pypro-outputs-hidden';
-    const defaultHide = localStorage.getItem(KEY) === 'true';
+    // Outputs are hidden BY DEFAULT. The reader reveals what they want to see.
+    // Unset localStorage -> hidden; explicit 'false' -> visible; 'true' -> hidden.
+    const defaultHide = localStorage.getItem(KEY) !== 'false';
     const cells = Array.from(document.querySelectorAll('main.content .cell'));
     const withOutputs = [];
 
