@@ -532,12 +532,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -650,7 +650,7 @@ Line plots show trends over continuous data. For <strong>distributions</strong>,
 </div>
 <div class="banner banner-practice">
 <p class="banner-heading">
-📝 Practice exercises
+Practice exercises
 </p>
 <ol>
 <li>
@@ -724,13 +724,13 @@ In this lecture
 </li><li>
 <a href="#common-types-of-plots"><strong>Common Types of plots</strong></a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 In Lectures 10–11, you crunched numbers with NumPy. But numbers alone don’t tell a story. A single well-chosen chart can reveal patterns that tables of numbers hide. <strong>Matplotlib</strong> turns your data into visual insights — from quick exploratory plots to polished, publication-ready figures.
@@ -738,7 +738,7 @@ In Lectures 10–11, you crunched numbers with NumPy. But numbers alone don’t 
 </div>
 <div class="banner banner-real">
 <p class="banner-heading">
-🌍 Real-World scenario
+Real-World scenario
 </p>
 <p>
 You’ve just finished analyzing COVID-19 case data for 5 African countries over 2 years. You have the numbers — but your team lead asks: <em>“Can you show me the trend?”</em> A table of 3,650 rows tells you nothing at a glance. A single line chart tells the whole story.
@@ -1326,31 +1326,37 @@ A contour plot represents a 3-dimensional surface by plotting constant z slices,
 Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first need to create an axes instance of the class <code>Axes3D</code>. 3D axes can be added to a matplotlib figure canvas in exactly the same way as 2D axes, but a conventient way to create a 3D axis instance is to use the projection=‘3d’ keyword argument to the add_axes or add_subplot functions.</p>
 <p>Note: You can’t rotate the plot in jupyter notebook. Plot it as a standalone module to zoom around and visualize it by rotating.</p></li>
 </ul>
-<div id="cell-52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:10:36.915154Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:10:36.914112Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:10:37.082212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:10:37.080570Z&quot;}}" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># create figure and set figure size and dpi (dots per inch)</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> fig.add_subplot(<span class="dv">111</span>, projection<span class="op">=</span><span class="st">'3d'</span>)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co"># inputs</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.25</span>)</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.25</span>)</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(X, Y)</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 3D surface</span></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.sqrt(X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> np.sin(R)</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>ax.plot_surface(X, Y, Z, rstride<span class="op">=</span><span class="dv">1</span>, cstride<span class="op">=</span><span class="dv">1</span>, cmap<span class="op">=</span>plt.cm.viridis)</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>ax.contourf(X, Y, Z, zdir<span class="op">=</span><span class="st">'z'</span>, offset<span class="op">=-</span><span class="dv">2</span>, cmap<span class="op">=</span>plt.cm.viridis)</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="co"># set z axis limit</span></span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>ax.set_zlim(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
+<div id="cell-fig-3d-surface-sine" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:10:36.915154Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:10:36.914112Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:10:37.082212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:10:37.080570Z&quot;}}" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create figure and set figure size and dpi (dots per inch)</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> fig.add_subplot(<span class="dv">111</span>, projection<span class="op">=</span><span class="st">'3d'</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="co"># inputs</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.25</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.25</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(X, Y)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3D surface</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.sqrt(X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> np.sin(R)</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>ax.plot_surface(X, Y, Z, rstride<span class="op">=</span><span class="dv">1</span>, cstride<span class="op">=</span><span class="dv">1</span>, cmap<span class="op">=</span>plt.cm.viridis)</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>ax.contourf(X, Y, Z, zdir<span class="op">=</span><span class="st">'z'</span>, offset<span class="op">=-</span><span class="dv">2</span>, cmap<span class="op">=</span>plt.cm.viridis)</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="co"># set z axis limit</span></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>ax.set_zlim(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-3d-surface-sine" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-3d-surface-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <pre><code>&lt;Figure size 800x480 with 0 Axes&gt;</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-3d-surface-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: 3D surface plot of <span class="math inline">\(z = \sin(\sqrt{x^2 + y^2})\)</span> rendered with Matplotlib’s <code>plot_surface</code> on a uniform grid.
+</figcaption>
+</figure>
 </div>
 </div>
 <hr>
@@ -1494,7 +1500,9 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> np.<span class="bu">abs</span>(spectrum) <span class="op">**</span> <span class="dv">2</span></span>
 <span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'signals and spectrum rebuilt.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="56b29e8f41a3" class="cell">
+<div id="fig-signal-and-spectrum" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-and-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Object-oriented figure : explicit Figure and 2 Axes stacked vertically.</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>fig, (ax_time, ax_freq) <span class="op">=</span> plt.subplots(</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    nrows<span class="op">=</span><span class="dv">2</span>, ncols<span class="op">=</span><span class="dv">1</span>,</span>
@@ -1523,6 +1531,11 @@ Represent a 3-dimensional surface. To use 3D graphics in matplotlib, we first ne
 <span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>ax_freq.grid(which<span class="op">=</span><span class="st">'both'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
 <span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-signal-and-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2
+</figcaption>
+</figure>
 </div>
 <p>Five habits that make a plot publication-ready :</p>
 <ul>
@@ -1569,7 +1582,9 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <section id="grouped-bar-chart-with-error-bars" class="level3">
 <h3 class="anchored" data-anchor-id="grouped-bar-chart-with-error-bars">Grouped bar chart with error bars</h3>
 <p>Grouped bar charts compare several conditions across several trials. The trick is to offset each group by a fraction of the bar width. Pass <code>yerr</code> to show measurement uncertainty (standard deviation or standard error, labeled in the caption), and always label axes with units.</p>
-<div id="cell-69" class="cell">
+<div id="fig-grouped-bar-errorbars" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grouped-bar-errorbars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Grouped bar chart with error bars]</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>conditions <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]</span>
@@ -1584,12 +1599,19 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(x, conditions)<span class="op">;</span> ax.set_xlabel(<span class="st">"Condition"</span>)</span>
 <span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Signal (mV)"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-grouped-bar-errorbars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3
+</figcaption>
+</figure>
+</div>
 <!-- batch1:lesser-12-matplotlib-pyplot-vs-oo-v1 -->
 </section>
 <section id="pyplot-state-machine-vs-object-oriented-api" class="level3">
 <h3 class="anchored" data-anchor-id="pyplot-state-machine-vs-object-oriented-api">pyplot state machine vs object-oriented API</h3>
 <p><code>matplotlib</code> ships two interfaces and most tutorials mix them without saying so. The <strong>state-machine API</strong> (<code>plt.plot</code>, <code>plt.xlabel</code>, <code>plt.title</code>) tracks a “current figure” and “current axes” in global state, mirroring MATLAB. The <strong>object-oriented API</strong> returns <code>Figure</code> and <code>Axes</code> objects explicitly: <code>fig, ax = plt.subplots()</code>, then <code>ax.plot(...)</code>, <code>ax.set_xlabel(...)</code>. For a throwaway one-panel plot the state machine is fine. For anything with subplots, shared axes, custom layouts, or code you’ll reread in six months, use the OO API — it scales, composes, and makes the figure’s structure visible in the code. We’ll default to OO from here on.</p>
-<div id="cell-71" class="cell">
+<div id="fig-pyplot-vs-oo-sine" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pyplot-vs-oo-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1605,6 +1627,11 @@ Common plot types: line, scatter, bar, histogram, pie — choose based on your d
 <span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.sin(x))</span>
 <span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)<span class="op">;</span> ax.set_title(<span class="st">"sin(x)"</span>)</span>
 <span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-pyplot-vs-oo-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.4
+</figcaption>
+</figure>
 </div>
 <!-- batch1:bridge-12-matplotlib-v1 -->
 <div class="banner banner-bridge">

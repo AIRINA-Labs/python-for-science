@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -612,21 +612,21 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#0-functions">📞 Functions</a>
+<a href="#0-functions"> Functions</a>
 </li><li>
-<a href="08-recursion-lambda.html#recursive-function">🔄 Recursive function</a>
+<a href="08-recursion-lambda.html#recursive-function"> Recursive function</a>
 </li><li>
-<a href="#1-modules">📦 Modules</a>
+<a href="#1-modules"> Modules</a>
 </li><li>
-<a href="#2-package">📚 Package</a>
+<a href="#2-package"> Package</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 You’ve been writing code that runs from top to bottom. As your programs grow, you’ll find yourself copying the same block of code in multiple places. <strong>Functions</strong> let you write it once and reuse it everywhere. <strong>Modules</strong> and <strong>packages</strong> let you organize and share those functions across projects.
@@ -635,7 +635,7 @@ You’ve been writing code that runs from top to bottom. As your programs grow, 
 <hr>
 <div class="banner banner-resources">
 <p class="banner-heading">
-🧾 <b>Summary</b>
+<b>Summary</b>
 </p>
 <p>
 This lecture aims to introduce the concepts of <code>functions</code>, <code>modules</code>, and <code>packages</code> in Python. We will explore the role and creation of <code>functions</code> for organizing and reusing code, delve into <code>modules</code> for structuring code into manageable files, and examine <code>packages</code> for grouping related modules. By understanding these components, you’ll gain the skills to build modular and maintainable Python programs.
@@ -644,31 +644,31 @@ This lecture aims to introduce the concepts of <code>functions</code>, <code>mod
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Key concepts</b>
+<b>Key concepts</b>
 </p>
 <ul>
 <li>
-📞 <b>Functions:</b> Organizing and reusing code with defined operations
+<b>Functions:</b> Organizing and reusing code with defined operations
 </li>
 <li>
-📦 <b>Modules:</b> Structuring code into manageable files
+<b>Modules:</b> Structuring code into manageable files
 </li>
 <li>
-📚 <b>Packages:</b> Grouping related modules for larger projects
+<b>Packages:</b> Grouping related modules for larger projects
 </li>
 <li>
-🏗️ <b>Modular Design:</b> Building maintainable and scalable Python programs
+<b>Modular Design:</b> Building maintainable and scalable Python programs
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Resources</b>
+<b>Resources</b>
 </p>
 <ul>
 <li>
-📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
+<b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
 </li>
 <li>
 💡 Feel free to explore, fork, and practice before the session!
@@ -677,7 +677,7 @@ This lecture aims to introduce the concepts of <code>functions</code>, <code>mod
 </div>
 <hr>
 <div>
-✨ <i>Let’s dive into Python functions and modules to build organized programs!</i> 🚀
+<i>Let’s dive into Python functions and modules to build organized programs!</i>
 </div>
 <hr>
 <div>
@@ -687,8 +687,10 @@ This lecture aims to introduce the concepts of <code>functions</code>, <code>mod
 <hr>
 <div>
 <p class="banner-heading">
-📞 0. functions
-</p>
+</p><ol start="0" type="1">
+<li>functions
+<p></p></li>
+</ol>
 <p>
 Simply defined, a function is a piece of code, a set of instructions organized to perform one or more well-defined tasks. In Python, functions are categorized into two types: built-in functions and user-defined functions.
 </p>
@@ -704,7 +706,7 @@ Simply defined, a function is a piece of code, a set of instructions organized t
 <hr>
 <div>
 <h4 class="anchored">
-🔧 0.0. some built-in functions in Python
+0.0. some built-in functions in Python
 </h4>
 <p>
 <strong>The <code>print()</code> function</strong>: As we already know, the <strong>print()</strong> function displays the values of specified objects on the screen:
@@ -734,7 +736,7 @@ print(“Please enter any positive number:”, end=” “)<br> ch = input()<br>
 <hr>
 <div>
 <h4 class="anchored">
-👤 0.1. user-defined functions
+0.1. user-defined functions
 </h4>
 <p>
 To define a function in Python, use the <code>def</code> keyword to declare the function name. The general syntax for defining a function is as follows:
@@ -749,7 +751,7 @@ In the function definition, the first string of characters (called a docstring) 
 <hr>
 <div>
 <h4 class="anchored">
-📝 0.1.0. definition of a simple function without arguments
+0.1.0. definition of a simple function without arguments
 </h4>
 <p>
 The example below illustrates the definition of a simple function without arguments. The purpose of this function is to print the first 20 values of the multiplication table for 8.
@@ -839,14 +841,14 @@ multiplication_table_8()
 <div>
 <div>
 <p>
-<strong>📚 Exercise:</strong> Propose a version of the function <code>tableMultiplication8()</code> using a <code>for</code> loop.
+<strong> Exercise:</strong> Propose a version of the function <code>tableMultiplication8()</code> using a <code>for</code> loop.
 </p>
 </div>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-🎯 0.1.1. definition of a function with parameters as arguments
+0.1.1. definition of a function with parameters as arguments
 </h4>
 <p>
 A parameter is a variable that takes a constant value. In the previous example, we created a multiplication table for 8. We can generalize this function so that it returns the multiplication table for any specified number as an argument. Since these numbers are parameters, we need to define a function where the arguments are parameters. See the example below:
@@ -981,7 +983,7 @@ A parameter is a variable that takes a constant value. In the previous example, 
 <hr>
 <div>
 <h4 class="anchored">
-📤 0.1.2. one or more parameters, no return
+0.1.2. one or more parameters, no return
 </h4>
 <p>
 Example without the <code>return</code> statement, often referred to as a <b>procedure</b>. In this case, the function implicitly returns the value <code>None</code>:
@@ -1039,7 +1041,7 @@ Number    Result
 <hr>
 <div>
 <h4 class="anchored">
-📥 One or more parameters, use of return
+One or more parameters, use of return
 </h4>
 <p>
 Example with a single <code>return</code> statement:
@@ -1134,7 +1136,7 @@ radius = float(input(‘Radius:’))<br> s, v = surface_volume_sphere(radius)<br
 <hr>
 <div>
 <h4 class="anchored">
-🔄 0.2. passing a function as a parameter
+0.2. passing a function as a parameter
 </h4>
 <div>
 def tabulate(function, lowerBound, upperBound, numSteps):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““Display the values of &lt;function&gt;. Conditions: (lowerBound &lt; upperBound) and (numSteps &gt; 0)”““<br> &nbsp;&nbsp;&nbsp;&nbsp;h, x = (upperBound - lowerBound) / float(numSteps), lowerBound<br> &nbsp;&nbsp;&nbsp;&nbsp;while x &lt;= upperBound:<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = function(x)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(”f({:.2f}) = {:.2f}“.format(x, y))<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x += h
@@ -1181,7 +1183,7 @@ f(5.00) = 250.00</code></pre>
 <hr>
 <div>
 <h4 class="anchored">
-📊 Improved display and explanation
+Improved display and explanation
 </h4>
 <p>
 Here’s the improved version of the code with a more structured and readable output:
@@ -1196,7 +1198,7 @@ Tabulation of the function from -5.00 to 5.00 with 10 steps:<br> —————
 <hr>
 <div>
 <h4 class="anchored">
-📝 Explanation
+Explanation
 </h4>
 <ol>
 <li>
@@ -1339,7 +1341,7 @@ f(+5.00) = +250.00</code></pre>
 <hr>
 <div>
 <h4 class="anchored">
-⚡ 0.3. defining default values for function arguments
+0.3. defining default values for function arguments
 </h4>
 <p>
 When defining a function, it is often recommended to set default values for certain arguments, especially optional ones. By defining default values for a function’s arguments, it becomes possible to call the function with only some of the expected arguments. Here are some examples:
@@ -1448,7 +1450,7 @@ def greeting(title=‘Mr.’, name):<br> &nbsp;&nbsp;&nbsp;&nbsp;“““<br> &
 <hr>
 <div>
 <p class="banner-heading">
-🔄 Recursive function
+Recursive function
 </p>
 <p>
 A function that <strong>calls itself</strong> to solve a problem by breaking it into smaller subproblems. It must have a <strong>base case</strong> to stop recursion.
@@ -1472,8 +1474,10 @@ def fact(n):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n &lt;= 1: # base case<br> &nbsp;&nb
 <hr>
 <div>
 <h4 class="anchored">
-🔢 1) Fibonacci sequence
-</h4>
+<ol type="1">
+<li>Fibonacci sequence
+</li></ol></h4>
+
 <p>
 Defined by (F(0)=0,; F(1)=1,; F(n)=F(n-1)+F(n-2)) for (n ).
 </p>
@@ -1484,8 +1488,10 @@ from functools import lru_cache<br><br> <span class="citation" data-cites="lru_c
 <hr>
 <div>
 <h4 class="anchored">
-📈 2) geometric sequence
-</h4>
+<ol start="2" type="1">
+<li>geometric sequence
+</li></ol></h4>
+
 <p>
 Defined by (a_0 = a0,; a_n = r a_{n-1}).
 </p>
@@ -1497,14 +1503,14 @@ def geom(n, a0=3, r=2):<br> &nbsp;&nbsp;&nbsp;&nbsp;if n == 0:<br> &nbsp;&nbsp;&
 <div>
 <div>
 <p>
-<strong>📝 Notes:</strong> Always include a base case (<code>n==0</code> or <code>n&lt;=1</code>). In Python, deep recursion can hit the recursion limit; for large <code>n</code>, prefer iterative versions.
+<strong> Notes:</strong> Always include a base case (<code>n==0</code> or <code>n&lt;=1</code>). In Python, deep recursion can hit the recursion limit; for large <code>n</code>, prefer iterative versions.
 </p>
 </div>
 </div>
 <!-- recursion-lambda-moved-to-l8-v1 -->
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Looking ahead
+Looking ahead
 </p>
 <p>
 Python also lets you write <strong>recursive functions</strong> (a function that calls itself) and <strong>lambda expressions</strong> (short, one-expression anonymous functions). Those two topics get their own lecture — see <a href="08-recursion-lambda.html">Lecture 8 — Recursion and Lambda</a>.
@@ -1513,7 +1519,7 @@ Python also lets you write <strong>recursive functions</strong> (a function that
 <hr>
 <div>
 <h4 class="anchored">
-📝 Variable scope: Local vs global
+Variable scope: Local vs global
 </h4>
 <div>
 <p>
@@ -1544,7 +1550,7 @@ def my_function():<br> &nbsp;&nbsp;&nbsp;&nbsp;p = 20<br> &nbsp;&nbsp;&nbsp;&nbs
 <hr>
 <div>
 <h4 class="anchored">
-📋 Explanation
+Explanation
 </h4>
 <ol>
 <li>
@@ -1586,7 +1592,7 @@ def my_function():<br> &nbsp;&nbsp;&nbsp;&nbsp;global p<br> &nbsp;&nbsp;&nbsp;&n
 <hr>
 <div>
 <h4 class="anchored">
-📋 Explanation
+Explanation
 </h4>
 <ol>
 <li>
@@ -1634,13 +1640,13 @@ Inside <code>my_function()</code>, the <code>global</code> keyword is used to in
 <hr>
 <div>
 <h4 class="anchored">
-📦 0.5. arbitrary number of arguments
+0.5. arbitrary number of arguments
 </h4>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-📋 0.5.0. passing a tuple
+0.5.0. passing a tuple
 </h4>
 <p>
 Use <code>*args</code> to pass a variable number of positional arguments as a tuple.
@@ -1690,7 +1696,7 @@ def total(a, b, c):<br> &nbsp;&nbsp;&nbsp;&nbsp;return a + b + c<br><br> # Examp
 <hr>
 <div>
 <h4 class="anchored">
-📚 0.5.1. passing a dictionary
+0.5.1. passing a dictionary
 </h4>
 <p>
 Use <code>**kargs</code> to pass a variable number of keyword arguments as a dictionary.
@@ -1718,7 +1724,7 @@ def un_dict(<strong>kargs):<br> &nbsp;&nbsp;&nbsp;&nbsp;return kargs<br><br> # E
 <hr>
 <div>
 <h4 class="anchored">
-📝 0.6. documenting a function
+0.6. documenting a function
 </h4>
 <p>
 After creating a function (especially a relatively long and complex one), it is highly recommended to document it to allow other users to understand it quickly. Function documentation is typically a string that provides an overview of the function and useful details. This description is generally specified right after the function’s name declaration and before the definition of other instruction blocks. The example below illustrates how to document a function and how to access this documentation when needed.
@@ -1760,8 +1766,10 @@ Cell <span class="ansi-green-fg ansi-bold">In[25], line 1</span>
 <hr>
 <div>
 <p class="banner-heading">
-📦 1. modules
-</p>
+</p><ol type="1">
+<li>modules
+<p></p></li>
+</ol>
 <p>
 A Python program is generally composed of several source files, called <i>modules</i>. Their names have the <code>.py</code> suffix. If correctly coded, modules should be independent of each other and reusable on demand in other programs.
 </p>
@@ -1792,7 +1800,7 @@ Just as dictionaries are collections of objects (lists, tuples, sets, etc.), mod
 <hr>
 <div>
 <h4 class="anchored">
-📥 1.0. importing a module
+1.0. importing a module
 </h4>
 <p>
 There are two possible syntaxes:
@@ -1829,7 +1837,7 @@ Personal modules
 <hr>
 <div>
 <h4 class="anchored">
-🔋 1.1. the standard library
+1.1. the standard library
 </h4>
 <p>
 It is often said that Python comes “batteries included” due to its standard library, which is rich with over 200 packages and modules designed to address a wide range of common problems. See <a href="https://docs.python.org/3/library/index.html" target="_blank">The Python Standard Library</a>.
@@ -1930,7 +1938,7 @@ gamma(x, /)
 <div>
 <div>
 <p>
-<strong>🔢 Some uses of the math function:</strong>
+<strong> Some uses of the math function:</strong>
 </p>
 </div>
 <div>
@@ -1952,7 +1960,7 @@ from math import *<br><br> v = 16 # defines a variable v<br> x = sqrt(v) # Retur
 <div>
 <div>
 <p>
-<strong>🎲 Some examples of using the random module:</strong>
+<strong> Some examples of using the random module:</strong>
 </p>
 </div>
 <div>
@@ -1989,33 +1997,33 @@ from random import random, randint, seed, uniform, randrange, sample, shuffle # 
 <hr>
 <div>
 <h4 class="anchored">
-🔍 Explore these modules
+Explore these modules
 </h4>
 <p>
 Feel free to explore the <code>turtle</code>, <code>time</code>, <code>decimal</code>, <code>fractions</code>, and <code>cmath</code> modules.
 </p>
 <ul>
 <li>
-🐢 <code>turtle</code> - Graphics and drawing
+<code>turtle</code> - Graphics and drawing
 </li>
 <li>
 ⏰ <code>time</code> - Time-related functions
 </li>
 <li>
-🔢 <code>decimal</code> - Decimal floating point arithmetic
+<code>decimal</code> - Decimal floating point arithmetic
 </li>
 <li>
-📐 <code>fractions</code> - Rational number arithmetic
+<code>fractions</code> - Rational number arithmetic
 </li>
 <li>
-⚡ <code>cmath</code> - Mathematical functions for complex numbers
+<code>cmath</code> - Mathematical functions for complex numbers
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-🌐 1.2. third-Party libraries
+1.2. third-Party libraries
 </h4>
 <p>
 In addition to the modules included in the standard Python distribution, you can find libraries in various fields:
@@ -2025,13 +2033,13 @@ In addition to the modules included in the standard Python distribution, you can
 🔬 Scientific
 </li>
 <li>
-🗄️ Databases
+Databases
 </li>
 <li>
-🧪 Functional testing and quality control
+Functional testing and quality control
 </li>
 <li>
-🎮 3D
+3D
 </li>
 <li>
 …
@@ -2044,7 +2052,7 @@ The <a href="https://pypi.org/" target="_blank">PYPI</a> (The Python Package Ind
 <hr>
 <div>
 <h4 class="anchored">
-👤 1.3. define and use your own module
+1.3. define and use your own module
 </h4>
 <p>
 You can create your own module by gathering several functions into a single script and saving it with the <code>.py</code> extension in the current directory. The name should be simple and not create ambiguity with other Python objects. For example, you might choose <code>myprogram.py</code>.
@@ -2073,7 +2081,7 @@ import myprogram<br><br> print(myprogram.greet(“Alice”)) # Output: Hello, Al
 
 <div>
 <p>
-<strong>🚀 Step 2: Use the Module</strong>
+<strong> Step 2: Use the Module</strong>
 </p>
 <p>
 Create another file and import the function <code>cube()</code> from <code>cube_m.py</code>:
@@ -2093,8 +2101,10 @@ from cube_m import cube<br><br> for i in range(1, 4):<br> &nbsp;&nbsp;&nbsp;&nbs
 <hr>
 <div>
 <p class="banner-heading">
-📚 2. package
-</p>
+</p><ol start="2" type="1">
+<li>package
+<p></p></li>
+</ol>
 <p>
 A second level of organization allows for structuring the code: Python files can be organized in a directory hierarchy called a <code>package</code>.
 </p>
@@ -2105,11 +2115,11 @@ More simply, a <i>package</i> is a module containing other modules. The modules 
 <hr>
 <div>
 <h4>
-🛠️ Practical: Create and use a package
+Practical: Create and use a package
 </h4>
 <div>
 <p>
-<strong>📁 Step 1: Create the Package Structure</strong>
+<strong> Step 1: Create the Package Structure</strong>
 </p>
 <p>
 In a terminal, do the following:
@@ -2132,7 +2142,7 @@ x = 100<br> y = 95
 </div>
 <div>
 <p>
-<strong>🚀 Step 2: Use the Package</strong>
+<strong> Step 2: Use the Package</strong>
 </p>
 <p>
 This sequence of code demonstrates how to use the functions and constants defined in the <code>monpackage</code> package:

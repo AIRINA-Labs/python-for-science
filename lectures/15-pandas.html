@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -607,29 +607,29 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#1-what-is-pandas">🐼 What is Pandas?</a>
+<a href="#1-what-is-pandas"> What is Pandas?</a>
 </li><li>
-<a href="#2-series-1d-labeled-array">📊 Series — 1D labeled array</a>
+<a href="#2-series-1d-labeled-array"> Series — 1D labeled array</a>
 </li><li>
-<a href="#3-dataframe-the-core-of-pandas">📋 DataFrame — The core of Pandas</a>
+<a href="#3-dataframe-the-core-of-pandas"> DataFrame — The core of Pandas</a>
 </li><li>
-<a href="#4-reading-writing-data">📁 Reading &amp; writing data</a>
+<a href="#4-reading-writing-data"> Reading &amp; writing data</a>
 </li><li>
-<a href="#5-selecting-filtering-data">🔍 Selecting &amp; filtering data</a>
+<a href="#5-selecting-filtering-data"> Selecting &amp; filtering data</a>
 </li><li>
-<a href="#6-transforming-data">🔄 Transforming data</a>
+<a href="#6-transforming-data"> Transforming data</a>
 </li><li>
-<a href="#7-grouping-aggregation">📊 Grouping &amp; aggregation</a>
+<a href="#7-grouping-aggregation"> Grouping &amp; aggregation</a>
 </li><li>
-<a href="#8-handling-missing-data">🛠️ 8. handling missing data</a>
+<a href="#8-handling-missing-data"> 8. handling missing data</a>
 </li><li>
-<a href="#9-merging-joining-dataframes">🔗 Merging &amp; joining DataFrames</a>
+<a href="#9-merging-joining-dataframes"> Merging &amp; joining DataFrames</a>
 </li><li>
-<a href="#10-putting-it-all-together">🚀 Putting it all together</a>
+<a href="#10-putting-it-all-together"> Putting it all together</a>
 </li><li>
-<a href="#11-practice-exercises">📝 Practice exercises</a>
+<a href="#11-practice-exercises"> Practice exercises</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
@@ -640,8 +640,10 @@ In this lecture
 <hr>
 <div>
 <p class="banner-heading">
-🐼 1. what is Pandas?
-</p>
+</p><ol type="1">
+<li>what is Pandas?</li>
+</ol>
+<p></p>
 <p>
 <b>Pandas</b> is Python’s most widely used library for data manipulation and analysis. Built on top of NumPy, it provides two core data structures: the <code>Series</code> (1D labeled array) and the <code>DataFrame</code> (2D labeled table). Think of a DataFrame as a programmable spreadsheet with the speed of NumPy under the hood.
 </p>
@@ -662,8 +664,10 @@ NumPy version: 2.5.5</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-📊 2. Series — 1D labeled array
-</p>
+</p><ol start="2" type="1">
+<li>Series — 1D labeled array</li>
+</ol>
+<p></p>
 <p>
 A <code>Series</code> is like a NumPy array with an <b>index</b> — each value has a label. You can think of it as a single column of a spreadsheet.
 </p>
@@ -727,8 +731,10 @@ dtype: int64</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-📋 3. DataFrame — The core of Pandas
-</p>
+</p><ol start="3" type="1">
+<li>DataFrame — The core of Pandas</li>
+</ol>
+<p></p>
 <p>
 A <code>DataFrame</code> is a 2D table with labeled rows and columns. It is the <b>central</b> data structure in Pandas and the one you’ll use most. Each column is a Series, and all columns share the same index.
 </p>
@@ -817,8 +823,10 @@ Random sample of 2 rows:
 <hr>
 <div>
 <p class="banner-heading">
-📁 4. reading &amp; writing data
-</p>
+</p><ol start="4" type="1">
+<li>reading &amp; writing data</li>
+</ol>
+<p></p>
 <p>
 In practice, you rarely create DataFrames by hand. Pandas can read from <b>CSV</b>, <b>Excel</b>, <b>JSON</b>, <b>SQL databases</b>, and more. This is where Pandas truly shines — turning messy real-world files into clean, analyzable tables.
 </p>
@@ -865,8 +873,10 @@ Loaded 6 rows from students.csv</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-🔍 5. selecting &amp; filtering data
-</p>
+</p><ol start="5" type="1">
+<li>selecting &amp; filtering data</li>
+</ol>
+<p></p>
 <p>
 Selecting subsets of data is the most common Pandas operation. Pandas provides multiple ways to do this, similar to how NumPy uses indexing and slicing (<a href="10-numpy-1.html">Lecture 10</a>).
 </p>
@@ -960,8 +970,10 @@ Name: 0, dtype: object
 <hr>
 <div>
 <p class="banner-heading">
-🔄 6. transforming data
-</p>
+</p><ol start="6" type="1">
+<li>transforming data</li>
+</ol>
+<p></p>
 <p>
 Once you’ve selected your data, you often need to transform it: add computed columns, sort, rename, or apply functions. This is where <a href="14-comprehensions.html">comprehensions</a> and <a href="08-recursion-lambda.html">lambda functions</a> become very handy.
 </p>
@@ -1008,8 +1020,10 @@ Once you’ve selected your data, you often need to transform it: add computed c
 <hr>
 <div>
 <p class="banner-heading">
-📊 7. grouping &amp; aggregation
-</p>
+</p><ol start="7" type="1">
+<li>grouping &amp; aggregation</li>
+</ol>
+<p></p>
 <p>
 The <code>groupby</code> operation is one of Pandas’ most powerful features. It splits data into groups, applies a function to each group, and combines the results. This is the “split-apply-combine” paradigm.
 </p>
@@ -1065,8 +1079,10 @@ Physics        2  91.80  4.666905  26.5</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-🛠️ 8. handling missing data
-</p>
+</p><ol start="8" type="1">
+<li>handling missing data</li>
+</ol>
+<p></p>
 <p>
 Real-world data is messy. Sensors fail, surveys go incomplete, records get corrupted. Pandas represents missing values as <code>NaN</code> (Not a Number) and provides tools to detect, remove, or fill them.
 </p>
@@ -1153,8 +1169,10 @@ Total missing: 5</code></pre>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 9. merging &amp; joining DataFrames
-</p>
+</p><ol start="9" type="1">
+<li>merging &amp; joining DataFrames</li>
+</ol>
+<p></p>
 <p>
 In real projects, data is often split across multiple tables or files. <code>pd.merge()</code> lets you combine them based on common columns, similar to SQL JOINs.
 </p>
@@ -1234,8 +1252,10 @@ Grades:
 <hr>
 <div>
 <p class="banner-heading">
-🚀 10. putting it all together
-</p>
+</p><ol start="10" type="1">
+<li>putting it all together</li>
+</ol>
+<p></p>
 <p>
 Let’s combine everything you’ve learned into a mini data analysis project. This is the typical workflow a data scientist follows every day.
 </p>
@@ -1417,8 +1437,10 @@ Name: count, dtype: int64
 <hr>
 <div>
 <p class="banner-heading">
-📝 11. practice exercises
-</p>
+</p><ol start="11" type="1">
+<li>practice exercises</li>
+</ol>
+<p></p>
 </div>
 <p><strong>Exercise 1:</strong> Create a DataFrame of 5 products with columns <code>Name</code>, <code>Price</code>, <code>Quantity</code>. Compute a <code>Total</code> column (<code>Price * Quantity</code>). Find the most expensive product and the total revenue.</p>
 <p><strong>Exercise 2:</strong> Load <code>students.csv</code>, add a <code>Pass/Fail</code> column (pass if Score &gt;= 75), group by City, and compute the pass rate for each city. Save the result to <code>city_report.csv</code>.</p>

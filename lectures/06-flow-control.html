@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -608,21 +608,21 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#0-conditional-structure">🔄 Conditional structure</a>
+<a href="#0-conditional-structure"> Conditional structure</a>
 </li><li>
-<a href="#1-loop-instructions">🔄 Loop instructions</a>
+<a href="#1-loop-instructions"> Loop instructions</a>
 </li><li>
-<a href="#2-list-comprehension">✨ List comprehension</a>
+<a href="#2-list-comprehension"> List comprehension</a>
 </li><li>
 <a href="#3-break-and-continue-statements">⏩ 3. break and continue statements</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 You now have the data (variables, strings, containers). But a program that only stores data isn’t very useful — it also needs to <strong>make decisions</strong> and <strong>repeat actions</strong>. In Lecture 5 you filled containers with data; now you’ll learn to process that data with conditionals and loops.
@@ -630,7 +630,7 @@ You now have the data (variables, strings, containers). But a program that only 
 </div>
 <div class="banner banner-real">
 <p class="banner-heading">
-🌍 Real-World scenario
+Real-World scenario
 </p>
 <p>
 A hospital needs to triage patients arriving at the emergency room. If a patient’s temperature is above 39°C <strong>and</strong> their heart rate is elevated, they go to critical care. Otherwise, if they have a fever but stable vitals, they wait in observation. Everyone else joins the standard queue.
@@ -642,7 +642,7 @@ Then the system needs to <strong>loop</strong> through all waiting patients ever
 <hr>
 <div class="banner banner-resources">
 <p class="banner-heading">
-🧾 <b>Summary</b>
+<b>Summary</b>
 </p>
 <p>
 <strong>Flow control</strong> in Python is essential for directing the flow of a program’s execution, enabling dynamic and adaptable behavior. <code>Conditional statements</code>, such as <code>if</code>, <code>elif</code>, and <code>else</code>, allow you to execute different blocks of code based on specific conditions, facilitating complex decision-making processes. <code>Loops</code>, including <code>for</code> and <code>while</code>, provide mechanisms for repeating code execution, which is invaluable for tasks that involve processing collections of data or performing actions multiple times. Mastering these flow control constructs is key to writing efficient, readable, and flexible code, as they allow you to tailor your program’s behavior to meet varying conditions and requirements.
@@ -651,31 +651,31 @@ Then the system needs to <strong>loop</strong> through all waiting patients ever
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Key concepts</b>
+<b>Key concepts</b>
 </p>
 <ul>
 <li>
-🔄 <b>Conditional Statements:</b> Using <code>if</code>, <code>elif</code>, and <code>else</code> for decision-making
+<b>Conditional Statements:</b> Using <code>if</code>, <code>elif</code>, and <code>else</code> for decision-making
 </li>
 <li>
-⚡ <b>Loop Structures:</b> <code>for</code> and <code>while</code> loops for repetitive tasks
+<b>Loop Structures:</b> <code>for</code> and <code>while</code> loops for repetitive tasks
 </li>
 <li>
-🎯 <b>Flow Control:</b> Directing program execution based on conditions
+<b>Flow Control:</b> Directing program execution based on conditions
 </li>
 <li>
-📊 <b>Data Processing:</b> Handling collections and repeated operations efficiently
+<b>Data Processing:</b> Handling collections and repeated operations efficiently
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Resources</b>
+<b>Resources</b>
 </p>
 <ul>
 <li>
-📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
+<b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
 </li>
 <li>
 💡 Feel free to explore, fork, and practice before the session!
@@ -684,7 +684,7 @@ Then the system needs to <strong>loop</strong> through all waiting patients ever
 </div>
 <hr>
 <div>
-✨ <i>Let’s dive into Python flow control and master program execution!</i> 🚀
+<i>Let’s dive into Python flow control and master program execution!</i>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -693,13 +693,15 @@ Then the system needs to <strong>loop</strong> through all waiting patients ever
 <hr>
 <div>
 <p class="banner-heading">
-🔄 0. conditional structure
-</p>
+</p><ol start="0" type="1">
+<li>conditional structure
+<p></p></li>
+</ol>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-⚖️ 0.0. instructions with the if…else clause
+0.0. instructions with the if…else clause
 </h4>
 <p>
 Conditional statements are operations that the program executes when a logical expression evaluates to <code>True</code> or <code>False</code> (depending on the case). Conditional statements are defined within an <code>if…else</code> clause.
@@ -743,7 +745,7 @@ x does not exceed 100</code></pre>
 <hr>
 <div>
 <h4 class="anchored">
-🎯 0.1. instructions with the if…elif…else clause
+0.1. instructions with the if…elif…else clause
 </h4>
 <p>
 The <code>if…elif…else</code> clause is used when there are multiple logical conditions, each associated with instructions to execute when they are met.
@@ -776,7 +778,7 @@ x = 0<br> if x &gt; 0 :<br> &nbsp;&nbsp;&nbsp;&nbsp;print(“x is positive”)<b
 <hr>
 <div>
 <h4 class="anchored">
-🔄 0.2. defining nested <code>if</code> clauses
+0.2. defining nested <code>if</code> clauses
 </h4>
 <p>
 The previous examples illustrate first-level <code>if</code> clauses. In complex programs, it is very common to have nested <code>if</code> clauses, meaning that <code>if</code> clauses are defined inside other <code>if</code> clauses, sometimes at multiple levels. See the example below:
@@ -840,8 +842,10 @@ Conditions let us make decisions, but often we need to <strong>repeat</strong> a
 <hr>
 <div>
 <p class="banner-heading">
-🔄 1. loop instructions
-</p>
+</p><ol type="1">
+<li>loop instructions
+<p></p></li>
+</ol>
 <p>
 In Python, there are two main types of loop instructions:
 </p>
@@ -860,7 +864,7 @@ Both types of loops are fundamental for controlling the flow of execution and re
 <hr>
 <div>
 <h4 class="anchored">
-⚡ 1.0. while… loops
+1.0. while… loops
 </h4>
 <p>
 After introducing conditional structures, we turn our attention to loop structures: these structures allow a block of instructions to be executed multiple times. These repetitions fall into two categories:
@@ -916,7 +920,7 @@ bananas</code></pre>
 <hr>
 <div>
 <h4 class="anchored">
-🔄 1.1. loop instructions: <code>for… in…</code>
+1.1. loop instructions: <code>for… in…</code>
 </h4>
 <p>
 When we want to repeat a block of instructions a specified number of times, we can use a <i>counter</i>, which is a variable that counts the number of repetitions and controls the exit of the <code>while</code> loop. This is illustrated in the following example, where a function takes an integer <code>n</code> as an argument and prints the same message <code>n</code> times.
@@ -1073,8 +1077,10 @@ Writing a loop to build a list is so common that Python offers a <strong>shortha
 <hr>
 <div>
 <p class="banner-heading">
-✨ 2. list comprehension
-</p>
+</p><ol start="2" type="1">
+<li>list comprehension
+<p></p></li>
+</ol>
 <p>
 In Python, a convenient and expressive syntax for creating lists is provided by list comprehensions. This method allows you to generate lists in a very concise way, often eliminating the need for explicit loops when elements need to be tested or processed before being included in the list.
 </p>
@@ -1211,7 +1217,7 @@ The reserved keywords <code>break</code> and <code>continue</code> are used to a
 <hr>
 <div>
 <h4 class="anchored">
-📋 Explanation
+Explanation
 </h4>
 <ul>
 <li>
@@ -1250,7 +1256,7 @@ for i in range(5):<br> &nbsp;&nbsp;&nbsp;&nbsp;if i == 2:<br> &nbsp;&nbsp;&nbsp;
 <!-- practice-block-moved-v1 -->
 <div class="banner banner-practice">
 <p class="banner-heading">
-📝 Practice exercises
+Practice exercises
 </p>
 <ol>
 <li>

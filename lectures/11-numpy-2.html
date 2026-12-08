@@ -532,12 +532,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -565,8 +565,8 @@ window.Quarto = {
   <li><a href="#assumed-from-lecture-10" id="toc-assumed-from-lecture-10" class="nav-link active" data-scroll-target="#assumed-from-lecture-10">Assumed from Lecture 10</a></li>
   <li><a href="#numpy-arrays-vs.-python-lists-which-one-is-faster" id="toc-numpy-arrays-vs.-python-lists-which-one-is-faster" class="nav-link" data-scroll-target="#numpy-arrays-vs.-python-lists-which-one-is-faster">NumPy arrays vs.&nbsp;Python lists, which one is faster ?</a>
   <ul class="collapse">
-  <li><a href="#what-just-happened-vectorization" id="toc-what-just-happened-vectorization" class="nav-link" data-scroll-target="#what-just-happened-vectorization">⚡ What just happened? — <strong>Vectorization</strong></a></li>
-  <li><a href="#what-does-the-magic-command-timeit-do" id="toc-what-does-the-magic-command-timeit-do" class="nav-link" data-scroll-target="#what-does-the-magic-command-timeit-do">🧠 What does the magic command <code>%timeit</code> do?</a></li>
+  <li><a href="#what-just-happened-vectorization" id="toc-what-just-happened-vectorization" class="nav-link" data-scroll-target="#what-just-happened-vectorization">What just happened? — <strong>Vectorization</strong></a></li>
+  <li><a href="#what-does-the-magic-command-timeit-do" id="toc-what-does-the-magic-command-timeit-do" class="nav-link" data-scroll-target="#what-does-the-magic-command-timeit-do">What does the magic command <code>%timeit</code> do?</a></li>
   </ul></li>
   <li><a href="#vectorizing-functions" id="toc-vectorizing-functions" class="nav-link" data-scroll-target="#vectorizing-functions">Vectorizing functions</a>
   <ul class="collapse">
@@ -650,21 +650,21 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#what-is-numpy-and-why-use-it">🧩 What is NumPy and why use it?</a>
+<a href="#what-is-numpy-and-why-use-it"> What is NumPy and why use it?</a>
 </li><li>
-<a href="../supplements/lab-0.html#key-features">🔹 Key features</a>
+<a href="../supplements/lab-0.html#key-features"> Key features</a>
 </li><li>
 <a href="10-numpy-1.html#numpy-arrays">NumPy arrays</a>
 </li><li>
 <a href="10-numpy-1.html#to-use-numpy-you-need-to-import-the-module">To use numpy you need to import the module</a>
 </li><li>
-<a href="#creating-numpy-arrays-examples-of-different-initialization-methods">🧩 Creating NumPy arrays — Examples of different initialization methods</a>
+<a href="#creating-numpy-arrays-examples-of-different-initialization-methods"> Creating NumPy arrays — Examples of different initialization methods</a>
 </li><li>
-<a href="10-numpy-1.html#numpy-array-attributes">🧩 NumPy array attributes</a>
+<a href="10-numpy-1.html#numpy-array-attributes"> NumPy array attributes</a>
 </li><li>
-<a href="#creating-and-reading-arrays-from-files-in-numpy">🧩 Creating and reading arrays from files in NumPy</a>
+<a href="#creating-and-reading-arrays-from-files-in-numpy"> Creating and reading arrays from files in NumPy</a>
 </li><li>
-<a href="#accessing-and-modifying-array-elements-in-numpy">🧩 Accessing and modifying array elements in NumPy</a>
+<a href="#accessing-and-modifying-array-elements-in-numpy"> Accessing and modifying array elements in NumPy</a>
 </li><li>
 <a href="10-numpy-1.html#reshaping-of-arrays">Reshaping of arrays</a>
 </li><li>
@@ -676,24 +676,24 @@ In this lecture
 </li><li>
 <a href="#numpy-arrays-vs-python-lists-which-one-is-faster">NumPy arrays vs.&nbsp;Python lists, which one is faster ?</a>
 </li><li>
-<a href="#what-just-happened-vectorization">⚡ What just happened? — <strong>Vectorization</strong></a>
+<a href="#what-just-happened-vectorization"> What just happened? — <strong>Vectorization</strong></a>
 </li><li>
-<a href="#what-does-the-magic-command-timeit-do">🧠 What does the magic command <code>%timeit</code> do?</a>
+<a href="#what-does-the-magic-command-timeit-do"> What does the magic command <code>%timeit</code> do?</a>
 </li><li>
-<a href="#data-types-for-numpy-arrays-ndarray">🧩 Data types for NumPy arrays (<code>ndarray</code>)</a>
+<a href="#data-types-for-numpy-arrays-ndarray"> Data types for NumPy arrays (<code>ndarray</code>)</a>
 </li><li>
 <a href="#vectorizing-functions">Vectorizing functions</a>
 </li><li>
 <a href="10-numpy-1.html#broadcasting">Broadcasting</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <!-- part2-lead-v1 -->
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Part 2 picks up where Part 1 left off
+Part 2 picks up where Part 1 left off
 </p>
 <p>
 You already know how to create NumPy arrays from lists, with <code>arange</code> / <code>linspace</code> / <code>zeros</code> / <code>ones</code>, and how to read their <code>.ndim</code>, <code>.shape</code>, <code>.size</code>. You can index with <code>a[i]</code> and <code>a[i, j]</code>, and you’ve done basic arithmetic. If any of that feels rusty, re-read <a href="10-numpy-1.html">Part 1</a> before continuing.
@@ -730,13 +730,13 @@ Part 2 goes further on four fronts:
 <p>If any of these feel shaky, skim the matching section of Lecture 10 before continuing.</p>
 <p>Part 2 adds the operations you actually reach for in research code: file I/O, performance measurement, vectorization of scalar code, broadcasting <em>applications</em>, linear algebra (<code>numpy.linalg</code>), and axis-aware aggregations.</p>
 <section id="create-a-text-file-with-data" class="level4">
-<h4 class="anchored" data-anchor-id="create-a-text-file-with-data">🔹 1. create a Text file with data</h4>
+<h4 class="anchored" data-anchor-id="create-a-text-file-with-data">1. create a Text file with data</h4>
 <p>You can use NumPy’s <code>savetxt()</code> function to write arrays to a text file.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a NumPy array</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a> [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]])</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the array to a text file (comma-separated)</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>np.savetxt(<span class="st">'data.txt'</span>, data, delimiter<span class="op">=</span><span class="st">','</span>)</span>
@@ -759,13 +759,13 @@ Part 2 goes further on four fronts:
 </div>
 </section>
 <section id="display-the-contents-of-the-file" class="level4">
-<h4 class="anchored" data-anchor-id="display-the-contents-of-the-file">🔹 2. display the contents of the file</h4>
+<h4 class="anchored" data-anchor-id="display-the-contents-of-the-file">2. display the contents of the file</h4>
 <p>To confirm that the file has been created correctly, you can open and display it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display file contents</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">'data.txt'</span>, <span class="st">'r'</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    contents <span class="op">=</span> <span class="bu">file</span>.read()</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"📄 File contents:"</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(contents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a> contents <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a> <span class="bu">print</span>(<span class="st">" File contents:"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a> <span class="bu">print</span>(contents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Expected Output:</strong></p>
 <pre><code>1.000000000000000000e+00,2.000000000000000000e+00,3.000000000000000000e+00
 4.000000000000000000e+00,5.000000000000000000e+00,6.000000000000000000e+00</code></pre>
@@ -784,11 +784,11 @@ Part 2 goes further on four fronts:
 </div>
 </section>
 <section id="read-the-data-back-into-a-numpy-array" class="level4">
-<h4 class="anchored" data-anchor-id="read-the-data-back-into-a-numpy-array">🔹 3. read the data back into a NumPy array</h4>
+<h4 class="anchored" data-anchor-id="read-the-data-back-into-a-numpy-array">3. read the data back into a NumPy array</h4>
 <p>Now, let’s load the same file into a new array using <code>np.loadtxt()</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the array from the text file</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> np.loadtxt(<span class="st">'data.txt'</span>, delimiter<span class="op">=</span><span class="st">','</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"📊 Array loaded from file:"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" Array loaded from file:"</span>)</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(g)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Output:</strong></p>
 <pre><code>[[1. 2. 3.]
@@ -844,7 +844,7 @@ Part 2 goes further on four fronts:
 <!-- part2-indexing-bridge-v1 -->
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔀 On to advanced indexing
+On to advanced indexing
 </p>
 <p>
 Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now shows two patterns that make NumPy worth using over plain Python lists: <strong>fancy indexing</strong> with arrays of indices, and <strong>boolean masks</strong> for conditional selection.
@@ -1111,28 +1111,28 @@ Basic indexing (<code>a[i]</code>, <code>a[i, j]</code>) is Part 1. Part 2 now s
 <p><a id="what-does-the-magic-command-timeit-do"></a></p>
 <p><a id="what-just-happened-vectorization"></a></p>
 <section id="what-just-happened-vectorization" class="level3">
-<h3 class="anchored" data-anchor-id="what-just-happened-vectorization">⚡ What just happened? — <strong>Vectorization</strong></h3>
+<h3 class="anchored" data-anchor-id="what-just-happened-vectorization">What just happened? — <strong>Vectorization</strong></h3>
 <p>When you compared plain Python operations with NumPy operations, you probably noticed that <strong>NumPy is dramatically faster</strong> — often by <strong>20x or more</strong>!</p>
 <p>This incredible speed is due to a concept called <strong>Vectorization</strong>. Instead of looping through elements one by one (as Python lists do), <strong>NumPy performs operations on the entire array at once</strong>, using highly optimized <strong>pre-compiled C code</strong> under the hood.</p>
 <hr>
 </section>
 <section id="what-does-the-magic-command-timeit-do" class="level3">
-<h3 class="anchored" data-anchor-id="what-does-the-magic-command-timeit-do">🧠 What does the magic command <code>%timeit</code> do?</h3>
-<p>The <code>%timeit</code> command in Jupyter/IPython is a <strong>benchmarking tool</strong> that measures how long it takes for a line or block of code to run.<br>
-It executes the code <strong>multiple times</strong> to compute an <strong>accurate average execution time</strong>.</p>
+<h3 class="anchored" data-anchor-id="what-does-the-magic-command-timeit-do">What does the magic command <code>%timeit</code> do?</h3>
+<p>The <code>%timeit</code> command in Jupyter/IPython is a <strong>benchmarking tool</strong> that measures how long it takes for a line or block of code to run. It executes the code <strong>multiple times</strong> to compute an <strong>accurate average execution time</strong>.</p>
 <hr>
 <section id="usage-examples" class="level4">
-<h4 class="anchored" data-anchor-id="usage-examples">🔹 Usage examples</h4>
+<h4 class="anchored" data-anchor-id="usage-examples">Usage examples</h4>
 <ul>
-<li><p><strong>Single Line Timing</strong><br>
-Use <code>%timeit</code> for short, one-line commands:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit [x<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Multiple Line Timing</strong> Use <code>%%timeit</code> (note the double <code>%</code>) at the top of a cell to time multiple lines of code:</p>
+<li><strong>Single Line Timing</strong> Use <code>%timeit</code> for short, one-line commands:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit [x<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Multiple Line Timing</strong> Use <code>%%timeit</code> (note the double <code>%</code>) at the top of a cell to time multiple lines of code:</li>
+</ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>timeit</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> i<span class="op">**</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-</ul>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>total <span class="op">+=</span> i<span class="op">**</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <p>✅ <strong>Take away</strong></p>
 <ul>

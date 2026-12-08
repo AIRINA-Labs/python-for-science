@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -616,7 +616,7 @@ In this lecture
 </li><li>
 <a href="#9-practice-exercises">Practice exercises</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
@@ -680,8 +680,18 @@ Before we can understand decorators, we need to appreciate a powerful fact about
 24</code></pre>
 </div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span>A <strong>closure</strong> is a function that remembers values from its enclosing scope even after that scope has finished executing. The <code>multiplier</code> function above “closes over” the variable <code>n</code>. Closures are the foundation of decorators.</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>closure</strong> is a function that remembers values from its enclosing scope even after that scope has finished executing. The <code>multiplier</code> function above “closes over” the variable <code>n</code>. Closures are the foundation of decorators.</p>
+</div>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -784,8 +794,18 @@ There’s a subtle problem with our decorator: the wrapped function loses its or
 Sum numbers from 0 to n-1.</code></pre>
 </div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span><strong>Best practice:</strong> Always use <code><span class="citation" data-cites="functools.wraps">@functools.wraps</span>(func)</code> in your decorators. Without it, debugging becomes harder because tracebacks show <code>wrapper</code> instead of the real function name.</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Best practice:</strong> Always use <code><span class="citation" data-cites="functools.wraps">@functools.wraps</span>(func)</code> in your decorators. Without it, debugging becomes harder because tracebacks show <code>wrapper</code> instead of the real function name.</p>
+</div>
 </div>
 <p>With <code>@wraps</code> in our toolbox, we now have the complete decorator recipe:<code>from functools import wrapsdef my_decorator(func):    @wraps(func)    def wrapper(*args, **kwargs):        # ... do something before ...        result = func(*args, **kwargs)        # ... do something after ...        return result    return wrapper</code>This three-part structure — outer function, <code>@wraps</code>, inner wrapper — is the template you’ll use for virtually every decorator you write. Let’s put it to work with some real-world patterns:</p>
 <p><a id="4-practical-decorator-patterns"></a></p>
@@ -934,8 +954,18 @@ In <a href="13-oop.html">Lecture 13</a> we used getter methods like <code>get_ba
 Error: Temperature below absolute zero!</code></pre>
 </div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span><code><span class="citation" data-cites="property">@property</span></code> is the Pythonic way to control attribute access. Use it instead of Java-style <code>get_x()</code> / <code>set_x()</code> methods. Your class users write <code>obj.x</code> — they never need to know that validation is happening behind the scenes.</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code><span class="citation" data-cites="property">@property</span></code> is the Pythonic way to control attribute access. Use it instead of Java-style <code>get_x()</code> / <code>set_x()</code> methods. Your class users write <code>obj.x</code> — they never need to know that validation is happening behind the scenes.</p>
+</div>
 </div>
 <p>The beauty of <code>@property</code> is that you can start with a simple attribute (<code>self.celsius = value</code>) and later add validation or computed behavior <em>without changing the public interface</em>. Code that uses <code>temp.celsius</code> keeps working unchanged. This is why Python doesn’t need Java’s convention of writing getters and setters for every attribute from the start — you can add them later when needed.</p>
 <p><a id="6-context-managers-and-the-with-statement"></a></p>

@@ -532,12 +532,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -567,8 +567,8 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#to-use-numpy-you-need-to-import-the-module" id="toc-to-use-numpy-you-need-to-import-the-module" class="nav-link" data-scroll-target="#to-use-numpy-you-need-to-import-the-module">To use numpy you need to import the module</a></li>
   <li><a href="#from-lists" id="toc-from-lists" class="nav-link" data-scroll-target="#from-lists">From lists</a></li>
-  <li><a href="#understanding-the-code" id="toc-understanding-the-code" class="nav-link" data-scroll-target="#understanding-the-code">🧠 Understanding the Code</a></li>
-  <li><a href="#step-by-step-explanation" id="toc-step-by-step-explanation" class="nav-link" data-scroll-target="#step-by-step-explanation">🔍 Step-by-Step explanation</a></li>
+  <li><a href="#understanding-the-code" id="toc-understanding-the-code" class="nav-link" data-scroll-target="#understanding-the-code">Understanding the Code</a></li>
+  <li><a href="#step-by-step-explanation" id="toc-step-by-step-explanation" class="nav-link" data-scroll-target="#step-by-step-explanation">Step-by-Step explanation</a></li>
   <li><a href="#summary-of-the-output" id="toc-summary-of-the-output" class="nav-link" data-scroll-target="#summary-of-the-output">✅ <strong>Summary Of the output</strong></a></li>
   <li><a href="#numpy-also-provides-many-functions-to-create-arrays" id="toc-numpy-also-provides-many-functions-to-create-arrays" class="nav-link" data-scroll-target="#numpy-also-provides-many-functions-to-create-arrays">Numpy also provides many functions to create arrays:</a></li>
   <li><a href="#numpy-array-attributes" id="toc-numpy-array-attributes" class="nav-link" data-scroll-target="#numpy-array-attributes">NumPy array attributes</a></li>
@@ -662,9 +662,9 @@ In this lecture
 </li><li>
 <a href="#from-lists">From lists</a>
 </li><li>
-<a href="#understanding-the-code">🧠 Understanding the Code</a>
+<a href="#understanding-the-code"> Understanding the Code</a>
 </li><li>
-<a href="#step-by-step-explanation">🔍 Step-by-Step explanation</a>
+<a href="#step-by-step-explanation"> Step-by-Step explanation</a>
 </li><li>
 <a href="#numpy-also-provides-many-functions-to-create-arrays">Numpy also provides many functions to create arrays:</a>
 </li><li>
@@ -686,13 +686,13 @@ In this lecture
 </li><li>
 <a href="#broadcasting">Broadcasting</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 You’ve learned Python’s built-in data structures (lists, dicts) and control flow (loops, functions). Now we enter the world of <strong>scientific computing</strong>. NumPy replaces Python lists with high-performance arrays that are the foundation of every data science library you’ll use — Pandas, Matplotlib, Scikit-learn, and more.
@@ -700,7 +700,7 @@ You’ve learned Python’s built-in data structures (lists, dicts) and control 
 </div>
 <div class="banner banner-real">
 <p class="banner-heading">
-🌍 Real-World scenario
+Real-World scenario
 </p>
 <p>
 You have satellite imagery data: a 1000×1000 grid of pixel brightness values. Using a Python list of lists, applying a brightness filter takes <strong>12 seconds</strong>. Using a NumPy array, the same operation takes <strong>0.05 seconds</strong> — that’s a 240× speedup.
@@ -794,36 +794,40 @@ If the argument is a tuple, the return value is the same object.</pre>
 <p><a id="understanding-the-code"></a></p>
 </section>
 <section id="understanding-the-code" class="level3">
-<h3 class="anchored" data-anchor-id="understanding-the-code">🧠 Understanding the Code</h3>
+<h3 class="anchored" data-anchor-id="understanding-the-code">Understanding the Code</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="fl">1.7</span>, <span class="fl">2.5</span>, <span class="fl">0.3</span>])   <span class="co"># Create a rank-1 NumPy array</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(a))                  <span class="co"># Prints the data type of the object</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a.shape)                  <span class="co"># Prints the shape (dimensions) of the array</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="fl">1.7</span>, <span class="fl">2.5</span>, <span class="fl">0.3</span>]) <span class="co"># Create a rank-1 NumPy array</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(a)) <span class="co"># Prints the data type of the object</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a.shape) <span class="co"># Prints the shape (dimensions) of the array</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 <section id="step-by-step-explanation" class="level3">
-<h3 class="anchored" data-anchor-id="step-by-step-explanation">🔍 Step-by-Step explanation</h3>
+<h3 class="anchored" data-anchor-id="step-by-step-explanation">Step-by-Step explanation</h3>
 <ol type="1">
 <li><p><strong><code>import numpy as np</code></strong> This imports the <strong>NumPy</strong> library, a powerful tool for numerical computations in Python, and gives it the alias <code>np</code>.</p></li>
-<li><p><strong><code>a = np.array([1.7, 2.5, 0.3])</code></strong> This creates a <strong>NumPy array</strong> from a Python list <code>[1.7, 2.5, 0.3]</code>.</p>
+<li><p><strong><code>a = np.array([1.7, 2.5, 0.3])</code></strong> This creates a <strong>NumPy array</strong> from a Python list <code>[1.7, 2.5, 0.3]</code>.</p></li>
+</ol>
 <ul>
 <li>The array contains <strong>three elements</strong> (floating-point numbers).</li>
 <li>Since all elements are in a single bracket <code>[ ... ]</code>, it is a <strong>1-dimensional</strong> array (or <strong>rank-1</strong> array).</li>
-</ul></li>
-<li><p><strong><code>print(type(a))</code></strong> This prints the <strong>type</strong> of the variable <code>a</code>.</p>
+</ul>
+<ol start="3" type="1">
+<li><strong><code>print(type(a))</code></strong> This prints the <strong>type</strong> of the variable <code>a</code>.</li>
+</ol>
 <p><strong>Output:</strong></p>
 <pre><code>&lt;class 'numpy.ndarray'&gt;</code></pre>
-<p>🧩 <strong>Explanation:</strong> This confirms that <code>a</code> is a NumPy array object, not a regular Python list.</p></li>
-<li><p><strong><code>print(a.shape)</code></strong> The <code>.shape</code> attribute returns the <strong>dimensions (shape)</strong> of the array as a tuple.</p>
+<p><strong>Explanation:</strong> This confirms that <code>a</code> is a NumPy array object, not a regular Python list.</p>
+<ol start="4" type="1">
+<li><strong><code>print(a.shape)</code></strong> The <code>.shape</code> attribute returns the <strong>dimensions (shape)</strong> of the array as a tuple.</li>
+</ol>
 <p><strong>Output:</strong></p>
 <pre><code>(3,)</code></pre>
-<p>🧩 <strong>Explanation:</strong> The array has <strong>one dimension</strong> with <strong>3 elements</strong>.</p>
+<p><strong>Explanation:</strong> The array has <strong>one dimension</strong> with <strong>3 elements</strong>.</p>
 <ul>
 <li>The <strong><code>3</code></strong> means there are three values.</li>
 <li>The <strong>comma</strong> indicates it’s a 1-dimensional tuple.</li>
-</ul></li>
-</ol>
+</ul>
 <hr>
 </section>
 <section id="summary-of-the-output" class="level3">

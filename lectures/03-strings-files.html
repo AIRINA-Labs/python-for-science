@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -608,21 +608,21 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#instructor">👨‍🏫 Instructor</a>
+<a href="#instructor">‍ Instructor</a>
 </li><li>
-<a href="#0-introduction">📚 Introduction</a>
+<a href="#0-introduction"> Introduction</a>
 </li><li>
-<a href="#1-strings">📝 Strings</a>
+<a href="#1-strings"> Strings</a>
 </li><li>
-<a href="#2-file-i-o">📁 File I/O</a>
+<a href="#2-file-i-o"> File I/O</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 You now know how to create variables of different types and perform operations on them. One of the most common types you’ll work with is <strong>text</strong> — from user names to file paths to entire documents. This lecture focuses on mastering strings and connecting your programs to the outside world through <strong>files</strong>.
@@ -650,11 +650,11 @@ You now know how to create variables of different types and perform operations o
 <hr>
 <div>
 <p class="banner-heading">
-👨‍🏫 <b>Instructor</b>
+‍<b>Instructor</b>
 </p>
 <ul>
 <li>
-📝 <b>Yaé Ulrich Gaba:</b> <a href="https://github.com/gabayae" target="_blank">github.com/gabayae</a>
+<b>Yaé Ulrich Gaba:</b> <a href="https://github.com/gabayae" target="_blank">github.com/gabayae</a>
 </li>
 </ul>
 </div>
@@ -662,7 +662,7 @@ You now know how to create variables of different types and perform operations o
 <hr>
 <div class="banner banner-resources">
 <p class="banner-heading">
-🧾 <b>Summary</b>
+<b>Summary</b>
 </p>
 <p>
 This lecture aims to present <code>strings</code>, reviewing some of the most commonly encountered operations, particularly in text processing tasks. We will also examine the string class in greater detail, including how to use the <code>open()</code> function to open, read, and write to <code>files</code>.
@@ -671,31 +671,31 @@ This lecture aims to present <code>strings</code>, reviewing some of the most co
 <hr>
 <div>
 <p class="banner-heading">
-🔑 <b>Key concepts</b>
+<b>Key concepts</b>
 </p>
 <ul>
 <li>
-📝 <b>String Operations:</b> Common methods and text processing techniques
+<b>String Operations:</b> Common methods and text processing techniques
 </li>
 <li>
-🔍 <b>String Class:</b> In-depth examination of string methods and properties
+<b>String Class:</b> In-depth examination of string methods and properties
 </li>
 <li>
-📁 <b>File Handling:</b> Using <code>open()</code> to read and write files
+<b>File Handling:</b> Using <code>open()</code> to read and write files
 </li>
 <li>
-🔄 <b>Text Processing:</b> Practical applications and common patterns
+<b>Text Processing:</b> Practical applications and common patterns
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Resources</b>
+<b>Resources</b>
 </p>
 <ul>
 <li>
-📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
+<b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
 </li>
 <li>
 💡 Feel free to explore, fork, and practice before the session!
@@ -704,7 +704,7 @@ This lecture aims to present <code>strings</code>, reviewing some of the most co
 </div>
 <hr>
 <div>
-✨ <i>Let’s dive into Python strings and master text processing fundamentals!</i> 🚀
+<i>Let’s dive into Python strings and master text processing fundamentals!</i>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -718,7 +718,7 @@ This lecture aims to present <code>strings</code>, reviewing some of the most co
 <hr>
 <div>
 <p class="banner-heading">
-📝 <b>1. strings</b>
+<b>1. strings</b>
 </p>
 <h4 class="anchored">
 1.0. definition of a string variable
@@ -763,7 +763,7 @@ This sentence is a long string containing all types of quotes: " ' « » as well
 <hr>
 <div>
 <h4 class="anchored">
-💬 String variable examples
+String variable examples
 </h4>
 <p>
 These four examples demonstrate different uses of quotation marks when defining a string variable.
@@ -786,7 +786,7 @@ In the fourth example (<code>ch4</code>), triple quotes are used because the tex
 <hr>
 <div>
 <h4 class="anchored">
-🔤 1.1. indexing strings and slicing
+1.1. indexing strings and slicing
 </h4>
 <p>
 A string is a sequence of ordered and indexed values. This means you can access each element in the sequence by specifying its index, similar to lists. Portions of a string can also be extracted using slices, with the general notation <code>[start=0]:[stop=len][:step=1]</code>. Indexing in Python starts at 0: the 1st element of a list is at index 0, the 2nd is at index 1, and so on. Thus, the n elements of a list are indexed from <i>0</i> to <i>n-1</i>. The examples below illustrate this.
@@ -880,7 +880,7 @@ The elements of a string are not defined by words separated by spaces but by the
 <hr>
 <div>
 <h4 class="anchored">
-📏 1.2. length of a string
+1.2. length of a string
 </h4>
 <p>
 To determine the length of a string, the <code>len()</code> function is used.
@@ -899,7 +899,7 @@ ch = “This is a string of several words”<br> print(len(ch)) # returns 33; Th
 <hr>
 <div>
 <h4 class="anchored">
-🔗 1.3. addition of strings (Concatenation)
+1.3. addition of strings (Concatenation)
 </h4>
 <p>
 String addition refers to the process of placing strings together, one after the other, to form a single string. This operation is known as <b>concatenation</b>. To perform concatenation, the <code>+</code> symbol is used between the string variable names. The resulting string is then assigned to a new variable. Examples:
@@ -948,7 +948,7 @@ result = x + ” ” + str(y) + ” ” + z<br> print(result) # Outputs: ‘The 
 <hr>
 <div>
 <h4 class="anchored">
-🔧 1.4. methods
+1.4. methods
 </h4>
 <p>
 Strings come with <a href="https://docs.python.org/3/library/stdtypes.html#string-methods" target="_blank">numerous features</a>—referred to as <code>methods</code> in Object-Oriented Programming (OOP)—that facilitate their manipulation. The <code>dir()</code> function lists all available methods for strings. Among these, the most commonly used are <code>upper()</code>, <code>lower()</code>, <code>capitalize()</code>, <code>find()</code>, <code>replace()</code>, <code>count()</code>, <code>startswith()</code>, <code>endswith()</code>, and the <code>in</code> keyword.
@@ -1103,7 +1103,7 @@ True
 <hr>
 <div>
 <h4 class="anchored">
-🎨 1.5. formatting
+1.5. formatting
 </h4>
 <p>
 It is often necessary to retrieve the value of a variable and incorporate it into a string to form a new, usable string for other purposes. For instance, consider a variable <code>prix</code> defined as follows:
@@ -1156,7 +1156,7 @@ Calvin a 6 ans
 <hr>
 <div>
 <h4 class="anchored">
-📋 Explanation
+Explanation
 </h4>
 <ul>
 <li>
@@ -1203,7 +1203,7 @@ Scientific progress goes 'boink'</code></pre>
 <hr>
 <div>
 <h4 class="anchored">
-📋 Explanation
+Explanation
 </h4>
 <ul>
 <li>
@@ -1241,7 +1241,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 </div>
 <!-- fileio-split-pathlib-v1 -->
 <p class="banner-heading">
-📄 File I/O in modern Python
+File I/O in modern Python
 </p>
 <p>File I/O means moving text (or bytes) between your program and the filesystem. The modern idiom combines two things: <code>pathlib.Path</code> for the path itself, and the <code>with</code> statement for the open handle. Both guarantee the file is closed cleanly, even if your code crashes mid-read.</p>
 <div id="cell-36" class="cell">
@@ -1253,7 +1253,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Working in:"</span>, workdir.resolve())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-✍️ Writing with <code>with</code>
+Writing with <code>with</code>
 </p>
 <p>Open a file with <code>Path.open(mode)</code> inside a <code>with</code> block. The <code>“w”</code> mode creates the file (or overwrites it). The handle closes automatically when the block exits — even if an exception is raised inside.</p>
 <div id="cell-38" class="cell">
@@ -1266,7 +1266,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Wrote"</span>, testfile.stat().st_size, <span class="st">"bytes to"</span>, testfile)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-📖 Reading a whole file as one string
+Reading a whole file as one string
 </p>
 <p>For small files, <code>Path.read_text()</code> is the shortest form: no handle, no <code>with</code>, just the content. Use it when you want everything at once.</p>
 <div id="cell-40" class="cell">
@@ -1276,7 +1276,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text)              <span class="co"># rendered with real newlines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-🪄 Reading line by line (the right way)
+Reading line by line (the right way)
 </p>
 <p>For files that might be large, iterate the handle directly: Python yields one line at a time without loading the whole file into memory. Each line keeps its trailing <code></code> — use <code>.rstrip()</code> to drop it.</p>
 <div id="cell-42" class="cell">
@@ -1286,7 +1286,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-➕ Appending vs overwriting
+Appending vs overwriting
 </p>
 <p>Mode <code>“w”</code> truncates the file to zero bytes before writing. Mode <code>“a”</code> appends to the end without touching what’s already there. Pick deliberately — <code>“w”</code> on the wrong file destroys data.</p>
 <div id="cell-44" class="cell">
@@ -1296,7 +1296,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(testfile.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-🔢 Binary mode for non-text data
+Binary mode for non-text data
 </p>
 <p>Text mode decodes bytes into <code>str</code> using an encoding (default UTF-8 on most systems). For images, PDFs, archives, or any non-text data, use <code>“rb”</code> / <code>“wb”</code> — Python then gives you raw <code>bytes</code>.</p>
 <div id="cell-46" class="cell">
@@ -1309,7 +1309,7 @@ For more details on string processing, refer to the <a href="https://docs.python
 <span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(header, <span class="st">"— type:"</span>, <span class="bu">type</span>(header).<span class="va">__name__</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p class="banner-heading">
-🧭 Path operations with <code>pathlib</code>
+Path operations with <code>pathlib</code>
 </p>
 <p><code>Path</code> objects compose with <code>/</code>, carry methods like <code>.exists()</code>, <code>.stat()</code>, <code>.suffix</code>, <code>.stem</code>, <code>.parent</code>, and iterate directories via <code>.iterdir()</code> or <code>.glob(pattern)</code>. No <code>os.path.join</code> needed.</p>
 <div id="cell-48" class="cell">

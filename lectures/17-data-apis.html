@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -617,7 +617,7 @@ In this lecture
 </li><li>
 <a href="#6-practice-exercises">Practice exercises</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
@@ -633,7 +633,41 @@ JSON — JavaScript object notation
 JSON is the lingua franca of data exchange on the web. Every API you’ll ever use speaks JSON. It maps directly to Python’s dictionaries and lists, making it intuitive to work with.
 </p>
 </div>
-<p><strong>JSON ↔︎ Python type mapping:</strong>| JSON | Python ||——|——–|| <code>{}</code> object | <code>dict</code> || <code>[]</code> array | <code>list</code> || <code>"string"</code> | <code>str</code> || <code>123</code> / <code>3.14</code> | <code>int</code> / <code>float</code> || <code>true</code> / <code>false</code> | <code>True</code> / <code>False</code> || <code>null</code> | <code>None</code> |</p>
+<p><strong>JSON ↔︎ Python type mapping:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>JSON</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{}</code> object</td>
+<td><code>dict</code></td>
+</tr>
+<tr class="even">
+<td><code>[]</code> array</td>
+<td><code>list</code></td>
+</tr>
+<tr class="odd">
+<td><code>"string"</code></td>
+<td><code>str</code></td>
+</tr>
+<tr class="even">
+<td><code>123</code> / <code>3.14</code></td>
+<td><code>int</code> / <code>float</code></td>
+</tr>
+<tr class="odd">
+<td><code>true</code> / <code>false</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr>
+<tr class="even">
+<td><code>null</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
 <p>The mapping is almost one-to-one, which is why JSON feels so natural in Python. The <code>json</code> module in Python’s standard library handles all the conversion automatically. Let’s start with the two most common operations: <strong>serialization</strong> (Python → JSON string) and <strong>deserialization</strong> (JSON string → Python):</p>
 <div id="6f4c04ee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:12.987409Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:12.986414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.029041Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.018503Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -709,8 +743,18 @@ Type: &lt;class 'dict'&gt;</code></pre>
 Loaded: Alice from Dakar</code></pre>
 </div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span><code>json.dumps()</code> / <code>json.loads()</code> work with <strong>strings</strong> (the ‘s’ stands for ‘string’). <code>json.dump()</code> / <code>json.load()</code> (without ‘s’) work with <strong>files</strong>. A common source of confusion!</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>json.dumps()</code> / <code>json.loads()</code> work with <strong>strings</strong> (the ‘s’ stands for ‘string’). <code>json.dump()</code> / <code>json.load()</code> (without ‘s’) work with <strong>files</strong>. A common source of confusion!</p>
+</div>
 </div>
 <p>What happens when your Python data contains types that JSON doesn’t support — like <code>datetime</code> objects, <code>set</code>s, or custom classes? By default, <code>json.dumps()</code> raises a <code>TypeError</code>. You can solve this with a custom encoder:</p>
 <div id="a74dc46b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.107505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.106564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.125230Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.123632Z&quot;}}" data-execution_count="4">
@@ -800,8 +844,18 @@ CSV is the simplest tabular data format — just rows of values separated by com
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>os.remove(<span class="st">"students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span>Always use <code>newline=’’</code> when opening CSV files for writing on Windows, otherwise you’ll get blank lines between rows. The <code>csv</code> module handles line endings internally.</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Always use <code>newline=’’</code> when opening CSV files for writing on Windows, otherwise you’ll get blank lines between rows. The <code>csv</code> module handles line endings internally.</p>
+</div>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -926,8 +980,18 @@ City: Gwenborough</code></pre>
   [3] ea molestias quasi exercitationem repellat qui ips...</code></pre>
 </div>
 </div>
-<div>
-<strong>💡 Note:</strong> <span><strong>HTTP status codes:</strong> <code>200</code> = success, <code>404</code> = not found, <code>401</code> = unauthorized, <code>500</code> = server error. Always check <code>response.status_code</code> before parsing the response.</span>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>HTTP status codes:</strong> <code>200</code> = success, <code>404</code> = not found, <code>401</code> = unauthorized, <code>500</code> = server error. Always check <code>response.status_code</code> before parsing the response.</p>
+</div>
 </div>
 <p>In production code, you should <em>always</em> handle potential errors — the server might be down, the network might be slow, or the URL might be wrong. Here’s a robust pattern using the techniques from <a href="09-errors-debugging.html">Lecture 9 (Error Handling)</a>:</p>
 <div id="73f087a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:16.746638Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:16.745806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:19.702738Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:19.700218Z&quot;}}" data-execution_count="12">
@@ -1044,8 +1108,18 @@ althea.biz      1
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div>
-<strong>🔬 In scientific computing:</strong> <span>This API → DataFrame pipeline is how real data science projects begin. Public APIs like NASA’s Earth data, NOAA weather, WHO health statistics, and the World Bank’s development indicators all follow this same pattern. You can also access scientific databases like PubChem (chemistry), UniProt (proteins), and the Sloan Digital Sky Survey (astronomy) — all returning JSON that you can pipe directly into Pandas for analysis.</span>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In scientific computing
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This API → DataFrame pipeline is how real data science projects begin. Public APIs like NASA’s Earth data, NOAA weather, WHO health statistics, and the World Bank’s development indicators all follow this same pattern. You can also access scientific databases like PubChem (chemistry), UniProt (proteins), and the Sloan Digital Sky Survey (astronomy) — all returning JSON that you can pipe directly into Pandas for analysis.</p>
+</div>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -1338,7 +1412,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <!-- batch1:capstone-l17-v1 -->
 <div class="banner banner-summary">
 <p class="banner-heading">
-🎓 Course capstone — where to go from here
+Course capstone — where to go from here
 </p>
 <p>The eighteen lectures give you a working Python for scientific computing: a language, a numerical stack (<code>numpy</code>, <code>matplotlib</code>, <code>pandas</code>), the engineering scaffolding around it (Git, debugging, OOP, decorators, I/O), and the habits to use them without fighting the tooling. From here, three destinations compound fastest for this audience: <code>scipy</code> for the algorithms you will actually call — optimization, integration, signal processing, sparse linear algebra — built on the <code>numpy</code> you already know; <code>pytest</code> because the moment your research code produces a number someone will cite, you need a mechanical way to check it has not silently broken; and <code>uv</code> with a <code>pyproject.toml</code> to turn a folder of scripts into an installable, reproducible project your collaborators can run. Apply all of it to your own research code first — a thesis chapter’s analysis, a simulation you rewrite cleanly, a personal toolkit you carry between projects — because that is where the fluency actually sets.</p>
 </div>

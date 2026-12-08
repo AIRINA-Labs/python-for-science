@@ -503,12 +503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 1</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lesson mapping</span></a>
+  <a href="../supplements/challenge-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PyPro: Challenge 2</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -593,7 +593,7 @@ Lists are great for ordered collections, but what if you need to look up values 
 </div>
 <div class="banner banner-practice">
 <p class="banner-heading">
-📝 Practice exercises
+Practice exercises
 </p>
 <ol>
 <li>
@@ -706,19 +706,19 @@ In this lecture
 </p>
 <ol class="toc-list">
 <li>
-<a href="#python-data-structures-overview">🏗️ Python data structures overview</a>
+<a href="#python-data-structures-overview"> Python data structures overview</a>
 </li><li>
-<a href="#0-lists">📋 Lists</a>
+<a href="#0-lists"> Lists</a>
 </li><li>
-<a href="#1-dictionaries">📚 Dictionaries</a>
+<a href="#1-dictionaries"> Dictionaries</a>
 </li><li>
-<a href="#key-takeaways">🎯 Key takeaways</a>
+<a href="#key-takeaways"> Key takeaways</a>
 </li>
 </ol>
 </nav>
 <div class="banner banner-bridge">
 <p class="banner-heading">
-🔗 Building on what you know
+Building on what you know
 </p>
 <p>
 So far, you’ve worked with individual values: a number, a string, a boolean. But real programs need to manage <strong>collections</strong> of data — a list of temperatures, a mapping of student names to grades, a set of unique IDs. Python provides four powerful container types for exactly this purpose.
@@ -726,7 +726,7 @@ So far, you’ve worked with individual values: a number, a string, a boolean. B
 </div>
 <div class="banner banner-real">
 <p class="banner-heading">
-🌍 Real-World scenario
+Real-World scenario
 </p>
 <p>
 You are building an application to manage student records at a university. You need a <strong>list</strong> of enrolled students (ordered, can change), a <strong>tuple</strong> for each student’s immutable ID and birth date, a <strong>dictionary</strong> mapping student IDs to their grades for fast lookup, and a <strong>set</strong> to track which courses have been taken (no duplicates).
@@ -738,7 +738,7 @@ Each container type exists because it solves a different kind of problem. By the
 <hr>
 <div class="banner banner-resources">
 <p class="banner-heading">
-🧾 <b>Summary</b>
+<b>Summary</b>
 </p>
 <p>
 This lecture aims to present <code>iterable objects</code> and <code>containers</code>, focusing on <code>lists</code>, <code>tuples</code>, <code>dictionaries</code>, and <code>sets</code>. We will review some of the most commonly encountered operations with these data structures, particularly in data organization and retrieval tasks. Additionally, we will explore how to use <code>lists</code>, <code>tuples</code>, <code>dictionaries</code>, and <code>sets</code> to efficiently store and manage collections of data.
@@ -747,31 +747,31 @@ This lecture aims to present <code>iterable objects</code> and <code>containers<
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Key concepts</b>
+<b>Key concepts</b>
 </p>
 <ul>
 <li>
-📊 <b>Iterable Objects:</b> Understanding sequences and containers in Python
+<b>Iterable Objects:</b> Understanding sequences and containers in Python
 </li>
 <li>
-🗂️ <b>Data Structures:</b> Lists, tuples, dictionaries, and sets
+<b>Data Structures:</b> Lists, tuples, dictionaries, and sets
 </li>
 <li>
-🔍 <b>Common Operations:</b> Data organization and retrieval techniques
+<b>Common Operations:</b> Data organization and retrieval techniques
 </li>
 <li>
-💾 <b>Efficient Storage:</b> Managing collections of data effectively
+<b>Efficient Storage:</b> Managing collections of data effectively
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Resources</b>
+<b>Resources</b>
 </p>
 <ul>
 <li>
-📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
+<b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
 </li>
 <li>
 💡 Feel free to explore, fork, and practice before the session!
@@ -780,7 +780,7 @@ This lecture aims to present <code>iterable objects</code> and <code>containers<
 </div>
 <hr>
 <div>
-✨ <i>Let’s dive into Python data structures and master collection management!</i> 🚀
+<i>Let’s dive into Python data structures and master collection management!</i>
 </div>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -790,7 +790,7 @@ This lecture aims to present <code>iterable objects</code> and <code>containers<
 <hr>
 <div>
 <h4 class="anchored">
-📋 List object
+List object
 </h4>
 <p>
 A <b>list</b> object is a sequence of values (numerical and/or characters) that are <b>indexed</b> and specified within <b>square brackets</b>, separated by commas.
@@ -808,7 +808,7 @@ x = list(range(1, 10))<br> print(x) # returns [1, 2, 3, 4, 5, 6, 7, 8, 9]
 <hr>
 <div>
 <h4 class="anchored">
-📦 Tuple object
+Tuple object
 </h4>
 <p>
 A <b>tuple</b> object is a sequence of values (numerical and/or characters) that are <b>indexed</b> and specified within <b>parentheses</b>, separated by commas.
@@ -826,7 +826,7 @@ x = tuple(range(1, 10))<br> print(x) # returns (1, 2, 3, 4, 5, 6, 7, 8, 9)
 <hr>
 <div>
 <h4 class="anchored">
-🎯 Set object
+Set object
 </h4>
 <p>
 A <b>set</b> object is a sequence of values (numerical and/or characters) that are <b>non-duplicated</b> and <b>non-indexed</b>, and specified within <b>curly braces</b>, separated by commas.
@@ -844,7 +844,7 @@ v = [2, 4, “orange”, “meat”, 4, “orange”]<br> V = set(v)<br> print(V
 <hr>
 <div>
 <h4 class="anchored">
-📚 Dictionary object
+Dictionary object
 </h4>
 <p>
 A <b>dictionary</b> object is a sequence of values (numerical and/or characters) that are <b>indexed by keys</b> and specified within <b>curly braces</b>, separated by commas. Each <code>key</code> corresponds to one or more <code>values</code>.
@@ -859,7 +859,7 @@ A dictionary object can be generated manually or automatically using the <code>d
 <hr>
 <div>
 <h4 class="anchored">
-📦 Container properties
+Container properties
 </h4>
 <p>
 The four objects we have just mentioned are also what we call <code>containers</code> simply because they <code>can contain</code> something. Thus, strings, lists, tuples, and dictionaries are the basic iterable objects in Python. <b>Lists and dictionaries are mutable</b> – their elements can be changed on the fly – while <b>strings and tuples are immutable</b>.
@@ -872,13 +872,15 @@ The four objects we have just mentioned are also what we call <code>containers</
 <hr>
 <div>
 <p class="banner-heading">
-📋 0. lists
-</p>
+</p><ol start="0" type="1">
+<li>lists
+<p></p></li>
+</ol>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-📝 0.0. definition of a list object
+0.0. definition of a list object
 </h4>
 <p>
 A list object can be declared and defined manually or by using the <code>list()</code> function. There are two categories of lists: one-dimensional lists (or simple lists) and multi-dimensional lists.
@@ -1143,7 +1145,7 @@ Thursday
 <hr>
 <div>
 <h4 class="anchored">
-🔢 0.1. the <code>range()</code> function
+0.1. the <code>range()</code> function
 </h4>
 <p>
 Value sequences are variables that are frequently encountered in Python programs. They represent a set of successive and ordered values that can be extracted like a list. Value sequences are generated using the <code>range()</code> function.
@@ -1209,7 +1211,7 @@ To display the generated values, you can use the <code>list()</code> function, a
 <hr>
 <div>
 <h4 class="anchored">
-🔧 0.2. operations on lists
+0.2. operations on lists
 </h4>
 <p>
 Once a list is defined, several operations can be performed to modify its structure or its elements.
@@ -1343,7 +1345,7 @@ x = [‘Monday’, ‘Tuesday’, ‘Wednesday’, ‘Thursday’, ‘Friday’]
 <div>
 <div>
 <p>
-<strong>📚 Further Study:</strong> Explore the following methods and how they operate on lists:<br> <code>insert()</code>, <code>remove()</code>, <code>index()</code>, <code>count()</code>.
+<strong> Further Study:</strong> Explore the following methods and how they operate on lists:<br> <code>insert()</code>, <code>remove()</code>, <code>index()</code>, <code>count()</code>.
 </p>
 </div>
 </div>
@@ -1417,13 +1419,15 @@ False
 <hr>
 <div>
 <p class="banner-heading">
-📚 1. dictionaries
-</p>
+</p><ol type="1">
+<li>dictionaries
+<p></p></li>
+</ol>
 </div>
 <hr>
 <div>
 <h4 class="anchored">
-🔑 1.0. about dictionaries
+1.0. about dictionaries
 </h4>
 <p>
 In Pythonic design, a dictionary (also called a map) is a versatile collection of objects that adheres to the <code>key-value</code> principle. Unlike lists, where elements are accessed by their position or index, dictionaries use unique keys to identify and retrieve values. These keys are typically strings but can also be other immutable types, such as numbers or tuples. This key-value structure allows for efficient lookups, additions, and deletions, making dictionaries a powerful tool for organizing and managing data in a more intuitive and flexible way compared to lists.
@@ -1444,7 +1448,7 @@ The four variables above represent <b>four</b> typical ways to define a dictiona
 <hr>
 <div>
 <h4 class="anchored">
-🔧 1.1. operations on dictionaries
+1.1. operations on dictionaries
 </h4>
 <ul>
 <li>
