@@ -560,6 +560,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#breakpoint-the-modern-way-to-debug-python-3.7" id="toc-breakpoint-the-modern-way-to-debug-python-3.7" class="nav-link" data-scroll-target="#breakpoint-the-modern-way-to-debug-python-3.7"><code>breakpoint()</code> — the modern way to debug (Python 3.7+)</a></li>
   <li><a href="#exception-chaining-raise-...-from-..." id="toc-exception-chaining-raise-...-from-..." class="nav-link" data-scroll-target="#exception-chaining-raise-...-from-...">Exception chaining — <code>raise ... from ...</code></a></li>
   <li><a href="#exceptiongroup-and-except-python-3.11" id="toc-exceptiongroup-and-except-python-3.11" class="nav-link" data-scroll-target="#exceptiongroup-and-except-python-3.11"><code>ExceptionGroup</code> and <code>except*</code> (Python 3.11+)</a></li>
+  <li><a href="#test-what-you-write-pytest-and-doctest" id="toc-test-what-you-write-pytest-and-doctest" class="nav-link" data-scroll-target="#test-what-you-write-pytest-and-doctest">Test what you write — <code>pytest</code> and <code>doctest</code></a>
+  <ul class="collapse">
+  <li><a href="#pytest-the-standard-test-runner" id="toc-pytest-the-standard-test-runner" class="nav-link" data-scroll-target="#pytest-the-standard-test-runner"><code>pytest</code> — the standard test runner</a></li>
+  <li><a href="#doctest-executable-examples-in-docstrings" id="toc-doctest-executable-examples-in-docstrings" class="nav-link" data-scroll-target="#doctest-executable-examples-in-docstrings"><code>doctest</code> — executable examples in docstrings</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/09-errors-debugging.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/09-errors-debugging.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -1586,6 +1591,97 @@ or consult the official <a href="https://github.com/gotcha/ipdb"><strong><code>i
 <span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span><span class="op">*</span> <span class="pp">ValueError</span> <span class="im">as</span> eg:</span>
 <span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>    log.error(<span class="st">"bad data from upstream: </span><span class="sc">%s</span><span class="st">"</span>, eg.exceptions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Asynchronous programming is covered in L17.</p>
+</section>
+<section id="test-what-you-write-pytest-and-doctest" class="level2">
+<h2 class="anchored" data-anchor-id="test-what-you-write-pytest-and-doctest">Test what you write — <code>pytest</code> and <code>doctest</code></h2>
+<p>Debugging catches errors after they bite you. Tests catch them <strong>before</strong>. Two stdlib-and-ecosystem tools cover 95 % of what a scientist needs : <code>pytest</code> for test files living alongside code, and <code>doctest</code> for executable examples embedded in docstrings. Neither is scary — both are mostly plain Python with an <code>assert</code>.</p>
+<section id="pytest-the-standard-test-runner" class="level3">
+<h3 class="anchored" data-anchor-id="pytest-the-standard-test-runner"><code>pytest</code> — the standard test runner</h3>
+<p><code>pytest</code> discovers and runs tests automatically. The discovery rules are three naming conventions you memorize once : test files are <code>test_*.py</code> (or <code>*_test.py</code>), test functions are <code>test_*</code>, test classes are <code>Test*</code>. Everything else is plain Python with <code>assert</code>.</p>
+<div id="e292daf3df28" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_prime(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">bool</span>:</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return True iff n is a prime integer (n &gt;= 2)."""</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">4</span>:</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">*</span> i <span class="op">&lt;=</span> n:</span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n <span class="op">%</span> i <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>        i <span class="op">+=</span> <span class="dv">2</span></span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a><span class="co"># In a real project this lives in test_primes.py, next to primes.py.</span></span>
+<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Run from the shell with :  pytest test_primes.py -v</span></span>
+<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_is_prime_small_cases() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="kw">not</span> is_prime(<span class="dv">0</span>)</span>
+<span id="cb62-20"><a href="#cb62-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="kw">not</span> is_prime(<span class="dv">1</span>)</span>
+<span id="cb62-21"><a href="#cb62-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> is_prime(<span class="dv">2</span>)</span>
+<span id="cb62-22"><a href="#cb62-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> is_prime(<span class="dv">3</span>)</span>
+<span id="cb62-23"><a href="#cb62-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="kw">not</span> is_prime(<span class="dv">4</span>)</span>
+<span id="cb62-24"><a href="#cb62-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-25"><a href="#cb62-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_is_prime_known_values() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb62-26"><a href="#cb62-26" aria-hidden="true" tabindex="-1"></a>    primes <span class="op">=</span> {<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">13</span>, <span class="dv">17</span>, <span class="dv">19</span>, <span class="dv">23</span>, <span class="dv">29</span>, <span class="dv">31</span>}</span>
+<span id="cb62-27"><a href="#cb62-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">32</span>):</span>
+<span id="cb62-28"><a href="#cb62-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> is_prime(n) <span class="op">==</span> (n <span class="kw">in</span> primes), <span class="ss">f'wrong classification for </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb62-29"><a href="#cb62-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-30"><a href="#cb62-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_is_prime_negatives() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb62-31"><a href="#cb62-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> [<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">7</span>, <span class="op">-</span><span class="dv">100</span>]:</span>
+<span id="cb62-32"><a href="#cb62-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> <span class="kw">not</span> is_prime(n)</span>
+<span id="cb62-33"><a href="#cb62-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-34"><a href="#cb62-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Here in the notebook we call the tests directly ; pytest would discover them automatically.</span></span>
+<span id="cb62-35"><a href="#cb62-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fn <span class="kw">in</span> [test_is_prime_small_cases, test_is_prime_known_values, test_is_prime_negatives]:</span>
+<span id="cb62-36"><a href="#cb62-36" aria-hidden="true" tabindex="-1"></a>    fn()</span>
+<span id="cb62-37"><a href="#cb62-37" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>fn<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss"> PASSED'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Four idioms that cover most pytest work :</p>
+<ul>
+<li><strong>Plain <code>assert</code></strong> — pytest rewrites <code>assert</code> statements to give you rich failure messages (no need for <code>self.assertEqual</code> boilerplate like in <code>unittest</code>)</li>
+<li><strong><code>pytest.raises</code></strong> — <code>with pytest.raises(ValueError): bad_call()</code> tests that an exception is raised</li>
+<li><strong>Parametrization</strong> — <code>@pytest.mark.parametrize("n,expected", [(2, True), (4, False), ...])</code> generates one test per case</li>
+<li><strong>Fixtures</strong> — <code>@pytest.fixture</code> injects setup state (temp dirs via <code>tmp_path</code>, mock HTTP, database handles)</li>
+</ul>
+<p>Install with <code>pip install pytest</code> or <code>uv add --dev pytest</code>. Run <code>pytest -v</code> from the project root ; it will discover and run every <code>test_*.py</code> under the tree.</p>
+</section>
+<section id="doctest-executable-examples-in-docstrings" class="level3">
+<h3 class="anchored" data-anchor-id="doctest-executable-examples-in-docstrings"><code>doctest</code> — executable examples in docstrings</h3>
+<p><code>doctest</code> runs the <code>&gt;&gt;&gt;</code> lines in your docstrings as tests. Zero infrastructure, zero test files. Perfect for small pure functions where the usage example <em>is</em> the test. The docstring stays readable, the examples are verified to be in sync with the code.</p>
+<div id="5982caaffa6b" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> factorial(n: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''Return n factorial.</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; factorial(0)</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a><span class="co">    1</span></span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; factorial(5)</span></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="co">    120</span></span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; factorial(10)</span></span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a><span class="co">    3628800</span></span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; factorial(-1)</span></span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Traceback (most recent call last):</span></span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="co">        ...</span></span>
+<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a><span class="co">    ValueError: factorial is not defined for negative integers</span></span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co">    '''</span></span>
+<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">'factorial is not defined for negative integers'</span>)</span>
+<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a>        result <span class="op">*=</span> i</span>
+<span id="cb63-20"><a href="#cb63-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
+<span id="cb63-21"><a href="#cb63-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-22"><a href="#cb63-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the embedded tests</span></span>
+<span id="cb63-23"><a href="#cb63-23" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> doctest</span>
+<span id="cb63-24"><a href="#cb63-24" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> doctest.testmod(verbose<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb63-25"><a href="#cb63-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'doctest : </span><span class="sc">{</span>results<span class="sc">.</span>attempted<span class="sc">}</span><span class="ss"> examples, </span><span class="sc">{</span>results<span class="sc">.</span>failed<span class="sc">}</span><span class="ss"> failures'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Choose which to use when :</p>
+<ul>
+<li><strong><code>doctest</code></strong> when the example <em>is</em> the documentation — tiny pure functions, teaching code, library tutorials. Stays in the docstring, readers see it, pytest can also pick it up via <code>--doctest-modules</code></li>
+<li><strong><code>pytest</code></strong> for everything else — integration, parametrized scans, fixture-heavy setup, anything that would bloat the docstring</li>
+</ul>
+<p>For scientific code, the useful pairing is : <strong>doctest on helper math functions</strong> (the examples double as spec), <strong>pytest with <code>pytest.approx</code> on numerical pipelines</strong> (floating-point tolerance built in), <strong>pytest with <code>tmp_path</code> for I/O code</strong> (clean per-test working directories).</p>
 <div class="learn-block">
 <p class="learn-heading">
 Key takeaways
@@ -1623,6 +1719,7 @@ Now that we know what kinds of errors Python can throw, how do we <strong>find a
 </div>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
