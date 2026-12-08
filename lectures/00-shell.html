@@ -637,48 +637,46 @@ Search files with <code>grep</code> and <code>find</code>
 <hr>
 <div class="banner banner-resources">
 <p class="banner-heading">
-🧾 <b>Summary</b>
+<b>Summary</b>
 </p>
 <p>
-This notebook introduces students to the <b>Unix/Linux Shell</b>, an essential tool for every data scientist and programmer.<br>
-You’ll learn fundamental concepts such as <b>command-line navigation</b>, <b>file management</b>, <b>scripting</b>, and <b>automation</b> —<br>
-skills that form the foundation for efficient workflows in <b>scientific computing</b> and <b>data science</b>.
+This notebook introduces students to the <b>Unix/Linux Shell</b>, an essential tool for every data scientist and programmer. You’ll learn fundamental concepts such as <b>command-line navigation</b>, <b>file management</b>, <b>scripting</b>, and <b>automation</b> — skills that form the foundation for efficient workflows in <b>scientific computing</b> and <b>data science</b>.
 </p>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔩 <b>Key concepts</b>
+<b>Key concepts</b>
 </p>
 <ul>
 <li>
-🗺️ <b>Navigation:</b> Moving between directories with <code>cd</code>, <code>pwd</code>, <code>ls</code>
+<b>Navigation:</b> Moving between directories with <code>cd</code>, <code>pwd</code>, <code>ls</code>
 </li>
 <li>
-📁 <b>File Operations:</b> Creating, copying, moving, and deleting files &amp; directories
+<b>File Operations:</b> Creating, copying, moving, and deleting files &amp; directories
 </li>
 <li>
-🔍 <b>File Inspection:</b> Viewing file contents with <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>
+<b>File Inspection:</b> Viewing file contents with <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>
 </li>
 <li>
-⚡ <b>Basic Scripting:</b> Writing and executing simple shell scripts
+<b>Basic Scripting:</b> Writing and executing simple shell scripts
 </li>
 <li>
-🔄 <b>Automation:</b> Using loops and commands to automate repetitive tasks
+<b>Automation:</b> Using loops and commands to automate repetitive tasks
 </li>
 <li>
-🔧 <b>Shell Environment:</b> Understanding PATH, variables, and configuration
+<b>Shell Environment:</b> Understanding PATH, variables, and configuration
 </li>
 </ul>
 </div>
 <hr>
 <div>
 <p class="banner-heading">
-🔗 <b>Resources</b>
+<b>Resources</b>
 </p>
 <ul>
 <li>
-📘 <b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
+<b>GitHub Repository:</b> <a href="https://github.com/gabayae/the-shell" target="_blank">PyPro-SCiDaS — The Shell</a>
 </li>
 <li>
 💡 Feel free to explore, fork, and practice before the session!
@@ -687,7 +685,7 @@ skills that form the foundation for efficient workflows in <b>scientific computi
 </div>
 <hr>
 <div>
-✨ <i>Let’s open the terminal and start exploring the power of the shell!</i> 🚀
+<i>Let’s open the terminal and start exploring the power of the shell!</i>
 </div>
 <hr>
 <div>
@@ -698,18 +696,17 @@ skills that form the foundation for efficient workflows in <b>scientific computi
 <h2 class="anchored" data-anchor-id="what-is-linux">What is Linux?</h2>
 <p><a id="what-is-linux"></a></p>
 <p>
-An <b>Operating System (OS)</b> is the essential software that allows users to run and manage other applications on a computing device.<br>
-It serves as a bridge between the user and the computer’s hardware, enabling efficient communication between both.
+An <b>Operating System (OS)</b> is the essential software that allows users to run and manage other applications on a computing device. It serves as a bridge between the user and the computer’s hardware, enabling efficient communication between both.
 </p>
 <p>
 An operating system consists of many parts, but its two <b>core components</b> are:
 </p>
 <ul>
 <li>
-<b>Kernel 🧩</b> — The core of the system that directly interacts with the hardware, managing resources like memory and CPU.
+<b>Kernel </b> — The core of the system that directly interacts with the hardware, managing resources like memory and CPU.
 </li>
 <li>
-<b>Shell 💬</b> — The command interface that interprets user input and communicates it to the kernel.
+<b>Shell </b> — The command interface that interprets user input and communicates it to the kernel.
 </li>
 </ul>
 <div>
@@ -719,25 +716,23 @@ An operating system consists of many parts, but its two <b>core components</b> a
 </p>
 </div>
 <p>
-<b>Linux</b> is the <b>kernel</b> of a family of operating systems inspired by UNIX.<br>
-Created in 1991 by <b>Linus Torvalds</b>, Linux is <b>free and open source</b> — anyone can study, modify, or redistribute it.<br>
-This openness has given rise to hundreds of <b>distributions (“distros”)</b>, each tailored for different users and purposes.
+<b>Linux</b> is the <b>kernel</b> of a family of operating systems inspired by UNIX. Created in 1991 by <b>Linus Torvalds</b>, Linux is <b>free and open source</b> — anyone can study, modify, or redistribute it. This openness has given rise to hundreds of <b>distributions (“distros”)</b>, each tailored for different users and purposes.
 </p>
 <ul>
 <li>
-🐧 Ubuntu Linux
+Ubuntu Linux
 </li>
 <li>
-🎩 Red Hat Enterprise Linux
+Red Hat Enterprise Linux
 </li>
 <li>
-🍃 Linux Mint
+Linux Mint
 </li>
 <li>
-📦 Debian
+Debian
 </li>
 <li>
-🔥 Fedora
+Fedora
 </li>
 </ul>
 <p>
@@ -746,7 +741,7 @@ Each <b>distro</b> uses the Linux kernel but adds its own package manager, deskt
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div>
 <hr>
 <div>
-✨ <i>Linux is everywhere — from servers and smartphones to spacecraft. Let’s dive deeper into its core and learn how to work with its powerful Shell!</i> 🚀
+<i>Linux is everywhere — from servers and smartphones to spacecraft. Let’s dive deeper into its core and learn how to work with its powerful Shell!</i>
 </div>
 <hr>
 <div>
@@ -755,34 +750,28 @@ Each <b>distro</b> uses the Linux kernel but adds its own package manager, deskt
 <p><a id="linux-shell-or-terminal"></a></p>
 <hr>
 <p>
-A <b>shell</b> in a Linux operating system takes input in the form of commands, processes them, and returns output.<br>
-It serves as the interface through which users control programs, run scripts, and automate tasks.<br>
-The <b>terminal</b> is the window or application that gives you access to the shell — think of it as the doorway to your system’s inner workings 🧩.
+A <b>shell</b> in a Linux operating system takes input in the form of commands, processes them, and returns output. It serves as the interface through which users control programs, run scripts, and automate tasks. The <b>terminal</b> is the window or application that gives you access to the shell — think of it as the doorway to your system’s inner workings .
 </p>
 <hr>
 <h3>
-🧠 Why learn the Shell?
+Why learn the Shell?
 </h3>
 <div>
 <ol>
 <li>
-The shell is <b>common in scientific and technical computing</b>.<br>
-You’ll encounter it frequently in data science, machine learning, and software engineering workflows.
+The shell is <b>common in scientific and technical computing</b>. You’ll encounter it frequently in data science, machine learning, and software engineering workflows.
 </li>
 <li>
-The shell is a <b>powerful and efficient way</b> to interact with your computer.<br>
-Graphical interfaces and command lines complement each other — mastering both dramatically expands what you can accomplish.
+The shell is a <b>powerful and efficient way</b> to interact with your computer. Graphical interfaces and command lines complement each other — mastering both dramatically expands what you can accomplish.
 </li>
 </ol>
 </div>
 <hr>
 <h3>
-⚙️ Types of shells
+Types of shells
 </h3>
 <p>
-The shell itself is just another program — and many varieties exist.<br>
-The most common (and the one we’ll use) is the <b>Bourne-Again SHell (bash)</b>.<br>
-Even if <b>bash</b> isn’t your system’s default shell, it’s usually installed and can be launched simply by typing:
+The shell itself is just another program — and many varieties exist. The most common (and the one we’ll use) is the <b>Bourne-Again SHell (bash)</b>. Even if <b>bash</b> isn’t your system’s default shell, it’s usually installed and can be launched simply by typing:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div>
@@ -792,26 +781,23 @@ Even if <b>bash</b> isn’t your system’s default shell, it’s usually instal
 <hr>
 <div>
 <h2>
-🚀 Let’s get started — Basic commands
+Let’s get started — Basic commands
 </h2>
 <p>
 Before diving into complex operations, let’s begin by opening the <b>Terminal</b> — our main workspace for interacting with Linux.
 </p>
 <div>
-<b>💡 Tip:</b> To open the terminal quickly, press<br>
-<code>Ctrl + Alt + T</code>
+<b>💡 Tip:</b> To open the terminal quickly, press <code>Ctrl + Alt + T</code>
 </div>
 <p>
 Once open, you’ll see the command prompt — this is where you’ll type instructions for your computer.
 </p>
 <hr>
 <h3>
-🧪 Example: Manipulating experimental data files
+Example: Manipulating experimental data files
 </h3>
 <p>
-We’ll learn shell basics through a hands-on activity using experimental data from a <b>hearing test</b>.<br>
-To begin, let’s retrieve a small dataset from GitHub using the commands below.<br>
-Make sure you have an Internet connection before proceeding 🌐. Clone the lesson repository by typing this in the terminal
+We’ll learn shell basics through a hands-on activity using experimental data from a <b>hearing test</b>. To begin, let’s retrieve a small dataset from GitHub using the commands below. Make sure you have an Internet connection before proceeding . Clone the lesson repository by typing this in the terminal
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git clone https://github.com/gabayae/the-shell.git InPy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -826,12 +812,12 @@ These two commands will:
 ⬇️ <b>Download</b> all the lesson materials and data into a folder called <code>InPy</code>.
 </li>
 <li>
-📂 <b>Navigate</b> inside that folder so you can start working with the files immediately.
+<b>Navigate</b> inside that folder so you can start working with the files immediately.
 </li>
 </ul>
 <hr>
 <div>
-✨ <i>Once you’re inside the folder, you’re ready to explore — let’s begin by listing, navigating, and inspecting files using essential Linux commands!</i> ⚙️
+<i>Once you’re inside the folder, you’re ready to explore — let’s begin by listing, navigating, and inspecting files using essential Linux commands!</i>
 </div>
 </div>
 <hr>
@@ -847,13 +833,13 @@ The <code>echo</code> command is especially handy for:
 </p>
 <ul>
 <li>
-🖨️ Printing messages or text directly to the terminal.
+Printing messages or text directly to the terminal.
 </li>
 <li>
-📜 Displaying the value of variables in shell scripts.
+Displaying the value of variables in shell scripts.
 </li>
 <li>
-⚙️ Generating known outputs to pass into other programs.
+Generating known outputs to pass into other programs.
 </li>
 </ul>
 <div>
@@ -875,8 +861,7 @@ The <code>echo</code> command is especially handy for:
 1️⃣ the <code>pwd</code> command
 </h3>
 <p>
-Before you can move around, you need to know where you currently are in the system.<br>
-The command <b><code>pwd</code></b> stands for <b>print working directory</b> — it shows your current location in the directory tree 🌲.
+Before you can move around, you need to know where you currently are in the system. The command <b><code>pwd</code></b> stands for <b>print working directory</b> — it shows your current location in the directory tree .
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> pwd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -891,12 +876,11 @@ That means you’re currently in your <b>home directory</b>.
 2️⃣ the <code>ls</code> command
 </h3>
 <p>
-The <b><code>ls</code></b> command lists the files and folders in your current directory.<br>
-Directories are often called “folders” in GUIs — but in the shell, they’re just special types of files.
+The <b><code>ls</code></b> command lists the files and folders in your current directory. Directories are often called “folders” in GUIs — but in the shell, they’re just special types of files.
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-🔹 <b>Colors and symbols:</b>
+<b>Colors and symbols:</b>
 </p>
 <ul>
 <li>
@@ -929,8 +913,7 @@ The <code>-F</code> option adds helpful symbols:
 3️⃣ the <code>whoami</code> command
 </h3>
 <p>
-Whenever you open a terminal, you start inside your <b>home directory</b>.<br>
-Each user has a unique home directory where they can create, modify, or delete files freely.
+Whenever you open a terminal, you start inside your <b>home directory</b>. Each user has a unique home directory where they can create, modify, or delete files freely.
 </p>
 <p>
 For instance, if your username is <code>me</code>, typing <code>pwd</code> might show:
@@ -941,11 +924,11 @@ To verify your username at any time, use:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> whoami</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The terminal will print your current user ID — confirming who’s logged in 👤.
+The terminal will print your current user ID — confirming who’s logged in .
 </p>
 <hr>
 <div>
-✨ <i>Now that you know where you are and how to explore directories, let’s learn how to move between them — using commands like <code>cd</code>, <code>mkdir</code>, and <code>rmdir</code>!</i> 🗺️
+<i>Now that you know where you are and how to explore directories, let’s learn how to move between them — using commands like <code>cd</code>, <code>mkdir</code>, and <code>rmdir</code>!</i>
 </div>
 
 <hr>
@@ -955,16 +938,14 @@ The terminal will print your current user ID — confirming who’s logged in �
 <p><a id="navigating-and-managing-files-directories"></a></p>
 <hr>
 <p>
-🔸 <b>Note:</b> The <code>cd</code> command is <b>case-sensitive</b>.<br>
-You must type folder names exactly as they appear.
+<b>Note:</b> The <code>cd</code> command is <b>case-sensitive</b>. You must type folder names exactly as they appear.
 </p>
 <hr>
 <h3>
 5️⃣ the <code>mkdir</code> and <code>rmdir</code> commands
 </h3>
 <p>
-Use <b><code>mkdir</code></b> (make directory) to create a new folder.<br>
-For example, to make a directory called <b>MyFirstDirectory</b>:
+Use <b><code>mkdir</code></b> (make directory) to create a new folder. For example, to make a directory called <b>MyFirstDirectory</b>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> mkdir MyFirstDirectory</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -983,8 +964,7 @@ If the directory contains files, you’ll need to use:
 6️⃣ the <code>touch</code> and <code>rm</code> commands
 </h3>
 <p>
-The <b><code>touch</code></b> command is used to <b>create empty files</b>.<br>
-For instance, type:
+The <b><code>touch</code></b> command is used to <b>create empty files</b>. For instance, type:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> touch testfile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -998,16 +978,14 @@ To delete this file, use <b><code>rm</code></b>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> rm testfile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-Run <code>ls</code> again — you’ll notice that <b>testfile</b> is gone.<br>
-The <code>rm</code> command permanently removes files.
+Run <code>ls</code> again — you’ll notice that <b>testfile</b> is gone. The <code>rm</code> command permanently removes files.
 </p>
 <hr>
 <h3>
 7️⃣ the <code>man</code> and <code>–help</code> commands
 </h3>
 <p>
-Whenever you’re unsure about how a command works, Linux provides built-in documentation.<br>
-You can access it using <b><code>man</code></b> (manual) or the <b><code>–help</code></b> option.
+Whenever you’re unsure about how a command works, Linux provides built-in documentation. You can access it using <b><code>man</code></b> (manual) or the <b><code>–help</code></b> option.
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> man cd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -1015,13 +993,11 @@ or
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-These commands display the manual pages or usage options for <code>cd</code>.<br>
-Press <b>q</b> to quit the manual viewer.
+These commands display the manual pages or usage options for <code>cd</code>. Press <b>q</b> to quit the manual viewer.
 </p>
 <hr>
 <div>
-✨ <i>Nice work! You now know how to navigate, create, delete, and explore the Linux file system.<br>
-Next, we’ll dive into file viewing and editing commands — <code>cat</code>, <code>head</code>, and <code>nano</code>!</i> 🧭
+<i>Nice work! You now know how to navigate, create, delete, and explore the Linux file system. Next, we’ll dive into file viewing and editing commands — <code>cat</code>, <code>head</code>, and <code>nano</code>!</i>
 </div>
 
 <hr>
@@ -1031,16 +1007,14 @@ Next, we’ll dive into file viewing and editing commands — <code>cat</code>, 
 <p><a id="examining-the-contents-of-other-directories"></a></p>
 <hr>
 <p>
-However, you can also use <code>ls</code> to explore other directories <b>without moving into them</b>.<br>
-This is a great way to peek into folders and check their contents remotely 📁.
+However, you can also use <code>ls</code> to explore other directories <b>without moving into them</b>. This is a great way to peek into folders and check their contents remotely .
 </p>
 <hr>
 <h3>
-🔍 Viewing another directory’s contents
+Viewing another directory’s contents
 </h3>
 <p>
-Let’s assume you’re in your home directory.<br>
-To list the contents of the <b>InPy</b> directory, run:
+Let’s assume you’re in your home directory. To list the contents of the <b>InPy</b> directory, run:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls InPy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -1051,26 +1025,22 @@ You can also check the contents of a subdirectory, such as <b>shell-lesson</b>, 
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls InPy/shell-lesson</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This command lists everything in <code>shell-lesson</code> — even though you haven’t moved there yet.<br>
-💡 You can think of this as “looking through the window” of another folder.
+This command lists everything in <code>shell-lesson</code> — even though you haven’t moved there yet. 💡 You can think of this as “looking through the window” of another folder.
 </p>
 <hr>
 <h3>
-🚀 Jumping directly into a directory
+Jumping directly into a directory
 </h3>
 <p>
-The <b><code>cd</code></b> command also supports paths!<br>
-If you want to jump straight into a folder without visiting its parent first, just type:
+The <b><code>cd</code></b> command also supports paths! If you want to jump straight into a folder without visiting its parent first, just type:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd InPy/shell-lesson</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-✅ This instantly moves you into the <b>shell-lesson</b> directory, skipping any intermediate levels.<br>
-Try running <code>pwd</code> afterward — you’ll see that you’re now inside <code>InPy/shell-lesson</code>.
+✅ This instantly moves you into the <b>shell-lesson</b> directory, skipping any intermediate levels. Try running <code>pwd</code> afterward — you’ll see that you’re now inside <code>InPy/shell-lesson</code>.
 </p>
 <hr>
 <div>
-✨ <i>Understanding how to access files in different directories is essential for automation and scripting.<br>
-Next, we’ll explore <b>relative and absolute paths</b> — the two ways Linux describes file locations.</i> 🌍
+<i>Understanding how to access files in different directories is essential for automation and scripting. Next, we’ll explore <b>relative and absolute paths</b> — the two ways Linux describes file locations.</i>
 </div>
 
 <hr>
@@ -1085,26 +1055,25 @@ Next, we’ll explore <b>relative and absolute paths</b> — the two ways Linux 
 <hr>
 <div>
 <h2>
-🌍 Full vs.&nbsp;relative paths
+Full vs.&nbsp;relative paths
 </h2>
 <p>
-The <b><code>cd</code></b> command takes an argument — the name or path of the directory you want to move to.<br>
-Directories in Linux are arranged in a <b>hierarchical tree structure</b>, where each directory can contain files and subdirectories.
+The <b><code>cd</code></b> command takes an argument — the name or path of the directory you want to move to. Directories in Linux are arranged in a <b>hierarchical tree structure</b>, where each directory can contain files and subdirectories.
 </p>
 <p>
 You can refer to a directory in two ways:
 </p>
 <ul>
 <li>
-<b>📍 Absolute (Full) Path</b> — shows the complete route from the top-level directory (<code>/</code>) to your destination.
+<b> Absolute (Full) Path</b> — shows the complete route from the top-level directory (<code>/</code>) to your destination.
 </li>
 <li>
-<b>🧭 Relative Path</b> — shows the route from your current location to the destination.
+<b> Relative Path</b> — shows the route from your current location to the destination.
 </li>
 </ul>
 <hr>
 <h3>
-🔹 Example: Viewing your full path
+Example: Viewing your full path
 </h3>
 <p>
 Navigate to your home directory, then use <b><code>pwd</code></b> to check your current location:
@@ -1133,27 +1102,25 @@ This means:
 </div>
 <hr>
 <h3>
-🧭 Navigating with absolute vs.&nbsp;relative paths
+Navigating with absolute vs.&nbsp;relative paths
 </h3>
 <p>
 Let’s navigate directly to a subdirectory using an <b>absolute path</b> (the full location from the root):
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd /home/me/InPy/shell-lesson</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-✅ This command moves you to <code>shell-lesson</code> from anywhere in the system,<br>
-because it specifies the complete route starting from <code>/</code>.
+✅ This command moves you to <code>shell-lesson</code> from anywhere in the system, because it specifies the complete route starting from <code>/</code>.
 </p>
 <p>
 Now, go back to your home directory and try this instead:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd InPy/shell-lesson</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This version uses a <b>relative path</b>. It assumes you are already in your home directory<br>
-and navigates “relative” to that starting point.
+This version uses a <b>relative path</b>. It assumes you are already in your home directory and navigates “relative” to that starting point.
 </p>
 <hr>
 <h3>
-🧩 Key differences
+Key differences
 </h3>
 <table>
 <tbody><tr>
@@ -1201,27 +1168,24 @@ Shorter when working locally
 </tbody></table>
 <hr>
 <div>
-✨ <i>Remember: absolute paths always start with <code>/</code>.<br>
-Relative paths depend on where you currently are — and often save you typing!</i> 💡
+<i>Remember: absolute paths always start with <code>/</code>. Relative paths depend on where you currently are — and often save you typing!</i> 💡
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise</b>
+<b>Exercise</b>
 </p>
 <p>
 Let’s explore one of the most important directories in Linux — the system’s command storage!
 </p>
 <p>
-👉 Now, list the contents of the <b><code>/bin</code></b> directory.<br>
-This is where many essential system commands (like <code>ls</code>, <code>pwd</code>, and <code>echo</code>) live.
+Now, list the contents of the <b><code>/bin</code></b> directory. This is where many essential system commands (like <code>ls</code>, <code>pwd</code>, and <code>echo</code>) live.
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls /bin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-🔍 <b>Question:</b> Do you recognize any commands in this list?<br>
-(You’ll likely see many familiar ones — they’re the very tools you’ve been using!)
+<b>Question:</b> Do you recognize any commands in this list? (You’ll likely see many familiar ones — they’re the very tools you’ve been using!)
 </p>
 </div>
 <hr>
@@ -1232,66 +1196,56 @@ This is where many essential system commands (like <code>ls</code>, <code>pwd</c
 <hr>
 <div>
 <h2>
-⚡ Saving time with shortcuts
+Saving time with shortcuts
 </h2>
 <p>
-The Linux shell provides a few powerful shortcuts to help you <b>navigate faster</b> and <b>save typing time</b>.<br>
-These shortcuts are especially useful when working across directories.
+The Linux shell provides a few powerful shortcuts to help you <b>navigate faster</b> and <b>save typing time</b>. These shortcuts are especially useful when working across directories.
 </p>
 <hr>
 <h3>
-🏠 The tilde <code>~</code> — Your home shortcut
+The tilde <code>~</code> — Your home shortcut
 </h3>
 <p>
-The tilde character (<code>~</code>) represents your <b>home directory</b>.<br>
-From anywhere in the system, you can use it to quickly refer back home.<br>
-For example:
+The tilde character (<code>~</code>) represents your <b>home directory</b>. From anywhere in the system, you can use it to quickly refer back home. For example:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls ~</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This command prints the contents of your home directory —<br>
-no need to type the full absolute path like <code>/home/me</code>.
+This command prints the contents of your home directory — no need to type the full absolute path like <code>/home/me</code>.
 </p>
 <hr>
 <h3>
 ⬆️ The double dot <code>..</code> — One level up
 </h3>
 <p>
-The double dot (<code>..</code>) always refers to the <b>parent directory</b> (the folder one level above your current location).<br>
-Try this:
+The double dot (<code>..</code>) always refers to the <b>parent directory</b> (the folder one level above your current location). Try this:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls ..</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-If you’re in <code>/home/me/InPy/shell-lesson</code>,<br>
-this will list the contents of <code>/home/me/InPy</code>.
+If you’re in <code>/home/me/InPy/shell-lesson</code>, this will list the contents of <code>/home/me/InPy</code>.
 </p>
 <p>
 You can also “chain” dots to move further up:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls ../../</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This prints the contents of <code>/home/me</code> —<br>
-two levels above your current directory.
+This prints the contents of <code>/home/me</code> — two levels above your current directory.
 </p>
 <hr>
 <h3>
-📍 The single dot <code>.</code> — Your current directory
+The single dot <code>.</code> — Your current directory
 </h3>
 <p>
-The single dot (<code>.</code>) refers to your <b>current directory</b>.<br>
-Thus, the following commands are all equivalent:
+The single dot (<code>.</code>) refers to your <b>current directory</b>. Thus, the following commands are all equivalent:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls  </span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls .  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls </span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls . </span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls ././././.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-They each print the contents of your current directory.<br>
-It may not seem useful now — but as you begin working with scripts and relative paths,<br>
-you’ll use <code>.</code> frequently to reference the current location.
+They each print the contents of your current directory. It may not seem useful now — but as you begin working with scripts and relative paths, you’ll use <code>.</code> frequently to reference the current location.
 </p>
 <hr>
 <h3>
-🧭 Shortcut summary
+Shortcut summary
 </h3>
 <table>
 <tbody><tr>
@@ -1353,8 +1307,7 @@ Lists current contents
 </tbody></table>
 <hr>
 <div>
-✨ <i>Shortcuts like <code>~</code>, <code>.</code>, and <code>..</code> make command-line navigation faster, smarter, and cleaner —<br>
-and you’ll use them constantly as you automate your workflows!</i> ⚙️
+<i>Shortcuts like <code>~</code>, <code>.</code>, and <code>..</code> make command-line navigation faster, smarter, and cleaner — and you’ll use them constantly as you automate your workflows!</i>
 </div>
 </div>
 <hr>
@@ -1365,21 +1318,18 @@ and you’ll use them constantly as you automate your workflows!</i> ⚙️
 </div>
 <div>
 <p class="banner-heading">
-🧠 <b>Exercise — Finding the largest file</b>
+<b>Exercise — Finding the largest file</b>
 </p>
 <p>
-Let’s combine several shell tools you’ve learned —<br>
-<b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> —<br>
-to locate the <b>largest file</b> in a directory based on its character count.
+Let’s combine several shell tools you’ve learned — <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> — to locate the <b>largest file</b> in a directory based on its character count.
 </p>
 <hr>
 <!-- TASK -->
 <h4>
-📋 <b>Task</b>
+<b>Task</b>
 </h4>
 <blockquote class="blockquote">
-Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands<br>
-so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
+Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
 </blockquote>
 <hr>
 <!-- HINT -->
@@ -1391,9 +1341,7 @@ To display the <b>smallest</b> file instead, you could use:
 </p>
 <pre>$ wc bert/* | sort -k 3 -n | head -n 1</pre>
 <p>
-Now, think carefully — how would you modify this command so that it prints the<br>
-<b>largest</b> file instead? 🤔<br>
-<span> (Hint: use the command that prints the <b>last line</b> instead of the first one.) </span>
+Now, think carefully — how would you modify this command so that it prints the <b>largest</b> file instead? <span> (Hint: use the command that prints the <b>last line</b> instead of the first one.) </span>
 </p>
 <hr>
 <!-- EXPECTED COMMAND -->
@@ -1402,14 +1350,11 @@ Now, think carefully — how would you modify this command so that it prints the
 </h4>
 <pre>$ wc bert/* | sort -k 3 -n | tail -n 1</pre>
 <p>
-This prints only the <b><code>wc</code> summary</b> for the <b>largest file</b> —<br>
-i.e., the one with the greatest number of characters.<br>
-A simple, elegant, and powerful demonstration of command chaining ⚡.
+This prints only the <b><code>wc</code> summary</b> for the <b>largest file</b> — i.e., the one with the greatest number of characters. A simple, elegant, and powerful demonstration of command chaining .
 </p>
 <!-- TIP BOX -->
 <div>
-✨ <i>Tip:</i><br> An alternative is to sort in reverse order first:<br> <b><code>wc bert/* | sort -k 3 -n -r | head -n 1</code></b> —<br>
-same result, different perspective 🔄
+<i>Tip:</i><br> An alternative is to sort in reverse order first:<br> <b><code>wc bert/* | sort -k 3 -n -r | head -n 1</code></b> — same result, different perspective
 </div>
 </div>
 </div>
@@ -1417,7 +1362,7 @@ same result, different perspective 🔄
 <style>
 @keyframes pulseAccentAlt {
 from { transform:scale(1); opacity:0.8; }
-to   { transform:scale(1.15); opacity:1; }
+to { transform:scale(1.15); opacity:1; }
 }
 </style>
 <div>
@@ -1431,70 +1376,61 @@ to   { transform:scale(1.15); opacity:1; }
 <hr>
 <div>
 <h2>
-✨ Saving time with wildcards
+Saving time with wildcards
 </h2>
 <p>
-Wildcards are special symbols that help you <b>select multiple files or directories</b> with a single command.<br>
-They make file manipulation faster, easier, and more flexible.
+Wildcards are special symbols that help you <b>select multiple files or directories</b> with a single command. They make file manipulation faster, easier, and more flexible.
 </p>
 <hr>
 <h3>
-🧩 The asterisk <code>*</code> — Match everything
+The asterisk <code>*</code> — Match everything
 </h3>
 <p>
-Navigate to the <code>shell-lesson/data/thomas</code> directory, which contains hearing test data files for <b>Thomas</b>.<br>
-If you type <code>ls</code>, you’ll see several files — each named with four digits (e.g., <code>0241</code>, <code>0481</code>, etc.).
+Navigate to the <code>shell-lesson/data/thomas</code> directory, which contains hearing test data files for <b>Thomas</b>. If you type <code>ls</code>, you’ll see several files — each named with four digits (e.g., <code>0241</code>, <code>0481</code>, etc.).
 </p>
 <p>
-By default, <b><code>ls</code></b> lists everything in the current directory.<br>
-But you can use the <code>*</code> wildcard to match groups of filenames.
+By default, <b><code>ls</code></b> lists everything in the current directory. But you can use the <code>*</code> wildcard to match groups of filenames.
 </p>
 <hr>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This command lists <b>all files</b> in the current directory — exactly like plain <code>ls</code>.<br>
-But now, you can start filtering specific filename patterns!
+This command lists <b>all files</b> in the current directory — exactly like plain <code>ls</code>. But now, you can start filtering specific filename patterns!
 </p>
 <hr>
 <h3>
-🎯 Using patterns to filter files
+Using patterns to filter files
 </h3>
 <p>
 Try listing only the files that end with the number <b>1</b>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="pp">*</span>1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-You’ll see every file that ends with <b>1</b>.<br>
-The <code>*</code> stands for “anything before 1”.
+You’ll see every file that ends with <b>1</b>. The <code>*</code> stands for “anything before 1”.
 </p>
 <p>
 You can also use wildcards with full paths. For example:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls /usr/bin/<span class="pp">*</span>.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This lists every file in <code>/usr/bin</code> that ends with <b>.sh</b> —<br>
-in other words, every <b>shell script</b> in that directory.
+This lists every file in <code>/usr/bin</code> that ends with <b>.sh</b> — in other words, every <b>shell script</b> in that directory.
 </p>
 <hr>
 <h3>
-🧠 Combining wildcards
+Combining wildcards
 </h3>
 <p>
-You can combine wildcards to form powerful patterns.<br>
-For example:
+You can combine wildcards to form powerful patterns. For example:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="pp">*</span>4<span class="pp">*</span>1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This lists every file in the current directory that contains the number <b>4</b><br>
-and ends with <b>1</b>.<br>
-You’ll get something like:
+This lists every file in the current directory that contains the number <b>4</b> and ends with <b>1</b>. You’ll get something like:
 </p>
 <div>
 0241 0341 0431 0481
 </div>
 <hr>
 <h3>
-🔍 What’s happening behind the scenes?
+What’s happening behind the scenes?
 </h3>
 <p>
 When the shell sees a <code>*</code> inside a command, it performs <b>pattern expansion</b>:
@@ -1510,58 +1446,52 @@ It replaces the pattern with the matching filenames, separated by spaces.
 <p>
 So the two commands below are actually <b>identical</b>:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="pp">*</span>4<span class="pp">*</span>1  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="pp">*</span>4<span class="pp">*</span>1 </span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls 0241 0341 0431 0481</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The <code>ls</code> command doesn’t know whether the filenames came from you<br>
-or were auto-expanded by the shell — it simply receives the list of matching files.
+The <code>ls</code> command doesn’t know whether the filenames came from you or were auto-expanded by the shell — it simply receives the list of matching files.
 </p>
 <hr>
 <div>
-✨ <i>Wildcards are your secret weapon for automation —<br>
-use them to find, move, or process entire groups of files with a single command!</i> ⚙️
+<i>Wildcards are your secret weapon for automation — use them to find, move, or process entire groups of files with a single command!</i>
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Practicing wildcards</b>
+<b>Exercise — Practicing wildcards</b>
 </p>
 <p>
-Use your knowledge of wildcards (<code>*</code>, <code>?</code>, <code>[]</code>) to complete the following tasks.<br>
-Each question should be solved using a <b>single</b> <code>ls</code> command —<br>
-and remember, <b>do not change directories</b>! Stay where you are 🧭.
+Use your knowledge of wildcards (<code>*</code>, <code>?</code>, <code>[]</code>) to complete the following tasks. Each question should be solved using a <b>single</b> <code>ls</code> command — and remember, <b>do not change directories</b>! Stay where you are .
 </p>
 <hr>
 <ol>
 <li>
-📁 List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b>.
+List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b>.
 </li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls /bin/<span class="pp">*</span>a<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <ol start="2">
 <li>
-🔤 List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b> <i>or</i> the letter <b>b</b>.
+List <b>all files in</b> <code>/bin</code> that contain the letter <b>a</b> <i>or</i> the letter <b>b</b>.
 </li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls /bin/<span class="pp">*[</span><span class="ss">ab</span><span class="pp">]*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <ol start="3">
 <li>
-🧩 List <b>all files in</b> <code>/bin</code> that contain <b>both</b> the letters <b>a</b> and <b>b</b>.
+List <b>all files in</b> <code>/bin</code> that contain <b>both</b> the letters <b>a</b> and <b>b</b>.
 </li>
 </ol>
 <p>
-💡 Hint: You’ll need to combine two wildcard patterns separated by a space —<br>
-the shell will expand both and merge the results.
+💡 Hint: You’ll need to combine two wildcard patterns separated by a space — the shell will expand both and merge the results.
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls /bin/<span class="pp">*</span>a<span class="pp">*</span>b<span class="pp">*</span> /bin/<span class="pp">*</span>b<span class="pp">*</span>a<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <p>
-✅ <b>Goal:</b> Observe how pattern matching behaves when you use multiple wildcards and character sets.<br>
-Try modifying these patterns — what happens if you replace <code>[ab]</code> with <code>[abc]</code>?
+✅ <b>Goal:</b> Observe how pattern matching behaves when you use multiple wildcards and character sets. Try modifying these patterns — what happens if you replace <code>[ab]</code> with <code>[abc]</code>?
 </p>
 </div>
 <hr>
@@ -1572,40 +1502,36 @@ Try modifying these patterns — what happens if you replace <code>[ab]</code> w
 <hr>
 <div>
 <h2>
-📝 Editing files in the Terminal — <code>nano</code>, <code>vi</code>, and <code>vim</code>
+Editing files in the Terminal — <code>nano</code>, <code>vi</code>, and <code>vim</code>
 </h2>
 <p>
-The Linux command line includes several built-in <b>text editors</b> that allow you to create and modify files directly from the terminal — no GUI required!<br>
-The two most common are <b><code>nano</code></b> and <b><code>vi</code> / <code>vim</code></b>.
+The Linux command line includes several built-in <b>text editors</b> that allow you to create and modify files directly from the terminal — no GUI required! The two most common are <b><code>nano</code></b> and <b><code>vi</code> / <code>vim</code></b>.
 </p>
 <hr>
 <h3>
-🌿 <code>nano</code> — Friendly and colorful
+<code>nano</code> — Friendly and colorful
 </h3>
 <p>
-<code>nano</code> is a beginner-friendly terminal editor that supports <b>syntax highlighting</b> (coloring keywords) and recognizes most programming languages.<br>
-It displays helpful shortcuts at the bottom of the screen — perfect for quick edits or writing simple scripts.
+<code>nano</code> is a beginner-friendly terminal editor that supports <b>syntax highlighting</b> (coloring keywords) and recognizes most programming languages. It displays helpful shortcuts at the bottom of the screen — perfect for quick edits or writing simple scripts.
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> nano check.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The command above creates (or opens) a file named <code>check.txt</code>.<br>
-When you finish editing:
+The command above creates (or opens) a file named <code>check.txt</code>. When you finish editing:
 </p>
 <ul>
 <li>
-💾 Press <b><code>Ctrl + X</code></b> to exit
+Press <b><code>Ctrl + X</code></b> to exit
 </li>
 <li>
-🟢 Then press <b><code>Y</code></b> to save changes (or <b><code>N</code></b> to cancel)
+Then press <b><code>Y</code></b> to save changes (or <b><code>N</code></b> to cancel)
 </li>
 </ul>
 <hr>
 <h3>
-⚙️ <code>vi</code> / <code>vim</code> — Minimal and powerful
+<code>vi</code> / <code>vim</code> — Minimal and powerful
 </h3>
 <p>
-The <code>vi</code> editor (and its improved version <code>vim</code>, “Vi IMproved”) is a lightweight but extremely powerful text editor.<br>
-It’s preferred by advanced users and system administrators because it’s available on <b>almost every Unix/Linux system</b>.
+The <code>vi</code> editor (and its improved version <code>vim</code>, “Vi IMproved”) is a lightweight but extremely powerful text editor. It’s preferred by advanced users and system administrators because it’s available on <b>almost every Unix/Linux system</b>.
 </p>
 <p>
 <code>vi</code> has two main modes:
@@ -1619,74 +1545,67 @@ It’s preferred by advanced users and system administrators because it’s avai
 </li>
 </ul>
 <p>
-To start editing, type <b><code>i</code></b> to enter <b>Insert Mode</b>.<br>
-When finished, press <b><code>Esc</code></b> to return to <b>Command Mode</b>, then type:
+To start editing, type <b><code>i</code></b> to enter <b>Insert Mode</b>. When finished, press <b><code>Esc</code></b> to return to <b>Command Mode</b>, then type:
 </p>
 <div>
-:wq # Save and quit<br>
-:q! # Quit without saving
+:wq # Save and quit :q! # Quit without saving
 </div>
 <hr>
 <div>
-✨ <i>Tip:</i> Use <b><code>nano</code></b> if you’re new — it’s easy and forgiving.<br>
-When you feel comfortable, give <b><code>vim</code></b> a try for its speed and precision! ⚡
+<i>Tip:</i> Use <b><code>nano</code></b> if you’re new — it’s easy and forgiving. When you feel comfortable, give <b><code>vim</code></b> a try for its speed and precision!
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Creating and editing a personal file</b>
+<b>Exercise — Creating and editing a personal file</b>
 </p>
 <p>
-Now it’s your turn to practice using text editors directly in the terminal!<br>
-You’ll create a simple text file and fill it with a short personal description.
+Now it’s your turn to practice using text editors directly in the terminal! You’ll create a simple text file and fill it with a short personal description.
 </p>
 <hr>
 <h4>
-📋 <b>Instructions</b>
+<b>Instructions</b>
 </h4>
 <ol>
 <li>
 Open your terminal and use either <code>nano</code> or <code>vi</code> (choose whichever you prefer).
 </li>
 <li>
-Create a new file named <b><code>username.txt</code></b><br>
-(replace <i>username</i> with your actual username or your first name).
+Create a new file named <b><code>username.txt</code></b> (replace <i>username</i> with your actual username or your first name).
 </li>
 </ol>
 <div>
-$ nano username.txt<br>
-# OR<br>
-$ vi username.txt
+$ nano username.txt # OR $ vi username.txt
 </div>
 <hr>
 <h4>
-🧬 <b>What to write inside</b>
+<b>What to write inside</b>
 </h4>
 <p>
 Inside your file, include a few lines about yourself:
 </p>
 <ul>
 <li>
-👤 Your full name
+Your full name
 </li>
 <li>
-🌍 Your country of origin
+Your country of origin
 </li>
 <li>
-🎓 Your scientific or academic background
+Your scientific or academic background
 </li>
 <li>
-🚀 Where you see yourself in the next ten years
+Where you see yourself in the next ten years
 </li>
 <li>
-💭 (Optional) Anything else you’d like to add — goals, hobbies, or a quote you live by!
+(Optional) Anything else you’d like to add — goals, hobbies, or a quote you live by!
 </li>
 </ul>
 <hr>
 <h4>
-💾 <b>When you’re done</b>
+<b>When you’re done</b>
 </h4>
 <ul>
 <li>
@@ -1698,8 +1617,7 @@ In <b><code>vi</code> / <code>vim</code></b>: Press <b><code>Esc</code></b>, the
 </ul>
 <hr>
 <div>
-✨ <i>Tip:</i> This exercise helps you get comfortable with text editing in Linux —<br>
-a skill every data scientist, developer, and researcher should master early! 💪
+<i>Tip:</i> This exercise helps you get comfortable with text editing in Linux — a skill every data scientist, developer, and researcher should master early!
 </div>
 </div>
 <hr>
@@ -1713,35 +1631,29 @@ The shell automatically completes it as:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd InPy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-💡 <b>Tip:</b> You only need to type enough letters to make the name unique.<br>
-If there are multiple matches, pressing <b><code>Tab</code></b> twice will show all possible options.
+💡 <b>Tip:</b> You only need to type enough letters to make the name unique. If there are multiple matches, pressing <b><code>Tab</code></b> twice will show all possible options.
 </p>
 <hr>
 <h3>
-🎯 Multiple matches
+Multiple matches
 </h3>
 <p>
-If more than one directory or file starts with the same letter(s),<br>
-the shell can’t decide which one you mean.<br>
-For instance:
+If more than one directory or file starts with the same letter(s), the shell can’t decide which one you mean. For instance:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls 3<span class="kw">&amp;</span><span class="ex">lt</span><span class="kw">;</span><span class="ex">Tab</span><span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;&amp;</span><span class="ex">lt</span><span class="kw">;</span><span class="ex">Tab</span><span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The first <code>Tab</code> does nothing because there are several directories starting with “3.”<br>
-When you press <b><code>Tab</code></b> again, the shell lists all possible matches so you can choose one.
+The first <code>Tab</code> does nothing because there are several directories starting with “3.” When you press <b><code>Tab</code></b> again, the shell lists all possible matches so you can choose one.
 </p>
 <hr>
 <h3>
-💻 Completing program names
+Completing program names
 </h3>
 <p>
-Tab completion doesn’t just work for directories — it also works for <b>commands</b>!<br>
-Try this example:
+Tab completion doesn’t just work for directories — it also works for <b>commands</b>! Try this example:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> e<span class="kw">&amp;</span><span class="ex">lt</span><span class="kw">;</span><span class="ex">Tab</span><span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;&amp;</span><span class="ex">lt</span><span class="kw">;</span><span class="ex">Tab</span><span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-You’ll see a list of every program that starts with the letter <b>e</b>.<br>
-One of them will be <code>echo</code>. If you type:
+You’ll see a list of every program that starts with the letter <b>e</b>. One of them will be <code>echo</code>. If you type:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ec<span class="kw">&amp;</span><span class="ex">lt</span><span class="kw">;</span><span class="ex">Tab</span><span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -1750,8 +1662,7 @@ One of them will be <code>echo</code>. If you type:
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> echo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <div>
-✨ <i>Tip:</i> Tab completion saves time, avoids typos, and helps you discover new commands —<br>
-make it a habit to use it all the time! 🚀
+<i>Tip:</i> Tab completion saves time, avoids typos, and helps you discover new commands — make it a habit to use it all the time!
 </div>
 
 <hr>
@@ -1761,13 +1672,11 @@ make it a habit to use it all the time! 🚀
 <p><a id="command-history"></a></p>
 <hr>
 <p>
-Here, <b><code>^C</code></b> means “Control + C”.<br>
-This <strong>cancels the current command</strong> and gives you a <strong>fresh, clean prompt</strong>.
+Here, <b><code>^C</code></b> means “Control + C”. This <strong>cancels the current command</strong> and gives you a <strong>fresh, clean prompt</strong>.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i> Use your arrow keys and <b><code>Ctrl + C</code></b> often —<br>
-they’re your best friends for fast, frustration-free command-line work! ⚡
+<i>Tip:</i> Use your arrow keys and <b><code>Ctrl + C</code></b> often — they’re your best friends for fast, frustration-free command-line work!
 </div>
 
 <hr>
@@ -1781,21 +1690,18 @@ The command above will print every line of the file right into your terminal win
 </p>
 <hr>
 <h3>
-🧩 Concatenating multiple files
+Concatenating multiple files
 </h3>
 <p>
-You can also display multiple files one after another — <b>concatenating</b> their contents.<br>
-For example, this command prints the same file twice:
+You can also display multiple files one after another — <b>concatenating</b> their contents. For example, this command prints the same file twice:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat appaloosa.txt appaloosa.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This demonstrates how <code>cat</code> can handle several inputs in sequence.<br>
-It’s the same principle used when combining text files together — a handy feature for scripting and automation.
+This demonstrates how <code>cat</code> can handle several inputs in sequence. It’s the same principle used when combining text files together — a handy feature for scripting and automation.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i> Use <b><code>cat</code></b> for small files.<br>
-For larger files, try <b><code>less</code></b> or <b><code>head</code></b> — they make navigation easier. 📘
+<i>Tip:</i> Use <b><code>cat</code></b> for small files. For larger files, try <b><code>less</code></b> or <b><code>head</code></b> — they make navigation easier.
 </div>
 
 <hr>
@@ -1805,16 +1711,14 @@ For larger files, try <b><code>less</code></b> or <b><code>head</code></b> — t
 <p><a id="viewing-large-files-with-less"></a></p>
 <hr>
 <p>
-When you run this command, the file opens in an interactive viewer.<br>
-You can now scroll through it, search for text, and navigate freely.
+When you run this command, the file opens in an interactive viewer. You can now scroll through it, search for text, and navigate freely.
 </p>
 <hr>
 <h3>
-🎮 Navigation controls
+Navigation controls
 </h3>
 <p>
-The <code>less</code> program shares the same keyboard shortcuts as the <code>man</code> pages viewer.<br>
-Here are the most common ones:
+The <code>less</code> program shares the same keyboard shortcuts as the <code>man</code> pages viewer. Here are the most common ones:
 </p>
 <table>
 <tbody><tr>
@@ -1868,7 +1772,7 @@ Quit <code>less</code>
 </tbody></table>
 <hr>
 <h3>
-🔍 Searching inside a file
+Searching inside a file
 </h3>
 <p>
 <code>less</code> also allows you to <b>search for words or phrases</b> inside the file — perfect for finding specific information quickly.
@@ -1882,22 +1786,18 @@ For example, to search for the word <code>cat</code> inside <code>dictionary.txt
 </p>
 <pre class="text"><code>/cat</code></pre>
 <p>
-Press <b>Enter</b> and <code>less</code> will jump to the first match.<br>
-To repeat the search, simply press <b>/</b> followed by <b>Enter</b> again.
+Press <b>Enter</b> and <code>less</code> will jump to the first match. To repeat the search, simply press <b>/</b> followed by <b>Enter</b> again.
 </p>
 <hr>
 <h3>
 ⚠️ Common pitfall
 </h3>
 <p>
-<code>less</code> searches only <b>forward from your current position</b> in the file.<br>
-If you’re already near the end, it won’t find earlier matches.<br>
-👉 Simply press <b>g</b> to return to the top before searching again.
+<code>less</code> searches only <b>forward from your current position</b> in the file. If you’re already near the end, it won’t find earlier matches. Simply press <b>g</b> to return to the top before searching again.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i> Think of <b><code>less</code></b> as your in-terminal “text viewer.”<br>
-It doesn’t edit files — it just helps you <b>explore them efficiently</b>. 🧭
+<i>Tip:</i> Think of <b><code>less</code></b> as your in-terminal “text viewer.” It doesn’t edit files — it just helps you <b>explore them efficiently</b>.
 </div>
 
 <hr>
@@ -1908,30 +1808,27 @@ It doesn’t edit files — it just helps you <b>explore them efficiently</b>. �
 <hr>
 <div>
 <h2>
-🔁 Redirection — Sending output to files
+Redirection — Sending output to files
 </h2>
 <p>
-The shell allows you to <b>redirect the output</b> of commands into files instead of displaying them on the screen.<br>
-This is called <b>redirection</b> and it’s one of the most powerful features of Linux for data management and automation.
+The shell allows you to <b>redirect the output</b> of commands into files instead of displaying them on the screen. This is called <b>redirection</b> and it’s one of the most powerful features of Linux for data management and automation.
 </p>
 <hr>
 <h3>
-🎧 Revisiting our experimental data
+Revisiting our experimental data
 </h3>
 <p>
-We’ll return to the hearing test dataset located in the <code>shell-lesson/data</code> directory.<br>
-Each subdirectory represents a participant. Let’s navigate to the <code>bert</code> folder:
+We’ll return to the hearing test dataset located in the <code>shell-lesson/data</code> directory. Each subdirectory represents a participant. Let’s navigate to the <code>bert</code> folder:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd shell-lesson/data/bert  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd shell-lesson/data/bert </span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-You’ll find several text files containing the participant’s results.<br>
-We can print them all at once using a wildcard:
+You’ll find several text files containing the participant’s results. We can print them all at once using a wildcard:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat au<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <h3>
-📤 Redirecting output to a file
+Redirecting output to a file
 </h3>
 <p>
 Instead of printing everything to the terminal, we can <b>redirect</b> the combined output into a new file:
@@ -1948,42 +1845,36 @@ Now, verify that the file was created:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat ../all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-If <code>all_data</code> already existed, it would have been <b>overwritten</b>.<br>
-That’s because the redirection symbol <b><code>&gt;</code></b> always replaces the file’s contents.
+If <code>all_data</code> already existed, it would have been <b>overwritten</b>. That’s because the redirection symbol <b><code>&gt;</code></b> always replaces the file’s contents.
 </p>
 <hr>
 <h3>
-📥 Appending instead of overwriting
+Appending instead of overwriting
 </h3>
 <p>
-Sometimes you may want to <b>add new output to the end</b> of an existing file rather than replacing it.<br>
-In that case, use a double redirection symbol:
+Sometimes you may want to <b>add new output to the end</b> of an existing file rather than replacing it. In that case, use a double redirection symbol:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat au<span class="pp">*</span> <span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;&amp;</span><span class="ex">gt</span><span class="kw">;</span> <span class="ex">../all_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-Now, the new data is <b>appended</b> to the file instead of overwriting it —<br>
-this is particularly useful when aggregating results from multiple experiments or scripts.
+Now, the new data is <b>appended</b> to the file instead of overwriting it — this is particularly useful when aggregating results from multiple experiments or scripts.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-Use <b><code>&gt;</code></b> to create or replace a file, and <b><code>&gt;&gt;</code></b> to append new data.<br>
-Redirection is key to automating workflows and combining experiment outputs efficiently. ⚙️
+<i>Tip:</i> Use <b><code>&gt;</code></b> to create or replace a file, and <b><code>&gt;&gt;</code></b> to append new data. Redirection is key to automating workflows and combining experiment outputs efficiently.
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Practicing output redirection</b>
+<b>Exercise — Practicing output redirection</b>
 </p>
 <p>
-It’s time to put your redirection skills to the test!<br>
-You’ll now combine data from multiple experiment files into a single dataset using the append operator <b><code>&gt;&gt;</code></b>.
+It’s time to put your redirection skills to the test! You’ll now combine data from multiple experiment files into a single dataset using the append operator <b><code>&gt;&gt;</code></b>.
 </p>
 <hr>
 <h4>
-📋 <b>Instructions</b>
+<b>Instructions</b>
 </h4>
 <p>
 Using the <b><code>&gt;&gt;</code></b> operator, append the contents of all files that contain the number <b>4</b> in their filename from the directory:
@@ -1994,28 +1885,26 @@ to the existing file <b><code>all_data</code></b> that you previously created in
 </p>
 <hr>
 <h4>
-💻 <b>Example solution</b>
+<b>Example solution</b>
 </h4>
 <p>
 Use a wildcard (<code>*</code>) to match every file that contains “4” in its name:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat /home/me/InPy/shell-lesson/data/gerdal/<span class="pp">*</span>4<span class="pp">*</span> <span class="kw">&amp;</span><span class="ex">gt</span><span class="kw">;&amp;</span><span class="ex">gt</span><span class="kw">;</span> <span class="ex">/home/me/InPy/shell-lesson/data/all_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-✅ This command appends the contents of all <b>Gerdal files containing “4”</b> to the existing <b><code>all_data</code></b> file.<br>
-After running the command, the <code>all_data</code> file should now contain:
+✅ This command appends the contents of all <b>Gerdal files containing “4”</b> to the existing <b><code>all_data</code></b> file. After running the command, the <code>all_data</code> file should now contain:
 </p>
 <ul>
 <li>
-📊 All of Bert’s experiment data
+All of Bert’s experiment data
 </li>
 <li>
-➕ Any Gerdal experiment file whose name includes the number <b>4</b>
+Any Gerdal experiment file whose name includes the number <b>4</b>
 </li>
 </ul>
 <hr>
 <div>
-✨ <i>Tip:</i> Double-check your results with <b><code>cat all_data | wc -l</code></b><br>
-to count the total number of lines — a quick way to confirm that your file grew after appending! 📈
+<i>Tip:</i> Double-check your results with <b><code>cat all_data | wc -l</code></b> to count the total number of lines — a quick way to confirm that your file grew after appending!
 </div>
 </div>
 <hr>
@@ -2030,48 +1919,42 @@ to count the total number of lines — a quick way to confirm that your file gre
 <hr>
 <div>
 <h2>
-📦 Creating, moving, copying, and removing files
+Creating, moving, copying, and removing files
 </h2>
 <p>
-Now that we’ve created a file called <b><code>all_data</code></b> using redirection, let’s learn how to manage it.<br>
-You’ll discover how to <b>copy</b>, <b>move</b>, <b>rename</b>, and <b>remove</b> files directly from the terminal — essential commands for every Linux user.
+Now that we’ve created a file called <b><code>all_data</code></b> using redirection, let’s learn how to manage it. You’ll discover how to <b>copy</b>, <b>move</b>, <b>rename</b>, and <b>remove</b> files directly from the terminal — essential commands for every Linux user.
 </p>
 <hr>
 <h3>
-🧩 Step 1 — Copying files with <code>cp</code>
+Step 1 — Copying files with <code>cp</code>
 </h3>
 <p>
-We can create a backup of our critical data file using the <b><code>cp</code></b> (copy) command.<br>
-Navigate to the <code>data</code> directory and enter:
+We can create a backup of our critical data file using the <b><code>cp</code></b> (copy) command. Navigate to the <code>data</code> directory and enter:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cp all_data all_data_backup</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-✅ A new file named <code>all_data_backup</code> is now an exact copy of <code>all_data</code>.<br>
-Use <code>ls</code> to verify:
+✅ A new file named <code>all_data_backup</code> is now an exact copy of <code>all_data</code>. Use <code>ls</code> to verify:
 </p>
 <div>
 $ ls all_data all_data_backup
 </div>
 <hr>
 <h3>
-🚚 Step 2 — Moving files with <code>mv</code>
+Step 2 — Moving files with <code>mv</code>
 </h3>
 <p>
-You can move files to another directory using the <b><code>mv</code></b> (move) command.<br>
-Let’s move our backup file to the temporary directory <code>/tmp</code>:
+You can move files to another directory using the <b><code>mv</code></b> (move) command. Let’s move our backup file to the temporary directory <code>/tmp</code>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> mv all_data_backup /tmp/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-💡 The <code>/tmp</code> directory is a shared temporary storage area available to all users.<br>
-Files in <code>/tmp</code> are automatically deleted when the computer restarts — so it’s not a good place for permanent backups.
+💡 The <code>/tmp</code> directory is a shared temporary storage area available to all users. Files in <code>/tmp</code> are automatically deleted when the computer restarts — so it’s not a good place for permanent backups.
 </p>
 <hr>
 <h3>
-✏️ Step 3 — Renaming files
+Step 3 — Renaming files
 </h3>
 <p>
-The <b><code>mv</code></b> command can also rename files.<br>
-Let’s rename our main data file to mark it as important:
+The <b><code>mv</code></b> command can also rename files. Let’s rename our main data file to mark it as important:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> mv all_data all_data_IMPORTANT</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -2082,11 +1965,10 @@ $ ls all_data_IMPORTANT
 </div>
 <hr>
 <h3>
-🗑️ Step 4 — Removing files with <code>rm</code>
+Step 4 — Removing files with <code>rm</code>
 </h3>
 <p>
-When you no longer need a file, delete it using the <b><code>rm</code></b> (remove) command.<br>
-Let’s delete the backup we placed in <code>/tmp</code>:
+When you no longer need a file, delete it using the <b><code>rm</code></b> (remove) command. Let’s delete the backup we placed in <code>/tmp</code>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> rm /tmp/all_data_backup</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -2094,42 +1976,39 @@ Let’s delete the backup we placed in <code>/tmp</code>:
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i> Always double-check filenames before using <b><code>mv</code></b> or <b><code>rm</code></b>.<br>
-If you’re unsure, try running <b><code>ls</code></b> first to confirm the file’s location! 🧭
+<i>Tip:</i> Always double-check filenames before using <b><code>mv</code></b> or <b><code>rm</code></b>. If you’re unsure, try running <b><code>ls</code></b> first to confirm the file’s location!
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Practicing file and directory management</b>
+<b>Exercise — Practicing file and directory management</b>
 </p>
 <p>
-Let’s practice the essential file manipulation commands you’ve just learned:<br>
-<b><code>mv</code></b> (rename/move), <b><code>mkdir</code></b> (make directory), and <b><code>cp</code></b> (copy).<br>
-Follow the steps below carefully — each builds on the previous one!
+Let’s practice the essential file manipulation commands you’ve just learned: <b><code>mv</code></b> (rename/move), <b><code>mkdir</code></b> (make directory), and <b><code>cp</code></b> (copy). Follow the steps below carefully — each builds on the previous one!
 </p>
 <hr>
 <h4>
-📋 <b>Tasks</b>
+<b>Tasks</b>
 </h4>
 <ol>
 <li>
-🏷️ <b>Rename</b> the file <b><code>all_data_IMPORTANT</code></b> back to <b><code>all_data</code></b>.
+<b>Rename</b> the file <b><code>all_data_IMPORTANT</code></b> back to <b><code>all_data</code></b>.
 </li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> mv all_data_IMPORTANT all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <ol start="2">
 <li>
-📁 <b>Create</b> a new directory named <b><code>foo</code></b> inside your <b><code>data</code></b> folder.
+<b>Create</b> a new directory named <b><code>foo</code></b> inside your <b><code>data</code></b> folder.
 </li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> mkdir foo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <ol start="3">
 <li>
-📤 <b>Copy</b> the <b><code>all_data</code></b> file into the new <b><code>foo</code></b> directory.
+<b>Copy</b> the <b><code>all_data</code></b> file into the new <b><code>foo</code></b> directory.
 </li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cp all_data foo/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2139,8 +2018,7 @@ Follow the steps below carefully — each builds on the previous one!
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i> Try adding the <b><code>-v</code></b> (verbose) option to your commands<br>
-(e.g., <code>cp -v</code> or <code>mv -v</code>) to see exactly what the shell is doing! 🧭
+<i>Tip:</i> Try adding the <b><code>-v</code></b> (verbose) option to your commands (e.g., <code>cp -v</code> or <code>mv -v</code>) to see exactly what the shell is doing!
 </div>
 </div>
 <hr>
@@ -2151,15 +2029,14 @@ Follow the steps below carefully — each builds on the previous one!
 <hr>
 <div>
 <h2>
-🔢 Counting words, lines, and characters
+Counting words, lines, and characters
 </h2>
 <p>
-The <b><code>wc</code></b> command — short for <b>word count</b> — lets you quickly measure the size of your text data.<br>
-It reports the number of <b>lines</b>, <b>words</b>, and <b>characters</b> in one or more files — a simple yet powerful way to verify data integrity or check file sizes.
+The <b><code>wc</code></b> command — short for <b>word count</b> — lets you quickly measure the size of your text data. It reports the number of <b>lines</b>, <b>words</b>, and <b>characters</b> in one or more files — a simple yet powerful way to verify data integrity or check file sizes.
 </p>
 <hr>
 <h3>
-📄 Step 1 — Count words across multiple files
+Step 1 — Count words across multiple files
 </h3>
 <p>
 Make sure you are inside the <code>data</code> directory, then run the following command:
@@ -2203,16 +2080,14 @@ Number of <b>characters</b>
 </tr>
 </tbody></table>
 <p>
-The final line of output is the <b>total sum</b> across all listed files.<br>
-In our case, it reports <b>10,445 characters</b> in total.
+The final line of output is the <b>total sum</b> across all listed files. In our case, it reports <b>10,445 characters</b> in total.
 </p>
 <hr>
 <h3>
-📊 Step 2 — Compare with the merged file
+Step 2 — Compare with the merged file
 </h3>
 <p>
-Remember, the <code>bert/<em></em></code><em> and <code>gerdal/</code></em><code>4*</code> files were previously merged into <code>all_data</code>.<br>
-Let’s verify that <code>all_data</code> contains the same number of characters:
+Remember, the <code>bert/<em></em></code><em> and <code>gerdal/</code></em><code>4*</code> files were previously merged into <code>all_data</code>. Let’s verify that <code>all_data</code> contains the same number of characters:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -2220,41 +2095,35 @@ If your workflow was correct, the output should show identical totals — provin
 </p>
 <hr>
 <h3>
-💾 Step 3 — Checking file size
+Step 3 — Checking file size
 </h3>
 <p>
-For ASCII text each character is one byte; UTF-8 encodes non-ASCII characters in 2–4 bytes, so <code>wc -c</code> (bytes) and <code>wc -m</code> (characters) can differ.<br>
-We can confirm that the file size matches the character count using a detailed listing:
+For ASCII text each character is one byte; UTF-8 encodes non-ASCII characters in 2–4 bytes, so <code>wc -c</code> (bytes) and <code>wc -m</code> (characters) can differ. We can confirm that the file size matches the character count using a detailed listing:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ls <span class="at">-l</span> all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The fifth column of this output shows the <b>file size in bytes</b>.<br>
-If it matches <b>10,445</b>, you’ve just validated the integrity of your merged dataset!
+The fifth column of this output shows the <b>file size in bytes</b>. If it matches <b>10,445</b>, you’ve just validated the integrity of your merged dataset!
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-Combine <b><code>wc</code></b> with wildcards (<code>*</code>) to summarize multiple data files at once —<br>
-a quick way to verify experiment consistency or file completeness! ⚙️
+<i>Tip:</i> Combine <b><code>wc</code></b> with wildcards (<code>*</code>) to summarize multiple data files at once — a quick way to verify experiment consistency or file completeness!
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Exploring <code>wc</code> options</b>
+<b>Exercise — Exploring <code>wc</code> options</b>
 </p>
 <p>
-The <b><code>wc</code></b> command has several optional flags that reveal more details about text files.<br>
-Let’s take a moment to explore one of them through a small challenge 👇
+The <b><code>wc</code></b> command has several optional flags that reveal more details about text files. Let’s take a moment to explore one of them through a small challenge
 </p>
 <hr>
 <h4>
-📋 <b>Task</b>
+<b>Task</b>
 </h4>
 <blockquote class="blockquote">
-Figure out how to make <b><code>wc</code></b> print the <b>length of the longest line</b> in the file<br>
-<b><code>all_data</code></b>.
+Figure out how to make <b><code>wc</code></b> print the <b>length of the longest line</b> in the file <b><code>all_data</code></b>.
 </blockquote>
 <hr>
 <h4>
@@ -2264,13 +2133,10 @@ Figure out how to make <b><code>wc</code></b> print the <b>length of the longest
 Check the manual for <code>wc</code> to see all available options:
 </p>
 <div>
-$ man wc<br>
-# Or<br>
-$ wc –help
+$ man wc # Or $ wc –help
 </div>
 <p>
-Look for an option that measures the <b>“maximum display width”</b> or <b>“length of the longest line.”</b><br>
-You’ll find that <code>wc</code> has a flag specifically for that! 👀
+Look for an option that measures the <b>“maximum display width”</b> or <b>“length of the longest line.”</b> You’ll find that <code>wc</code> has a flag specifically for that!
 </p>
 <hr>
 <h4>
@@ -2278,14 +2144,11 @@ You’ll find that <code>wc</code> has a flag specifically for that! 👀
 </h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc <span class="at">-L</span> all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This command prints a single number — the <b>length of the longest line</b> (in characters) in <code>all_data</code>.<br>
-It’s a quick way to inspect how wide your data lines are!
+This command prints a single number — the <b>length of the longest line</b> (in characters) in <code>all_data</code>. It’s a quick way to inspect how wide your data lines are!
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-Use <b><code>wc -L</code></b> whenever you need to check for unusually long lines —<br>
-it’s especially useful when cleaning up messy text data or logs. 🧹
+<i>Tip:</i> Use <b><code>wc -L</code></b> whenever you need to check for unusually long lines — it’s especially useful when cleaning up messy text data or logs.
 </div>
 </div>
 <hr>
@@ -2295,8 +2158,7 @@ it’s especially useful when cleaning up messy text data or logs. 🧹
 <p><a id="the-awesome-power-of-the-pipe"></a></p>
 <hr>
 <p>
-…but this works only because you created <code>all_data</code> earlier by concatenating multiple files —<br>
-wasting disk space for a temporary file we don’t really need!
+…but this works only because you created <code>all_data</code> earlier by concatenating multiple files — wasting disk space for a temporary file we don’t really need!
 </p>
 <hr>
 <h3>
@@ -2305,56 +2167,46 @@ wasting disk space for a temporary file we don’t really need!
 <p>
 Before solving the problem, let’s explore two useful commands for viewing file contents:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> head all_data  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> head all_data </span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> tail all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-These show the <b>first</b> and <b>last</b> few lines of a file, respectively.<br>
-You can specify how many lines to show using the <code>-n</code> flag:
+These show the <b>first</b> and <b>last</b> few lines of a file, respectively. You can specify how many lines to show using the <code>-n</code> flag:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> head <span class="at">-n</span> 1 all_data  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> head <span class="at">-n</span> 1 all_data </span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> tail <span class="at">-n</span> 1 all_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <h3>
-⚙️ Step 2 — Combining commands with the pipe
+Step 2 — Combining commands with the pipe
 </h3>
 <p>
 Now, instead of creating <code>all_data</code>, let’s directly calculate totals by combining commands:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc bert/<span class="pp">*</span> gerdal/<span class="pp">*</span>4<span class="pp">*</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-The <code>|</code> tells the shell to send the output of <code>wc</code> directly into <code>tail</code>.<br>
-The result? Only the <b>final total line</b> from <code>wc</code> is displayed — no temporary files, no wasted space!
+The <code>|</code> tells the shell to send the output of <code>wc</code> directly into <code>tail</code>. The result? Only the <b>final total line</b> from <code>wc</code> is displayed — no temporary files, no wasted space!
 </p>
 <hr>
 <h3>
-🧩 Step 3 — Understanding standard input and output
+Step 3 — Understanding standard input and output
 </h3>
 <p>
 When you run a command like <code>tail</code> without specifying a file, it waits for input — either from your keyboard or from another program via a pipe. Try this experiment:
 </p>
 <div>
-$ tail -n 2<br>
-French<br>
-fries<br>
-are<br>
-good<br>
-^D
+$ tail -n 2 French fries are good ^D
 </div>
 <p>
 After pressing <b>Ctrl+D</b> (⏎ End-of-File), the program prints:
 </p>
 <div>
-are<br>
-good
+are good
 </div>
 <p>
-Here, <b><code>^D</code></b> signals the end of input.<br>
-This mechanism — reading from <b>standard input</b> and writing to <b>standard output</b> —<br>
-is what makes the <code>|</code> (pipe) so powerful.
+Here, <b><code>^D</code></b> signals the end of input. This mechanism — reading from <b>standard input</b> and writing to <b>standard output</b> — is what makes the <code>|</code> (pipe) so powerful.
 </p>
 <hr>
 <h3>
-🔗 Step 4 — Chaining multiple commands
+Step 4 — Chaining multiple commands
 </h3>
 <p>
 You can connect several commands in a chain. For instance:
@@ -2365,26 +2217,24 @@ This line:
 </p>
 <ul>
 <li>
-🔍 Searches for lines containing <code>sound</code> (<code>grep</code>)
+Searches for lines containing <code>sound</code> (<code>grep</code>)
 </li>
 <li>
-📋 Sorts them alphabetically (<code>sort</code>)
+Sorts them alphabetically (<code>sort</code>)
 </li>
 <li>
-🧮 Removes duplicates and counts occurrences (<code>uniq -c</code>)
+Removes duplicates and counts occurrences (<code>uniq -c</code>)
 </li>
 <li>
-🧾 Finally counts total unique lines (<code>wc -l</code>)
+Finally counts total unique lines (<code>wc -l</code>)
 </li>
 </ul>
 <p>
-Each command does one small thing — but together, they form a powerful data-processing pipeline ⚙️.
+Each command does one small thing — but together, they form a powerful data-processing pipeline .
 </p>
 <hr>
 <div>
-✨ <i>Lesson:</i><br>
-The magic of the shell isn’t in any single command — it’s in how you <b>combine</b> them.<br>
-Master <b><code>|</code></b>, <b><code>&gt;</code></b>, and <b><code>&gt;&gt;</code></b>, and you unlock the true power of Linux. 🧠💥
+<i>Lesson:</i> The magic of the shell isn’t in any single command — it’s in how you <b>combine</b> them. Master <b><code>|</code></b>, <b><code>&gt;</code></b>, and <b><code>&gt;&gt;</code></b>, and you unlock the true power of Linux.
 </div>
 
 <hr>
@@ -2395,31 +2245,25 @@ Master <b><code>|</code></b>, <b><code>&gt;</code></b>, and <b><code>&gt;&gt;</c
 <hr>
 <div>
 <h2>
-🔤 A sorting example — Introducing <code>sort</code>
+A sorting example — Introducing <code>sort</code>
 </h2>
 <p>
-The <b><code>sort</code></b> command arranges text lines in a chosen order —<br>
-alphabetically, numerically, or even by specific fields.<br>
-Let’s see it in action by sorting a list of names!
+The <b><code>sort</code></b> command arranges text lines in a chosen order — alphabetically, numerically, or even by specific fields. Let’s see it in action by sorting a list of names!
 </p>
 <hr>
 <h3>
-🧾 Step 1 — Create a Text file
+Step 1 — Create a Text file
 </h3>
 <p>
-We’ll begin by creating a new file called <code>to-be-sorted</code> in the <code>/tmp</code> directory,<br>
-which is often used for temporary files.
+We’ll begin by creating a new file called <code>to-be-sorted</code> in the <code>/tmp</code> directory, which is often used for temporary files.
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd /tmp  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd /tmp </span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> nano to-be-sorted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
 Inside <code>nano</code>, type the following four names exactly as shown:
 </p>
 <div>
-Bob<br>
-Alice<br>
-Diane<br>
-Charles
+Bob Alice Diane Charles
 </div>
 <p>
 When finished:
@@ -2437,7 +2281,7 @@ Press <b>Ctrl + X</b> to exit <code>nano</code>
 </ul>
 <hr>
 <h3>
-⚙️ Step 2 — Sort the file
+Step 2 — Sort the file
 </h3>
 <p>
 Now that the file is saved, let’s sort its contents alphabetically:
@@ -2447,28 +2291,21 @@ Now that the file is saved, let’s sort its contents alphabetically:
 You should see the names printed in <b>alphabetical order</b>:
 </p>
 <div>
-Alice<br>
-Bob<br>
-Charles<br>
-Diane
+Alice Bob Charles Diane
 </div>
 <p>
-🎉 Congratulations! You’ve just sorted your first text file using the shell.<br>
-<code>sort</code> is incredibly versatile — you can sort by numbers, reverse order,<br>
-or even by specific columns in tabular data (we’ll see that later).
+Congratulations! You’ve just sorted your first text file using the shell. <code>sort</code> is incredibly versatile — you can sort by numbers, reverse order, or even by specific columns in tabular data (we’ll see that later).
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-You can combine <b><code>sort</code></b> with <b><code>uniq</code></b>, <b><code>wc</code></b>, and pipes (<code>|</code>)<br>
-to create powerful data-processing chains — a cornerstone of scientific computing in Linux. 🧮
+<i>Tip:</i> You can combine <b><code>sort</code></b> with <b><code>uniq</code></b>, <b><code>wc</code></b>, and pipes (<code>|</code>) to create powerful data-processing chains — a cornerstone of scientific computing in Linux.
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Appending and sorting names</b>
+<b>Exercise — Appending and sorting names</b>
 </p>
 <p>
 In this activity, you’ll practice using:
@@ -2486,41 +2323,34 @@ In this activity, you’ll practice using:
 </ul>
 <hr>
 <h4>
-📋 <b>Task</b>
+<b>Task</b>
 </h4>
 <blockquote class="blockquote">
-Use the <b><code>echo</code></b> command and the append operator (<b><code>&gt;&gt;</code></b>)<br>
-to add <b>your name</b> to the existing file <code>to-be-sorted</code>.<br>
-Then, sort all the names alphabetically and save the result into a new file called <b><code>Sorted</code></b>.
+Use the <b><code>echo</code></b> command and the append operator (<b><code>&gt;&gt;</code></b>) to add <b>your name</b> to the existing file <code>to-be-sorted</code>. Then, sort all the names alphabetically and save the result into a new file called <b><code>Sorted</code></b>.
 </blockquote>
 <hr>
 <h4>
 💡 <b>Hint</b>
 </h4>
 <p>
-Use the following sequence of commands 👇
+Use the following sequence of commands
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> echo <span class="st">"YourName"</span> <span class="op">&gt;&gt;</span> to-be-sorted  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> echo <span class="st">"YourName"</span> <span class="op">&gt;&gt;</span> to-be-sorted </span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> sort to-be-sorted <span class="op">&gt;</span> Sorted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-Replace <code>YourName</code> with your actual name (e.g., <code>echo “Yaé Gaba” &gt;&gt; to-be-sorted</code>).<br>
-The first command appends your name to the end of the file,<br>
-and the second command sorts the entire list into a new file called <code>Sorted</code>.
+Replace <code>YourName</code> with your actual name (e.g., <code>echo “Yaé Gaba” &gt;&gt; to-be-sorted</code>). The first command appends your name to the end of the file, and the second command sorts the entire list into a new file called <code>Sorted</code>.
 </p>
 <hr>
 <h4>
-🔍 <b>Verify your work</b>
+<b>Verify your work</b>
 </h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat Sorted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-You should now see an alphabetically sorted list that includes your name 🎉
+You should now see an alphabetically sorted list that includes your name
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-You can view both files side by side using:<br>
-<b><code>diff to-be-sorted Sorted</code></b> —<br>
-a great way to check what changed after sorting! 🧩
+<i>Tip:</i> You can view both files side by side using: <b><code>diff to-be-sorted Sorted</code></b> — a great way to check what changed after sorting!
 </div>
 </div>
 <hr>
@@ -2531,15 +2361,14 @@ a great way to check what changed after sorting! 🧩
 <hr>
 <div>
 <h2>
-📊 Sorting by columns — Using <code>sort -k</code> and <code>-n</code>
+Sorting by columns — Using <code>sort -k</code> and <code>-n</code>
 </h2>
 <p>
-Let’s now combine what we’ve learned about <b><code>wc</code></b> (word count),<br>
-<b><code>sort</code></b>, and <b>pipes</b> (<code>|</code>) to analyze our dataset in a more structured way.
+Let’s now combine what we’ve learned about <b><code>wc</code></b> (word count), <b><code>sort</code></b>, and <b>pipes</b> (<code>|</code>) to analyze our dataset in a more structured way.
 </p>
 <hr>
 <h3>
-🧭 Step 1 — Navigate to the data directory
+Step 1 — Navigate to the data directory
 </h3>
 <p>
 First, make sure you are back in the <code>the-shell/data</code> directory:
@@ -2547,16 +2376,15 @@ First, make sure you are back in the <code>the-shell/data</code> directory:
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd ~/InPy/the-shell/data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <h3>
-⚙️ Step 2 — Count and sort by column
+Step 2 — Count and sort by column
 </h3>
 <p>
-Now, let’s count the number of lines, words, and characters in each file<br>
-within the <code>bert</code> directory and sort the output:
+Now, let’s count the number of lines, words, and characters in each file within the <code>bert</code> directory and sort the output:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc bert/<span class="pp">*</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k</span> 3 <span class="at">-n</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 <h3>
-🔍 Step 3 — Understanding the command
+Step 3 — Understanding the command
 </h3>
 <p>
 We’ve seen <b><code>wc bert/*</code></b> before — it lists, for each file:
@@ -2573,9 +2401,7 @@ The number of <b>characters</b>
 </li>
 </ol>
 <p>
-This list is then piped (<code>|</code>) into <b><code>sort</code></b>,<br>
-which rearranges the rows according to specific criteria.<br>
-Here, we’re using two options:
+This list is then piped (<code>|</code>) into <b><code>sort</code></b>, which rearranges the rows according to specific criteria. Here, we’re using two options:
 </p>
 <ul>
 <li>
@@ -2590,40 +2416,31 @@ Here, we’re using two options:
 💡 Example output
 </h4>
 <div>
-5 12 60 bert/file1.txt<br>
-7 18 85 bert/file3.txt<br>
-6 15 120 bert/file2.txt<br>
-8 21 140 bert/file4.txt
+5 12 60 bert/file1.txt 7 18 85 bert/file3.txt 6 15 120 bert/file2.txt 8 21 140 bert/file4.txt
 </div>
 <p>
-As you can see, the files are now neatly sorted based on their<br>
-<b>character count</b> — from the smallest to the largest file.<br>
-This simple command is a powerful way to explore and compare data files.
+As you can see, the files are now neatly sorted based on their <b>character count</b> — from the smallest to the largest file. This simple command is a powerful way to explore and compare data files.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-You can reverse the order using <b><code>-r</code></b>:<br>
-<code>wc bert/* | sort -k 3 -n -r</code> → sorts from largest to smallest file. 📈
+<i>Tip:</i> You can reverse the order using <b><code>-r</code></b>: <code>wc bert/* | sort -k 3 -n -r</code> → sorts from largest to smallest file.
 </div>
 </div>
 <hr>
 <hr>
 <div class="banner banner-exercise">
 <p class="banner-heading">
-🧠 <b>Exercise — Finding the largest file</b>
+<b>Exercise — Finding the largest file</b>
 </p>
 <p>
-Let’s combine several shell tools you’ve learned — <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> —<br>
-to locate the <b>largest file</b> in a directory based on its character count.
+Let’s combine several shell tools you’ve learned — <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> — to locate the <b>largest file</b> in a directory based on its character count.
 </p>
 <hr>
 <h4>
-📋 <b>Task</b>
+<b>Task</b>
 </h4>
 <blockquote class="blockquote">
-Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands<br>
-so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
+Combine the <b><code>wc</code></b>, <b><code>sort</code></b>, <b><code>head</code></b>, and <b><code>tail</code></b> commands so that only the <b><code>wc</code></b> information for the <b>largest file</b> is listed.
 </blockquote>
 <hr>
 <h4>
@@ -2634,8 +2451,7 @@ To display the smallest file instead, you could use:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc bert/<span class="pp">*</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k</span> 3 <span class="at">-n</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-Now, think carefully — how would you modify this command so that it prints the <strong>largest</strong> file instead? 🤔<br>
-(Tip: the command that prints the <strong>last line</strong> instead of the first one will help.)
+Now, think carefully — how would you modify this command so that it prints the <strong>largest</strong> file instead? (Tip: the command that prints the <strong>last line</strong> instead of the first one will help.)
 </p>
 <hr>
 <h4>
@@ -2643,14 +2459,11 @@ Now, think carefully — how would you modify this command so that it prints the
 </h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> wc bert/<span class="pp">*</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k</span> 3 <span class="at">-n</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This lists only the <b>wc output</b> for the <b>largest file</b> —<br>
-that is, the one with the most characters.<br>
-Simple, elegant, and powerful use of command chaining! ⚡
+This lists only the <b>wc output</b> for the <b>largest file</b> — that is, the one with the most characters. Simple, elegant, and powerful use of command chaining!
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-Try using <b><code>sort -k 3 -n -r | head -n 1</code></b> — it’s an alternate way to get the same result by sorting in reverse order first. 🔄
+<i>Tip:</i> Try using <b><code>sort -k 3 -n -r | head -n 1</code></b> — it’s an alternate way to get the same result by sorting in reverse order first.
 </div>
 </div>
 <hr>
@@ -2665,19 +2478,14 @@ Try using <b><code>sort -k 3 -n -r | head -n 1</code></b> — it’s an alternat
 <hr>
 <hr>
 <h3>
-🔍 Step 2 — Searching for a keyword
+Step 2 — Searching for a keyword
 </h3>
 <p>
-Each file in this directory includes a line mentioning the word <b>“Range”</b>.<br>
-This line records the smallest frequency range a participant could distinguish.<br>
-To extract all those lines at once, use:
+Each file in this directory includes a line mentioning the word <b>“Range”</b>. This line records the smallest frequency range a participant could distinguish. To extract all those lines at once, use:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> grep Range <span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This command searches every file in the current directory for lines<br>
-that contain the word <b>“Range”</b> and prints each match along with the file name.<br>
-You’ll get a concise summary of all recorded ranges —<br>
-a quick way to extract relevant data without opening each file individually.
+This command searches every file in the current directory for lines that contain the word <b>“Range”</b> and prints each match along with the file name. You’ll get a concise summary of all recorded ranges — a quick way to extract relevant data without opening each file individually.
 </p>
 <hr>
 <h4>
@@ -2696,24 +2504,17 @@ Each matching line is printed along with the file name prefix
 </ul>
 <hr>
 <h4>
-📈 Example output
+Example output
 </h4>
 <div>
-Data0001: Range: 120 - 360 Hz<br>
-Data0002: Range: 140 - 400 Hz<br>
-Data0003: Range: 160 - 420 Hz
+Data0001: Range: 120 - 360 Hz Data0002: Range: 140 - 400 Hz Data0003: Range: 160 - 420 Hz
 </div>
 <p>
-Each line shows the test file name and its corresponding frequency range —<br>
-a quick, structured way to extract specific results from a collection of text files.
+Each line shows the test file name and its corresponding frequency range — a quick, structured way to extract specific results from a collection of text files.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-You can combine <b><code>grep</code></b> with other commands using pipes —<br>
-for instance:<br>
-<b><code>cat *.txt | grep Range</code></b><br>
-to search through multiple files’ combined content. 🚀
+<i>Tip:</i> You can combine <b><code>grep</code></b> with other commands using pipes — for instance: <b><code>cat *.txt | grep Range</code></b> to search through multiple files’ combined content.
 </div>
 
 <hr>
@@ -2724,27 +2525,26 @@ to search through multiple files’ combined content. 🚀
 <hr>
 <div>
 <h2>
-🗂️ Finding files with <code>find</code> and <code>xargs</code>
+Finding files with <code>find</code> and <code>xargs</code>
 </h2>
 <p>
-The <b><code>find</code></b> command helps you search for files and directories based on a wide variety of conditions — such as name, type, size, or date.<br>
-It’s an indispensable tool for efficiently managing large datasets or codebases.
+The <b><code>find</code></b> command helps you search for files and directories based on a wide variety of conditions — such as name, type, size, or date. It’s an indispensable tool for efficiently managing large datasets or codebases.
 </p>
 <hr>
 <h3>
-🧭 Step 1 — Basic search
+Step 1 — Basic search
 </h3>
 <p>
 Navigate to the <code>data</code> directory and enter:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd ~/InPy/the-shell/data  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd ~/InPy/the-shell/data </span>
 <span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-print</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
 This prints the name of <b>every file and directory</b> under the current path (recursively).
 </p>
 <hr>
 <h3>
-📁 Step 2 — Filtering only files
+Step 2 — Filtering only files
 </h3>
 <p>
 To exclude directories and list only files, use:
@@ -2755,25 +2555,23 @@ The option <b><code>-type f</code></b> ensures that only regular files are displ
 </p>
 <hr>
 <h3>
-🔍 Step 3 — Search by name patterns
+Step 3 — Search by name patterns
 </h3>
 <p>
 You can search for files using wildcards (<code>*</code>) in their names:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-name</span> <span class="st">"*1*"</span>  </span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-name</span> <span class="st">"*1*"</span> <span class="at">-or</span> <span class="at">-name</span> <span class="st">"*2*"</span> <span class="at">-print</span>  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-name</span> <span class="st">"*1*"</span> </span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-name</span> <span class="st">"*1*"</span> <span class="at">-or</span> <span class="at">-name</span> <span class="st">"*2*"</span> <span class="at">-print</span> </span>
 <span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-name</span> <span class="st">"*1*"</span> <span class="at">-and</span> <span class="at">-name</span> <span class="st">"*2*"</span> <span class="at">-print</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-These commands locate files that contain the digits <b>1</b> or <b>2</b> in their names,<br>
-using logical conditions such as <code>-or</code> and <code>-and</code>.
+These commands locate files that contain the digits <b>1</b> or <b>2</b> in their names, using logical conditions such as <code>-or</code> and <code>-and</code>.
 </p>
 <hr>
 <h3>
 🔬 Step 4 — Searching within files
 </h3>
 <p>
-<code>find</code> can execute another command on each file it discovers.<br>
-For example, to search for the word “Volume” inside every file:
+<code>find</code> can execute another command on each file it discovers. For example, to search for the word “Volume” inside every file:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-exec</span> grep Volume {} <span class="dt">\;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
@@ -2792,66 +2590,48 @@ Here:
 </p>
 <hr>
 <h3>
-⚡ Step 5 — Faster search with <code>xargs</code>
+Step 5 — Faster search with <code>xargs</code>
 </h3>
 <p>
-A faster method is to combine <code>find</code> with <code>xargs</code>.<br>
-<code>xargs</code> collects all file names from <code>find</code><br>
-and passes them as a single list of arguments to <code>grep</code>:
+A faster method is to combine <code>find</code> with <code>xargs</code>. <code>xargs</code> collects all file names from <code>find</code> and passes them as a single list of arguments to <code>grep</code>:
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> find . <span class="at">-type</span> f <span class="at">-print</span> <span class="kw">|</span> <span class="fu">xargs</span> grep Volume</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-This is much faster because it typically launches only one instance of <code>grep</code> instead of many.<br>
-The output lists each match with the corresponding filename — perfect for quickly scanning large datasets.
+This is much faster because it typically launches only one instance of <code>grep</code> instead of many. The output lists each match with the corresponding filename — perfect for quickly scanning large datasets.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-You can combine <b><code>find</code></b> with any command, not just <code>grep</code> —<br>
-for example, deleting specific files, copying them, or counting them using <code>wc -l</code>.<br>
-Experiment carefully! 🧠
+<i>Tip:</i> You can combine <b><code>find</code></b> with any command, not just <code>grep</code> — for example, deleting specific files, copying them, or counting them using <code>wc -l</code>. Experiment carefully!
 </div>
 </div>
 <hr>
 <hr>
 <div>
 <p class="banner-heading">
-⚙️ <b>Short exercise — Cleaning and organizing data files</b>
+<b>Short exercise — Cleaning and organizing data files</b>
 </p>
 <p>
-Let’s apply what you’ve learned about <b><code>find</code></b>,<br>
-file operations, and directory management to clean up and reorganize your dataset.
+Let’s apply what you’ve learned about <b><code>find</code></b>, file operations, and directory management to clean up and reorganize your dataset.
 </p>
 <hr>
 <h4>
-📋 <b>Task</b>
+<b>Task</b>
 </h4>
 <blockquote class="blockquote">
-Navigate to the <b><code>data</code></b> directory and perform the following operations.<br>
-Use <b>one command per step</b> (except step 2, which does not require <code>find</code>).
+Navigate to the <b><code>data</code></b> directory and perform the following operations. Use <b>one command per step</b> (except step 2, which does not require <code>find</code>).
 </blockquote>
 <ol>
 <li>
-<b>Find and Delete:</b><br>
-Locate any file named <code>NOTES</code> within <code>data</code> and delete it.<br>
-<br><i>Hint:</i> <code>find . -name “NOTES” -exec rm {} ;</code>
+<b>Find and Delete:</b> Locate any file named <code>NOTES</code> within <code>data</code> and delete it. <br><i>Hint:</i> <code>find . -name “NOTES” -exec rm {} ;</code>
 </li>
 <li>
-<b>Create a Directory:</b><br>
-Make a new directory called <code>cleaneddata</code>.<br>
-<br><i>Hint:</i> <code>mkdir cleaneddata</code>
+<b>Create a Directory:</b> Make a new directory called <code>cleaneddata</code>. <br><i>Hint:</i> <code>mkdir cleaneddata</code>
 </li>
 <li>
-<b>Move Files:</b><br>
-Move all files within <code>data</code> into the <code>cleaneddata</code> directory.<br>
-<br><i>Hint:</i> <code>find . -type f -exec mv {} cleaneddata/ ;</code>
+<b>Move Files:</b> Move all files within <code>data</code> into the <code>cleaneddata</code> directory. <br><i>Hint:</i> <code>find . -type f -exec mv {} cleaneddata/ ;</code>
 </li>
 <li>
-<b>Rename Files:</b><br>
-Rename all files to ensure that their names end with <code>.txt</code>.<br>
-(It’s okay if some end up with <code>.txt.txt</code>.)<br>
-<br><i>Hint:</i> Use <code>bash</code> expansion or <code>rename</code> utilities, for example:<br>
-<br><code>find cleaneddata -type f -exec bash -c ‘mv “$0” “$0.txt”’ {} ;</code>
+<b>Rename Files:</b> Rename all files to ensure that their names end with <code>.txt</code>. (It’s okay if some end up with <code>.txt.txt</code>.) <br><i>Hint:</i> Use <code>bash</code> expansion or <code>rename</code> utilities, for example: <br><code>find cleaneddata -type f -exec bash -c ‘mv “$0” “$0.txt”’ {} ;</code>
 </li>
 </ol>
 <hr>
@@ -2859,20 +2639,17 @@ Rename all files to ensure that their names end with <code>.txt</code>.<br>
 💡 <b>Hint for resetting</b>
 </h4>
 <p>
-If something goes wrong and you’d like to restore the <code>data</code> directory<br>
-to its original state, do the following:
+If something goes wrong and you’d like to restore the <code>data</code> directory to its original state, do the following:
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd ~/InPy/the-shell  </span>
-<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> rm <span class="at">-r</span> data  </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd ~/InPy/the-shell </span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> rm <span class="at">-r</span> data </span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git checkout <span class="at">--</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>
-After running these commands, your <code>data</code> directory will be fully restored. 🔁
+After running these commands, your <code>data</code> directory will be fully restored.
 </p>
 <hr>
 <div>
-✨ <i>Tip:</i><br>
-This workflow mirrors <strong>real-world data cleaning pipelines</strong>,<br>
-where automation, consistency, and reversibility are key. 🧹
+<i>Tip:</i> This workflow mirrors <strong>real-world data cleaning pipelines</strong>, where automation, consistency, and reversibility are key.
 </div>
 </div>
 <hr>
