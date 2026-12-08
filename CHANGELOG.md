@@ -36,6 +36,31 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.5' — Modern pandas 2.0+ en L15 (2026-12-08)
+
+**Objectif :** moderniser L15 avec les trois shifts majeurs de pandas 2.0 (avril 2023) listés en §2.3 d'`AUDIT.md` : Copy-on-Write, PyArrow backend, named aggregation. Plus une discipline défensive sur `read_csv` et `to_datetime`.
+
+**Script :** `scripts/apply_passe_pandas2_l15.py` (sentinel `passe-pandas2-v1`). Idempotent.
+
+**11 cellules insérées en L15 à pos 40** (juste avant Practice exercises).
+
+### Contenu
+
+- **Copy-on-Write** — `pd.set_option("mode.copy_on_write", True)`. Démo : `sub.loc[:, "y"] = 999` sur un slice ne mute pas `df`. Plus de SettingWithCopyWarning, default en pandas 3.0
+- **PyArrow backend** — `pd.read_csv(..., dtype_backend="pyarrow")`. Démo comparative : NumPy upcast `int` → `float64` sur une valeur manquante, PyArrow garde `int64[pyarrow]` + sentinel null propre. Fallback si pyarrow absent
+- **Defensive `read_csv`** — quatre réflexes : `dtype={col: dtype}` (surtout pour les IDs → `string` pour éviter la perte de zéros préfixes), `parse_dates=[...]` au read, `na_values=[...]` explicite (pandas ne devine pas `"N/A"`, `"missing"`, `"-"`, `"999"`), `pd.to_datetime(..., errors="coerce")` pour que l'input pourri produise `NaT` plutôt qu'un crash
+- **Named aggregation** — `.agg(mean_salary=("salary", "mean"), max_salary=("salary", "max"), headcount=("salary", "count"))`. Flat, self-documenting, pas de MultiIndex à reshaper. Idiome depuis 0.25 mais reste le pattern recommandé en 2.0+
+- **Synthèse** : les cinq habitudes (CoW-safe slicing, nullable ints via PyArrow, dtype/date/NA explicites au boundary, graceful datetime coercion, flat named aggs) distinguent le code pandas moderne du code blog-2017
+
+**Validation locale :** CoW slice indépendance OK, defensive read_csv dtypes corrects (`string[python]` + `datetime64[ns]`), `to_datetime(errors="coerce")` sur `["2024-03-15", "not-a-date", "2024-13-99", None]` → première valeur parse, trois autres `NaT`, named aggregation produit DataFrame flat attendu.
+
+**Non appliqué dans cette passe :**
+- Enable PyArrow backend par défaut dans tout le notebook : trop intrusif, laissé comme opt-in dans la section bonus
+- Migration des cellules existantes de L15 vers named aggregation : les démos actuelles utilisent déjà des aggregations simples sans MultiIndex, pas de valeur ajoutée à réécrire
+- `pd.read_parquet`, `pd.read_json` avec `dtype_backend="pyarrow"` : pattern identique à read_csv, mention à ajouter si on introduit Parquet en L17
+
+---
+
 ## Passe async — asyncio + TaskGroup en L17 (2026-12-08)
 
 **Objectif :** combler l'omission `async def` / `async with` / `@asynccontextmanager` / `asyncio.TaskGroup` listée en §2.3 de `AUDIT.md`. Positionné en L17 (data APIs) juste avant la section exercices, car l'async prend son sens quand les fetches HTTP séquentiels de la section 5 deviennent lents sur 20+ URLs.
