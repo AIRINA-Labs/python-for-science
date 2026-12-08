@@ -36,6 +36,41 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.6bis — L00 emoji audit (whitelist sémantique) (2026-12-08)
+
+**Objectif :** réduire la densité emoji en L00 (listée en §8.3 d'`AUDIT.md`). Règle appliquée : **whitelist sémantique**. Les emojis qui signalent une catégorie (Note, Warning, In scientific computing, OK, Critical) restent. Tout le reste — décoration en heading, puce décorative — est retiré.
+
+**Script :** `scripts/apply_passe_3_6bis_l00_emoji.py` (sentinel `passe-3-6bis-v1`). Idempotent.
+
+### Mesure
+
+- **Avant** : 233 emojis sur L00, ~5 par cellule. Quasi tous les headings portaient un emoji décoratif (🧾 Summary, 🔩 Key concepts, 🚀 Let's get started, 🧪 Example, 🗺️ Navigation, 🔹 bullet markers)
+- **Après** : 30 emojis, tous sémantiques — 💡×16 (Tip/Note), ✅×9 (Done/Validated), ⚠️×4 (Warning), 🔬×1 (In scientific computing)
+- **203 emojis décoratifs retirés** sur 34 cellules touchées (87 % de réduction)
+
+### Whitelist conservée
+
+- `💡` Tip, Note, Info
+- `⚠️` Warning
+- `🔬` In scientific computing
+- `✅` Done, Validated
+- `❗` Critical
+- `❌` Error indicator (symétrique de ✅)
+
+### Règle appliquée
+
+Un emoji gagne sa place quand il signale une **catégorie sémantique** (callout type, statut, pointeur critique). La décoration en body text ou dans un heading d'h2/h3/h4 ne qualifie pas. Clean-up collatéral :
+- Double-espaces collapsed après retrait
+- `<h2>  Text` → `<h2>Text` (espaces en tête de heading HTML)
+- Pas touché aux emojis dans les code cells (shell commands ou output)
+
+**Non appliqué dans cette passe :**
+- Autres leçons (L01–L17) : audit émoji non étendu — les leçons techniques sont déjà sobres. À vérifier manuellement si densité détectée
+- Typographie française (guillemets « », espaces insécables) : skip. Cours en anglais, incohérence
+- Audit densité callout (nombre de banners par leçon) : possiblement à surveiller, pas touché cette passe
+
+---
+
 ## Passe 3.5 — STEM examples L10→L12 (fil narratif) (2026-12-08)
 
 **Objectif :** injecter un exemple scientifique canonique dans chaque leçon de la Scientific Stack, en les liant par un **fil narratif unique** : un signal produit en L10 (vectorisation d'une trajectoire + bruit), analysé en L11 (convolution + FFT), rendu publication en L12 (OO API, deux panels, log-y). Trois leçons, un seul objet scientifique.
