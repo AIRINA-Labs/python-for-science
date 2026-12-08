@@ -36,6 +36,37 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Fix batch 2026-12-08 — L04 install, Lesson mapping dédoublé, JSON table collapsed (2026-12-08)
+
+Trois bugs trouvés en inspection visuelle du site. Fix atomique dans un seul script.
+
+**Script :** `scripts/apply_fix_batch_2026_12_08.py` (sentinel `fix-batch-2026-12-08-v1`). Idempotent.
+
+### Fix 1 — L04 instructions d'installation Git manquantes
+
+L04 passait directement de *What is version control?* à `git --help` → `git config` sans jamais couvrir comment installer Git. Un étudiant Windows sans Git préinstallé butait dès la cellule 8.
+
+**3 cellules insérées à pos 8** (avant `## Git --help`) :
+- Reflex `git --version` comme entry check
+- Installation par OS : Windows (`winget install Git.Git` ou `git-scm.com/download/win` avec Git Bash), macOS (`xcode-select --install` ou `brew install git`), Debian/Ubuntu (`apt install git-all`), Fedora (`dnf install git-all`)
+- Vérification post-install (ouvrir **nouveau** terminal) + reflex `git config --global init.defaultBranch main`
+
+### Fix 2 — "Lesson mapping" affiché en double sur challenge-1 et challenge-2
+
+Le callout inséré en Passe 3.4 s'écrivait `::: {.callout-note}\n## Lesson mapping\n\n...` — Quarto rendait "Lesson mapping" **à la fois** dans la barre de titre du callout **et** comme H2 dans le body. Doublon visuel.
+
+**Fix :** promouvoir le titre à l'attribut natif Quarto : `::: {.callout-note title="Lesson mapping"}\n...`. Un seul "Lesson mapping" dans la barre de titre, plus de H2 dans le body. Appliqué à `challenge-1` et `challenge-2`.
+
+Leçon : utiliser systématiquement `title="..."` comme attribut Quarto quand un callout a un titre, jamais un H2/H3 interne.
+
+### Fix 3 — Tableau JSON↔Python type mapping collapsed sur une ligne en L17
+
+La cellule 8 de L17 s'écrivait `**JSON ↔ Python type mapping:**| JSON | Python ||------|--------|| `{}` object | `dict` || ...` — tout concaténé sans newlines. Markdown rendait ça comme un paragraphe avec des pipes, pas comme une table.
+
+**Fix :** réécrit avec newlines explicites entre header, séparateur, et chaque data row. La table rend maintenant correctement.
+
+---
+
 ## Étape 4 — Quarto polish (callouts + figs + emoji suite-wide) (2026-12-08)
 
 Trois passes scriptables consolidant l'infrastructure Quarto du site. YAML frontmatter audité : déjà cohérent partout (description + og-image + sentinels), aucune action requise. Labels pour cross-refs non ajoutés : pas de cross-refs existantes dans le texte pour l'instant, à faire au moment où un renvoi sera écrit.
