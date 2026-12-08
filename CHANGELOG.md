@@ -36,6 +36,30 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Passe 3.4bis — pytest + doctest en L09 (2026-12-08)
+
+**Objectif :** combler l'omission `pytest` listée en §2.3 d'`AUDIT.md`. L09 enseigne errors + debugging, pytest = next step naturel. Position : fin de L09, après la section ExceptionGroup de Passe 3.3, avant le learn-block de fin.
+
+**Script :** `scripts/apply_passe_pytest_l09.py` (sentinel `passe-pytest-v1`). Idempotent.
+
+**7 cellules insérées en L09 à pos 61** (juste avant le learn-block / transition-bridge de fin).
+
+### Contenu
+
+- **Intro** : debugging catches errors after they bite, tests catch them before. `pytest` + `doctest` couvrent 95 % des besoins d'un scientifique
+- **`pytest` basics** : conventions de discovery (`test_*.py`, `test_*`, `Test*`) ; `is_prime(n)` + trois fonctions `test_is_prime_*` avec `assert` standard ; appel direct des tests dans le notebook (pytest les découvrirait automatiquement) ; les PASSED imprimés
+- **Quatre idiomes pytest** : plain `assert` (pas de `self.assertEqual` à la `unittest`), `pytest.raises`, `@pytest.mark.parametrize`, fixtures (`tmp_path`, mock HTTP, DB handles). Install `pip install pytest` ou `uv add --dev pytest`, run `pytest -v`
+- **`doctest`** : `>>>` lines dans la docstring exécutées comme tests. `factorial(n)` avec 4 exemples (dont un qui raise `ValueError`), `doctest.testmod(verbose=False)` imprime le bilan `attempted / failed`
+- **Règle d'arbitrage** : `doctest` quand l'exemple *est* la doc (pure math helpers, teaching code) ; `pytest` pour tout le reste. Pour scientifique : doctest sur helpers, pytest + `pytest.approx` sur pipelines numériques, pytest + `tmp_path` sur code I/O
+
+**Validation locale :** `is_prime` correct sur primes ≤ 32, `doctest.testmod` sur `factorial` : 1 attempted, 0 failed.
+
+**Non appliqué :**
+- Retrofit de ~45 exercices existants avec asserts : décision prise de **ne pas faire** (effort haut, payoff bas, frustration potentielle sur bordures et types exacts). Si nécessaire plus tard, c'est une infra (nbgrader / otter-grader) pas des asserts cosmétiques
+- Section fixtures plus profonde : à ajouter si une leçon "Testing pipeline" dédiée émerge
+
+---
+
 ## Passe 3.5' — Modern pandas 2.0+ en L15 (2026-12-08)
 
 **Objectif :** moderniser L15 avec les trois shifts majeurs de pandas 2.0 (avril 2023) listés en §2.3 d'`AUDIT.md` : Copy-on-Write, PyArrow backend, named aggregation. Plus une discipline défensive sur `read_csv` et `to_datetime`.
