@@ -930,7 +930,43 @@ Dependencies: {'numpy': '&gt;=1.24', 'pandas': '&gt;=2.0'}</code></pre>
 </div>
 </div>
 <p>Every Python project you’ll encounter has a <code>pyproject.toml</code> file — it’s where dependencies, build settings, and tool configurations live. Understanding TOML means you can confidently edit project settings and create your own Python packages.Here’s a practical guide for choosing the right format:</p>
-<p><strong>When to use which format:</strong>| Format | Best For | Comments? | Human-Friendly? ||——–|———-|———–|—————–|| <strong>JSON</strong> | API data, data exchange | No | Medium || <strong>CSV</strong> | Tabular data, spreadsheets | No | Yes || <strong>YAML</strong> | Config files, CI/CD | Yes | Very || <strong>TOML</strong> | Python project config | Yes | Very |</p>
+<p><strong>When to use which format:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Best For</th>
+<th>Comments?</th>
+<th>Human-Friendly?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>JSON</strong></td>
+<td>API data, data exchange</td>
+<td>No</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td><strong>CSV</strong></td>
+<td>Tabular data, spreadsheets</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>YAML</strong></td>
+<td>Config files, CI/CD</td>
+<td>Yes</td>
+<td>Very</td>
+</tr>
+<tr class="even">
+<td><strong>TOML</strong></td>
+<td>Python project config</td>
+<td>Yes</td>
+<td>Very</td>
+</tr>
+</tbody>
+</table>
 <p>Now that you know how to read and write structured data in multiple formats, let’s tackle the most exciting part of this lecture: fetching data from the internet programmatically. In the real world, data doesn’t just sit in files on your computer — it lives on web servers, and you access it through <strong>APIs</strong>.</p>
 <p><a id="4-fetching-data-from-web-apis"></a></p>
 <div>
