@@ -36,6 +36,35 @@ Format : `## Passe X.Y — Titre (date)` puis table `calepin · cellule · avant
 
 ---
 
+## Session close 2026-12-09
+
+Session de modernisation du contenu close. Tag `post-session-2026-12-09` sur `7414ed1` (origin). 18 passes shippées, 4 fixes visuels, toutes CI vertes, site live propre.
+
+**Bilan :**
+- Cible Python 3.15 effective dans le contenu (match/case, walrus, `|` types, `list[int]`, `functools.cache` + `cached_property`, `breakpoint()`, `raise from`, `ExceptionGroup`, `TaskGroup`, `@dataclass(slots/frozen/kw_only)`, `typing.Self` + `Protocol`, `abc.ABC`, itertools modernes incluant `pairwise` 3.10+ et `batched` 3.12+, pandas 2.0+ CoW + PyArrow + named aggregation, async def / await / asynccontextmanager, pytest + doctest)
+- Fil narratif STEM L10→L12 (trajectoire projectile → convolution+FFT → publication figure)
+- L02 IEEE 754 (lacune "grave pour STEM" du §1.3 de l'audit comblée)
+- L07 LEGB + mutable default + modern type hints + PEP 8 snake_case
+- L09 breakpoint + raise from + ExceptionGroup + pytest + doctest
+- L00 `winget install Git.Git` / `brew install git` / `apt install git-all` / `dnf install git-all` (installation Git couverte)
+- 779 emojis décoratifs purgés (whitelist sémantique 💡 ⚠️ 🔬 ✅ ❗ ❌)
+- Hide output par défaut sur le site
+- 7 callouts Quarto natifs (le design system fancy `banner-*` préservé)
+- 4 figures L12 annotées (label + fig-cap + fig-alt)
+- pyarrow pinned dans requirements.txt
+
+**4 bugs visuels corrigés (post-user-review) :**
+- L04 instructions d'installation Git manquantes
+- "Lesson mapping" dédoublé sur challenges (callout title attribut vs H2 inline)
+- Deux tables markdown collapsed sur une ligne en L17 (JSON type mapping, "When to use which format")
+- h2 auto-counter décoratif qui collait aux titres des sections raw-HTML
+
+**Leçon durable :** `execute-notebooks.yml` (nbconvert) ≠ `publish.yml` (Quarto render). nbconvert ne parse pas les directives Quarto `#|` ni les callouts `:::` — les erreurs YAML / callout / rendu ne surfacent qu'au publish ou en inspection visuelle live. Toujours regarder les DEUX CI, pas juste nbconvert. Documenté dans `~/.claude/projects/C--Users-User-Desktop-CLAUDE-LE-TOUT-Cours-de-python/memory/reference_quarto_content_gotchas.md`.
+
+**Reste ouvert (pas urgent) :** content review manuel navigateur (utilisateur SME, pas scriptable), captions manuelles sur 17 figures L12 déjà alt-taggées, labels `#| label:` pour cross-refs futurs, décisions éditoriales langue / format d'exercices.
+
+---
+
 ## Fix batch 2026-12-08 — L04 install, Lesson mapping dédoublé, JSON table collapsed (2026-12-08)
 
 Trois bugs trouvés en inspection visuelle du site. Fix atomique dans un seul script.
