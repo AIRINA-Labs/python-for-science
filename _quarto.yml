@@ -101,6 +101,7 @@ format:
         - _sass/_progress.scss
         - _sass/_course-map.scss
         - _sass/_mobile.scss
+        - _sass/_enjoliveurs.scss
       light:
         - cosmo
         - _sass/_tokens.scss
@@ -116,6 +117,7 @@ format:
         - _sass/_progress.scss
         - _sass/_course-map.scss
         - _sass/_mobile.scss
+        - _sass/_enjoliveurs.scss
     css: []
     include-after-body:
       - assets/site-include.html

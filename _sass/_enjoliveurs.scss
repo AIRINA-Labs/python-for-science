@@ -1,0 +1,225 @@
+/*-- scss:rules --*/
+/* === Enjoliveurs — editorial-paper flourishes.
+   Isolated partial. Scope:
+     1. drop-cap on lecture openers (mirror of landing-intro)
+     2. ornamental fleurons on section separators + <hr>
+     3. subtle paper grain on body
+     4. hover-lift on currently-flat cards
+     5. soft accent halo on part blocks
+   All effects respect prefers-reduced-motion and keep AA contrast. */
+
+
+/* ---------- 1. Lettrine — extend to lecture openers ----------
+   The landing already drop-caps .landing-intro. We mirror it on
+   .lecture-intro (italic lede at the top of each lecture) so every
+   lecture reads like a chapter opening. Scoped to first-paragraph so
+   late .lecture-intro blocks don't double-cap. */
+.lecture-intro p:first-of-type::first-letter,
+.lecture-intro:first-of-type::first-letter {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-size: 3.2em;
+  line-height: 0.88;
+  float: left;
+  margin: 0.08em 0.14em 0 -0.02em;
+  color: var(--accent);
+  font-style: italic;
+  /* The italic Fraunces baseline sits ~2px low — nudge up so the top
+     of the cap aligns with the cap-height of the surrounding italic
+     lede. */
+  padding-top: 0.04em;
+}
+/* Ignore if lecture-intro itself is a single element (not wrapping p) */
+.lecture-intro:not(:has(p))::first-letter {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-size: 3.2em;
+  line-height: 0.88;
+  float: left;
+  margin: 0.08em 0.14em 0 -0.02em;
+  color: var(--accent);
+  font-style: italic;
+}
+
+
+/* ---------- 2. Fleurons — ornamental separators ----------
+   Two surfaces:
+   (a) .landing-section — top border still runs faintly, but a centered
+       ⁂ in Instrument Serif italic sits on top of it.
+   (b) <hr> inside main.content — replaced visually with a centered
+       asterism. No layout shift (hr keeps its block). */
+
+.landing-section:not(:first-of-type) {
+  position: relative;
+}
+.landing-section:not(:first-of-type)::before {
+  content: "⁂";
+  position: absolute;
+  top: calc(-1 * var(--sp-3));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0 var(--sp-3);
+  font-family: 'Instrument Serif', 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink-mute);
+  letter-spacing: 0.3em;
+  pointer-events: none;
+}
+
+main.content > hr,
+.content > hr {
+  border: 0;
+  height: 1px;
+  background: transparent;
+  text-align: center;
+  margin: var(--sp-7) 0;
+  overflow: visible;
+  position: relative;
+}
+main.content > hr::after,
+.content > hr::after {
+  content: "❦";
+  display: inline-block;
+  font-family: 'Instrument Serif', 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 0;
+  color: var(--accent);
+  opacity: 0.72;
+  background: var(--bg);
+  padding: 0 var(--sp-4);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -0.1em);
+}
+
+
+/* ---------- 3. Paper grain ----------
+   SVG fractal-noise overlay fixed behind everything. Blends via
+   multiply in light mode (darkens micro-pixels on cream to suggest
+   paper fiber), overlay in dark mode (adds high-frequency luminance
+   grain on the deep navy). Opacity kept at 3 % so it reads only as
+   "surface", never as texture. Falls back to no overlay when the
+   browser lacks SVG backgrounds (none in our support matrix).
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Base64 instead of URL-encoded so Quarto's resource scanner does
+     not treat the inner url(#n) fragment as a file path. */
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMDAgMjAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAwLjU1IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=");
+  background-size: 180px 180px;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+:root[data-bs-theme="dark"] body::before {
+  opacity: 0.045;
+  mix-blend-mode: screen;
+}
+/* Remove grain under the hero — it already has its own dot-grid. */
+body:has(.hero) .hero { position: relative; z-index: 1; }
+
+
+/* ---------- 4. Hover-lift on currently-flat cards ----------
+   .cred-card / .resources-col / .cite-block / .curriculum .part lift
+   on hover + focus-within. Small translate-Y, soft accent-tinted
+   shadow — same visual grammar as .start-card and .map-card. */
+
+.credits .cred-card,
+.resources-grid .resources-col,
+.cite-block,
+.curriculum .part {
+  transition:
+    transform    var(--dur-med) var(--ease),
+    border-color var(--dur-med) var(--ease),
+    box-shadow   var(--dur-med) var(--ease);
+}
+.credits .cred-card:hover,
+.credits .cred-card:focus-within,
+.resources-grid .resources-col:hover,
+.resources-grid .resources-col:focus-within,
+.cite-block:hover,
+.cite-block:focus-within,
+.curriculum .part:hover,
+.curriculum .part:focus-within {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--accent) 60%, var(--rule-strong));
+  box-shadow:
+    0 12px 28px -14px var(--accent-glow),
+    var(--shadow-sm);
+}
+
+/* Boot.dev-inspired soft halo on part-block hover — scoped to large
+   wrapper cards, uses the per-part --accent-glow set in _tokens.scss
+   so each lecture family lights up in its own hue (yellow / blue /
+   emerald / violet). Never more intense than 22% alpha → no neon. */
+.curriculum .part {
+  position: relative;
+  isolation: isolate;
+}
+.curriculum .part::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 80% at 50% 0%, var(--accent-glow) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease);
+  z-index: -1;
+}
+.curriculum .part:hover::after,
+.curriculum .part:focus-within::after {
+  opacity: 0.55;
+}
+
+
+/* ---------- 5. hr-less bare separator for lecture pages ----------
+   Lecture H2s already carry their own rhythm — no need to add hr
+   under them. But when a lecture ends and the back-to-TOC banner
+   appears, a small fleuron reads as "end of section". Hook: any
+   .banner-back-to-toc gets a tiny ornament preceding it. */
+.banner-back-to-toc {
+  position: relative;
+  margin-top: var(--sp-7);
+}
+.banner-back-to-toc::before {
+  content: "❧";
+  display: block;
+  text-align: center;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--ink-mute);
+  opacity: 0.6;
+  margin-bottom: var(--sp-4);
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Reduced-motion respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .credits .cred-card,
+  .resources-grid .resources-col,
+  .cite-block,
+  .curriculum .part {
+    transition: none;
+  }
+  .credits .cred-card:hover,
+  .resources-grid .resources-col:hover,
+  .cite-block:hover,
+  .curriculum .part:hover {
+    transform: none;
+  }
+  .curriculum .part::after { transition: none; }
+}
