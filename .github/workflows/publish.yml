@@ -18,14 +18,6 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          # Pinned 2026-12-17: Quarto 1.8.27 escapes raw <div> banners
-          # inside notebook markdown cells when preceded by a raw cell
-          # with raw_mimetype: text/restructuredtext (cell 0 of every
-          # lecture). Latest 1.5.x series has been stable for this book
-          # format. Bump only after confirming a full local render of
-          # all 24 notebooks shows no escaped HTML.
-          version: 1.5.57
 
       - name: Render and publish to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2
