@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
+<meta name="description" content="CSV, JSON, Parquet; requests, REST APIs, rate limits, authentication. Get data into your Python pipeline from any source.">
 
-<title>```{=rst} – PyPro-SCiDaS</title>
+<title>Lecture 17 — Data formats and APIs – PyPro-SCiDaS</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -22,8 +28,9 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -34,7 +41,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -68,17 +75,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../supplements/lab-prerequisites.html" rel="next">
 <link href="../lectures/16-decorators.html" rel="prev">
 <link href="../favicon.svg" rel="icon" type="image/svg+xml">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark.min.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-411862dae69bdc1c2ae0bf1db1433b1e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-70099401d416d1275aa71a397db00267.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -121,31 +130,197 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 
 
-<meta property="og:title" content="```{=rst} – PyPro-SCiDaS">
+<meta property="og:title" content="Lecture 17 — Data formats and APIs – PyPro-SCiDaS">
 <meta property="og:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 <meta property="og:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-17.png">
 <meta property="og:site_name" content="PyPro-SCiDaS">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:width" content="2400">
-<meta name="twitter:title" content=" – PyPro-SCiDaS">
+<meta name="twitter:title" content="Lecture 17 — Data formats and APIs – PyPro-SCiDaS">
 <meta name="twitter:description" content="A hands-on, 18-lecture course on Python for scientific computing and data analysis — from the shell through NumPy, Matplotlib, Pandas, OOP, decorators, and HTTP APIs.">
 <meta name="twitter:image" content="https://airina-labs.github.io/python-for-science/assets/og/lec-17.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image-height" content="1260">
-<meta name="twitter:image-width" content="2400">
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/17-data-apis.html"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/17-data-apis.html"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -156,13 +331,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">PyPro-SCiDaS</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/AIRINA-Labs/python-for-science" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -190,13 +365,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Foundations</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/00-shell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 0 — The shell</span></a>
@@ -226,13 +398,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Core language</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Core language</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/05-containers.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 5 — Iterable objects and containers</span></a>
@@ -262,13 +431,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Scientific stack</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Scientific stack</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/10-numpy-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 10 — NumPy, part 1</span></a>
@@ -288,13 +454,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced Python</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Advanced Python</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/13-oop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture 13 — Object-Oriented programming</span></a>
@@ -324,13 +487,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Supplements</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Supplements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../supplements/lab-prerequisites.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prerequisites</span></a>
@@ -369,30 +529,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#pypro-description-v1" id="toc-pypro-description-v1" class="nav-link active" data-scroll-target="#pypro-description-v1">pypro-description-v1</a></li>
-  <li><a href="#og-image-v1" id="toc-og-image-v1" class="nav-link" data-scroll-target="#og-image-v1">og-image-v1</a>
-  <ul class="collapse">
-  <li><a href="#bonus-async-io-with-asyncio.taskgroup-python-3.11" id="toc-bonus-async-io-with-asyncio.taskgroup-python-3.11" class="nav-link" data-scroll-target="#bonus-async-io-with-asyncio.taskgroup-python-3.11">Bonus — Async I/O with <code>asyncio.TaskGroup</code> (Python 3.11+)</a></li>
+  <li><a href="#bonus-async-io-with-asyncio.taskgroup-python-3.11" id="toc-bonus-async-io-with-asyncio.taskgroup-python-3.11" class="nav-link active" data-scroll-target="#bonus-async-io-with-asyncio.taskgroup-python-3.11">Bonus — Async I/O with <code>asyncio.TaskGroup</code> (Python 3.11+)</a></li>
   <li><a href="#async-with-and-asynccontextmanager" id="toc-async-with-and-asynccontextmanager" class="nav-link" data-scroll-target="#async-with-and-asynccontextmanager"><code>async with</code> and <code>@asynccontextmanager</code></a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><!-- batch1:appendix-header-17-data-apis-v1 --></a></li>
   <li><a href="#appendix-material-added-in-editorial-pass" id="toc-appendix-material-added-in-editorial-pass" class="nav-link" data-scroll-target="#appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</a>
   <ul class="collapse">
   <li><a href="#authentication-with-bearer-tokens" id="toc-authentication-with-bearer-tokens" class="nav-link" data-scroll-target="#authentication-with-bearer-tokens">Authentication with bearer tokens</a></li>
   <li><a href="#rate-limits-and-exponential-backoff" id="toc-rate-limits-and-exponential-backoff" class="nav-link" data-scroll-target="#rate-limits-and-exponential-backoff">Rate limits and exponential backoff</a></li>
   </ul></li>
-  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/AIRINA-Labs/python-for-science/blob/main/lectures/17-data-apis.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/AIRINA-Labs/python-for-science/blob/main/lectures/17-data-apis.ipynb" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/17-data-apis.html"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/13-oop.html">Advanced Python</a></li><li class="breadcrumb-item"><a href="../lectures/17-data-apis.html"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">```{=rst}</span></h1>
+<h1 class="title"><span class="chapter-title">Lecture 17 — Data formats and APIs</span></h1>
 </div>
 
 
@@ -409,88 +567,126 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="pypro-description-v1" class="level1">
-<h1>pypro-description-v1</h1>
-</section>
-<section id="og-image-v1" class="level1">
-<h1>og-image-v1</h1>
-<p>description: “CSV, JSON, Parquet; requests, REST APIs, rate limits, authentication. Get data into your Python pipeline from any source.” image: ../assets/og/lec-17.png —</p>
-<pre><code>
-
-# Lecture 17 — Data formats and APIs
-
-&lt;!-- executed-badge-v1 --&gt;
-&lt;div class="executed-badge" title="Every number, plot, and DataFrame on this page is the direct output of the code above it."&gt;
-  &lt;span class="eb-dot" aria-hidden="true"&gt;●&lt;/span&gt;
-  &lt;span class="eb-text"&gt;All outputs below are real&lt;/span&gt;
-  &lt;a class="eb-link" href="https://github.com/AIRINA-Labs/python-for-science#readme"&gt;clone the repo &amp;rarr;&lt;/a&gt;
-&lt;/div&gt;
-
-&lt;!-- lecture-intro-v1 --&gt;
-&lt;div class="lecture-intro"&gt;
-
-How data gets into your Python session from the world. File formats (`csv`, `json`, Parquet) and HTTP APIs (`requests`, REST patterns, rate limits, authentication) — the last mile between an external source and the array or `DataFrame` you actually want.
-
-&lt;/div&gt;
-
-&lt;!-- learn-list-v1 --&gt;
-&lt;div class="learn-block"&gt;&lt;p class="learn-heading"&gt;What you’ll learn&lt;/p&gt;&lt;ul class="learn-list"&gt;&lt;li&gt;Read and write &lt;strong&gt;JSON&lt;/strong&gt; data — the universal data exchange format&lt;/li&gt;&lt;li&gt;Work with &lt;strong&gt;CSV&lt;/strong&gt; files using Python's built-in &lt;code&gt;csv&lt;/code&gt; module&lt;/li&gt;&lt;li&gt;Understand &lt;strong&gt;YAML&lt;/strong&gt; and &lt;strong&gt;TOML&lt;/strong&gt; configuration formats&lt;/li&gt;&lt;li&gt;Fetch data from &lt;strong&gt;web APIs&lt;/strong&gt; using the &lt;code&gt;requests&lt;/code&gt; library&lt;/li&gt;&lt;li&gt;Parse and process real-world API responses for data analysis&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-
-&lt;!-- toc-nested-v1 --&gt;
-&lt;nav class="toc-block" aria-label="On this page"&gt;
-&lt;p class="toc-heading"&gt;In this lecture&lt;/p&gt;
-&lt;ol class="toc-list"&gt;
-&lt;li&gt;&lt;a href="#1-json-javascript-object-notation"&gt;JSON — JavaScript object notation&lt;/a&gt;
-&lt;li&gt;&lt;a href="#2-csv-comma-separated-values"&gt;CSV — Comma-Separated values&lt;/a&gt;
-&lt;li&gt;&lt;a href="#3-configuration-formats-yaml-toml"&gt;Configuration formats: YAML &amp; TOML&lt;/a&gt;
-&lt;li&gt;&lt;a href="#4-fetching-data-from-web-apis"&gt;Fetching data from web APIs&lt;/a&gt;
-&lt;li&gt;&lt;a href="#5-from-api-to-analysis-the-data-pipeline"&gt;From API to analysis: The data pipeline&lt;/a&gt;
-&lt;li&gt;&lt;a href="#6-practice-exercises"&gt;Practice exercises&lt;/a&gt;
-&lt;li&gt;&lt;a href="#key-takeaways"&gt; Key takeaways&lt;/a&gt;
-&lt;/li&gt;
-&lt;/ol&gt;&lt;/nav&gt;
-
-
-
-&lt;div&gt;&lt;a href="#table-of-contents"&gt;↑ Back to TOC&lt;/a&gt;&lt;/div&gt;
-
-&lt;a id="1-json-javascript-object-notation"&gt;&lt;/a&gt;
-
-&lt;div&gt;&lt;h2&gt;JSON — JavaScript object notation&lt;/h2&gt;&lt;p&gt;JSON is the lingua franca of data exchange on the web. Every API you'll ever use speaks JSON. It maps directly to Python's dictionaries and lists, making it intuitive to work with.&lt;/p&gt;&lt;/div&gt;
-
-**JSON ↔ Python type mapping:**
-
-| JSON | Python |
-|------|--------|
-| `{}` object | `dict` |
-| `[]` array | `list` |
-| `"string"` | `str` |
-| `123` / `3.14` | `int` / `float` |
-| `true` / `false` | `True` / `False` |
-| `null` | `None` |
-
-The mapping is almost one-to-one, which is why JSON feels so natural in Python. The `json` module in Python's standard library handles all the conversion automatically. Let's start with the two most common operations: **serialization** (Python → JSON string) and **deserialization** (JSON string → Python):
-
-::: {#6f4c04ee .cell execution='{"iopub.execute_input":"2026-12-02T21:21:12.987409Z","iopub.status.busy":"2026-12-02T21:21:12.986414Z","iopub.status.idle":"2026-12-02T21:21:13.029041Z","shell.execute_reply":"2026-12-02T21:21:13.018503Z"}' execution_count=1}
-``` {.python .cell-code}
-import json
-
-# Python dict -&gt; JSON string
-data = {
-    "name": "Alice",
-    "age": 28,
-    "languages": ["Python", "R", "Julia"],
-    "is_student": False,
-    "address": {
-        "city": "Dakar",
-        "country": "Senegal"
-    }
-}
-
-json_string = json.dumps(data, indent=2)
-print(json_string)
-print(f"\nType: {type(json_string)}")  # str
-</code></pre>
+<!-- executed-badge-v1 -->
+<div class="executed-badge" title="Every number, plot, and DataFrame on this page is the direct output of the code above it.">
+<span class="eb-dot" aria-hidden="true">●</span> <span class="eb-text">All outputs below are real</span> <a class="eb-link" href="https://github.com/AIRINA-Labs/python-for-science#readme">clone the repo →</a>
+</div>
+<!-- lecture-intro-v1 -->
+<div class="lecture-intro">
+<p>How data gets into your Python session from the world. File formats (<code>csv</code>, <code>json</code>, Parquet) and HTTP APIs (<code>requests</code>, REST patterns, rate limits, authentication) — the last mile between an external source and the array or <code>DataFrame</code> you actually want.</p>
+</div>
+<!-- learn-list-v1 -->
+<div class="learn-block">
+<p class="learn-heading">
+What you’ll learn
+</p>
+<ul class="learn-list">
+<li>
+Read and write <strong>JSON</strong> data — the universal data exchange format
+</li>
+<li>
+Work with <strong>CSV</strong> files using Python’s built-in <code>csv</code> module
+</li>
+<li>
+Understand <strong>YAML</strong> and <strong>TOML</strong> configuration formats
+</li>
+<li>
+Fetch data from <strong>web APIs</strong> using the <code>requests</code> library
+</li>
+<li>
+Parse and process real-world API responses for data analysis
+</li>
+</ul>
+</div>
+<!-- toc-nested-v1 -->
+<nav class="toc-block" aria-label="On this page">
+<p class="toc-heading">
+In this lecture
+</p>
+<ol class="toc-list">
+<li>
+<a href="#1-json-javascript-object-notation">JSON — JavaScript object notation</a>
+</li><li>
+<a href="#2-csv-comma-separated-values">CSV — Comma-Separated values</a>
+</li><li>
+<a href="#3-configuration-formats-yaml-toml">Configuration formats: YAML &amp; TOML</a>
+</li><li>
+<a href="#4-fetching-data-from-web-apis">Fetching data from web APIs</a>
+</li><li>
+<a href="#5-from-api-to-analysis-the-data-pipeline">From API to analysis: The data pipeline</a>
+</li><li>
+<a href="#6-practice-exercises">Practice exercises</a>
+</li><li>
+<a href="#key-takeaways"> Key takeaways</a>
+</li>
+</ol>
+</nav>
+<div>
+<a href="#table-of-contents">↑ Back to TOC</a>
+</div>
+<p><a id="1-json-javascript-object-notation"></a></p>
+<div>
+<h2 class="anchored">
+JSON — JavaScript object notation
+</h2>
+<p>
+JSON is the lingua franca of data exchange on the web. Every API you’ll ever use speaks JSON. It maps directly to Python’s dictionaries and lists, making it intuitive to work with.
+</p>
+</div>
+<p><strong>JSON ↔︎ Python type mapping:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>JSON</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{}</code> object</td>
+<td><code>dict</code></td>
+</tr>
+<tr class="even">
+<td><code>[]</code> array</td>
+<td><code>list</code></td>
+</tr>
+<tr class="odd">
+<td><code>"string"</code></td>
+<td><code>str</code></td>
+</tr>
+<tr class="even">
+<td><code>123</code> / <code>3.14</code></td>
+<td><code>int</code> / <code>float</code></td>
+</tr>
+<tr class="odd">
+<td><code>true</code> / <code>false</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr>
+<tr class="even">
+<td><code>null</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>The mapping is almost one-to-one, which is why JSON feels so natural in Python. The <code>json</code> module in Python’s standard library handles all the conversion automatically. Let’s start with the two most common operations: <strong>serialization</strong> (Python → JSON string) and <strong>deserialization</strong> (JSON string → Python):</p>
+<div id="6f4c04ee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:12.987409Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:12.986414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.029041Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.018503Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Python dict -&gt; JSON string</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"name"</span>: <span class="st">"Alice"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"age"</span>: <span class="dv">28</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"languages"</span>: [<span class="st">"Python"</span>, <span class="st">"R"</span>, <span class="st">"Julia"</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"is_student"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"address"</span>: {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"city"</span>: <span class="st">"Dakar"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"country"</span>: <span class="st">"Senegal"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>json_string <span class="op">=</span> json.dumps(data, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json_string)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Type: </span><span class="sc">{</span><span class="bu">type</span>(json_string)<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># str</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{
   "name": "Alice",
@@ -509,15 +705,15 @@ print(f"\nType: {type(json_string)}")  # str
 
 Type: &lt;class 'str'&gt;</code></pre>
 </div>
-<p>:::</p>
+</div>
 <p><code>json.dumps()</code> converted our Python dictionary into a formatted JSON string. Notice how Python’s <code>False</code> became JSON’s <code>false</code>, and nested structures (the address dict, the languages list) are preserved perfectly. The <code>indent=2</code> parameter makes the output human-readable — without it, everything would be on one line.Now let’s go the other direction — parsing a JSON string back into Python objects:</p>
-<div id="4fe16905" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.042466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.041100Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.059045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.052041Z&quot;}" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># JSON string -&gt; Python dict</span></span>
+<div id="4fe16905" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.042466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.041100Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.059045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.052041Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># JSON string -&gt; Python dict</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>parsed <span class="op">=</span> json.loads(json_string)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Name: </span><span class="sc">{</span>parsed[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"First language: </span><span class="sc">{</span>parsed[<span class="st">'languages'</span>][<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"City: </span><span class="sc">{</span>parsed[<span class="st">'address'</span>][<span class="st">'city'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Type: </span><span class="sc">{</span><span class="bu">type</span>(parsed)<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># dict</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Type: </span><span class="sc">{</span><span class="bu">type</span>(parsed)<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># dict</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Name: Alice
 First language: Python
@@ -526,8 +722,8 @@ Type: &lt;class 'dict'&gt;</code></pre>
 </div>
 </div>
 <p>Once parsed, the JSON data becomes regular Python objects — you navigate it with standard dictionary indexing and list slicing. This is the core workflow for working with API data: receive JSON, parse it, extract what you need.In practice, you’ll often read JSON from files rather than strings:</p>
-<div id="c4a01ed6" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.068306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.067248Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.099540Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.097872Z&quot;}" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading and writing JSON files</span></span>
+<div id="c4a01ed6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.068306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.067248Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.099540Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.097872Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading and writing JSON files</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Write to file</span></span>
@@ -541,7 +737,7 @@ Type: &lt;class 'dict'&gt;</code></pre>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Loaded: </span><span class="sc">{</span>loaded[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss"> from </span><span class="sc">{</span>loaded[<span class="st">'address'</span>][<span class="st">'city'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>os.remove(<span class="st">"sample_data.json"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>os.remove(<span class="st">"sample_data.json"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Written: sample_data.json
 Loaded: Alice from Dakar</code></pre>
@@ -561,8 +757,8 @@ Note
 </div>
 </div>
 <p>What happens when your Python data contains types that JSON doesn’t support — like <code>datetime</code> objects, <code>set</code>s, or custom classes? By default, <code>json.dumps()</code> raises a <code>TypeError</code>. You can solve this with a custom encoder:</p>
-<div id="a74dc46b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.107505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.106564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.125230Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.123632Z&quot;}" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Handling special cases: dates, sets, custom objects</span></span>
+<div id="a74dc46b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.107505Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.106564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.125230Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.123632Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Handling special cases: dates, sets, custom objects</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DateEncoder(json.JSONEncoder):</span>
@@ -577,7 +773,7 @@ Note
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"date"</span>: datetime(<span class="dv">2025</span>, <span class="dv">11</span>, <span class="dv">15</span>, <span class="dv">14</span>, <span class="dv">30</span>),</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tags"</span>: [<span class="st">"python"</span>, <span class="st">"data-science"</span>]</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(event, cls<span class="op">=</span>DateEncoder, indent<span class="op">=</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(event, cls<span class="op">=</span>DateEncoder, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{
   "name": "Python Workshop",
@@ -594,15 +790,15 @@ Note
 </div>
 <p><a id="2-csv-comma-separated-values"></a></p>
 <div>
-<h2 class="anchored" data-anchor-id="og-image-v1">
+<h2 class="anchored">
 CSV — Comma-Separated values
 </h2>
 <p>
 CSV is the simplest tabular data format — just rows of values separated by commas (or other delimiters). While <a href="15-pandas.html">Pandas</a> is the best tool for heavy CSV work, Python’s built-in <code>csv</code> module is lightweight, dependency-free, and perfect for quick tasks.
 </p>
 </div>
-<div id="6e7f5867" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.133798Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.132755Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.152703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.151050Z&quot;}" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, os</span>
+<div id="6e7f5867" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.133798Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.132755Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.152703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.151050Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, os</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Writing CSV</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [</span>
@@ -616,18 +812,18 @@ CSV is the simplest tabular data format — just rows of values separated by com
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>[<span class="st">"name"</span>, <span class="st">"age"</span>, <span class="st">"grade"</span>])</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    writer.writeheader()</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    writer.writerows(students)</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Written: students.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Written: students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Written: students.csv</code></pre>
 </div>
 </div>
 <p><code>DictWriter</code> is especially convenient because you work with dictionaries — each row is a <code>{column: value}</code> mapping, so your code reads naturally. The <code>fieldnames</code> parameter controls the column order.Now let’s read the data back using the mirror class, <code>DictReader</code>:</p>
-<div id="aff349b7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.160571Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.159115Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.190630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.188691Z&quot;}" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading CSV</span></span>
+<div id="aff349b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.160571Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.159115Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.190630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.188691Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading CSV</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"students.csv"</span>, <span class="st">"r"</span>) <span class="im">as</span> f:</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    reader <span class="op">=</span> csv.DictReader(f)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> reader:</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>row[<span class="st">'name'</span>]<span class="sc">:&gt;10}</span><span class="ss"> | Age </span><span class="sc">{</span>row[<span class="st">'age'</span>]<span class="sc">}</span><span class="ss"> | Grade: </span><span class="sc">{</span>row[<span class="st">'grade'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>row[<span class="st">'name'</span>]<span class="sc">:&gt;10}</span><span class="ss"> | Age </span><span class="sc">{</span>row[<span class="st">'age'</span>]<span class="sc">}</span><span class="ss"> | Grade: </span><span class="sc">{</span>row[<span class="st">'grade'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Alice | Age 22 | Grade: A
        Bob | Age 24 | Grade: B+
@@ -636,8 +832,8 @@ CSV is the simplest tabular data format — just rows of values separated by com
 </div>
 </div>
 <p><code>DictReader</code> automatically uses the first row as column headers and returns each subsequent row as a dictionary. This is the recommended approach for most CSV work.For simpler needs (or when you want raw list access), the basic <code>csv.reader</code> returns each row as a list:</p>
-<div id="96aace94" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.200153Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.199236Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.215161Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.209218Z&quot;}">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<div id="96aace94" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.200153Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.199236Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.215161Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.209218Z&quot;}}">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading with the basic csv.reader (returns lists)</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"students.csv"</span>, <span class="st">"r"</span>) <span class="im">as</span> f:</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    reader <span class="op">=</span> csv.reader(f)</span>
@@ -646,7 +842,7 @@ CSV is the simplest tabular data format — just rows of values separated by com
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> reader:</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(row)</span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>os.remove(<span class="st">"students.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>os.remove(<span class="st">"students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -673,8 +869,8 @@ Configuration formats: YAML &amp; TOML
 While JSON is great for data exchange, it’s not ideal for human-written configuration files (no comments, strict syntax). YAML and TOML are designed for exactly this use case.
 </p>
 </div>
-<div id="16657ccf" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.223386Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.222565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.376231Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.374215Z&quot;}" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YAML example (requires: pip install pyyaml)</span></span>
+<div id="16657ccf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.223386Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.222565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.376231Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.374215Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YAML example (requires: pip install pyyaml)</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> yaml</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>config_yaml <span class="op">=</span> <span class="st">"""</span></span>
@@ -695,7 +891,7 @@ While JSON is great for data exchange, it’s not ideal for human-written config
 <span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>config <span class="op">=</span> yaml.safe_load(config_yaml)</span>
 <span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DB Host: </span><span class="sc">{</span>config[<span class="st">'database'</span>][<span class="st">'host'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Beta users: </span><span class="sc">{</span>config[<span class="st">'features'</span>][<span class="st">'beta_users'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Type: </span><span class="sc">{</span><span class="bu">type</span>(config)<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># dict</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Type: </span><span class="sc">{</span><span class="bu">type</span>(config)<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># dict</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>DB Host: localhost
 Beta users: ['alice', 'bob']
@@ -703,8 +899,8 @@ Type: &lt;class 'dict'&gt;</code></pre>
 </div>
 </div>
 <p>YAML’s strength is readability — it uses indentation (like Python!) to represent structure, supports comments with <code>#</code>, and avoids the noise of curly braces and quotes. It’s the standard format for Docker Compose files, GitHub Actions workflows, and Kubernetes configurations.TOML is a newer alternative that’s become Python’s standard for project configuration:</p>
-<div id="1c5f9428" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.383958Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.383013Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.425954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.424554Z&quot;}" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># TOML — Python 3.11+ has it built in!</span></span>
+<div id="1c5f9428" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.383958Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.383013Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:13.425954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:13.424554Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># TOML — Python 3.11+ has it built in!</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># For older Python: pip install tomli</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tomllib  <span class="co"># Python 3.11+ ships this as standard library</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -727,7 +923,7 @@ Type: &lt;class 'dict'&gt;</code></pre>
 <span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
 <span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>config <span class="op">=</span> tomllib.loads(toml_string)</span>
 <span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Project: </span><span class="sc">{</span>config[<span class="st">'project'</span>][<span class="st">'name'</span>]<span class="sc">}</span><span class="ss"> v</span><span class="sc">{</span>config[<span class="st">'project'</span>][<span class="st">'version'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Dependencies: </span><span class="sc">{</span>config[<span class="st">'project'</span>][<span class="st">'dependencies'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Dependencies: </span><span class="sc">{</span>config[<span class="st">'project'</span>][<span class="st">'dependencies'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Project: my-app v1.0.0
 Dependencies: {'numpy': '&gt;=1.24', 'pandas': '&gt;=2.0'}</code></pre>
@@ -781,8 +977,8 @@ Fetching data from web APIs
 An API (Application Programming Interface) lets your Python code talk to web services and retrieve data programmatically. Most modern APIs return JSON. The <code>requests</code> library makes HTTP calls simple and intuitive.
 </p>
 </div>
-<div id="1c809b8b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.433977Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.433207Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:15.467928Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:15.466007Z&quot;}" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install if needed: pip install requests</span></span>
+<div id="1c809b8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:13.433977Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:13.433207Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:15.467928Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:15.466007Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install if needed: pip install requests</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># GET request — fetch data from a free public API</span></span>
@@ -794,7 +990,7 @@ An API (Application Programming Interface) lets your Python code talk to web ser
 <span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>user <span class="op">=</span> response.json()  <span class="co"># Automatically converts JSON -&gt; dict</span></span>
 <span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">User: </span><span class="sc">{</span>user[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Email: </span><span class="sc">{</span>user[<span class="st">'email'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"City: </span><span class="sc">{</span>user[<span class="st">'address'</span>][<span class="st">'city'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"City: </span><span class="sc">{</span>user[<span class="st">'address'</span>][<span class="st">'city'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Status code: 200
 Content type: application/json; charset=utf-8
@@ -805,13 +1001,13 @@ City: Gwenborough</code></pre>
 </div>
 </div>
 <p>Let’s break down what happened:1. <code>requests.get(url)</code> sent an HTTP GET request to the server (like typing the URL in a browser)2. The server responded with a <strong>status code</strong> (200 = success) and <strong>JSON data</strong>3. <code>response.json()</code> parsed the JSON into a Python dictionary — the same <code>json.loads()</code> we learned earlier, but built into the response objectThe <code>params</code> argument lets you add query parameters (like filters) to your request:</p>
-<div id="8d55a773" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:15.477470Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:15.476247Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:16.738745Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:16.737420Z&quot;}" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetching a list of items</span></span>
+<div id="8d55a773" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:15.477470Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:15.476247Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:16.738745Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:16.737420Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetching a list of items</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(<span class="st">"https://jsonplaceholder.typicode.com/posts"</span>, params<span class="op">=</span>{<span class="st">"userId"</span>: <span class="dv">1</span>})</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>posts <span class="op">=</span> response.json()</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"User 1 has </span><span class="sc">{</span><span class="bu">len</span>(posts)<span class="sc">}</span><span class="ss"> posts:</span><span class="ch">\n</span><span class="ss">"</span>)</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> post <span class="kw">in</span> posts[:<span class="dv">3</span>]:</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  [</span><span class="sc">{</span>post[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">] </span><span class="sc">{</span>post[<span class="st">'title'</span>][:<span class="dv">50</span>]<span class="sc">}</span><span class="ss">..."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  [</span><span class="sc">{</span>post[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">] </span><span class="sc">{</span>post[<span class="st">'title'</span>][:<span class="dv">50</span>]<span class="sc">}</span><span class="ss">..."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>User 1 has 10 posts:
 
@@ -834,8 +1030,8 @@ Note
 </div>
 </div>
 <p>In production code, you should <em>always</em> handle potential errors — the server might be down, the network might be slow, or the URL might be wrong. Here’s a robust pattern using the techniques from <a href="09-errors-debugging.html">Lecture 9 (Error Handling)</a>:</p>
-<div id="73f087a7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:16.746638Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:16.745806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:19.702738Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:19.700218Z&quot;}" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Robust API calls with error handling</span></span>
+<div id="73f087a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:16.746638Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:16.745806Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:19.702738Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:19.700218Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Robust API calls with error handling</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fetch_json(url, params<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Fetch JSON from a URL with error handling."""</span></span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
@@ -855,7 +1051,7 @@ Note
 <span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> data:</span>
 <span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Todo: </span><span class="sc">{</span>data[<span class="st">'title'</span>]<span class="sc">}</span><span class="ss"> (completed: </span><span class="sc">{</span>data[<span class="st">'completed'</span>]<span class="sc">}</span><span class="ss">)"</span>)</span>
 <span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>fetch_json(<span class="st">"https://jsonplaceholder.typicode.com/invalid_endpoint"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>fetch_json(<span class="st">"https://jsonplaceholder.typicode.com/invalid_endpoint"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Todo: delectus aut autem (completed: False)
 HTTP error: 404 Client Error: Not Found for url: https://jsonplaceholder.typicode.com/invalid_endpoint</code></pre>
@@ -871,8 +1067,8 @@ From API to analysis: The data pipeline
 The real power comes from combining APIs with the tools you’ve learned. Let’s fetch data from an API and analyze it with <a href="15-pandas.html">Pandas</a>.
 </p>
 </div>
-<div id="62916072" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:19.713298Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:19.712336Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:24.208045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:24.205327Z&quot;}" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div id="62916072" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:19.713298Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:19.712336Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:24.208045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:24.205327Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch all todos from the API</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>todos <span class="op">=</span> fetch_json(<span class="st">"https://jsonplaceholder.typicode.com/todos"</span>)</span>
@@ -887,7 +1083,7 @@ The real power comes from combining APIs with the tools you’ve learned. Let’
 <span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> df.groupby(<span class="st">"userId"</span>)[<span class="st">"completed"</span>].agg([<span class="st">"sum"</span>, <span class="st">"count"</span>])</span>
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    summary[<span class="st">"completion_rate"</span>] <span class="op">=</span> (summary[<span class="st">"sum"</span>] <span class="op">/</span> summary[<span class="st">"count"</span>] <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
 <span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    summary.columns <span class="op">=</span> [<span class="st">"Completed"</span>, <span class="st">"Total"</span>, <span class="st">"Rate (%)"</span>]</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(summary)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Shape: (200, 4)
 
@@ -915,8 +1111,8 @@ userId
 </div>
 </div>
 <p>In just a few lines, we went from a URL to a fully analyzed DataFrame with summary statistics. This is the <strong>data pipeline</strong> pattern you’ll use constantly:<strong>API → JSON → DataFrame → Analysis → Insights</strong>Real-world APIs often return data in pages. Here’s how to fetch and combine multiple pages:</p>
-<div id="372ed088" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:24.216268Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:24.215149Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.739653Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.737928Z&quot;}" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetching multiple pages of data</span></span>
+<div id="372ed088" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:24.216268Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:24.215149Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.739653Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.737928Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetching multiple pages of data</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>all_comments <span class="op">=</span> []</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> post_id <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):  <span class="co"># First 5 posts</span></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    comments <span class="op">=</span> fetch_json(</span>
@@ -932,7 +1128,7 @@ userId
 <span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Sample email domains:"</span>)</span>
 <span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>df_comments[<span class="st">"domain"</span>] <span class="op">=</span> df_comments[<span class="st">"email"</span>].<span class="bu">str</span>.split(<span class="st">"@"</span>).<span class="bu">str</span>[<span class="dv">1</span>]</span>
-<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_comments[<span class="st">"domain"</span>].value_counts().head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_comments[<span class="st">"domain"</span>].value_counts().head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fetched 25 comments across 5 posts
 
@@ -948,13 +1144,13 @@ althea.biz      1
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled" title="In scientific computing">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-In scientific computing
+<span class="screen-reader-only">Tip</span>In scientific computing
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -970,7 +1166,7 @@ In scientific computing
 <p>The HTTP fetches above are <strong>sequential</strong> : each <code>requests.get(url)</code> blocks the interpreter until the response comes back. If you need to fetch 20 URLs, the total wall time is roughly 20 × (network latency), even though your CPU is idle 99 % of the time.</p>
 <p><code>asyncio</code> solves this. Async functions (<code>async def</code>) can <strong>yield control</strong> at every <code>await</code> point, letting the event loop run other coroutines in parallel while they wait on I/O. This is not threading — there is still one thread — but it eliminates the dead time of blocking I/O calls. Essential when you are I/O-bound (network, disk, subprocess).</p>
 <div id="2f4287c33466" class="cell">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> asyncio</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> asyncio</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> time <span class="im">import</span> perf_counter</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> fetch(url: <span class="bu">str</span>, delay: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
@@ -997,10 +1193,10 @@ In scientific computing
 <span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> perf_counter()</span>
 <span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>seq_results <span class="op">=</span> <span class="cf">await</span> sequential()</span>
 <span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>t_seq <span class="op">=</span> perf_counter() <span class="op">-</span> t0</span>
-<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'sequential : </span><span class="sc">{</span>t_seq<span class="sc">:.2f}</span><span class="ss">s  (= sum of delays)'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'sequential : </span><span class="sc">{</span>t_seq<span class="sc">:.2f}</span><span class="ss">s  (= sum of delays)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="7bbfdc064f3b" class="cell">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Concurrent : TaskGroup (Python 3.11+) ---</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Concurrent : TaskGroup (Python 3.11+) ---</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> concurrent_taskgroup():</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">with</span> asyncio.TaskGroup() <span class="im">as</span> tg:</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>        tasks <span class="op">=</span> [tg.create_task(fetch(u, d)) <span class="cf">for</span> u, d <span class="kw">in</span> urls]</span>
@@ -1011,7 +1207,7 @@ In scientific computing
 <span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>concurrent_results <span class="op">=</span> <span class="cf">await</span> concurrent_taskgroup()</span>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>t_conc <span class="op">=</span> perf_counter() <span class="op">-</span> t0</span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'concurrent : </span><span class="sc">{</span>t_conc<span class="sc">:.2f}</span><span class="ss">s  (= max of delays)'</span>)</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'speedup    : </span><span class="sc">{</span>t_seq <span class="op">/</span> t_conc<span class="sc">:.1f}</span><span class="ss">x'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'speedup    : </span><span class="sc">{</span>t_seq <span class="op">/</span> t_conc<span class="sc">:.1f}</span><span class="ss">x'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Three rules that cover the common cases :</p>
 <ul>
@@ -1023,7 +1219,7 @@ In scientific computing
 <section id="async-with-and-asynccontextmanager" class="level2">
 <h2 class="anchored" data-anchor-id="async-with-and-asynccontextmanager"><code>async with</code> and <code>@asynccontextmanager</code></h2>
 <p>Just as <code>with</code> scopes a synchronous resource via <code>__enter__</code> / <code>__exit__</code>, <code>async with</code> scopes an <strong>async</strong> resource via <code>__aenter__</code> / <code>__aexit__</code>. <code>@contextlib.asynccontextmanager</code> lets you build one from a generator, mirroring <code>@contextmanager</code>.</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> asynccontextmanager</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> contextlib <span class="im">import</span> asynccontextmanager</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> aiohttp</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="at">@asynccontextmanager</span></span>
@@ -1036,7 +1232,7 @@ In scientific computing
 <span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">with</span> api_session(<span class="st">"https://api.example.com"</span>) <span class="im">as</span> session:</span>
 <span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">async</span> <span class="cf">with</span> session.get(<span class="st">"/users"</span>) <span class="im">as</span> resp:</span>
 <span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> <span class="cf">await</span> resp.json()</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For scientific data work, the common async stack is <strong><code>httpx</code></strong> (requests-compatible async HTTP), <strong><code>aiofiles</code></strong> (async file I/O), <strong><code>asyncpg</code></strong> (async PostgreSQL), and <strong><code>anyio</code></strong> (abstraction over <code>asyncio</code> and <code>trio</code>). Async pays off when you have many independent I/O operations ; for CPU-bound work (NumPy, scikit-learn, pandas), use <code>concurrent.futures</code> or <code>joblib</code> instead.</p>
 <p><a id="6-practice-exercises"></a></p>
 <div>
@@ -1045,15 +1241,15 @@ Practice exercises
 </h2>
 </div>
 <p><strong>Exercise 1 (JSON):</strong> Create a nested Python dictionary representing a library catalog with at least 3 books (each having title, author, year, and genres). Save it to <code>library.json</code>, read it back, and print all books published after 2000.<em>Hint:</em> Use <code>json.dump()</code> to write and <code>json.load()</code> to read. Filter with a list comprehension: <code>[b for b in books if b["year"] &gt; 2000]</code>.<strong>Exercise 2 (CSV):</strong> Write a list of 5 product dictionaries (with name, price, quantity) to <code>products.csv</code> using <code>csv.DictWriter</code>. Read the file back and calculate the total inventory value (sum of price × quantity for each product).<em>Hint:</em> Remember that <code>csv</code> reads everything as strings — you’ll need <code>float(row["price"])</code> and <code>int(row["quantity"])</code>.<strong>Exercise 3 (API → Pandas):</strong> Fetch the first 10 users from <code>https://jsonplaceholder.typicode.com/users. Create a Pandas DataFrame and find: (a) all users whose company website ends in ".org", and (b) the most common city.*Hint:* Use</code>response.json()[:10]<code>, then filter with</code>df[df[“website”].str.endswith(“.org”)]<code>.**Exercise 4 (Challenge):** Build a function</code>download_dataset(url, filename)<code>that fetches JSON from a URL, converts it to a DataFrame, saves it as both CSV and JSON files, and prints a summary (shape, columns, first 3 rows). Include proper error handling for network and parsing failures.*Hint:* Combine</code>fetch_json()<code>,</code>pd.DataFrame()<code>,</code>df.to_csv()<code>, and</code>df.to_json()` in sequence.</p>
-<div id="0bafea38" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.750788Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.749438Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.757894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.756124Z&quot;}" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: JSON library catalog</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="0bafea38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.750788Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.749438Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.757894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.756124Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 1: JSON library catalog</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
 <div>
-<div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>catalog <span class="op">=</span> {</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"library"</span>: <span class="st">"City Central Library"</span>,</span>
@@ -1090,18 +1286,18 @@ Click to show solution
 <span id="cb32-35"><a href="#cb32-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Books published after 2000</span></span>
 <span id="cb32-36"><a href="#cb32-36" aria-hidden="true" tabindex="-1"></a>recent <span class="op">=</span> [b <span class="cf">for</span> b <span class="kw">in</span> data[<span class="st">"books"</span>] <span class="cf">if</span> b[<span class="st">"year"</span>] <span class="op">&gt;</span> <span class="dv">2000</span>]</span>
 <span id="cb32-37"><a href="#cb32-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b <span class="kw">in</span> recent:</span>
-<span id="cb32-38"><a href="#cb32-38" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>b[<span class="st">'title'</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>b[<span class="st">'year'</span>]<span class="sc">}</span><span class="ss">) by </span><span class="sc">{</span>b[<span class="st">'author'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb32-38"><a href="#cb32-38" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>b[<span class="st">'title'</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>b[<span class="st">'year'</span>]<span class="sc">}</span><span class="ss">) by </span><span class="sc">{</span>b[<span class="st">'author'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="34f4ba3c" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.765767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.764855Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.780656Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.776187Z&quot;}" data-execution_count="16">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: CSV product inventory</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="34f4ba3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.765767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.764855Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.780656Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.776187Z&quot;}}" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 2: CSV product inventory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
 <div>
-<div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> [</span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Laptop"</span>, <span class="st">"price"</span>: <span class="fl">999.99</span>, <span class="st">"quantity"</span>: <span class="dv">10</span>},</span>
@@ -1126,18 +1322,18 @@ Click to show solution
 <span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>        total_value <span class="op">+=</span> value</span>
 <span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>row[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss">: $</span><span class="sc">{</span>value<span class="sc">:,.2f}</span><span class="ss">"</span>)</span>
 <span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Total inventory value: $</span><span class="sc">{</span>total_value<span class="sc">:,.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Total inventory value: $</span><span class="sc">{</span>total_value<span class="sc">:,.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="82e3f3ed" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.792275Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.789271Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.802537Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.800205Z&quot;}" data-execution_count="17">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: API → Pandas analysis</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="82e3f3ed" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.792275Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.789271Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.802537Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.800205Z&quot;}}" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 3: API → Pandas analysis</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
 <div>
-<div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(<span class="st">"https://jsonplaceholder.typicode.com/users"</span>)</span>
@@ -1154,17 +1350,17 @@ Click to show solution
 <span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a><span class="co"># The 'address' column contains dicts; extract city</span></span>
 <span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"city"</span>] <span class="op">=</span> df[<span class="st">"address"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> a: a[<span class="st">"city"</span>])</span>
 <span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>most_common <span class="op">=</span> df[<span class="st">"city"</span>].value_counts().idxmax()</span>
-<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Most common city: </span><span class="sc">{</span>most_common<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Most common city: </span><span class="sc">{</span>most_common<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>
-<div id="bc3e6675" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.813197Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.812356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.819204Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.817732Z&quot;}" data-execution_count="18">
-<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: download_dataset function</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="bc3e6675" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-02T21:21:31.813197Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T21:21:31.812356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T21:21:31.819204Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T21:21:31.817732Z&quot;}}" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exercise 4: download_dataset function</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <details>
 <summary>
 Click to show solution
 </summary>
-<div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> download_dataset(url: <span class="bu">str</span>, filename: <span class="bu">str</span>, chunk_size: <span class="bu">int</span> <span class="op">=</span> <span class="dv">8192</span>) <span class="op">-&gt;</span> Path:</span>
@@ -1180,7 +1376,7 @@ Click to show solution
 <span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Example — JSON from the demo API</span></span>
 <span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> download_dataset(<span class="st">'https://jsonplaceholder.typicode.com/posts'</span>, <span class="st">'posts.json'</span>)</span>
 <span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Downloaded </span><span class="sc">{</span>p<span class="sc">.</span>stat()<span class="sc">.</span>st_size<span class="sc">}</span><span class="ss"> bytes to </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>p.unlink()  <span class="co"># clean up</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>p.unlink()  <span class="co"># clean up</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
@@ -1211,8 +1407,9 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <div>
 <a href="#table-of-contents">↑ Back to TOC</a>
 </div>
-<!-- batch1:appendix-header-17-data-apis-v1 -->
-<hr>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><!-- batch1:appendix-header-17-data-apis-v1 --></h2>
 </section>
 <section id="appendix-material-added-in-editorial-pass" class="level2">
 <h2 class="anchored" data-anchor-id="appendix-material-added-in-editorial-pass">Appendix — material added in editorial pass</h2>
@@ -1221,7 +1418,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <h3 class="anchored" data-anchor-id="authentication-with-bearer-tokens">Authentication with bearer tokens</h3>
 <p>Protected endpoints require a bearer token in the <code>Authorization</code> header. Never hard-code tokens in notebooks — keep them in a <code>.env</code> file (added to <code>.gitignore</code>) and load them with <code>python-dotenv</code>, then read via <code>os.getenv</code>. This pattern keeps secrets out of version control and lets the same code run locally and in CI with different credentials.</p>
 <div id="ce11cc91" class="cell">
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os, requests</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os, requests</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv        <span class="co"># pip install python-dotenv</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>load_dotenv()                         <span class="co"># reads .env in cwd into os.environ</span></span>
 <span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>token <span class="op">=</span> os.getenv(<span class="st">"API_TOKEN"</span>)</span>
@@ -1229,7 +1426,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"API_TOKEN not set — check your .env file"</span>)</span>
 <span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> requests.get(<span class="st">"https://api.example.com/v1/data"</span>,</span>
 <span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>                 headers<span class="op">=</span>{<span class="st">"Authorization"</span>: <span class="ss">f"Bearer </span><span class="sc">{</span>token<span class="sc">}</span><span class="ss">"</span>}, timeout<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>r.raise_for_status()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>r.raise_for_status()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:fix-17-data-apis-ratelimit-v1 -->
 </section>
@@ -1237,7 +1434,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <h3 class="anchored" data-anchor-id="rate-limits-and-exponential-backoff">Rate limits and exponential backoff</h3>
 <p>APIs return HTTP 429 when you exceed their rate limit. Well-behaved clients read the <code>Retry-After</code> header (seconds to wait) and back off exponentially when it’s missing. Cap the retry count so a persistently failing server doesn’t loop forever, and break out immediately on success or on non-retryable errors.</p>
 <div id="9729f23f" class="cell">
-<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [auto-doc: Rate limits and exponential backoff]</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time, requests</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_with_backoff(url, max_retries<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> attempt <span class="kw">in</span> <span class="bu">range</span>(max_retries):</span>
@@ -1246,7 +1443,7 @@ A data pipeline flows: fetch from API → parse response → clean → analyze �
 <span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>            r.raise_for_status()<span class="op">;</span> <span class="cf">return</span> r</span>
 <span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>        wait <span class="op">=</span> <span class="bu">float</span>(r.headers.get(<span class="st">"Retry-After"</span>, <span class="dv">2</span> <span class="op">**</span> attempt))</span>
 <span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>        time.sleep(wait)</span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"rate-limited after </span><span class="sc">{</span>max_retries<span class="sc">}</span><span class="ss"> retries"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"rate-limited after </span><span class="sc">{</span>max_retries<span class="sc">}</span><span class="ss"> retries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- batch1:capstone-l17-v1 -->
 <div class="banner banner-summary">
@@ -1259,9 +1456,8 @@ Course capstone — where to go from here
 
 </section>
 </section>
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // site.js — tiny progressive-enhancement layer for PyPro-SCiDaS.
 // Degrades gracefully if JS is disabled.
@@ -2194,388 +2390,378 @@ Course capstone — where to go from here
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const disableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'prefetch';
-    }
-  }
-  const enableStylesheet = (stylesheets) => {
-    for (let i=0; i < stylesheets.length; i++) {
-      const stylesheet = stylesheets[i];
-      stylesheet.rel = 'stylesheet';
-    }
-  }
-  const manageTransitions = (selector, allowTransitions) => {
-    const els = window.document.querySelectorAll(selector);
-    for (let i=0; i < els.length; i++) {
-      const el = els[i];
-      if (allowTransitions) {
-        el.classList.remove('notransition');
-      } else {
-        el.classList.add('notransition');
-      }
-    }
-  }
-  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-    let newTheme = '';
-    if(darkModeDefault) {
-      newTheme = isAlternate ? baseTheme : alternateTheme;
-    } else {
-      newTheme = isAlternate ? alternateTheme : baseTheme;
-    }
-    const changeGiscusTheme = () => {
-      // From: https://github.com/giscus/giscus/issues/336
-      const sendMessage = (message) => {
-        const iframe = document.querySelector('iframe.giscus-frame');
-        if (!iframe) return;
-        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-      }
-      sendMessage({
-        setConfig: {
-          theme: newTheme
-        }
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
       });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
-    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-    if (isGiscussLoaded) {
-      changeGiscusTheme();
-    }
-  }
-  const toggleColorMode = (alternate) => {
-    // Switch the stylesheets
-    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-    manageTransitions('#quarto-margin-sidebar .nav-link', false);
-    if (alternate) {
-      enableStylesheet(alternateStylesheets);
-      for (const sheetNode of alternateStylesheets) {
-        if (sheetNode.id === "quarto-bootstrap") {
-          toggleBodyColorMode(sheetNode);
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
         }
       }
-    } else {
-      disableStylesheet(alternateStylesheets);
-      toggleBodyColorPrimary();
-    }
-    manageTransitions('#quarto-margin-sidebar .nav-link', true);
-    // Switch the toggles
-    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-    for (let i=0; i < toggles.length; i++) {
-      const toggle = toggles[i];
-      if (toggle) {
-        if (alternate) {
-          toggle.classList.add("alternate");     
-        } else {
-          toggle.classList.remove("alternate");
-        }
-      }
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455)
-    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-      manageTransitions("body", false);
-      window.scrollTo(0, 1);
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-        manageTransitions("body", true);
-      }, 40);  
-    }
-  }
-  const isFileUrl = () => { 
-    return window.location.protocol === 'file:';
-  }
-  const hasAlternateSentinel = () => {  
-    let styleSentinel = getColorSchemeSentinel();
-    if (styleSentinel !== null) {
-      return styleSentinel === "alternate";
-    } else {
       return false;
     }
-  }
-  const setStyleSentinel = (alternate) => {
-    const value = alternate ? "alternate" : "default";
-    if (!isFileUrl()) {
-      window.localStorage.setItem("quarto-color-scheme", value);
-    } else {
-      localAlternateSentinel = value;
-    }
-  }
-  const getColorSchemeSentinel = () => {
-    if (!isFileUrl()) {
-      const storageValue = window.localStorage.getItem("quarto-color-scheme");
-      return storageValue != null ? storageValue : localAlternateSentinel;
-    } else {
-      return localAlternateSentinel;
-    }
-  }
-  const darkModeDefault = true;
-  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-  // Dark / light mode switch
-  window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
-    let toAlternate = !hasAlternateSentinel();
-    toggleColorMode(toAlternate);
-    setStyleSentinel(toAlternate);
-    toggleGiscusIfUsed(toAlternate, darkModeDefault);
-  };
-  // Ensure there is a toggle, if there isn't float one in the top right
-  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-    const a = window.document.createElement('a');
-    a.classList.add('top-right');
-    a.classList.add('quarto-color-scheme-toggle');
-    a.href = "";
-    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-    const i = window.document.createElement("i");
-    i.classList.add('bi');
-    a.appendChild(i);
-    window.document.body.appendChild(a);
-  }
-  // Switch to dark mode if need be
-  if (hasAlternateSentinel()) {
-    toggleColorMode(true);
-  } else {
-    toggleColorMode(false);
-  }
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp("https:\/\/airina-labs\.github\.io\/python-for-science");
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/airina-labs\.github\.io\/python-for-science");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
         }
-          // target, if specified
-          link.setAttribute("target", "_blank");
-          if (link.getAttribute("rel") === null) {
-            link.setAttribute("rel", "noopener");
-          }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
       },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
     };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
       }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-      }
+      });
     }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
         }
-        return container.innerHTML
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -2583,65 +2769,55 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
             }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
             const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
             const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -2649,9 +2825,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               div.style.position = 'absolute';
               parent.appendChild(div);
             }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -2661,108 +2835,109 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
               const gutter = codeCell.querySelector('.code-annotation-gutter');
               gutter.appendChild(gutterDiv);
             }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
           }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
         };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
           }
-          popup.appendChild(citeDiv);
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
         });
-        return popup.innerHTML;
-      });
+      }
     }
-  }
-});
-</script>
-<nav class="page-navigation">
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../lectures/16-decorators.html" class="pagination-link" aria-label="Lecture 16 — Decorators and context managers">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lecture 16 — Decorators and context managers</span></span>
